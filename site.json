@@ -220,7 +220,25 @@
     "/length-width-height": "/density-calculations",
     "/volume-of-a-box": "/density-calculations",
     "/sink-or-float": "/density-calculations",
-    "/identify-unknown-metal": "/density-calculations"
+    "/identify-unknown-metal": "/density-calculations",
+    "/specific-heat-calculation": "/specific-heat-calculations",
+    "/specific-heat-capacity": "/specific-heat-calculations",
+    "/specific-heat-problems": "/specific-heat-calculations",
+    "/specific-heat-practice": "/specific-heat-calculations",
+    "/specific-heat-calculator": "/specific-heat-calculations",
+    "/q-mcat": "/specific-heat-calculations",
+    "/qmcat": "/specific-heat-calculations",
+    "/q-mc-delta-t": "/specific-heat-calculations",
+    "/q-equals-mcat": "/specific-heat-calculations",
+    "/q-mc-t": "/specific-heat-calculations",
+    "/heat-calculations": "/specific-heat-calculations",
+    "/heat-energy-calculations": "/specific-heat-calculations",
+    "/final-temperature": "/specific-heat-calculations",
+    "/calorimetry-calculations": "/specific-heat-calculations",
+    "/calorimetry-problems": "/specific-heat-calculations",
+    "/heat-lost-heat-gained": "/specific-heat-calculations",
+    "/change-in-temperature": "/specific-heat-calculations",
+    "/delta-t": "/specific-heat-calculations"
   },
   "activities": {
     "dimensional-analysis": {
@@ -578,7 +596,7 @@
       "title": "Endothermic vs Exothermic Reactions: Hot & Cold Pack Lab, ΔH & Quiz",
       "description": "Free interactive lesson on endothermic and exothermic reactions: system vs surroundings, the sign of ΔH, bond energy, energy diagrams, a hot/cold pack lab and quiz.",
       "unit": "Energy & Thermochemistry",
-      "order": 3,
+      "order": 4,
       "card": "Learn ΔH, bond energy and energy diagrams, then dissolve CaCl₂, NaOH, NH₄NO₃ and KCl in a virtual hot pack / cold pack lab.",
       "topics": [
         "endothermic reactions",
@@ -1123,6 +1141,39 @@
         "Teachers: ?unlock=all opens every part for a demo, ?mode=lab or ?mode=free opens that part directly, and ?email=you@school.org fills in your address on the email buttons."
       ],
       "classroom": "Do Learn together on the projector, then let students do the Lab in pairs before Guided and Practice. Walk around and check the color of the switch above the bench (blue = displacement, orange = L × W × H), the lab notebook table, and the green ✓ 100% tabs. Pair it with a real density lab: students can check their own data in Free Form.",
+      "bar": "tl"
+    },
+    "specific-heat-calculations": {
+      "name": "Specific Heat Calculations",
+      "title": "Specific Heat Calculations Practice: q = mcΔT, ΔT, Final Temperature & Calorimetry, Step by Step",
+      "description": "Free step-by-step specific heat practice with q = mcΔT: find heat, mass, specific heat or ΔT, decide heat in (+) or out (−), find final temperature, and solve calorimetry problems (q lost = −q gained). Mistakes are explained.",
+      "unit": "Energy & Thermochemistry",
+      "order": 3,
+      "card": "Step-by-step q = mcΔT problems: heat in (+) or out (−), ΔT = final − initial, find q, m, c or ΔT, final temperatures, and identify the metal. A big WITH / WITHOUT Calorimetry switch adds metal-in-water problems (q metal = −q water).",
+      "topics": [
+        "specific heat calculations",
+        "q = mcΔT",
+        "specific heat capacity (J/g·°C)",
+        "solving for q, m, c and ΔT",
+        "ΔT = T final − T initial",
+        "heat in (+) vs heat out (−)",
+        "finding a final temperature",
+        "identifying a metal by its specific heat",
+        "water’s high specific heat (4.18 J/g·°C)",
+        "calorimetry: q lost = −q gained",
+        "coffee cup calorimeter (metal or marbles in water)",
+        "common specific heat mistakes"
+      ],
+      "about": "Students can multiply m × c × ΔT, but they flip ΔT backwards, drop the sign on q, plug a temperature in as ΔT, and freeze when the unknown is m, c or ΔT. This trainer uses the same tap-to-answer equation board as Solving for a Variable. Learn has 8 animated stops: what specific heat means (the same 5000 J warms 100 g of water 12 °C but 100 g of iron 111 °C, with a c-value chart), the four letters and their units, ΔT = final − initial (+ warmed, − cooled), heat in (+) vs heat out (−), finding q, finding m, c or ΔT by dividing by the other two, finding a final temperature, and common mistakes. Every problem is broken into checked steps: Heat in or out? (pick q = + or −), Find ΔT (pick final − initial from three subtractions), Plug in (the unit tells the slot), Solve (do the same thing to both sides), and Final temp (T initial + ΔT). A before → after picture shows the sample, thermometers, a flame for heat in or rising arrows for heat out, and q and ΔT, and the answer ends with a same-sign check and, for c, the closest metal. Guided works 4 problems together (find q, identify copper, mass of cooling water, final temperature of an iron skillet). Practice has 5 levels (find q, find m, find c, find ΔT or a temperature, mixed) with randomly generated water, ethanol, metals, glass and granite. A big WITH / WITHOUT Calorimetry switch (orange when on, readable from across the room) adds a Learn stop, a Guided problem and a Practice level where a hot metal or glass marbles go into a coffee cup of water: solve the water, flip the sign (q metal = −q water), then solve the metal. Wrong moves are named (ΔT backwards, wrong sign on q, multiplied when you should divide, stopped at ΔT) and explained. 3 correct in a row with no mistakes unlocks the next level, and Show me plays the solution after 2 misses. The app does the arithmetic and rounds to 3 significant figures; answers are graded on value only. Free Form solves any homework or lab problem for q, m, c, ΔT, T final or T initial with an on-screen keypad and a pick-c-from-the-table row. Progress saves on the device, tabs show % complete, and the completion card (copy, PNG or email) shows progress and mistakes by type. No student names are collected.",
+      "how": [
+        "Teachers: check or uncheck WITH / WITHOUT Calorimetry at the top before students start (or link with ?calorimetry=on or ?calorimetry=off).",
+        "Learn: go through the stops and answer each yellow question box.",
+        "Guided: do every tap yourself. The glowing button and the 👉 hint show what’s next and why.",
+        "Practice: pick heat in (+) or out (−), pick final − initial for ΔT, tap or drag each value into its slot, tap an operation and a number to get the unknown alone, tap = Calculate, then add ΔT to the start if it asks for a final temperature. Get 3 in a row with no mistakes to unlock the next level.",
+        "Free Form: pick the unknown, type your values on the keypad (or pick c from the table), solve, then Copy, Email using Google or Print the steps.",
+        "Teachers: ?unlock=all opens every part for a demo, ?mode=free opens Free Form directly, and ?email=you@school.org fills in your address on the email buttons."
+      ],
+      "classroom": "Do Learn and Guided together on the projector, then let students work through Practice on their own. Walk around and check the WITH / WITHOUT Calorimetry switch, the green ✓ 100% tabs and the level pills. Use it before or after the Calorimetry & Specific Heat Lab, and have students check their own lab data in Free Form.",
       "bar": "tl"
     }
   }

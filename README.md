@@ -6,7 +6,7 @@ Free for classroom use. Please link to ChemistryTeacher.net rather than re-hosti
 
 <!-- ACTIVITIES:START (made by make_readme.py from site.json; edit site.json, not this list) -->
 
-## All activities (27)
+## All activities (28)
 
 Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones) and needs no login. Open them at [chemistryteacher.net](https://chemistryteacher.net).
 
@@ -75,6 +75,7 @@ Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones
 |---|---|---|
 | **[Heating Curve Simulator](https://chemistryteacher.net/heating-curve)** | Heat ice to steam (or cool it back) and watch the graph, the particles and real lab footage stay in sync. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/heating-curve-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/heating-curve-worksheet.docx) | heating curve, cooling curve, phase changes, melting point, boiling point, kinetic energy, potential energy, states of matter |
 | **[Calorimetry & Specific Heat Lab](https://chemistryteacher.net/calorimetry)** | Drop hot metal into a calorimeter to find specific heat, burn snack foods to measure Calories, and compare with real lab videos. | calorimetry, specific heat capacity, q = mcΔT, heat transfer, conservation of energy, food calories, thermochemistry |
+| **[Specific Heat Calculations](https://chemistryteacher.net/specific-heat-calculations)** | Step-by-step q = mcΔT problems: heat in (+) or out (−), ΔT = final − initial, find q, m, c or ΔT, final temperatures, and identify the metal. A big WITH / WITHOUT Calorimetry switch adds metal-in-water problems (q metal = −q water). | specific heat calculations, q = mcΔT, specific heat capacity (J/g·°C), solving for q, m, c and ΔT, ΔT = T final − T initial, heat in (+) vs heat out (−), finding a final temperature, identifying a metal by its specific heat |
 | **[Endothermic vs Exothermic](https://chemistryteacher.net/endothermic-exothermic)** | Learn ΔH, bond energy and energy diagrams, then dissolve CaCl₂, NaOH, NH₄NO₃ and KCl in a virtual hot pack / cold pack lab. | endothermic reactions, exothermic reactions, enthalpy change (ΔH), system and surroundings, bond energy, potential energy diagrams, activation energy, catalysts |
 
 <!-- ACTIVITIES:END -->
