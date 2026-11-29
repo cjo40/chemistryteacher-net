@@ -6,7 +6,7 @@ Free for classroom use. Please link to ChemistryTeacher.net rather than re-hosti
 
 <!-- ACTIVITIES:START (made by make_readme.py from site.json; edit site.json, not this list) -->
 
-## All activities (28)
+## All activities (29)
 
 Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones) and needs no login. Open them at [chemistryteacher.net](https://chemistryteacher.net).
 
@@ -77,6 +77,12 @@ Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones
 | **[Calorimetry & Specific Heat Lab](https://chemistryteacher.net/calorimetry)** | Drop hot metal into a calorimeter to find specific heat, burn snack foods to measure Calories, and compare with real lab videos. | calorimetry, specific heat capacity, q = mcΔT, heat transfer, conservation of energy, food calories, thermochemistry |
 | **[Specific Heat Calculations](https://chemistryteacher.net/specific-heat-calculations)** | Step-by-step q = mcΔT problems: heat in (+) or out (−), ΔT = final − initial, find q, m, c or ΔT, final temperatures, and identify the metal. A big WITH / WITHOUT Calorimetry switch adds metal-in-water problems (q metal = −q water). | specific heat calculations, q = mcΔT, specific heat capacity (J/g·°C), solving for q, m, c and ΔT, ΔT = T final − T initial, heat in (+) vs heat out (−), finding a final temperature, identifying a metal by its specific heat |
 | **[Endothermic vs Exothermic](https://chemistryteacher.net/endothermic-exothermic)** | Learn ΔH, bond energy and energy diagrams, then dissolve CaCl₂, NaOH, NH₄NO₃ and KCl in a virtual hot pack / cold pack lab. | endothermic reactions, exothermic reactions, enthalpy change (ΔH), system and surroundings, bond energy, potential energy diagrams, activation energy, catalysts |
+
+### Reaction Rates & Equilibrium
+
+| Activity | What students do | Topics |
+|---|---|---|
+| **[Le Chatelier’s Principle](https://chemistryteacher.net/le-chateliers-principle)** | Which way will it shift? Animated notes, step-by-step practice and a predict-then-watch lab for concentration, temperature, pressure and catalysts, with cobalt chloride, an NO₂/N₂O₄ syringe and an ammonia reactor. No calculations. | Le Chatelier’s principle, dynamic equilibrium, forward rate = reverse rate, shift right favors products, shift left favors reactants, adding or removing a reactant or product, heat as a reactant or product, exothermic and endothermic (ΔH sign) |
 
 <!-- ACTIVITIES:END -->
 

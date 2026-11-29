@@ -16,6 +16,7 @@
     "Solutions",
     "Acids & Bases",
     "Energy & Thermochemistry",
+    "Reaction Rates & Equilibrium",
     "More Activities"
   ],
   "redirects": {
@@ -238,7 +239,23 @@
     "/calorimetry-problems": "/specific-heat-calculations",
     "/heat-lost-heat-gained": "/specific-heat-calculations",
     "/change-in-temperature": "/specific-heat-calculations",
-    "/delta-t": "/specific-heat-calculations"
+    "/delta-t": "/specific-heat-calculations",
+    "/le-chatelier": "/le-chateliers-principle",
+    "/le-chateliers": "/le-chateliers-principle",
+    "/le-chatelier-principle": "/le-chateliers-principle",
+    "/le-chateliers-principle-lab": "/le-chateliers-principle",
+    "/lechatelier": "/le-chateliers-principle",
+    "/lechateliers-principle": "/le-chateliers-principle",
+    "/le-chatliers-principle": "/le-chateliers-principle",
+    "/equilibrium": "/le-chateliers-principle",
+    "/chemical-equilibrium": "/le-chateliers-principle",
+    "/equilibrium-shift": "/le-chateliers-principle",
+    "/equilibrium-shifts": "/le-chateliers-principle",
+    "/shifting-equilibrium": "/le-chateliers-principle",
+    "/le-chatelier-lab": "/le-chateliers-principle",
+    "/cobalt-chloride-equilibrium": "/le-chateliers-principle",
+    "/no2-n2o4": "/le-chateliers-principle",
+    "/haber-process": "/le-chateliers-principle"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1174,6 +1191,41 @@
         "Teachers: ?unlock=all opens every part for a demo, ?mode=free opens Free Form directly, and ?email=you@school.org fills in your address on the email buttons."
       ],
       "classroom": "Do Learn and Guided together on the projector, then let students work through Practice on their own. Walk around and check the WITH / WITHOUT Calorimetry switch, the green ✓ 100% tabs and the level pills. Use it before or after the Calorimetry & Specific Heat Lab, and have students check their own lab data in Free Form.",
+      "bar": "tl"
+    },
+    "le-chateliers-principle": {
+      "name": "Le Chatelier’s Principle",
+      "title": "Le Chatelier’s Principle & Equilibrium: Interactive Notes, Practice and Virtual Lab",
+      "description": "Free interactive Le Chatelier’s principle activity: predict which way an equilibrium shifts when concentration, temperature or pressure changes, or a catalyst is added. Animated notes, step-by-step practice and a virtual lab with cobalt chloride, NO₂/N₂O₄ and the Haber process.",
+      "unit": "Reaction Rates & Equilibrium",
+      "order": 1,
+      "card": "Which way will it shift? Animated notes, step-by-step practice and a predict-then-watch lab for concentration, temperature, pressure and catalysts, with cobalt chloride, an NO₂/N₂O₄ syringe and an ammonia reactor. No calculations.",
+      "topics": [
+        "Le Chatelier’s principle",
+        "dynamic equilibrium",
+        "forward rate = reverse rate",
+        "shift right favors products",
+        "shift left favors reactants",
+        "adding or removing a reactant or product",
+        "heat as a reactant or product",
+        "exothermic and endothermic (ΔH sign)",
+        "raising or lowering temperature",
+        "counting moles of gas",
+        "raising or lowering pressure",
+        "equal gas moles: no shift",
+        "catalysts: faster, no shift",
+        "cobalt chloride pink ⇄ blue",
+        "NO₂ / N₂O₄ syringe",
+        "Haber process (ammonia)"
+      ],
+      "about": "Students can recite “the system shifts to relieve the stress” but still shift toward a substance that was added, assume hotter always shifts right, count solids or forget coefficients when counting gas moles, and think a catalyst makes more product. This activity covers the four main stresses with no calculations: concentration, temperature, pressure and catalysts. Notes has 7 stops with looping animations: a live particle box showing that equilibrium keeps going while the counts stay the same, shift right/left as favoring products/reactants, bar graphs that jump when a substance is added or removed and then shift, heat being placed on the correct side from ΔH, a piston squeezing ball-model molecules while a pressure gauge rises and then drops partway after the shift, and a two-reactor race showing that a catalyst gets to equilibrium faster but ends with the same amounts. Each stop ends with a question, and every wrong answer names the mistake. Practice has 4 levels (Concentration, Temperature, Pressure, and Mixed) built from 14 real equilibria. Every problem is broken into tap-to-answer steps: where is the substance, is heat a reactant or product, what does the sign of ΔH mean, how many moles of gas are on each side, which way does it shift, and what happens to the amount of another substance. Problems go from easy to hard (heat written in the equation → “exothermic” → a ΔH value) and include traps like equal gas moles and solids. 3 in a row with no mistakes completes a level. The Lab has 13 predict → watch → explain tests at three stations: a cobalt chloride tube (HCl, AgNO₃ with a white AgCl precipitate, hot water bath, ice bath), a sealed NO₂/N₂O₄ syringe (push or pull the plunger, hot water, ice water) and an ammonia reactor (add N₂, remove NH₃, raise the temperature, raise the pressure, and a catalyst race). Colors, molecules, bar graphs, the pressure gauge and the thermometer all respond live. Progress saves on the device, tabs show % complete, and the completion card (copy, PNG or email) shows how many lab predictions were right on the first try and mistakes by factor. No student names are collected.",
+      "how": [
+        "Notes: watch each animation and answer the yellow question box. Every stop must be answered to unlock Practice.",
+        "Practice: answer each step by tapping. Get 3 in a row with no mistakes to finish a level. The board on the right updates as you go.",
+        "Lab: pick a test, predict which way it will shift, then watch the tube, syringe or reactor and read why. Finish all 13 tests for the completion card.",
+        "Teachers: ?unlock=all opens every part for a demo, and ?email=you@school.org fills in your address on the email button."
+      ],
+      "classroom": "Project the Notes animations and discuss each stop together, then let students work through Practice on their own. The Lab works well as a virtual version (or pre-lab) of the cobalt chloride and NO₂/N₂O₄ demos: have students write their predictions before each test. Walk around and check for the green ✓ 100% tabs, and collect the completion card in Google Classroom.",
       "bar": "tl"
     }
   }
