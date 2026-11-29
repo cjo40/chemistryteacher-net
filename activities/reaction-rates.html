@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction Rates: Five Factors &amp; Collision Theory</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#eef1f5;color:#15191e;-webkit-tap-highlight-color:transparent;font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+/* header */
+header{display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 10px 5px 64px;background:#1f3a5f;color:#fff}
+header h1{font-size:1.05rem;margin:0;font-weight:700;line-height:1.15}
+header h1 small{display:block;font-weight:500;font-size:.75rem;opacity:.85}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab{min-height:46px;min-width:96px;padding:3px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#2d4f7c;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.tab small{font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px}
+.tab.on{background:#fff;color:#1f3a5f;border-color:#fff}
+.tab.full{background:#1d7a35;border-color:#9fe0b0;color:#fff}
+.tab.full.on{box-shadow:0 0 0 3px #fff inset}
+.tab.lock{opacity:.62}
+/* layout */
+main{height:calc(100% - 56px);display:grid;grid-template-columns:minmax(380px,44%) 1fr;gap:12px;padding:10px 12px}
+.col{overflow:auto;min-height:0;padding-bottom:6px}
+.panel{background:#fff;border:1px solid #d5dbe2;border-radius:14px;padding:12px}
+#right .panel{min-height:100%;display:flex;flex-direction:column;gap:10px}
+/* step pills */
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pills .lbl{font-weight:700;color:#3b4652;margin-right:2px;font-size:.9rem}
+.pill{min-width:44px;min-height:40px;padding:2px 10px;border-radius:20px;border:2px solid #b9c3ce;background:#fff;font-weight:700;color:#3b4652}
+.pill.cur{border-color:#1f3a5f;background:#1f3a5f;color:#fff}
+.pill.done{border-color:#1d7a35;color:#1d7a35;background:#e6f4ea}
+.pill.cur.done{background:#1d7a35;color:#fff}
+.pill:disabled{opacity:.45}
+.pill.cur:disabled,.pill.done:disabled{opacity:1}
+.streak{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:.85rem;font-weight:700;color:#3b4652}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid #1d7a35;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff}
+.dot.on{background:#1d7a35}
+.dot.bad{background:#b3261e;border-color:#b3261e}
+/* gray reference boxes */
+.gray{background:#eceff3;border:1px solid #cfd6de;border-radius:10px;padding:8px 12px;color:#26303a}
+.gray .t{font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#5a6672;text-transform:uppercase;margin-bottom:2px}
+.teach{font-size:1.02rem;line-height:1.4;margin:0 0 8px}
+.story{margin-bottom:8px;font-size:1.05rem;line-height:1.38}
+/* question box */
+.qbox{border:5px solid #f29d12;border-radius:14px;background:#fffdf7;overflow:hidden;margin-bottom:8px}
+.qhead{background:#f29d12;color:#2b1a00;font-weight:800;font-size:.85rem;letter-spacing:.04em;padding:4px 10px}
+.qbody{padding:8px 12px 10px}
+.qtext{font-size:1.2rem;font-weight:800;line-height:1.3}
+.kw{color:#b3141a;text-decoration:underline;text-decoration-color:#d4202a;text-decoration-thickness:3px;text-underline-offset:3px}
+.qhint{font-size:.92rem;color:#4a5560;margin-top:3px}
+.ans{border:2px dashed #9aa6b2;border-radius:10px;padding:5px 8px 7px;margin-top:6px;background:#fff}
+.anslbl{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#6a7682;margin-bottom:5px}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.row+.row{margin-top:7px}
+.col1{display:flex;flex-direction:column;gap:7px;align-items:stretch}
+.opt{min-height:48px;padding:6px 14px;border-radius:10px;border:2px solid #9aa6b2;background:#f7f9fb;font-weight:700;font-size:1.02rem;display:inline-flex;align-items:center;gap:8px;text-align:left;line-height:1.25}
+.opt:hover:not(:disabled){border-color:#1f3a5f}
+.opt.right{background:#e6f4ea;border-color:#1d7a35;color:#145a27}
+.opt.wrong{background:#fdecea;border-color:#b3261e;color:#8c1d18}
+.opt.sel{background:#1f3a5f;border-color:#1f3a5f;color:#fff}
+.opt .ic{font-size:1.35rem;line-height:1}
+.opt.dir{font-size:1.2rem;min-width:150px;justify-content:center}
+.big{min-height:52px;padding:6px 22px;border-radius:12px;border:none;background:#1f3a5f;color:#fff;font-weight:800;font-size:1.15rem}
+.big.green{background:#1d7a35}
+.big.ghost{background:#fff;color:#1f3a5f;border:2px solid #1f3a5f}
+.big:disabled{opacity:.45}
+.nextrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.fb{margin-top:8px;border-radius:10px;padding:7px 10px;font-size:.98rem;line-height:1.35}
+.fb.bad{background:#fdecea;border:2px solid #b3261e;color:#6f1510}
+.fb.good{background:#e6f4ea;border:2px solid #1d7a35;color:#0f4720}
+.fb.info{background:#eef5fd;border:2px solid #2b6cb0;color:#123}
+.fb b{display:block}
+.doneline{background:#e6f4ea;border:1px solid #8fcca0;border-left:6px solid #1d7a35;color:#0f4720;border-radius:8px;padding:4px 10px;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.stepdone{background:#f4f6f8;border:1px solid #d5dbe2;border-left:6px solid #1d7a35;border-radius:8px;padding:4px 10px;font-size:.95rem;margin-bottom:6px}
+.stepdone b{color:#145a27}
+.glow{animation:glow 1.1s ease-in-out infinite;position:relative;z-index:1}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(242,157,18,.9)}50%{box-shadow:0 0 0 7px rgba(242,157,18,.35)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.boardt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.boardt h2{margin:0;font-size:1rem;color:#1f3a5f}
+/* visuals */
+.vis{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;width:100%}
+.vcard{border:2px solid #d5dbe2;border-radius:12px;padding:10px 14px;background:#fbfcfe}
+.vcard.ok{border-color:#1d7a35;background:#f1faf3}
+.vcard.no{border-color:#b3261e;background:#fdf3f2}
+.vcard .h{font-weight:800;margin-bottom:4px}
+.frame{font-size:1rem;font-weight:800;color:#c56a00;min-height:1.4em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.simbox{position:relative;border:3px solid #33557f;border-radius:14px;background:#0f1e33;overflow:hidden;box-shadow:0 4px 14px rgba(15,30,51,.28),inset 0 0 0 1px rgba(255,255,255,.12)}
+.simbox canvas{display:block;width:100%;height:auto}
+.simlbl{position:absolute;left:6px;top:5px;color:#fff;font-weight:800;font-size:.82rem;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:8px;pointer-events:none}
+.simct{position:absolute;right:6px;top:5px;color:#ffe08a;font-weight:800;font-size:.82rem;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:8px;pointer-events:none}
+.simcap{font-weight:700;font-size:.9rem;margin-top:4px;color:#26303a}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;justify-content:center;color:#3b4652;font-weight:600}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.legend .sw{width:14px;height:14px;box-shadow:inset -2px -2px 3px rgba(0,0,0,.35)}
+.swA{background:radial-gradient(circle at 35% 30%,#ffd0d1,#ff6b6f 30%,#d12f35 75%,#6e1014)}
+.swB{background:radial-gradient(circle at 35% 30%,#d6e6ff,#6aa1ff 30%,#2f66cc 75%,#122f6b)}
+.swB.sq{border-radius:3px!important}
+.swY{background:radial-gradient(circle,#fff6c8,#ffd84d 40%,rgba(255,170,0,0) 75%);box-shadow:none!important}
+.legend .ring{background:none;border:2px solid #9aa6b2;box-shadow:none}
+.scene{display:flex;align-items:stretch;gap:8px;justify-content:center;flex-wrap:wrap;width:100%}
+.scard{border:2px solid #d5dbe2;border-radius:16px;padding:8px;text-align:center;flex:1;min-width:150px;max-width:260px;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:5px;box-shadow:0 3px 10px rgba(15,30,51,.1)}
+.scard svg{display:block;border-radius:12px}
+.scard .t{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#5a6672;text-transform:uppercase}
+.scard .em{font-size:2.8rem;line-height:1.15}
+.scard .lb{font-weight:700;line-height:1.25}
+.sarrow{font-size:2rem;color:#1f3a5f;font-weight:900;align-self:center}
+.why{background:#f5effc;border:2px solid #6a2fb0;border-radius:12px;padding:8px 12px;font-weight:700;color:#3b1670;width:100%}
+.ftab{border-collapse:collapse;font-size:.92rem;width:100%}
+.ftab td,.ftab th{border:1px solid #d5dbe2;padding:5px 7px;text-align:left;vertical-align:top}
+.ftab th{background:#eceff3;font-size:.8rem}
+.mtab{border-collapse:collapse;font-size:.95rem;width:100%;max-width:600px}
+.mtab td,.mtab th{border:1px solid #d5dbe2;padding:6px 8px;text-align:left;vertical-align:middle}
+.mtab th{background:#eceff3;font-size:.85rem}
+.mtab .w{color:#8c1d18;background:#fdf3f2}
+.mtab .r{color:#145a27;background:#f1faf3}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.tapg{cursor:pointer}
+.tapg:hover .tapc{stroke:#f29d12;stroke-width:4}
+.hit{stroke:transparent;stroke-width:24;fill:none;cursor:pointer}
+/* rank cards */
+.rcards{display:flex;flex-direction:column;gap:8px}
+.rcard{display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 12px;border-radius:12px;border:2px solid #9aa6b2;background:#f7f9fb;text-align:left;font-size:.98rem}
+.rcard:hover:not(:disabled){border-color:#1f3a5f}
+.rcard.picked{border-color:#1f3a5f;background:#eef5fd}
+.rcard .lt{font-size:1.4rem;font-weight:900;color:#1f3a5f;min-width:26px}
+.rcard .at{display:flex;flex-wrap:wrap;gap:4px 10px}
+.rcard .at span{white-space:nowrap}
+.rcard .at .chg{background:#fff3cd;border-radius:6px;padding:0 4px;font-weight:800}
+.badge{margin-left:auto;display:inline-flex;min-width:64px;height:34px;padding:0 8px;border-radius:17px;background:#1f3a5f;color:#fff;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+.badge.empty{background:#fff;border:2px dashed #9aa6b2;color:#6a7682}
+/* lab */
+.ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:3px 0}
+.ctl .nm{font-weight:800;min-width:118px;font-size:.92rem}
+.seg{display:inline-flex;border:2px solid #1f3a5f;border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{min-height:44px;padding:4px 12px;border:none;border-right:1px solid #c9d3de;background:#fff;font-weight:700;color:#1f3a5f}
+.seg button:last-child{border-right:none}
+.seg button.on{background:#1f3a5f;color:#fff}
+.seg button:disabled{opacity:.5}
+.lockchip{display:inline-flex;gap:4px;align-items:center;background:#eceff3;border:1px solid #cfd6de;border-radius:8px;padding:3px 8px;font-size:.84rem;font-weight:700;color:#3b4652}
+.ctrs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.ctrs span{background:#eceff3;border:1px solid #cfd6de;border-radius:8px;padding:3px 10px;font-weight:800;font-size:.92rem}
+.dtab{border-collapse:collapse;width:100%;font-size:.98rem;margin:6px 0}
+.dtab th,.dtab td{border:1px solid #cfd6de;padding:5px 8px;text-align:center}
+.dtab th{background:#1f3a5f;color:#fff;font-size:.85rem}
+.dtab td.v{font-weight:800;font-size:1.1rem}
+.dtab td.wait{color:#8a95a1;font-style:italic}
+.prog{height:10px;border-radius:5px;background:#e1e6ec;overflow:hidden;width:100%}
+.prog i{display:block;height:100%;background:#f29d12;width:0}
+.xgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.xgrid .ctl .nm{min-width:0;width:100%}
+@media (max-width:1150px){.xgrid{grid-template-columns:1fr}}
+.labgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.labgrid .simbox{max-width:100%}
+@media (max-width:1150px){.labgrid{grid-template-columns:1fr}}
+.metals canvas{display:block;width:100%;height:auto;border-radius:14px;border:3px solid #33557f;background:#eaf4ff;box-shadow:0 4px 14px rgba(15,30,51,.2)}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px}
+.mbox{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:96vh;overflow:auto;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.mbox h3{margin:0 0 8px;color:#1f3a5f}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f3a5f;color:#fff;padding:10px 18px;border-radius:24px;font-weight:700;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .6s}
+.card{border:3px solid #1f3a5f;border-radius:14px;padding:12px 16px}
+.card table{border-collapse:collapse;width:100%}
+.card td{padding:4px 6px;border-bottom:1px solid #e1e6ec}
+.card td:last-child{text-align:right;font-weight:800}
+.qdots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.qdots .dot{width:26px;height:26px;font-size:.8rem;color:#3b4652;border-color:#9aa6b2}
+.qdots .dot.on{color:#fff;border-color:#1d7a35}
+.qdots .dot.bad{color:#fff}
+.qdots .dot.cur{border-color:#f29d12;border-width:3px}
+.score{font-size:2.4rem;font-weight:900;color:#1f3a5f}
+@media (max-width:900px){
+  main{display:block;height:auto}
+  .col{overflow:visible}
+  #right{margin-top:10px}
+}
+@media (max-width:560px){ .trio{grid-template-columns:1fr} .duo{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Reaction Rates<small>Five Factors &amp; Collision Theory</small></h1>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main>
+  <section class="col" id="left"></section>
+  <section class="col" id="right"></section>
+</main>
+<script>
+/* ===== PARTICLE COLLISION ENGINE (no DOM) ===== */
+var SIMK = {
+  W:300, H:210, R:6.5, V0:100,
+  TEMP:{low:0.65, med:1, high:2.5},
+  CONC:{low:7, med:12, high:20},
+  ACID:{low:10, med:20, high:30},
+  EA:{high:1, low:0.28},
+  EGAS:4.2, ESOLID:0.9, CAT:0.28, ORIENT:0.5
+};
+function rnd(){ return Math.random(); }
+function gauss(){ var u = 1 - rnd(), v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function Sim(cfg){ this.set(cfg || {}); this.reset(); }
+Sim.prototype.set = function(cfg){
+  var c = this.cfg = this.cfg || {temp:'med', conc:'med', mode:'gas', surface:'block', cat:false, ea:'high'};
+  for (var k in cfg) c[k] = cfg[k];
+};
+Sim.prototype.T = function(){ var t = this.cfg.temp; return typeof t === 'number' ? t : SIMK.TEMP[t]; };
+Sim.prototype.vs = function(){ return SIMK.V0 * Math.sqrt(this.T()); };
+Sim.prototype.free = function(x, y){
+  for (var i = 0; i < this.p.length; i++){ var q = this.p[i], dx = q.x - x, dy = q.y - y; if (dx * dx + dy * dy < (SIMK.R * 2.3) * (SIMK.R * 2.3)) return false; }
+  return true;
+};
+Sim.prototype.spawn = function(type, ymax){
+  var R = SIMK.R, W = SIMK.W, H = ymax || SIMK.H, x, y, n = 0;
+  do { x = R + rnd() * (W - 2 * R); y = R + rnd() * (H - 2 * R); } while (!this.free(x, y) && ++n < 400);
+  var s = this.vs() * 0.75, vx = gauss() * s, vy = gauss() * s;
+  this.p.push({x:x, y:y, vx:vx, vy:vy, type:type, fixed:false, ang:rnd() * 6.28});
+};
+Sim.prototype.reset = function(){
+  var c = this.cfg, R = SIMK.R, W = SIMK.W, H = SIMK.H, i;
+  this.p = []; this.fx = []; this.t = 0; this.coll = 0; this.hits = 0; this.made = 0; this.samples = [[0, 0]];
+  if (c.mode === 'solid'){
+    var d = R * 2.02, cells = [];
+    if (c.surface === 'block'){ for (i = 0; i < 36; i++) cells.push([W / 2 + (i % 6 - 2.5) * d, H - R - 0.5 - Math.floor(i / 6) * d]); }
+    else if (c.surface === 'pieces'){
+      [0.16, 0.39, 0.62, 0.85].forEach(function(cx){ for (var j = 0; j < 9; j++) cells.push([W * cx + (j % 3 - 1) * d, H - R - 0.5 - Math.floor(j / 3) * d]); });
+    } else {
+      for (i = 0; i < 36; i++){ var gx = i % 9, gy = Math.floor(i / 9); cells.push([W * (0.07 + gx * 0.108) + (gy % 2) * 10, H * (0.35 + gy * 0.17) + (gx % 2) * 6]); }
+    }
+    var self = this;
+    cells.forEach(function(q){ self.p.push({x:q[0], y:q[1], vx:0, vy:0, type:'B', fixed:true}); });
+    this.total = 36;
+    this.nA = SIMK.ACID[c.conc];
+    for (i = 0; i < this.nA; i++) this.spawn('A');
+  } else {
+    var n = SIMK.CONC[c.conc]; this.total = n; this.nA = n;
+    for (i = 0; i < n; i++){ this.spawn('A'); this.spawn('B'); }
+  }
+  this.thermo();
+};
+Sim.prototype.thermo = function(rate){
+  var mv = this.p.filter(function(q){ return !q.fixed; }); if (!mv.length) return;
+  var ke = 0; mv.forEach(function(q){ ke += q.vx * q.vx + q.vy * q.vy; }); ke /= mv.length;
+  var target = 2 * this.vs() * this.vs() * 0.5;
+  if (ke <= 0) return;
+  var f = Math.sqrt(target / ke); if (rate) f = 1 + (f - 1) * rate;
+  mv.forEach(function(q){ q.vx *= f; q.vy *= f; });
+};
+Sim.prototype.thresh = function(solid){
+  var c = this.cfg;
+  return (solid ? SIMK.ESOLID : SIMK.EGAS) * SIMK.EA[c.ea || 'high'] * (c.cat ? SIMK.CAT : 1);
+};
+Sim.prototype.flash = function(x, y, ok){ this.fx.push({x:x, y:y, ok:ok, age:0}); };
+Sim.prototype.step = function(dt){
+  var p = this.p, R = SIMK.R, W = SIMK.W, H = SIMK.H, D = 2 * R, V2 = SIMK.V0 * SIMK.V0, i, j;
+  for (i = 0; i < p.length; i++){
+    var a = p[i]; if (a.fixed) continue;
+    a.x += a.vx * dt; a.y += a.vy * dt; if (a.type === 'P') a.ang += a.vx * dt * 0.02;
+    if (a.x < R){ a.x = R; a.vx = Math.abs(a.vx); } else if (a.x > W - R){ a.x = W - R; a.vx = -Math.abs(a.vx); }
+    if (a.y < R){ a.y = R; a.vy = Math.abs(a.vy); } else if (a.y > H - R){ a.y = H - R; a.vy = -Math.abs(a.vy); }
+  }
+  var kill = null;
+  for (i = 0; i < p.length; i++){
+    var A = p[i]; if (A.dead) continue;
+    for (j = i + 1; j < p.length; j++){
+      var B = p[j]; if (B.dead || (A.fixed && B.fixed)) continue;
+      var dx = B.x - A.x, dy = B.y - A.y, d2 = dx * dx + dy * dy;
+      if (d2 >= D * D || d2 === 0) continue;
+      var dd = Math.sqrt(d2), nx = dx / dd, ny = dy / dd;
+      var vn = (A.vx - B.vx) * nx + (A.vy - B.vy) * ny;
+      if (vn <= 0) continue;
+      var pair = (A.type === 'A' && B.type === 'B') || (A.type === 'B' && B.type === 'A');
+      var solid = A.fixed || B.fixed;
+      if (pair){
+        this.coll++;
+        var E = vn * vn / V2;
+        if (E > this.thresh(solid) && (solid || rnd() < SIMK.ORIENT)){
+          var ac = A.type === 'A' ? A : B, bc = A.type === 'A' ? B : A;
+          ac.type = 'P'; ac.ang = Math.atan2(ny, nx);
+          if (!bc.fixed){ ac.vx = (ac.vx + bc.vx) / 2; ac.vy = (ac.vy + bc.vy) / 2; }
+          else { var sn = (ac === A ? -1 : 1), un = ac.vx * nx + ac.vy * ny; if (un * sn < 0){ ac.vx -= 2 * un * nx; ac.vy -= 2 * un * ny; } }
+          bc.dead = true; this.made++; this.hits++;
+          this.flash((A.x + B.x) / 2, (A.y + B.y) / 2, true);
+          continue;
+        }
+        this.flash((A.x + B.x) / 2, (A.y + B.y) / 2, false);
+      }
+      var ov = (D - dd) / 2;
+      if (A.fixed){ B.x += nx * ov * 2; B.y += ny * ov * 2; var bn = B.vx * nx + B.vy * ny; B.vx -= 2 * bn * nx; B.vy -= 2 * bn * ny; }
+      else if (B.fixed){ A.x -= nx * ov * 2; A.y -= ny * ov * 2; var an = A.vx * nx + A.vy * ny; A.vx -= 2 * an * nx; A.vy -= 2 * an * ny; }
+      else { A.x -= nx * ov; A.y -= ny * ov; B.x += nx * ov; B.y += ny * ov; A.vx -= vn * nx; A.vy -= vn * ny; B.vx += vn * nx; B.vy += vn * ny; }
+    }
+  }
+  if (p.some(function(q){ return q.dead; })) this.p = p.filter(function(q){ return !q.dead; });
+  for (i = this.fx.length - 1; i >= 0; i--){ this.fx[i].age += dt; if (this.fx[i].age > (this.fx[i].ok ? 0.6 : 0.25)) this.fx.splice(i, 1); }
+  this.t += dt;
+  this.thermo(0.02);
+  var last = this.samples[this.samples.length - 1];
+  if (this.t - last[0] >= 0.5 - 1e-9) this.samples.push([Math.round(this.t * 2) / 2, this.made]);
+};
+Sim.prototype.run = function(sec){
+  var h = 1 / 120, n = Math.round(sec / h);
+  for (var k = 0; k < n; k++) this.step(h);
+};
+Sim.prototype.left = function(){ return Math.min(this.nA, this.total) - this.made; };
+
+/* ===== APP ===== */
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var UNLOCK = Q.get('unlock') === 'all';
+var EMAIL = Q.get('email') || '';
+var KEY = 'ctn-reaction-rates-v1';
+var LEFT = document.getElementById('left'), RIGHT = document.getElementById('right'), TABS = document.getElementById('tabs');
+var PAGE = 'chemistryteacher.net/reaction-rates';
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function cnt(a){ return a.reduce(function(s, x){ return s + (x ? 1 : 0); }, 0); }
+
+/* ---------- the five factors ---------- */
+var FACT = {
+  T:{n:'Temperature', ic:'🌡️', col:'#d9480f'},
+  C:{n:'Concentration', ic:'🧪', col:'#2b6cb0'},
+  S:{n:'Surface area', ic:'🔨', col:'#8a5a00'},
+  K:{n:'Catalyst', ic:'✨', col:'#6a2fb0'},
+  N:{n:'Nature of reactants', ic:'⚛️', col:'#1d7a35'}
+};
+var FORDER = ['T','C','S','K','N'];
+function fname(f){ return FACT[f].ic + ' ' + FACT[f].n; }
+/* collision-theory reasons, by factor and direction */
+var REASON = {
+  T:{u:'Particles move faster: more collisions, and more of them have enough energy', d:'Particles move slower: fewer collisions, and fewer have enough energy'},
+  C:{u:'More particles packed in the same space: more collisions', d:'Fewer particles in the same space: fewer collisions'},
+  S:{u:'More particles exposed on the surface: more collisions', d:'Fewer particles exposed on the surface: fewer collisions'},
+  K:{u:'A path with a lower activation energy: more collisions have enough energy', d:'No catalyst means a higher activation energy: fewer collisions have enough energy'},
+  N:{u:'This substance reacts more easily by nature (lower activation energy)', d:'This substance reacts less easily by nature (higher activation energy)'}
+};
+var MISC = [
+  {t:'Heat makes the particles swell up, so they are easier to hit', why:'Particles don’t get bigger when heated. They move faster.'},
+  {t:'The catalyst gets used up and adds its energy to the reaction', why:'A catalyst is NOT used up and doesn’t add energy. It lowers the activation energy.'},
+  {t:'Bigger pieces have more particles, so they react faster', why:'The total amount is the same. Big pieces hide particles inside where nothing can hit them.'},
+  {t:'Collisions are harder when there are more particles', why:'More particles means MORE collisions, not harder ones. Only temperature makes collisions harder.'}
+];
+function dirWord(d){ return d > 0 ? 'faster' : 'slower'; }
+
+/* ---------- state ---------- */
+function fresh(){
+  return {tab:'notes',
+    notes:{cur:0, done:[0,0,0,0,0,0,0,0,0,0]},
+    prac:{lvl:0, streak:[0,0,0,0], done:[0,0,0,0], p:null, recent:[]},
+    lab:{cur:0, done:[0,0,0,0,0], ex:[{},{},{},{},{}], xp:{temp:'med', conc:'med', mode:'gas', surface:'block', cat:false, ea:'high'}},
+    quiz:{attempts:0, best:null, last:null, run:null},
+    mis:{factor:0, dir:0, reason:0, rank:0, graph:0}};
+}
+var S, hadSave = false;
+try { var raw = localStorage.getItem(KEY); if (raw){ S = JSON.parse(raw); hadSave = true; } } catch(e){}
+if (!S || !S.notes || !S.prac || !S.lab || !S.quiz){ S = fresh(); hadSave = false; }
+/* older saves had a 5th practice level (graphs) */
+if (S.prac.done.length > 4){ S.prac.done = S.prac.done.slice(0, 4); S.prac.streak = S.prac.streak.slice(0, 4); if (S.prac.lvl > 3) S.prac.lvl = 3; if (S.prac.p && (S.prac.p.kind === 'graph' || S.prac.p.lvl > 3)) S.prac.p = null; }
+if (S.quiz.run && S.quiz.run.list.some(function(it){ return it.type === 'graph'; })) S.quiz.run = null;
+var saveT = null;
+function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); });
+
+/* ---------- UI helpers ---------- */
+function qbox(head, qtext, hint, ansHTML, fbH, extra){
+  return '<div class="qbox"><div class="qhead">❓ ' + head + '</div><div class="qbody"><div class="qtext">' + qtext + '</div>' +
+    (hint ? '<div class="qhint">' + hint + '</div>' : '') +
+    (ansHTML ? '<div class="ans"><div class="anslbl">✎ YOUR ANSWER</div>' + ansHTML + '</div>' : '') +
+    (fbH || '') + (extra || '') + '</div></div>';
+}
+function fbHTML(fb){
+  if (!fb) return '';
+  var cls = fb.info ? 'info' : fb.ok ? 'good' : 'bad', mark = fb.info ? '' : fb.ok ? '✓ ' : '✗ ';
+  return '<div class="fb ' + cls + '" role="status">' + (fb.title ? '<b>' + mark + esc(fb.title) + '</b>' : '') + (fb.why ? esc(fb.why) : '') + (fb.html || '') + '</div>';
+}
+function toast(msg){
+  var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(function(){ t.style.opacity = '0'; }, 3200); setTimeout(function(){ t.remove(); }, 4000);
+}
+var modalEl = null;
+function modal(html){
+  closeModal();
+  modalEl = document.createElement('div'); modalEl.className = 'modal';
+  modalEl.innerHTML = '<div class="mbox" role="dialog" aria-modal="true">' + html + '</div>';
+  modalEl.addEventListener('click', function(e){ if (e.target === modalEl) closeModal(); });
+  document.body.appendChild(modalEl);
+}
+function closeModal(){ if (modalEl){ modalEl.remove(); modalEl = null; } }
+function copyText(text, done){
+  function fallback(){
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(true); } catch(e){ done(false); } ta.remove();
+  }
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); else fallback(); } catch(e){ fallback(); }
+}
+function gmail(subject, body){
+  var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  window.open(url, '_blank', 'noopener');
+}
+/* option buttons used everywhere: opts = [{lbl|h, ...}], state = {pick, wrong:[idx], done} */
+function optsHTML(opts, act, st, vertical){
+  return '<div class="' + (vertical ? 'col1' : 'row') + '">' + opts.map(function(o, k){
+    var right = st.done && o.ok, wrong = st.wrong && st.wrong.indexOf(k) >= 0;
+    var cls = 'opt' + (o.cls ? ' ' + o.cls : '') + (right ? ' right' : '') + (wrong ? ' wrong' : '');
+    var mark = right ? '✓ ' : wrong ? '✗ ' : '';
+    return '<button class="' + cls + '" data-act="' + act + '" data-arg="' + k + '"' + (st.done || wrong ? ' disabled' : '') + '>' + mark + (o.h || esc(o.lbl)) + '</button>';
+  }).join('') + '</div>';
+}
+
+/* ===================================================================
+   PARTICLE VIEWS (canvas) — registry so re-renders keep the motion
+   =================================================================== */
+var SIMS = {};
+var CATPOS = [[40,40],[250,60],[150,30],[70,160],[230,170],[160,120]];
+function simView(id, label, cfg, o){
+  o = o || {};
+  var key = JSON.stringify(cfg), e = SIMS[id];
+  if (!e || e.key !== key){ e = SIMS[id] = {sim:new Sim(cfg), key:key, loop:o.loop !== false, run:o.run !== false}; }
+  return '<div><div class="simbox"><canvas data-sim="' + id + '" width="600" height="420" aria-label="' + esc(label) + ' particle view"></canvas>' +
+    '<span class="simlbl">' + label + '</span><span class="simct" id="ct-' + id + '">✨ ' + e.sim.made + '</span></div>' +
+    (o.cap ? '<div class="simcap">' + o.cap + '</div>' : '') + '</div>';
+}
+function legendHTML(solid){
+  return '<div class="legend"><span><i class="sw swA"></i>' + (solid ? 'acid particle' : 'reactant A') + '</span><span><i class="sw swB' + (solid ? ' sq' : '') + '"></i>' + (solid ? 'solid particle' : 'reactant B') + '</span><span><i class="sw swA"></i><i class="sw swB" style="margin-left:-3px"></i>product</span><span><i class="sw swY"></i>flash = reacted</span><span><i class="sw ring"></i>ring = bounced</span></div>';
+}
+/* ---- sprite cache: shiny 3-D spheres, drawn once, stamped every frame ---- */
+var SPR = {};
+var BALL = {A:['#ffd0d1','#ff6b6f','#d12f35','#6e1014'], B:['#d6e6ff','#6aa1ff','#2f66cc','#122f6b'], G:['#d4ffe6','#4fe08f','#1f9e58','#0b4a28'], Y:['#fff6c8','#ffd84d','#d9a400','#6b4f00']};
+function ballSprite(kind, r){
+  r = Math.round(r * 2) / 2;
+  var key = kind + r; if (SPR[key]) return SPR[key];
+  var pad = 3, s = Math.ceil(r * 2 + pad * 2), c = document.createElement('canvas'); c.width = c.height = s;
+  var x = c.getContext('2d'), m = s / 2, col = BALL[kind];
+  var g = x.createRadialGradient(m - r * 0.38, m - r * 0.42, r * 0.05, m, m, r);
+  g.addColorStop(0, col[0]); g.addColorStop(0.25, col[1]); g.addColorStop(0.75, col[2]); g.addColorStop(1, col[3]);
+  x.beginPath(); x.arc(m, m, r, 0, 6.2832); x.fillStyle = g; x.fill();
+  x.beginPath(); x.ellipse(m - r * 0.32, m - r * 0.42, r * 0.32, r * 0.2, -0.6, 0, 6.2832); x.fillStyle = 'rgba(255,255,255,.75)'; x.fill();
+  x.beginPath(); x.arc(m, m, r - 0.8, 0.5, 2.4); x.strokeStyle = 'rgba(255,255,255,.22)'; x.lineWidth = 1.6; x.stroke();
+  SPR[key] = c; return c;
+}
+function tileSprite(r){
+  var key = 'T' + r; if (SPR[key]) return SPR[key];
+  var s = Math.ceil(r * 2 + 2), c = document.createElement('canvas'); c.width = c.height = s;
+  var x = c.getContext('2d'), w = r * 2 - 1, o = 1.5;
+  var g = x.createLinearGradient(0, 0, s, s); g.addColorStop(0, '#8fb8ff'); g.addColorStop(0.5, '#3d7be0'); g.addColorStop(1, '#1d4ba3');
+  x.beginPath(); if (x.roundRect) x.roundRect(o, o, w, w, r * 0.35); else x.rect(o, o, w, w); x.fillStyle = g; x.fill();
+  x.strokeStyle = 'rgba(200,225,255,.9)'; x.lineWidth = 1.5; x.stroke();
+  x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(o + w * 0.18, o + w * 0.14, w * 0.5, w * 0.14);
+  SPR[key] = c; return c;
+}
+function stamp(x, spr, cx, cy){ x.drawImage(spr, cx - spr.width / 2, cy - spr.height / 2); }
+function circ(x, cx, cy, r, col){ var kind = col === '#e5484d' ? 'A' : col === '#3d7be0' ? 'B' : col === '#2fbf71' ? 'G' : 'Y'; stamp(x, ballSprite(kind, r), cx, cy); }
+/* themed background, cached per look */
+function simBG(cv, c){
+  var T = typeof c.temp === 'number' ? (c.temp > 1.5 ? 'high' : c.temp < 0.8 ? 'low' : 'med') : c.temp;
+  var key = cv.width + 'x' + cv.height + c.mode + T + (c.cat ? 'c' : '');
+  if (SPR['bg' + key]) return SPR['bg' + key];
+  var b = document.createElement('canvas'); b.width = cv.width; b.height = cv.height;
+  var x = b.getContext('2d'), W = b.width, H = b.height;
+  var pal = c.mode === 'solid' ? ['#1b5a73', '#0b2a3d'] : T === 'high' ? ['#4a2538', '#160d1c'] : T === 'low' ? ['#1d4f86', '#0a1b33'] : ['#1f3a63', '#0b1628'];
+  var g = x.createRadialGradient(W * 0.5, H * 0.42, H * 0.1, W * 0.5, H * 0.5, W * 0.75);
+  g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  /* faint grid so motion is easy to see */
+  x.strokeStyle = 'rgba(255,255,255,.04)'; x.lineWidth = 1;
+  for (var gx = 30; gx < W; gx += 30){ x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, H); x.stroke(); }
+  for (var gy = 30; gy < H; gy += 30){ x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke(); }
+  if (T === 'high'){ var h = x.createLinearGradient(0, H, 0, H * 0.6); h.addColorStop(0, 'rgba(255,110,40,.28)'); h.addColorStop(1, 'rgba(255,110,40,0)'); x.fillStyle = h; x.fillRect(0, H * 0.6, W, H * 0.4); }
+  if (T === 'low'){ var f = x.createLinearGradient(0, 0, 0, H * 0.35); f.addColorStop(0, 'rgba(190,230,255,.22)'); f.addColorStop(1, 'rgba(190,230,255,0)'); x.fillStyle = f; x.fillRect(0, 0, W, H * 0.35);
+    x.fillStyle = 'rgba(220,240,255,.18)'; x.font = Math.round(H * 0.06) + 'px system-ui'; ['❄', '❄', '❄', '❄'].forEach(function(s, i){ x.fillText(s, W * (0.12 + i * 0.25), H * (0.09 + (i % 2) * 0.05)); }); }
+  if (c.mode === 'solid'){ var l = x.createLinearGradient(0, 0, 0, H * 0.08); l.addColorStop(0, 'rgba(160,220,255,.25)'); l.addColorStop(1, 'rgba(160,220,255,0)'); x.fillStyle = l; x.fillRect(0, 0, W, H * 0.08); }
+  if (c.cat){
+    var k = W / SIMK.W;
+    CATPOS.forEach(function(p){
+      var cx = p[0] * k, cy = p[1] * k, rr = 9;
+      var gl = x.createRadialGradient(cx, cy, 0, cx, cy, rr * 2.6); gl.addColorStop(0, 'rgba(80,255,150,.45)'); gl.addColorStop(1, 'rgba(80,255,150,0)'); x.fillStyle = gl; x.fillRect(cx - rr * 3, cy - rr * 3, rr * 6, rr * 6);
+      x.beginPath(); for (var i = 0; i < 6; i++){ var a = i * 1.0472; x[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath();
+      x.fillStyle = '#3fd47a'; x.fill(); x.strokeStyle = '#c9ffe0'; x.lineWidth = 2; x.stroke();
+    });
+  }
+  /* glass edge + glare */
+  var v = x.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, W * 0.7); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  var gl2 = x.createLinearGradient(0, 0, W * 0.25, 0); gl2.addColorStop(0, 'rgba(255,255,255,.10)'); gl2.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gl2; x.fillRect(W * 0.03, 0, W * 0.06, H);
+  SPR['bg' + key] = b; return b;
+}
+function drawSim(e){
+  var cv = e.cv, x = e.ctx, s = e.sim, k = cv.width / SIMK.W, R = SIMK.R * k;
+  x.drawImage(simBG(cv, s.cfg), 0, 0);
+  var sA = ballSprite('A', R), sB = ballSprite('B', R), pA = ballSprite('A', R * 0.84), pB = ballSprite('B', R * 0.84), sT = tileSprite(R);
+  /* motion trails: longer when particles are faster (hotter) */
+  x.lineCap = 'round'; x.lineWidth = R * 1.1;
+  s.p.forEach(function(p){
+    if (p.fixed) return;
+    x.strokeStyle = p.type === 'A' ? 'rgba(255,107,111,.16)' : p.type === 'B' ? 'rgba(106,161,255,.16)' : 'rgba(200,160,255,.16)';
+    x.beginPath(); x.moveTo(p.x * k - p.vx * 0.07 * k, p.y * k - p.vy * 0.07 * k); x.lineTo(p.x * k, p.y * k); x.stroke();
+  });
+  s.p.forEach(function(p){
+    var px = p.x * k, py = p.y * k;
+    if (p.fixed) stamp(x, sT, px, py);
+    else if (p.type === 'A') stamp(x, sA, px, py);
+    else if (p.type === 'B') stamp(x, sB, px, py);
+    else {
+      var dx = Math.cos(p.ang) * R * 0.62, dy = Math.sin(p.ang) * R * 0.62;
+      x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = R * 0.32; x.beginPath(); x.moveTo(px - dx, py - dy); x.lineTo(px + dx, py + dy); x.stroke();
+      stamp(x, pA, px - dx, py - dy); stamp(x, pB, px + dx, py + dy);
+    }
+  });
+  s.fx.forEach(function(f){
+    var fx = f.x * k, fy = f.y * k;
+    if (f.ok){
+      var a = Math.max(0, 1 - f.age / 0.6), rr = R * (1 + f.age * 6);
+      var g = x.createRadialGradient(fx, fy, 0, fx, fy, rr * 1.3); g.addColorStop(0, 'rgba(255,240,150,' + (0.9 * a) + ')'); g.addColorStop(0.4, 'rgba(255,200,40,' + (0.45 * a) + ')'); g.addColorStop(1, 'rgba(255,170,0,0)');
+      x.fillStyle = g; x.beginPath(); x.arc(fx, fy, rr * 1.3, 0, 6.2832); x.fill();
+      x.strokeStyle = 'rgba(255,230,120,' + a + ')'; x.lineWidth = 3;
+      for (var i = 0; i < 8; i++){ var an = i * 0.785 + f.age * 2; x.beginPath(); x.moveTo(fx + Math.cos(an) * rr * 0.45, fy + Math.sin(an) * rr * 0.45); x.lineTo(fx + Math.cos(an) * rr, fy + Math.sin(an) * rr); x.stroke(); }
+    } else {
+      var b = Math.max(0, 1 - f.age / 0.25);
+      x.strokeStyle = 'rgba(210,220,235,' + (0.75 * b) + ')'; x.lineWidth = 2;
+      x.beginPath(); x.arc(fx, fy, R * (0.5 + f.age * 4), 0, 6.2832); x.stroke();
+    }
+  });
+}
+/* metals in water */
+var METS = {};
+var METAL = {Li:{n:'Lithium', tf:18, col:'#c9ccd1'}, Na:{n:'Sodium', tf:8, col:'#d8d8cf'}, K:{n:'Potassium', tf:3, col:'#cfcfd8'}};
+function metalView(id, list, o){
+  o = o || {};
+  var key = list.join(','), e = METS[id];
+  if (!e || e.key !== key){ e = METS[id] = {key:key, loop:o.loop !== false, items:list.map(function(m){ return newMetal(m, o.loop !== false); })}; }
+  var w = 300 * list.length;
+  return '<div class="metals"><canvas data-met="' + id + '" width="' + w + '" height="300" aria-label="metals reacting with water"></canvas></div>';
+}
+function newMetal(m, run){ return {m:m, t:0, tf:METAL[m].tf * (0.93 + Math.random() * 0.14), run:!!run, done:false, bub:[], x:0.5, vx:0.12 * (Math.random() < 0.5 ? -1 : 1)}; }
+function metalBG(w, h, n){
+  var b = document.createElement('canvas'); b.width = w; b.height = h; var x = b.getContext('2d');
+  var g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f4f8fc'); g.addColorStop(0.86, '#dfe8f1'); g.addColorStop(0.86, '#b9a27f'); g.addColorStop(0.88, '#a88f6b'); g.addColorStop(1, '#8d7656');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  for (var i = 0; i < n; i++){ x.fillStyle = 'rgba(0,0,0,.18)'; x.beginPath(); x.ellipse(i * 300 + 150, 264, 118, 7, 0, 0, 6.2832); x.fill(); }
+  return b;
+}
+function pill(x, cx, cy, text, bg, fg, font){
+  x.font = font || 'bold 20px system-ui, sans-serif'; var w = x.measureText(text).width + 24;
+  x.fillStyle = bg; x.beginPath(); if (x.roundRect) x.roundRect(cx - w / 2, cy - 15, w, 30, 15); else x.rect(cx - w / 2, cy - 15, w, 30); x.fill();
+  x.fillStyle = fg; x.textAlign = 'center'; x.fillText(text, cx, cy + 7);
+}
+function drawMetals(e, dt){
+  var cv = e.cv, x = e.ctx, W = 300, L = 44, Rr = 256, SURF = 122, BOT = 262;
+  if (!e.bg || e.bg.width !== cv.width) e.bg = metalBG(cv.width, cv.height, e.items.length);
+  x.drawImage(e.bg, 0, 0);
+  e.items.forEach(function(it, i){
+    var ox = i * W, spd = {Li:0.05, Na:0.35, K:0.6}[it.m];
+    it.rip = it.rip || []; it.spr = it.spr || [];
+    if (it.run && !it.done){
+      it.t += dt;
+      if (it.t >= it.tf){ it.done = true; if (e.onDone) e.onDone(it); }
+      it.x += it.vx * spd * dt * 6; if (it.x < 0.22 || it.x > 0.78){ it.vx = -it.vx; it.x = Math.max(0.22, Math.min(0.78, it.x)); }
+      var rate = 34 / it.tf;
+      if (Math.random() < rate * dt * 5) it.bub.push({x:it.x + (Math.random() - 0.5) * 0.14, d:18 + Math.random() * 22, r:2 + Math.random() * 3.2, v:30 + Math.random() * 30});
+      if (Math.random() < rate * dt * 2.5) it.spr.push({x:ox + L + it.x * (Rr - L) + (Math.random() - 0.5) * 20, y:SURF - 4, vx:(Math.random() - 0.5) * 70, vy:-60 - Math.random() * 90 * (4 / it.tf + 0.4), a:1});
+      it.ripT = (it.ripT || 0) + dt; if (it.ripT > 0.35){ it.ripT = 0; it.rip.push({x:it.x, r:6, a:0.8}); }
+    }
+    if (e.loop && it.done){ it.hold = (it.hold || 0) + dt; if (it.hold > 1.5){ e.items[i] = newMetal(it.m, true); return; } }
+    var frac = it.done ? 1 : it.t / it.tf, sz = 30 * Math.sqrt(Math.max(0, 1 - frac));
+    var mx = ox + L + it.x * (Rr - L), my = SURF - 2;
+    /* water */
+    var wg = x.createLinearGradient(0, SURF, 0, BOT); wg.addColorStop(0, 'rgba(140,200,255,.55)'); wg.addColorStop(1, 'rgba(40,120,220,.6)');
+    x.fillStyle = wg; x.fillRect(ox + L, SURF, Rr - L, BOT - SURF);
+    x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 2; x.beginPath(); x.moveTo(ox + L, SURF + 3); x.quadraticCurveTo(ox + 150, SURF + 8, ox + Rr, SURF + 3); x.stroke();
+    /* ripples */
+    it.rip.forEach(function(r){ r.r += dt * 40; r.a -= dt * 0.9; });
+    it.rip = it.rip.filter(function(r){ return r.a > 0; });
+    it.rip.forEach(function(r){ x.strokeStyle = 'rgba(255,255,255,' + r.a + ')'; x.lineWidth = 2; x.beginPath(); x.ellipse(ox + L + r.x * (Rr - L), SURF + 4, r.r, r.r * 0.22, 0, 0, 6.2832); x.stroke(); });
+    /* bubbles rising to the piece */
+    it.bub.forEach(function(b){ b.d -= dt * b.v; });
+    it.bub = it.bub.filter(function(b){ return b.d > 0; });
+    it.bub.forEach(function(b){
+      var bx = ox + L + b.x * (Rr - L), by = SURF + 4 + b.d;
+      x.fillStyle = 'rgba(255,255,255,.35)'; x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 1.5;
+      x.beginPath(); x.arc(bx, by, b.r, 0, 6.2832); x.fill(); x.stroke();
+    });
+    /* metal piece */
+    if (sz > 0.6){
+      var molten = it.run && it.m !== 'Li', ry = molten ? 0.8 : 0.55;
+      if (it.m === 'K' && it.run && !it.done){
+        for (var f = 0; f < 3; f++){
+          var fh = (36 + Math.random() * 26) * (0.6 + sz / 50), fw = sz * (0.9 - f * 0.22), fx = mx + (f - 1) * sz * 0.25;
+          var fg = x.createRadialGradient(fx, my - fh * 0.35, 2, fx, my - fh * 0.3, fh * 0.75);
+          fg.addColorStop(0, 'rgba(255,235,255,.95)'); fg.addColorStop(0.35, 'rgba(205,140,255,.85)'); fg.addColorStop(1, 'rgba(150,80,230,0)');
+          x.fillStyle = fg; x.beginPath(); x.moveTo(fx - fw, my); x.quadraticCurveTo(fx - fw * 0.4, my - fh * 0.6, fx, my - fh); x.quadraticCurveTo(fx + fw * 0.4, my - fh * 0.6, fx + fw, my); x.fill();
+        }
+      }
+      var mg = x.createRadialGradient(mx - sz * 0.35, my - sz * ry * 0.5, sz * 0.1, mx, my, sz);
+      mg.addColorStop(0, '#ffffff'); mg.addColorStop(0.35, '#d5d9df'); mg.addColorStop(0.8, '#8a929c'); mg.addColorStop(1, '#5d646d');
+      x.fillStyle = mg; x.beginPath(); x.ellipse(mx, my, sz, sz * ry, 0, 0, 6.2832); x.fill();
+      x.strokeStyle = 'rgba(60,66,74,.7)'; x.lineWidth = 1.5; x.stroke();
+    }
+    /* spray above the water */
+    it.spr.forEach(function(s){ s.vy += 260 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.a -= dt * 1.4; });
+    it.spr = it.spr.filter(function(s){ return s.a > 0 && s.y < SURF + 2; });
+    it.spr.forEach(function(s){ x.fillStyle = 'rgba(110,170,235,' + Math.max(0, s.a) + ')'; x.beginPath(); x.arc(s.x, s.y, 2.4, 0, 6.2832); x.fill(); });
+    /* glass beaker */
+    var gg = x.createLinearGradient(ox + L, 0, ox + Rr, 0); gg.addColorStop(0, 'rgba(255,255,255,.45)'); gg.addColorStop(0.15, 'rgba(255,255,255,.06)'); gg.addColorStop(0.85, 'rgba(255,255,255,.04)'); gg.addColorStop(1, 'rgba(255,255,255,.35)');
+    x.fillStyle = gg; x.fillRect(ox + L, 64, Rr - L, BOT - 64);
+    x.strokeStyle = '#4d6b8c'; x.lineWidth = 4; x.lineJoin = 'round';
+    x.beginPath(); x.moveTo(ox + L - 8, 58); x.lineTo(ox + L, 66); x.lineTo(ox + L, BOT - 10); x.quadraticCurveTo(ox + L, BOT, ox + L + 10, BOT); x.lineTo(ox + Rr - 10, BOT); x.quadraticCurveTo(ox + Rr, BOT, ox + Rr, BOT - 10); x.lineTo(ox + Rr, 66); x.lineTo(ox + Rr + 8, 58); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(ox + L + 8, 74, 7, BOT - 92);
+    /* labels */
+    pill(x, ox + 150, 30, METAL[it.m].n + ' (' + it.m + ')', '#1f3a5f', '#fff');
+    pill(x, ox + 150, 286, it.done ? '✓ all gone' : it.run ? '⏱ ' + it.t.toFixed(1) + ' s' : 'not started', it.done ? '#1d7a35' : it.run ? '#f29d12' : '#6a7682', '#fff', 'bold 18px system-ui, sans-serif');
+  });
+}
+/* scripted collision demo (Notes stop 3) */
+var DEMO = {cv:null, t:0};
+var DEMOCAP = ['1) Too slow: not enough energy → bounce', '2) Wrong orientation: hit the wrong end → bounce', '3) Enough energy + right orientation → REACTS!'];
+function drawDemo(dt){
+  var cv = DEMO.cv, x = DEMO.ctx; DEMO.t += dt;
+  var dur = 3.2, sc = Math.floor(DEMO.t / dur) % 3, u = (DEMO.t % dur) / dur;
+  var cap = document.getElementById('democap'); if (cap && cap.dataset.sc !== String(sc)){ cap.dataset.sc = sc; cap.textContent = DEMOCAP[sc]; }
+  x.drawImage(simBG(cv, {mode:'gas', temp:sc === 0 ? 'low' : 'med'}), 0, 0);
+  var R = 26, cy = 150, ax = 360, bx = 312; /* molecule: blue (left end) bonded to red (right end) */
+  var hit = 0.45, cxp, cyp = cy, mBx = bx, mAx = ax, bond = true, made = false;
+  if (sc === 0){ var p = u < hit ? u / hit : 1 - (u - hit) / (1 - hit) * 0.6; cxp = 120 + (bx - 2 * R - 120) * p; }
+  else if (sc === 1){ var p1 = u < hit ? u / hit : 1 - (u - hit) / (1 - hit); cxp = 590 - (590 - (ax + 2 * R)) * p1; }
+  else {
+    if (u < hit){ cxp = 40 + (bx - 2 * R - 40) * (u / hit); }
+    else { var q = (u - hit) / (1 - hit); made = true; bond = false; cxp = bx - 2 * R - 140 * q; mBx = bx - 140 * q; mAx = ax + 170 * q; }
+  }
+  /* motion lines */
+  x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 3;
+  var fast = sc !== 0, dir = sc === 1 ? 1 : -1;
+  if (u < hit){ for (var i = 0; i < (fast ? 4 : 1); i++){ x.beginPath(); x.moveTo(cxp + dir * (R + 8 + i * 16), cyp - 12 + i * 8); x.lineTo(cxp + dir * (R + 30 + i * 16), cyp - 12 + i * 8); x.stroke(); } }
+  x.lineCap = 'round';
+  if (bond){ x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 9; x.beginPath(); x.moveTo(mBx, cy); x.lineTo(mAx, cy); x.stroke(); }
+  if (made){ x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 9; x.beginPath(); x.moveTo(cxp, cy); x.lineTo(mBx, cy); x.stroke(); }
+  /* the spot that must be hit */
+  if (!made){ x.strokeStyle = 'rgba(120,255,170,.55)'; x.setLineDash([6, 6]); x.lineWidth = 3; x.beginPath(); x.arc(mBx - R * 0.95, cy, 12, 0, 6.2832); x.stroke(); x.setLineDash([]); }
+  circ(x, mBx, cy, R, '#3d7be0'); circ(x, mAx, cy, R, '#e5484d'); circ(x, cxp, cyp, R, '#2fbf71');
+  if (Math.abs(u - hit) < 0.08){
+    var hx = sc === 1 ? ax + R : bx - R;
+    if (sc === 2){ var gg = x.createRadialGradient(hx, cy, 0, hx, cy, 70); gg.addColorStop(0, 'rgba(255,240,150,.95)'); gg.addColorStop(0.5, 'rgba(255,190,40,.4)'); gg.addColorStop(1, 'rgba(255,170,0,0)'); x.fillStyle = gg; x.beginPath(); x.arc(hx, cy, 70, 0, 6.2832); x.fill(); }
+    x.strokeStyle = sc === 2 ? 'rgba(255,214,10,.95)' : 'rgba(220,225,230,.8)'; x.lineWidth = 5;
+    for (var j = 0; j < 8; j++){ var an = j * 0.785; x.beginPath(); x.moveTo(hx + Math.cos(an) * 14, cy + Math.sin(an) * 14); x.lineTo(hx + Math.cos(an) * (sc === 2 ? 46 : 26), cy + Math.sin(an) * (sc === 2 ? 46 : 26)); x.stroke(); }
+  }
+  x.font = 'bold 22px system-ui, sans-serif'; x.textAlign = 'left';
+  var tl = sc === 0 ? 'energy: ⚡ low' : 'energy: ⚡⚡⚡ high'; var tw = x.measureText(tl).width;
+  x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); if (x.roundRect) x.roundRect(10, 12, tw + 20, 34, 10); else x.rect(10, 12, tw + 20, 34); x.fill();
+  x.fillStyle = '#ffe08a'; x.fillText(tl, 20, 37);
+  if (made){ x.textAlign = 'right'; x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); if (x.roundRect) x.roundRect(400, 12, 188, 34, 10); else x.rect(400, 12, 188, 34); x.fill(); x.fillStyle = '#9dffbf'; x.fillText('products made! ✨', 578, 37); }
+}
+
+/* one animation loop for every live view */
+var lastTS = 0;
+function tick(ts){
+  var dt = lastTS ? Math.min(0.05, (ts - lastTS) / 1000) : 0.016; lastTS = ts;
+  Object.keys(SIMS).forEach(function(id){
+    var e = SIMS[id]; if (!e.cv || !e.cv.isConnected) return;
+    if (e.run){
+      var n = Math.max(1, Math.round(dt * 120));
+      for (var i = 0; i < n; i++){ e.sim.step(1 / 120); if (e.until && e.sim.t >= e.until) break; }
+      if (e.until && e.sim.t >= e.until){ e.run = false; if (e.onEnd) e.onEnd(e); }
+      if (e.loop && (e.sim.left() <= Math.max(1, Math.round(e.sim.total * 0.12)) || e.sim.t > 24)){ e.hold = (e.hold || 0) + dt; if (e.hold > 1.2){ e.sim.reset(); e.hold = 0; } }
+      if (e.onTick) e.onTick(e);
+    }
+    drawSim(e);
+    var c = document.getElementById('ct-' + id); if (c) c.textContent = '✨ ' + e.sim.made + (e.showT ? '  ⏱ ' + Math.min(e.sim.t, e.until || 99).toFixed(1) + ' s' : '');
+  });
+  Object.keys(METS).forEach(function(id){ var e = METS[id]; if (e.cv && e.cv.isConnected) drawMetals(e, dt); });
+  if (DEMO.cv && DEMO.cv.isConnected) drawDemo(dt);
+  requestAnimationFrame(tick);
+}
+function mountViews(){
+  document.querySelectorAll('canvas[data-sim]').forEach(function(cv){ var e = SIMS[cv.dataset.sim]; if (e){ e.cv = cv; e.ctx = cv.getContext('2d'); drawSim(e); } });
+  document.querySelectorAll('canvas[data-met]').forEach(function(cv){ var e = METS[cv.dataset.met]; if (e){ e.cv = cv; e.ctx = cv.getContext('2d'); drawMetals(e, 0); } });
+  var d = document.querySelector('canvas[data-demo]'); if (d){ DEMO.cv = d; DEMO.ctx = d.getContext('2d'); }
+  document.querySelectorAll('canvas[data-lgraph]').forEach(function(cv){ drawLabGraph(cv); });
+  /* forget views that are no longer on the page */
+  Object.keys(SIMS).forEach(function(id){ if (!SIMS[id].cv || !SIMS[id].cv.isConnected){ if (!SIMS[id].keep) delete SIMS[id]; } });
+  Object.keys(METS).forEach(function(id){ if (!METS[id].cv || !METS[id].cv.isConnected){ if (!METS[id].keep) delete METS[id]; } });
+}
+
+/* ===================================================================
+   SVG DRAWINGS: energy diagram, rate graph, beakers
+   =================================================================== */
+var PATH_NC = 'M40,160 L130,160 C175,160 180,45 215,45 C250,45 255,205 300,205 L400,205';
+var PATH_C = 'M40,160 L130,160 C175,160 180,112 215,112 C250,112 255,205 300,205 L400,205';
+function arrowV(x, y1, y2, col){
+  var up = y2 < y1, hy = up ? y2 + 9 : y2 - 9;
+  return '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + hy + '" stroke="' + col + '" stroke-width="4"/>' +
+    '<path d="M' + (x - 8) + ',' + hy + ' L' + x + ',' + y2 + ' L' + (x + 8) + ',' + hy + ' Z" fill="' + col + '"/>';
+}
+/* o: {cat:bool, both:bool, tap:'arrows'|'curves'|null, done, wrong:[], ball:bool} */
+function energySVG(o){
+  o = o || {};
+  var h = '<svg viewBox="0 0 430 262" width="100%" style="max-width:540px" role="img" aria-label="energy diagram">';
+  h += '<line x1="30" y1="15" x2="30" y2="235" stroke="#3b4652" stroke-width="3"/><line x1="30" y1="235" x2="420" y2="235" stroke="#3b4652" stroke-width="3"/>';
+  h += '<text x="14" y="130" transform="rotate(-90 14 130)" text-anchor="middle" font-size="14" font-weight="700" fill="#3b4652">Energy</text>';
+  h += '<text x="225" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#3b4652">Reaction progress →</text>';
+  var main = o.both ? PATH_NC : (o.cat ? PATH_C : PATH_NC), u = 'en' + (++UID);
+  h += '<defs><linearGradient id="' + u + 'a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dabf7" stop-opacity=".35"/><stop offset="1" stop-color="#4dabf7" stop-opacity=".03"/></linearGradient>' +
+    '<radialGradient id="' + u + 'b" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffd0d1"/><stop offset=".35" stop-color="#ff6b6f"/><stop offset="1" stop-color="#9e1c22"/></radialGradient></defs>';
+  h += '<rect x="31" y="15" width="389" height="219" fill="#fbfdff"/>';
+  h += '<path d="' + main + ' L400,234 L40,234 Z" fill="url(#' + u + 'a)"/>';
+  if (o.both) h += '<path d="' + PATH_C + ' L400,234 L40,234 Z" fill="rgba(151,117,250,.12)"/>';
+  h += '<path d="' + main + '" fill="none" stroke="#1f3a5f" stroke-width="5" stroke-linecap="round"/>';
+  if (o.both) h += '<path d="' + PATH_C + '" fill="none" stroke="#6a2fb0" stroke-width="5" stroke-dasharray="10 7"/>';
+  h += '<text x="104" y="180" text-anchor="middle" font-size="14" font-weight="800" fill="#1f3a5f">Reactants</text>';
+  h += '<text x="350" y="226" text-anchor="middle" font-size="14" font-weight="800" fill="#1f3a5f">Products</text>';
+  if (o.ball){
+    h += '<g transform="translate(0,-12)"><g><circle r="16" fill="rgba(255,107,111,.25)"/><circle r="10" fill="url(#' + u + 'b)" stroke="#fff" stroke-width="2"/><animateMotion dur="4.5s" repeatCount="indefinite" keyPoints="0;0.1;0.46;1;1" keyTimes="0;0.15;0.6;0.9;1" calcMode="linear" path="' + main + '"/></g></g>';
+  }
+  if (o.tap === 'arrows'){
+    var W = o.wrong || [];
+    var col = function(k, ok){ return o.done && ok ? '#1d7a35' : W.indexOf(k) >= 0 ? '#b3261e' : '#c8102e'; };
+    h += '<line x1="130" y1="160" x2="230" y2="160" stroke="#9aa6b2" stroke-width="2" stroke-dasharray="5 4"/>';
+    h += '<line x1="300" y1="160" x2="398" y2="160" stroke="#9aa6b2" stroke-width="2" stroke-dasharray="5 4"/>';
+    h += tapArrow(0, 215, 160, 50, col(0, 1), '1', 238, 132) + tapArrow(1, 380, 160, 203, col(1), '2', 404, 182) + tapArrow(2, 52, 233, 163, col(2), '3', 74, 206);
+    if (o.done) h += '<text x="232" y="62" font-size="14" font-weight="800" fill="#1d7a35">← Activation energy</text>';
+  }
+  if (o.both){
+    h += arrowV(215, 160, 49, '#1f3a5f') + arrowV(200, 160, 116, '#6a2fb0');
+    h += '<text x="262" y="72" font-size="13" font-weight="800" fill="#1f3a5f">Eₐ without catalyst</text>';
+    h += '<text x="160" y="122" font-size="13" font-weight="800" fill="#6a2fb0" text-anchor="end">Eₐ with</text><text x="160" y="137" font-size="13" font-weight="800" fill="#6a2fb0" text-anchor="end">catalyst</text>';
+  }
+  if (o.tap === 'curves'){
+    var W2 = o.wrong || [];
+    h += '<g class="tapg" data-act="' + o.act + '" data-arg="0"><path d="' + PATH_NC + '" class="hit"/></g><g class="tapg" data-act="' + o.act + '" data-arg="1"><path d="' + PATH_C + '" class="hit"/></g>';
+    h += badge(250, 40, 'X', W2.indexOf(0) >= 0 ? '#b3261e' : '#1f3a5f', o.act, 0) + badge(252, 118, 'Y', o.done ? '#1d7a35' : W2.indexOf(1) >= 0 ? '#b3261e' : '#6a2fb0', o.act, 1);
+  }
+  return h + '</svg>';
+}
+function badge(x, y, t, col, act, arg){ return '<g class="tapg"' + (act ? ' data-act="' + act + '" data-arg="' + arg + '"' : '') + '><circle class="tapc" cx="' + x + '" cy="' + y + '" r="14" fill="' + col + '"/><text x="' + x + '" y="' + (y + 5) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">' + t + '</text></g>'; }
+function tapArrow(k, x, y1, y2, col, lbl, bx, by){
+  return '<g class="tapg" data-act="' + (ARROWACT || 'lopt') + '" data-arg="' + k + '"><rect x="' + (x - 16) + '" y="' + Math.min(y1, y2) + '" width="32" height="' + Math.abs(y2 - y1) + '" fill="transparent"/>' + arrowV(x, y1, y2, col) +
+    '<circle class="tapc" cx="' + bx + '" cy="' + by + '" r="13" fill="' + col + '"/><text x="' + bx + '" y="' + (by + 5) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">' + lbl + '</text></g>';
+}
+var ARROWACT = null;
+/* rate graph. lines: [{id,k,col,dash}], o: {ylab, falling, act, done:id, wrong:[ids], note} */
+var LCOL = ['#d9480f', '#2b6cb0', '#1d7a35'], LDASH = ['', '9 6', '3 5'];
+function graphSVG(lines, o){
+  o = o || {};
+  var X0 = 62, Y0 = 18, GW = 330, GH = 200, h = '<svg viewBox="0 0 420 270" width="100%" style="max-width:560px" role="img" aria-label="graph of reaction progress over time">';
+  for (var g = 0; g <= 5; g++){ var gx = X0 + g * GW / 5, gy = Y0 + g * GH / 5; h += '<line x1="' + gx + '" y1="' + Y0 + '" x2="' + gx + '" y2="' + (Y0 + GH) + '" stroke="#e1e6ec"/><line x1="' + X0 + '" y1="' + gy + '" x2="' + (X0 + GW) + '" y2="' + gy + '" stroke="#e1e6ec"/>'; }
+  h += '<line x1="' + X0 + '" y1="' + Y0 + '" x2="' + X0 + '" y2="' + (Y0 + GH) + '" stroke="#3b4652" stroke-width="3"/><line x1="' + X0 + '" y1="' + (Y0 + GH) + '" x2="' + (X0 + GW) + '" y2="' + (Y0 + GH) + '" stroke="#3b4652" stroke-width="3"/>';
+  h += '<text x="' + (X0 + GW / 2) + '" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="#3b4652">Time (minutes)</text>';
+  for (var tt = 0; tt <= 10; tt += 2) h += '<text x="' + (X0 + tt / 10 * GW) + '" y="' + (Y0 + GH + 17) + '" text-anchor="middle" font-size="12" fill="#5a6672">' + tt + '</text>';
+  h += '<text x="16" y="' + (Y0 + GH / 2) + '" transform="rotate(-90 16 ' + (Y0 + GH / 2) + ')" text-anchor="middle" font-size="13" font-weight="700" fill="#3b4652">' + esc(o.ylab || 'Amount of product made') + '</text>';
+  lines.forEach(function(L){
+    var d = '', lx = 0, ly = 0, tl = L.lt || 2.2;
+    for (var i = 0; i <= 50; i++){
+      var t = i / 5, f = 1 - Math.exp(-L.k * t), y = o.falling ? 1 - f : f;
+      var px = X0 + t / 10 * GW, py = Y0 + GH - y * GH * 0.88;
+      d += (i ? ' L' : 'M') + px.toFixed(1) + ',' + py.toFixed(1);
+    }
+    var fL = 1 - Math.exp(-L.k * tl), yL = o.falling ? 1 - fL : fL; lx = X0 + tl / 10 * GW; ly = Y0 + GH - yL * GH * 0.88;
+    var col = o.done === L.id ? '#1d7a35' : (o.wrong || []).indexOf(L.id) >= 0 ? '#b3261e' : L.col;
+    h += '<path d="' + d + ' L' + (X0 + GW) + ',' + (Y0 + GH) + ' L' + X0 + ',' + (Y0 + GH) + ' Z" fill="' + L.col + '" opacity=".07"/>';
+    h += '<path d="' + d + '" fill="none" stroke="' + L.col + '" stroke-width="' + (o.done === L.id ? 7 : 5) + '"' + (L.dash ? ' stroke-dasharray="' + L.dash + '"' : '') + ' stroke-linecap="round"/>';
+    if (o.act) h += '<g class="tapg" data-act="' + o.act + '" data-arg="' + L.id + '"><path d="' + d + '" class="hit"/></g>';
+    h += badge(lx, ly, L.id, col, o.act, L.id);
+  });
+  if (o.note) h += o.note;
+  return h + '</svg>';
+}
+/* beaker: c = {temp:°C, conc:0-2, solid:'chunk'|'chips'|'powder'|'ribbon'|'turnings'|'tablet'|'pieces'|null, cat:bool, rate:0-1, label} */
+var UID = 0;
+function beakerSVG(c, bub){
+  var u = 'bk' + (++UID), k;
+  var a = [0.22, 0.48, 0.82][c.conc === undefined ? 1 : c.conc];
+  var h = '<svg viewBox="0 0 164 206" width="100%" style="max-width:200px" role="img" aria-label="' + esc(c.label || 'beaker') + '"><defs>' +
+    '<linearGradient id="' + u + 'g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".18" stop-color="#fff" stop-opacity=".08"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>' +
+    '<linearGradient id="' + u + 'l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(120,180,255)" stop-opacity="' + (a * 0.75) + '"/><stop offset="1" stop-color="rgb(30,95,200)" stop-opacity="' + a + '"/></linearGradient>' +
+    '<linearGradient id="' + u + 's" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#bdb3a1"/></linearGradient>' +
+    '<linearGradient id="' + u + 'm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f6"/><stop offset=".5" stop-color="#9aa3ae"/><stop offset="1" stop-color="#d7dbe1"/></linearGradient>' +
+    '<radialGradient id="' + u + 'b" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></radialGradient>' +
+    '<clipPath id="' + u + 'c"><path d="M24,26 L24,160 Q24,170 34,170 L106,170 Q116,170 116,160 L116,26 Z"/></clipPath></defs>';
+  /* bench shadow */
+  h += '<ellipse cx="70" cy="178" rx="56" ry="6" fill="rgba(0,0,0,.14)"/>';
+  /* liquid with meniscus */
+  h += '<g clip-path="url(#' + u + 'c)"><path d="M20,62 Q70,70 120,62 L120,175 L20,175 Z" fill="url(#' + u + 'l)"/><path d="M20,62 Q70,70 120,62" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/>';
+  /* solid */
+  var sd = c.solid;
+  if (sd === 'chunk') h += '<path d="M46,166 L44,140 L58,128 L86,130 L96,146 L94,166 Z" fill="url(#' + u + 's)" stroke="#857a69" stroke-width="2"/><path d="M58,128 L64,142 L44,140 M64,142 L94,146" stroke="#a69b88" stroke-width="1.5" fill="none"/>';
+  else if (sd === 'tablet') h += '<ellipse cx="70" cy="162" rx="32" ry="8" fill="#d8dde3"/><ellipse cx="70" cy="158" rx="32" ry="8" fill="#fdfdfd" stroke="#9aa3ae" stroke-width="2"/><line x1="44" y1="158" x2="96" y2="158" stroke="#c9ced5" stroke-width="2"/>';
+  else if (sd === 'chips') [[38,164],[58,162],[82,165],[102,163],[48,151],[72,150],[93,152]].forEach(function(p, i){ var r = 8 + (i % 3); h += '<path d="M' + (p[0] - r) + ',' + (p[1] + 4) + ' L' + (p[0] - r + 2) + ',' + (p[1] - r + 2) + ' L' + (p[0] + 2) + ',' + (p[1] - r) + ' L' + (p[0] + r) + ',' + (p[1] - 2) + ' L' + (p[0] + r - 2) + ',' + (p[1] + 5) + ' Z" fill="url(#' + u + 's)" stroke="#857a69" stroke-width="1.5"/>'; });
+  else if (sd === 'pieces') [[42,162,-8],[62,164,12],[82,161,-4],[100,163,20]].forEach(function(p){ h += '<g transform="rotate(' + p[2] + ' ' + p[0] + ' ' + p[1] + ')"><path d="M' + (p[0] - 11) + ',' + (p[1] + 4) + ' L' + (p[0] + 11) + ',' + (p[1] + 4) + ' L' + p[0] + ',' + (p[1] - 10) + ' Z" fill="#fdfdfd" stroke="#9aa3ae" stroke-width="1.6"/></g>'; });
+  else if (sd === 'powder'){ h += '<path d="M28,170 Q40,158 70,160 Q100,158 112,170 Z" fill="url(#' + u + 's)" opacity=".95"/>'; for (k = 0; k < 40; k++) h += '<circle cx="' + (30 + (k * 37) % 80) + '" cy="' + (166 - (k * 13) % 9) + '" r="1.6" fill="#8d8270"/>'; }
+  else if (sd === 'ribbon') h += '<path d="M32,162 C48,140 60,170 76,154 S104,146 110,160" fill="none" stroke="#6f7781" stroke-width="9" stroke-linecap="round"/><path d="M32,162 C48,140 60,170 76,154 S104,146 110,160" fill="none" stroke="url(#' + u + 'm)" stroke-width="6" stroke-linecap="round"/>';
+  else if (sd === 'turnings') [[38,164],[58,158],[78,165],[98,159],[68,150]].forEach(function(p){ h += '<path d="M' + (p[0] - 9) + ',' + p[1] + ' q4,-14 9,-4 q5,10 9,-4" fill="none" stroke="#6f7781" stroke-width="5" stroke-linecap="round"/><path d="M' + (p[0] - 9) + ',' + p[1] + ' q4,-14 9,-4 q5,10 9,-4" fill="none" stroke="url(#' + u + 'm)" stroke-width="2.5" stroke-linecap="round"/>'; });
+  if (c.cat){ for (k = 0; k < 11; k++){ var cx = 32 + k * 7.6, cy = 167 - (k % 3) * 3; h += '<circle cx="' + cx + '" cy="' + cy + '" r="3.2" fill="#2a2a2a"/><circle cx="' + (cx - 1) + '" cy="' + (cy - 1) + '" r="1" fill="#777"/>'; } }
+  /* bubbles */
+  if (bub && c.rate > 0){
+    var nb = Math.max(2, Math.round(c.rate * 16)), dur = (2.8 - c.rate * 2).toFixed(2);
+    for (k = 0; k < nb; k++){
+      var bx = 34 + (k * 29) % 74, dl = (k * 0.37 % 1.7).toFixed(2), br = (2.2 + (k % 3) * 1.1).toFixed(1);
+      h += '<circle cx="' + bx + '" cy="158" r="' + br + '" fill="url(#' + u + 'b)" stroke="rgba(255,255,255,.95)" stroke-width="1"><animate attributeName="cy" values="158;64" dur="' + dur + 's" begin="' + dl + 's" repeatCount="indefinite"/><animate attributeName="cx" values="' + bx + ';' + (bx + 3) + ';' + (bx - 2) + ';' + bx + '" dur="' + dur + 's" begin="' + dl + 's" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="' + dur + 's" begin="' + dl + 's" repeatCount="indefinite"/></circle>';
+    }
+  }
+  h += '</g>';
+  /* glass */
+  h += '<path d="M24,26 L24,160 Q24,170 34,170 L106,170 Q116,170 116,160 L116,26 Z" fill="url(#' + u + 'g)"/>';
+  h += '<path d="M17,20 Q20,26 24,26 L24,160 Q24,170 34,170 L106,170 Q116,170 116,160 L116,26 Q120,26 123,20" fill="none" stroke="#4d6b8c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  h += '<rect x="30" y="34" width="6" height="120" rx="3" fill="#fff" opacity=".45"/>';
+  for (k = 0; k < 4; k++) h += '<line x1="98" x2="' + (k % 2 ? 108 : 104) + '" y1="' + (80 + k * 22) + '" y2="' + (80 + k * 22) + '" stroke="#4d6b8c" stroke-width="1.5" opacity=".7"/>';
+  /* thermometer */
+  if (c.temp !== undefined){
+    var lvl = Math.max(8, Math.min(118, (c.temp + 5) / 60 * 118)), hot = c.temp >= 40, cold = c.temp <= 15;
+    h += '<rect x="134" y="32" width="14" height="128" rx="7" fill="#fff" stroke="#6a7682" stroke-width="2"/>';
+    for (k = 0; k < 6; k++) h += '<line x1="148" x2="153" y1="' + (150 - k * 22) + '" y2="' + (150 - k * 22) + '" stroke="#6a7682" stroke-width="1.5"/>';
+    h += '<rect x="138" y="' + (157 - lvl) + '" width="6" height="' + lvl + '" rx="3" fill="' + (cold ? '#2b6cb0' : '#e03131') + '"/><circle cx="141" cy="166" r="10" fill="' + (cold ? '#2b6cb0' : '#e03131') + '" stroke="#6a7682" stroke-width="2"/><circle cx="138" cy="163" r="3" fill="#fff" opacity=".6"/>';
+    h += '<rect x="118" y="6" width="46" height="20" rx="10" fill="' + (hot ? '#ffe3e3' : cold ? '#e3f0ff' : '#f1f3f5') + '" stroke="' + (hot ? '#e03131' : cold ? '#2b6cb0' : '#9aa6b2') + '" stroke-width="1.5"/><text x="141" y="20" text-anchor="middle" font-size="12.5" font-weight="800" fill="' + (hot ? '#c92a2a' : cold ? '#1d4f91' : '#3b4652') + '">' + c.temp + '°C</text>';
+  }
+  if (c.label) h += '<circle cx="70" cy="194" r="11" fill="#1f3a5f"/><text x="70" y="199" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">' + esc(c.label) + '</text>';
+  return h + '</svg>';
+}
+
+/* drawn Before / After scene cards */
+var ELEM = {Lithium:['Li',3,'alk'], Sodium:['Na',11,'alk'], Potassium:['K',19,'alk'], Magnesium:['Mg',12,'ae'], Calcium:['Ca',20,'ae'], Iron:['Fe',26,'tm'], Zinc:['Zn',30,'tm'], Copper:['Cu',29,'tm'], Tin:['Sn',50,'pm']};
+var ECOL = {alk:['#ffe3e3','#c92a2a'], ae:['#fff0db','#d9480f'], tm:['#e3efff','#1d4f91'], pm:['#eceff3','#3b4652']};
+function sceneSVG(sc, side){
+  var u = 'sc' + (++UID), em = side === 'b' ? sc.b[0] : sc.a[0], lb = side === 'b' ? sc.b[1] : sc.a[1];
+  var fastSide = sc.d > 0 ? 'a' : 'b', isFast = side === fastSide, th = 'plain';
+  if (sc.f === 'T') th = isFast ? 'hot' : 'cold';
+  if (sc.f === 'K') th = isFast ? 'cat' : 'plain';
+  if (sc.f === 'C') th = isFast ? 'dense' : 'sparse';
+  var bg = {plain:['#f7f9fc','#e3e9f1'], hot:['#fff4e6','#ffc9a8'], cold:['#eef7ff','#bfe0ff'], cat:['#f6f0ff','#ddd0ff'], dense:['#f3f8ff','#d6e6fb'], sparse:['#f7f9fc','#e3e9f1']}[th];
+  var h = '<svg viewBox="0 0 220 140" width="100%" role="img" aria-label="' + esc(lb) + '"><defs><linearGradient id="' + u + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + bg[0] + '"/><stop offset="1" stop-color="' + bg[1] + '"/></linearGradient>' +
+    '<filter id="' + u + 'f" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".28"/></filter></defs>';
+  h += '<rect x="0" y="0" width="220" height="140" rx="14" fill="url(#' + u + 'g)"/>';
+  h += '<rect x="0" y="108" width="220" height="32" fill="rgba(0,0,0,.05)"/><line x1="0" y1="108" x2="220" y2="108" stroke="rgba(0,0,0,.08)" stroke-width="2"/>';
+  if (th === 'hot') for (var i = 0; i < 4; i++) h += '<path d="M' + (28 + i * 52) + ',100 q7,-10 0,-20 q-7,-10 0,-20" fill="none" stroke="#f08c00" stroke-width="3" stroke-linecap="round" opacity=".55"><animate attributeName="opacity" values=".15;.6;.15" dur="' + (1.4 + i * 0.3) + 's" repeatCount="indefinite"/></path>';
+  if (th === 'cold') [[24,26],[196,30],[40,92],[184,88],[110,18]].forEach(function(p, i){ h += '<text x="' + p[0] + '" y="' + p[1] + '" font-size="' + (14 + (i % 2) * 6) + '" fill="#5aa9e6" opacity=".7" text-anchor="middle">❄</text>'; });
+  if (th === 'cat') [[30,30],[190,28],[34,96],[188,94]].forEach(function(p){ h += '<path d="M' + p[0] + ',' + (p[1] - 9) + ' L' + (p[0] + 3) + ',' + (p[1] - 3) + ' L' + (p[0] + 9) + ',' + p[1] + ' L' + (p[0] + 3) + ',' + (p[1] + 3) + ' L' + p[0] + ',' + (p[1] + 9) + ' L' + (p[0] - 3) + ',' + (p[1] + 3) + ' L' + (p[0] - 9) + ',' + p[1] + ' L' + (p[0] - 3) + ',' + (p[1] - 3) + ' Z" fill="#9b6dff" opacity=".7"><animate attributeName="opacity" values=".25;.8;.25" dur="1.8s" repeatCount="indefinite"/></path>'; });
+  if (th === 'dense' || th === 'sparse'){ var n = th === 'dense' ? 26 : 6; for (var j = 0; j < n; j++) h += '<circle cx="' + (14 + (j * 47) % 196) + '" cy="' + (12 + (j * 29) % 88) + '" r="3.2" fill="#6aa1ff" opacity=".35"/>'; }
+  var el = null; if (sc.f === 'N') Object.keys(ELEM).forEach(function(k){ if (!el && lb.indexOf(k) === 0) el = k; });
+  if (el){
+    var E = ELEM[el], col = ECOL[E[2]], rest = lb.slice(el.length).trim();
+    h += '<g filter="url(#' + u + 'f)"><rect x="70" y="14" width="80" height="84" rx="8" fill="' + col[0] + '" stroke="' + col[1] + '" stroke-width="3"/></g>' +
+      '<text x="78" y="32" font-size="13" font-weight="700" fill="' + col[1] + '">' + E[1] + '</text>' +
+      '<text x="110" y="72" text-anchor="middle" font-size="36" font-weight="900" fill="' + col[1] + '">' + E[0] + '</text>' +
+      '<text x="110" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + col[1] + '">' + esc(el) + '</text>' +
+      (rest ? '<text x="110" y="127" text-anchor="middle" font-size="14" font-weight="800" fill="#3b4652">' + esc(rest) + '</text>' : '');
+  } else {
+    h += '<ellipse cx="110" cy="110" rx="40" ry="7" fill="rgba(0,0,0,.14)"/>';
+    h += '<text x="110" y="98" text-anchor="middle" font-size="66" filter="url(#' + u + 'f)">' + em + '</text>';
+  }
+  return h + '</svg>';
+}
+function sceneHTML(sc){
+  return '<div class="scene"><div class="scard"><div class="t">Before</div>' + sceneSVG(sc, 'b') + '<div class="lb">' + esc(sc.b[1]) + '</div></div><div class="sarrow">➜</div>' +
+    '<div class="scard" style="border-color:#f29d12"><div class="t">After</div>' + sceneSVG(sc, 'a') + '<div class="lb">' + esc(sc.a[1]) + '</div></div></div>';
+}
+
+/* ---------- progress + tabs ---------- */
+function pct(which){
+  if (which === 'notes') return Math.round(cnt(S.notes.done) / 10 * 100);
+  if (which === 'prac') return Math.round(cnt(S.prac.done) / 4 * 100);
+  if (which === 'lab') return Math.round(cnt(S.lab.done) / 5 * 100);
+  return 0;
+}
+function unlocked(t){
+  if (UNLOCK || t === 'notes') return true;
+  if (t === 'prac') return pct('notes') === 100;
+  if (t === 'lab') return pct('notes') === 100 && pct('prac') === 100;
+  if (t === 'quiz') return pct('notes') === 100 && pct('prac') === 100 && pct('lab') === 100;
+}
+var TABDEF = [['notes','1 Notes'],['prac','2 Practice'],['lab','3 Lab'],['quiz','4 Quiz']];
+var LOCKMSG = {prac:'Finish Notes first', lab:'Finish Practice first', quiz:'Finish the Lab first'};
+function renderTabs(){
+  TABS.innerHTML = TABDEF.map(function(d){
+    var t = d[0], on = S.tab === t, lk = !unlocked(t), p = t === 'quiz' ? null : pct(t);
+    var full = p === 100 || (t === 'quiz' && S.quiz.best !== null && S.quiz.best >= 8);
+    var cls = 'tab' + (on ? ' on' : '') + (full ? ' full' : '') + (lk ? ' lock' : '');
+    var sub = lk ? '🔒 ' + LOCKMSG[t] : t === 'quiz' ? (S.quiz.best === null ? 'ready' : 'best ' + S.quiz.best + '/10') : (p === 100 ? '✓ 100%' : p + '%');
+    return '<button class="' + cls + '" data-act="tab" data-arg="' + t + '"' + (on ? ' aria-current="page"' : '') + '>' + d[1] + '<small>' + sub + '</small></button>';
+  }).join('');
+}
+
+/* ===================================================================
+   PART 1: NOTES
+   =================================================================== */
+var NV = {wrong:[]};
+function vc(cls, head, body){ return '<div class="vcard ' + (cls || '') + '"><div class="h">' + head + '</div>' + body + '</div>'; }
+var STOPS = [
+  {title:'What is reaction rate?',
+   teach:'The <b>reaction rate</b> is how fast reactants turn into products. A fast reaction is over in a second. A slow one can take days or years.',
+   q:'Which reaction has the <span class="kw">fastest rate</span>?', hint:'Which one is over the quickest?',
+   opts:[
+     {lbl:'🔩 An iron nail rusting', t:'Mistake: that one is slow', why:'Rusting takes weeks to years.'},
+     {lbl:'🔥 A match bursting into flame', ok:1, why:'A match lights in under a second. That is a fast rate.'},
+     {lbl:'🍌 A banana turning brown', t:'Mistake: that one is slow', why:'A banana browns over several days.'}],
+   take:'Reaction rate = how fast reactants become products.',
+   vis:function(){
+     return '<div class="vis"><div class="trio">' +
+       vc('ok', '⚡ FAST', '<div style="font-size:2.4rem">🎆 🔥</div>Fireworks, a match<br><b>under 1 second</b>') +
+       vc('', '⏳ MEDIUM', '<div style="font-size:2.4rem">🍞 🥚</div>Baking bread, cooking an egg<br><b>minutes</b>') +
+       vc('no', '🐢 SLOW', '<div style="font-size:2.4rem">🔩 🍌</div>Rusting, a banana browning<br><b>days to years</b>') +
+       '</div><div class="why">Rate is about <u>how fast</u>, not how much.</div></div>';
+   }},
+  {title:'Reading rate on a graph',
+   teach:'To measure rate, chemists track how much product is made over time. <b>Steeper line = faster reaction.</b> When the line goes <b>flat</b>, the reaction has stopped because a reactant ran out.',
+   q:'Two reactions make the same gas. Tap the line for the <span class="kw">faster</span> reaction.', hint:'Which line climbs more steeply at the start?',
+   opts:[
+     {lbl:'Line A', t:'Mistake: that one is slower', why:'Line A climbs slowly. Line B shoots up at the start, so B makes gas faster.'},
+     {lbl:'Line B', ok:1, why:'Line B is steeper at the start: more gas is made each minute.'}],
+   take:'Steeper = faster. Flat = finished.', graph:true,
+   vis:function(){
+     var done = S.notes.done[1];
+     var note = done ? '<text x="110" y="60" font-size="13" font-weight="800" fill="#d9480f">steep start = FAST</text><text x="250" y="45" font-size="13" font-weight="800" fill="#1f3a5f">flat = finished</text><text x="250" y="160" font-size="13" font-weight="800" fill="#2b6cb0">gentle slope = slow</text>' : '';
+     return '<div class="vis">' + graphSVG([{id:'A', k:0.17, col:LCOL[1], dash:LDASH[1], lt:5}, {id:'B', k:0.75, col:LCOL[0], dash:'', lt:1.4}],
+       {ylab:'Volume of gas made', act:'lgraph', done:done ? 'B' : null, wrong:NV.wrong.indexOf(0) >= 0 ? ['A'] : [], note:note}) +
+       '<div class="qhint">Both lines end at the same height: same amount of gas, made at different speeds.</div></div>';
+   }},
+  {title:'Collision theory',
+   teach:'Particles react only when they <b>collide</b>. But most collisions just bounce! A collision works only if it has <b>(1) enough energy</b> and <b>(2) the right orientation</b> (the particles hit the right spot).',
+   q:'Two particles slam together <span class="kw">fast</span> but bounce apart unchanged. What is the most likely reason?', hint:'Watch scene 2 in the animation.',
+   opts:[
+     {lbl:'They hit with the wrong orientation (wrong spot)', ok:1, why:'They had plenty of energy, so the problem was direction: they hit the wrong spot.'},
+     {lbl:'They didn’t have enough energy', t:'Not this time', why:'They slammed together fast, so energy wasn’t the problem. Think about orientation.'},
+     {lbl:'They never actually touched', t:'Mistake', why:'They did collide. Colliding isn’t enough: energy AND orientation must both be right.'}],
+   take:'To react: collide + enough energy + right orientation.',
+   vis:function(){
+     return '<div class="vis"><div class="frame" id="democap">' + DEMOCAP[0] + '</div><div class="simbox" style="width:100%"><canvas data-demo="1" width="600" height="300" aria-label="collision animation"></canvas></div>' +
+       '<div class="legend"><span><i style="background:#3d7be0"></i>+<i style="background:#e5484d;margin-left:4px"></i>a molecule</span><span><i style="background:#2fbf71"></i>an atom that must hit the BLUE end</span></div><div class="qhint">The animation repeats all three scenes.</div></div>';
+   }},
+  {title:'Activation energy',
+   teach:'The <b>activation energy (Eₐ)</b> is the minimum energy a collision needs to react. Think of it as a <b>hill</b> the particles must get over. A <b>lower hill</b> means more collisions make it over, so the reaction is faster.',
+   q:'Tap the arrow that shows the <span class="kw">activation energy</span>.', hint:'It goes from the reactants UP to the top of the hill.',
+   opts:[
+     {lbl:'Arrow 1', ok:1, why:'Arrow 1 goes from the reactants up to the top of the hill. That climb is the activation energy.'},
+     {lbl:'Arrow 2', t:'Mistake: that’s the energy given off', why:'Arrow 2 goes from reactants DOWN to products. That’s the energy released (ΔH), not the hill.'},
+     {lbl:'Arrow 3', t:'Mistake: that’s the energy of the reactants', why:'Arrow 3 only goes from zero up to the reactants. Activation energy is the climb from the reactants to the TOP of the hill.'}],
+   take:'Activation energy = the hill. Lower hill = faster.', fixed:true,
+   vis:function(){ ARROWACT = 'lopt'; return '<div class="vis">' + energySVG({tap:'arrows', ball:true, done:S.notes.done[3], wrong:NV.wrong}) + '<div class="qhint">The red ball is a collision with enough energy to make it over the hill.</div></div>'; }},
+  {title:'Factor 1: Temperature 🌡️',
+   teach:'🌡️ <b>Higher temperature → faster reaction.</b> Hot particles move faster, so they (1) collide <b>more often</b> and (2) <b>more collisions have enough energy</b> to get over the activation-energy hill.',
+   q:'Why does a hotter reaction go faster? Pick the <span class="kw">best</span> answer.', hint:'Watch the two boxes. Count the ✨.',
+   opts:[
+     {lbl:REASON.T.u, ok:1, why:'Faster particles collide more often AND harder, so more collisions get over the hill.'},
+     {lbl:'Heat makes more reactant particles', t:'Mistake: heating doesn’t add particles', why:'Both boxes have the same number of particles. More particles in the same space is concentration.'},
+     {lbl:'Hot particles swell up, so they’re easier to hit', t:'Mistake: particles don’t get bigger', why:'Particles stay the same size. They just move faster.'},
+     {lbl:'Heat lowers the activation energy', t:'Mistake: that’s what a catalyst does', why:'Heating doesn’t change the hill. It gives more particles enough energy to get over it.'}],
+   take:'Hotter → faster particles → more (and harder) collisions.',
+   vis:function(){ return '<div class="vis"><div class="duo">' + simView('n5a', '❄️ Cold', {temp:'low'}, {cap:'Slow particles: weak collisions, few ✨'}) + simView('n5b', '🔥 Hot', {temp:'high'}, {cap:'Fast particles: more and harder collisions'}) + '</div>' + legendHTML() + '</div>'; }},
+  {title:'Factor 2: Concentration 🧪',
+   teach:'🧪 <b>Higher concentration → faster reaction.</b> More particles packed into the same space means <b>more collisions</b> every second. For gases, <b>higher pressure</b> does the same thing: it squeezes the particles closer together.',
+   q:'Why does 3 M acid react faster than 1 M acid?', hint:'Compare how crowded the two boxes are.',
+   opts:[
+     {lbl:REASON.C.u, ok:1, why:'More acid particles in the same space bump into the other reactant more often.'},
+     {lbl:'Each acid particle moves faster', t:'Mistake: that’s temperature', why:'Both are at the same temperature, so the particles move at the same speed. There are just more of them.'},
+     {lbl:'Each collision has more energy', t:'Mistake: collisions aren’t harder', why:'The collisions are just as hard. There are simply MORE of them.'},
+     {lbl:'Stronger acid is a catalyst', t:'Mistake: the acid is a reactant', why:'The acid gets used up, so it’s a reactant, not a catalyst.'}],
+   take:'More crowded → more collisions.',
+   vis:function(){ return '<div class="vis"><div class="duo">' + simView('n6a', 'Low concentration', {conc:'low'}, {cap:'Few particles: few collisions'}) + simView('n6b', 'High concentration', {conc:'high'}, {cap:'Crowded: lots of collisions'}) + '</div>' + legendHTML() +
+     '<div class="why">Gas pressure works the same way: squeeze a gas into a smaller space → higher concentration → faster.</div></div>'; }},
+  {title:'Factor 3: Surface area 🔨',
+   teach:'🔨 <b>Smaller pieces → faster reaction.</b> Only particles on the <b>surface</b> of a solid can be hit. Cutting or crushing a solid exposes more particles, so more collisions happen. <b>Powder reacts fastest.</b>',
+   q:'Look at the block. Tap one particle the acid <span class="kw">can’t</span> hit yet.', hint:'Acid particles can only reach the outside of the block. Tap the picture.',
+   opts:[
+     {ok:1, why:'That one is buried inside. The acid can’t reach it until the outside particles react away.'},
+     {t:'That one is on the surface', why:'The acid can hit that one. Look for a particle with other particles all around it.'}],
+   tapOnly:true, take:'More surface → more particles exposed → more collisions.',
+   vis:function(){
+     var done = S.notes.done[6], u = 'tb' + (++UID);
+     var h = '<svg viewBox="0 0 300 200" width="100%" style="max-width:380px" role="img" aria-label="a block of particles"><defs>' +
+       '<radialGradient id="' + u + 'bg" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#1b5a73"/><stop offset="1" stop-color="#0b2a3d"/></radialGradient>' +
+       '<radialGradient id="' + u + 'a" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffd0d1"/><stop offset=".3" stop-color="#ff6b6f"/><stop offset=".8" stop-color="#d12f35"/><stop offset="1" stop-color="#6e1014"/></radialGradient>' +
+       '<linearGradient id="' + u + 't" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb8ff"/><stop offset=".5" stop-color="#3d7be0"/><stop offset="1" stop-color="#1d4ba3"/></linearGradient>' +
+       '<linearGradient id="' + u + 'i" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7c3d3"/><stop offset="1" stop-color="#6f7f95"/></linearGradient>' +
+       '<marker id="' + u + 'm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#ffb3b5"/></marker></defs>' +
+       '<rect width="300" height="200" rx="14" fill="url(#' + u + 'bg)"/>';
+     var acid = [[40,40,120,70],[255,50,190,75],[30,150,110,140],[270,160,192,135],[150,16,150,40],[90,186,122,165],[215,186,178,165]];
+     acid.forEach(function(a){ h += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + a[2] + '" y2="' + a[3] + '" stroke="#ffb3b5" stroke-width="2.5" stroke-dasharray="5 4" opacity=".7" marker-end="url(#' + u + 'm)"/><circle cx="' + a[0] + '" cy="' + a[1] + '" r="11" fill="url(#' + u + 'a)"/>'; });
+     for (var i = 0; i < 25; i++){
+       var r = Math.floor(i / 5), c = i % 5, inner = r > 0 && r < 4 && c > 0 && c < 4, x = 95 + c * 23, y = 45 + r * 23;
+       h += '<g class="tapg" data-act="lopt" data-arg="' + (inner ? 0 : 1) + '"><rect class="tapc" x="' + x + '" y="' + y + '" width="21" height="21" rx="5" fill="url(#' + u + (done && inner ? 'i' : 't') + ')" stroke="#c9ddff" stroke-width="1.6"/><rect x="' + (x + 4) + '" y="' + (y + 3) + '" width="10" height="3" rx="1.5" fill="#fff" opacity=".4" pointer-events="none"/></g>';
+     }
+     if (done) h += '<rect x="58" y="176" width="184" height="20" rx="10" fill="rgba(0,0,0,.45)"/><text x="150" y="190" text-anchor="middle" font-size="12" font-weight="800" fill="#ffe08a">gray = hidden inside (can’t be hit yet)</text>';
+     h += '</svg>';
+     return '<div class="vis">' + h + '<div class="duo">' + simView('n7a', '🧱 One big block', {mode:'solid', surface:'block'}, {cap:'Only the outside can be hit'}) + simView('n7b', '✨ Powder', {mode:'solid', surface:'powder'}, {cap:'Every particle is exposed'}) + '</div>' + legendHTML(true) + '</div>';
+   }},
+  {title:'Factor 4: Catalyst ✨',
+   teach:'✨ <b>Adding a catalyst → faster reaction.</b> A catalyst gives the reaction a new path with a <b>lower activation energy</b>, so more collisions have enough energy. A catalyst is <b>not used up</b>: it’s still there at the end. <b>Enzymes</b> are the catalysts in living things.',
+   q:'What does a catalyst do?', hint:'Look at the two hills on the energy diagram.',
+   opts:[
+     {lbl:'Gives a path with a lower activation energy', ok:1, why:'The dashed purple hill is lower, so more collisions have enough energy to get over it.'},
+     {lbl:'Makes the particles move faster', t:'Mistake: that’s temperature', why:'A catalyst doesn’t speed up the particles. It lowers the hill.'},
+     {lbl:'Gets used up as the reaction goes', t:'Mistake: catalysts aren’t used up', why:'A catalyst is still there, unchanged, at the end of the reaction.'},
+     {lbl:'Adds more reactant particles', t:'Mistake: that’s concentration', why:'A catalyst doesn’t add reactants. It lowers the activation energy.'}],
+   take:'Catalyst → lower hill → faster, and it isn’t used up.',
+   vis:function(){ return '<div class="vis">' + energySVG({both:true}) + '<div class="duo">' + simView('n8a', 'No catalyst', {cat:false}) + simView('n8b', '✨ Catalyst', {cat:true}) + '</div>' + legendHTML() + '</div>'; }},
+  {title:'Factor 5: Nature of reactants ⚛️',
+   teach:'⚛️ <b>Some substances just react faster.</b> It depends on <b>what</b> the reactants are: how strong their bonds are and how easily their atoms lose or gain electrons. Potassium reacts with water much faster than lithium, even when everything else is the same.',
+   q:'Same water, same temperature, same-size pieces. Why does potassium react the <span class="kw">fastest</span>?', hint:'Everything is the same except the metal itself.',
+   opts:[
+     {lbl:'Potassium itself reacts more easily (lower activation energy)', ok:1, why:'Only the substance changed. Potassium loses its electron much more easily than lithium.'},
+     {lbl:'Potassium had more surface area', t:'Mistake: same-size pieces', why:'The pieces were the same size, so the surface area was the same.'},
+     {lbl:'The water around potassium was hotter', t:'Mistake: same temperature', why:'All three beakers started at the same temperature.'},
+     {lbl:'Potassium is a catalyst', t:'Mistake: potassium gets used up', why:'The potassium disappears as it reacts, so it’s a reactant, not a catalyst.'}],
+   take:'Different substances react at different rates.',
+   vis:function(){ return '<div class="vis">' + metalView('n9', ['Li', 'Na', 'K']) + '<div class="qhint">Same size piece, same water, same temperature. Watch the timers.</div></div>'; }},
+  {title:'Putting it all together',
+   teach:'All five factors work through collision theory. They give <b>more collisions</b>, or <b>more collisions with enough energy</b>.',
+   q:'Which change would <span class="kw">NOT</span> speed up marble chips reacting with acid?', hint:'Three of these speed it up. One slows it down.',
+   opts:[
+     {lbl:'🔨 Crush the chips into powder', t:'That one WOULD speed it up', why:'Powder has more surface area: more particles exposed, more collisions.'},
+     {lbl:'🌡️ Warm up the acid', t:'That one WOULD speed it up', why:'Warmer acid particles move faster: more collisions with enough energy.'},
+     {lbl:'💧 Add water to the acid', ok:1, why:'Adding water dilutes the acid: fewer acid particles in the same space, fewer collisions. It SLOWS the reaction.'},
+     {lbl:'🧪 Use more concentrated acid', t:'That one WOULD speed it up', why:'More acid particles in the same space: more collisions.'}],
+   take:'Notes complete!',
+   vis:function(){
+     function rw(f, how, why, ex){ return '<tr><td><b>' + fname(f) + '</b></td><td>' + how + '</td><td>' + why + '</td><td>' + ex + '</td></tr>'; }
+     return '<div class="vis"><table class="ftab"><tr><th>Factor</th><th>Speed it up by…</th><th>Why (collision theory)</th><th>Example</th></tr>' +
+       rw('T', 'heating it', 'faster particles: more collisions, more with enough energy', 'Food cooks faster in a hotter oven') +
+       rw('C', 'more concentrated solution, or higher gas pressure', 'more particles in the same space: more collisions', 'A glowing splint bursts into flame in pure oxygen') +
+       rw('S', 'cutting into smaller pieces or powder', 'more particles exposed: more collisions', 'Kindling lights faster than a log') +
+       rw('K', 'adding a catalyst', 'lower activation energy: more collisions have enough energy (not used up)', 'Enzymes digest food; MnO₂ in H₂O₂') +
+       rw('N', 'using a more reactive substance', 'some substances react more easily', 'Potassium reacts with water faster than lithium') +
+       '</table></div>';
+   }}
+];
+STOPS.forEach(function(st){ if (!st.fixed && !st.tapOnly && !st.graph) st.opts = shuffle(st.opts); });
+function renderNotesRight(){
+  var st = STOPS[S.notes.cur];
+  RIGHT.innerHTML = '<div class="panel"><div class="boardt"><h2>' + esc(st.title) + '</h2></div>' + st.vis() + '</div>';
+}
+function renderNotes(){
+  var i = S.notes.cur, st = STOPS[i], done = S.notes.done[i];
+  var pills = '<div class="pills"><span class="lbl">Notes</span>' + STOPS.map(function(s, k){
+    var en = UNLOCK || k === 0 || S.notes.done[k - 1] || S.notes.done[k];
+    return '<button class="pill' + (k === i ? ' cur' : '') + (S.notes.done[k] ? ' done' : '') + '" data-act="nstop" data-arg="' + k + '"' + (en ? '' : ' disabled') + ' title="' + esc(s.title) + '">' + (S.notes.done[k] ? '✓' : k + 1) + '</button>';
+  }).join('') + '</div>';
+  var prev = i > 0 && S.notes.done[i - 1] ? '<div class="doneline">✓ ' + esc(STOPS[i - 1].take) + '</div>' : '';
+  var ans = st.tapOnly ? '<div class="qhint">👉 Tap a particle in the picture' + (window.innerWidth <= 900 ? ' below' : ' on the right') + '.</div>' : optsHTML(st.opts, 'lopt', {done:done, wrong:NV.wrong}, st.opts.length > 3 || st.opts[0].lbl.length > 24);
+  var fb = null;
+  if (done){ var r = st.opts.filter(function(o){ return o.ok; })[0]; fb = {ok:true, title:'Right!', why:r.why}; }
+  else if (NV.wrong.length){ var w = st.opts[NV.last]; fb = {ok:false, title:w.t, why:w.why}; }
+  var next = done ? '<div class="nextrow"><button class="big" data-act="nnext">' + (i < 9 ? 'Next ▶' : 'Go to Practice ▶') + '</button></div>' : '';
+  LEFT.innerHTML = pills + prev + '<p class="teach">' + st.teach + '</p>' + qbox('QUESTION ' + (i + 1) + ' OF 10', st.q, st.hint, ans, fbHTML(fb)) + next;
+  renderNotesRight();
+}
+function notesAnswer(k){
+  var i = S.notes.cur, st = STOPS[i], o = st.opts[k];
+  if (S.notes.done[i] || !o) return;
+  if (o.ok){ S.notes.done[i] = 1; save(); }
+  else { if (NV.wrong.indexOf(k) < 0) NV.wrong.push(k); NV.last = k; }
+  render();
+}
+
+/* ===================================================================
+   PART 2: PRACTICE
+   =================================================================== */
+/* f = factor, d = +1 faster / -1 slower, b/a = before/after scene, clue = what to notice */
+var SCEN = [
+  {f:'T', d:1, t:'An antacid tablet is dropped into hot water instead of cold water.', b:['🧊','Tablet in cold water'], a:['♨️','Tablet in hot water'], clue:'hot water vs cold water'},
+  {f:'T', d:1, t:'A glow stick is moved from a cup of ice water into a cup of hot water.', b:['🧊','Glow stick in ice water'], a:['♨️','Glow stick in hot water'], clue:'ice water → hot water'},
+  {f:'T', d:1, t:'Bread dough is moved from a cool counter to a warm spot next to the oven, where the yeast works faster.', b:['🍞','Dough in a cool spot'], a:['🔥','Dough by the warm oven'], clue:'cool spot → warm spot'},
+  {f:'T', d:1, t:'A lab group heats their test tube of reactants with a Bunsen burner.', b:['🧪','Test tube at room temp'], a:['🔥','Test tube over a burner'], clue:'the burner heats it'},
+  {f:'T', d:1, t:'Cookies are baked in an oven at 200 °C instead of 150 °C.', b:['🍪','Oven at 150 °C'], a:['🍪','Oven at 200 °C'], clue:'200 °C is hotter than 150 °C'},
+  {f:'T', d:-1, t:'A carton of milk is moved from the kitchen counter into the refrigerator.', b:['🥛','Milk on the counter'], a:['❄️','Milk in the fridge'], clue:'the fridge is colder'},
+  {f:'T', d:-1, t:'A glow stick is put in the freezer.', b:['✨','Glow stick at room temp'], a:['❄️','Glow stick in the freezer'], clue:'the freezer is cold'},
+  {f:'T', d:-1, t:'Fresh fish is packed in ice for the trip to the market.', b:['🐟','Fish at room temp'], a:['🧊','Fish packed in ice'], clue:'ice keeps it cold'},
+  {f:'T', d:-1, t:'A chemist sets the reaction flask in an ice bath.', b:['⚗️','Flask at room temp'], a:['🧊','Flask in an ice bath'], clue:'an ice bath is cold'},
+  {f:'C', d:1, t:'A strip of magnesium is put in 3.0 M hydrochloric acid instead of 1.0 M.', b:['🧪','1.0 M acid'], a:['🧪','3.0 M acid'], clue:'3.0 M is more concentrated than 1.0 M'},
+  {f:'C', d:1, t:'A glowing wooden splint is moved from air (21% oxygen) into a jar of pure oxygen (100%).', b:['🌬️','Splint in air (21% O₂)'], a:['🫙','Splint in pure O₂'], clue:'100% oxygen packs more O₂ particles into the same space'},
+  {f:'C', d:1, t:'More gas is pumped into a sealed container, so the pressure goes up.', b:['🎈','Low pressure gas'], a:['🎈','High pressure gas'], clue:'higher pressure squeezes more gas particles into the same space'},
+  {f:'C', d:1, t:'A student uses 12% hydrogen peroxide instead of 3% hydrogen peroxide.', b:['🧴','3% peroxide'], a:['🧴','12% peroxide'], clue:'12% is more concentrated than 3%'},
+  {f:'C', d:-1, t:'Water is added to the acid before the zinc is dropped in.', b:['🧪','Acid'], a:['💧','Acid + water'], clue:'adding water dilutes the acid'},
+  {f:'C', d:-1, t:'Bleach is watered down before it is used on a stain.', b:['🧴','Full-strength bleach'], a:['💧','Watered-down bleach'], clue:'watered down = less concentrated'},
+  {f:'C', d:-1, t:'A jar is placed over a burning candle, and the oxygen inside starts to run low.', b:['🕯️','Candle in open air'], a:['🫙','Candle under a jar'], clue:'fewer oxygen particles are left in the jar'},
+  {f:'C', d:-1, t:'The 2.0 M acid is swapped for 0.5 M acid.', b:['🧪','2.0 M acid'], a:['🧪','0.5 M acid'], clue:'0.5 M is less concentrated than 2.0 M'},
+  {f:'S', d:1, t:'Magnesium powder is used instead of a magnesium ribbon (same mass, same acid).', b:['🎗️','Magnesium ribbon'], a:['🧂','Magnesium powder'], clue:'powder vs one ribbon'},
+  {f:'S', d:1, t:'A camper lights a pile of small sticks (kindling) instead of one big log.', b:['🪵','One big log'], a:['🥢','Small sticks'], clue:'small sticks vs one big log'},
+  {f:'S', d:1, t:'An antacid tablet is crushed into powder before it goes into the water.', b:['💊','Whole tablet'], a:['🧂','Crushed tablet'], clue:'crushed vs whole'},
+  {f:'S', d:1, t:'Marble chips are ground into powder before the acid is added.', b:['🪨','Marble chips'], a:['🧂','Marble powder'], clue:'powder vs chips'},
+  {f:'S', d:1, t:'You chew your food well before swallowing, so digestion starts faster.', b:['🍖','Big bite, swallowed'], a:['😋','Chewed into small bits'], clue:'chewing breaks food into small pieces'},
+  {f:'S', d:1, t:'Steel wool is held in a flame instead of a solid iron nail.', b:['🔩','Solid iron nail'], a:['🧽','Thin strands of steel wool'], clue:'thin strands vs one solid nail'},
+  {f:'S', d:-1, t:'Large marble chips are used instead of marble powder.', b:['🧂','Marble powder'], a:['🪨','Large marble chips'], clue:'big chips vs powder'},
+  {f:'S', d:-1, t:'A whole antacid tablet is used instead of a crushed one.', b:['🧂','Crushed tablet'], a:['💊','Whole tablet'], clue:'whole vs crushed'},
+  {f:'S', d:-1, t:'One big log is put on the fire instead of a pile of wood chips.', b:['🥢','Wood chips'], a:['🪵','One big log'], clue:'one log vs many small chips'},
+  {f:'K', d:1, t:'A pinch of manganese dioxide (MnO₂) is added to hydrogen peroxide. At the end, the MnO₂ is still there, unchanged.', b:['🧴','Hydrogen peroxide alone'], a:['⚫','Peroxide + a pinch of MnO₂'], clue:'MnO₂ is not used up'},
+  {f:'K', d:1, t:'Yeast is added to hydrogen peroxide. Yeast contains the enzyme catalase.', b:['🧴','Hydrogen peroxide alone'], a:['🍞','Peroxide + yeast (enzyme)'], clue:'an enzyme was added'},
+  {f:'K', d:1, t:'A car’s exhaust passes through a catalytic converter, which turns harmful CO into CO₂.', b:['💨','Exhaust, no converter'], a:['🚗','Exhaust through a catalytic converter'], clue:'a catalytic converter'},
+  {f:'K', d:1, t:'Saliva, which contains the enzyme amylase, is mixed with the starch in a cracker.', b:['🍘','Starch + plain water'], a:['👄','Starch + saliva (enzyme)'], clue:'an enzyme was added'},
+  {f:'K', d:-1, t:'The same starch is mixed with plain water instead of saliva, so there is no enzyme.', b:['👄','Starch + saliva (enzyme)'], a:['🍘','Starch + plain water'], clue:'the enzyme was taken away'},
+  {f:'K', d:-1, t:'An old car has no catalytic converter, so the exhaust gases react on their own.', b:['🚗','Car with a catalytic converter'], a:['💨','Car with no converter'], clue:'no catalytic converter'},
+  {f:'N', d:1, t:'Potassium is dropped into water instead of lithium (same-size pieces, same water).', b:['⚪','Lithium in water'], a:['💥','Potassium in water'], clue:'a different metal was swapped in'},
+  {f:'N', d:1, t:'Magnesium is put in the acid instead of iron (same size, same acid).', b:['🔩','Iron in acid'], a:['🎗️','Magnesium in acid'], clue:'a different metal was swapped in'},
+  {f:'N', d:1, t:'Zinc is put in hydrochloric acid instead of copper.', b:['🟫','Copper in acid'], a:['⚪','Zinc in acid'], clue:'a different metal was swapped in'},
+  {f:'N', d:1, t:'Calcium is dropped into cold water instead of magnesium.', b:['🎗️','Magnesium in water'], a:['⚪','Calcium in water'], clue:'a different metal was swapped in'},
+  {f:'N', d:-1, t:'Lithium is dropped into water instead of sodium (same-size pieces, same water).', b:['💥','Sodium in water'], a:['⚪','Lithium in water'], clue:'a different metal was swapped in'},
+  {f:'N', d:-1, t:'Copper is put in hydrochloric acid instead of zinc.', b:['⚪','Zinc in acid'], a:['🟫','Copper in acid'], clue:'a different metal was swapped in'},
+  {f:'N', d:-1, t:'An iron bar is left out in the air instead of a piece of sodium.', b:['⚪','Sodium in air'], a:['🔩','Iron in air'], clue:'a different substance was swapped in'}
+];
+var NOTF = {
+  T:'Nothing got hotter or colder here.',
+  C:'The strength of the solution (or the amount of gas in the space) didn’t change.',
+  S:'The size of the pieces didn’t change.',
+  K:'Nothing was added that speeds it up without being used up.',
+  N:'The same substances are used. Nothing was swapped for a different substance.'
+};
+var DIRWHY = {
+  T:{u:'Hotter means faster particles: more collisions, and more with enough energy. It speeds up.', d:'Colder means slower particles: fewer collisions, and fewer with enough energy. It slows down.'},
+  C:{u:'More particles in the same space means more collisions. It speeds up.', d:'Fewer particles in the same space means fewer collisions. It slows down.'},
+  S:{u:'Smaller pieces expose more particles, so there are more collisions. It speeds up.', d:'Bigger pieces hide particles inside, so there are fewer collisions. It slows down.'},
+  K:{u:'A catalyst lowers the activation energy. It speeds up.', d:'Without the catalyst, the activation energy is higher. It slows down.'},
+  N:{u:'The new substance reacts more easily by nature. It speeds up.', d:'The new substance reacts less easily by nature. It slows down.'}
+};
+/* sim settings to "zoom in" on a factor: [slow, fast] */
+var ZOOM = {
+  T:[{temp:'low'}, {temp:'high'}], C:[{conc:'low'}, {conc:'high'}],
+  S:[{mode:'solid', surface:'block'}, {mode:'solid', surface:'powder'}],
+  K:[{cat:false}, {cat:true}], N:[{ea:'high'}, {ea:'low'}]
+};
+var LEVELS = ['Name the factor', 'Faster or slower?', 'Explain with collisions', 'Rank the setups'];
+var STEPS = [['factor'], ['dir', 'factor'], ['dir', 'factor', 'reason'], ['rank']];
+
+/* ---------- rank-the-setups generator ---------- */
+var RSYS = [
+  {name:'Marble chips (CaCO₃) + hydrochloric acid', vars:['temp', 'conc', 'size'], cc:['0.5 M acid', '1.0 M acid', '2.0 M acid'], sz:['one big lump', 'small chips', 'powder'], sv:['chunk', 'chips', 'powder']},
+  {name:'Magnesium + hydrochloric acid', vars:['temp', 'conc', 'size'], cc:['0.5 M acid', '1.0 M acid', '2.0 M acid'], sz:['a ribbon', 'turnings', 'powder'], sv:['ribbon', 'turnings', 'powder']},
+  {name:'Hydrogen peroxide breaking down', vars:['temp', 'conc', 'cat'], cc:['3% peroxide', '6% peroxide', '12% peroxide']},
+  {name:'Antacid tablet fizzing in water', vars:['temp', 'size'], sz:['whole tablet', 'broken in 4', 'crushed'], sv:['tablet', 'pieces', 'powder']}
+];
+var TEMPS = [10, 25, 50];
+function cfgAttrs(sys, c){
+  var out = [];
+  sys.vars.forEach(function(v){
+    if (v === 'temp') out.push({v:v, ic:'🌡️', t:TEMPS[c.temp] + ' °C'});
+    if (v === 'conc') out.push({v:v, ic:'🧪', t:sys.cc[c.conc]});
+    if (v === 'size') out.push({v:v, ic:'🔨', t:sys.sz[c.size]});
+    if (v === 'cat') out.push({v:v, ic:'✨', t:c.cat ? 'MnO₂ catalyst' : 'no catalyst'});
+  });
+  return out;
+}
+var VF = {temp:'T', conc:'C', size:'S', cat:'K'};
+function genRank(){
+  var sys = pick(RSYS), si = RSYS.indexOf(sys);
+  var base = {temp:1, conc:1, size:1, cat:0};
+  var vs = shuffle(sys.vars), v1 = vs[0], v2 = vs[1];
+  function up(c, v){ c = Object.assign({}, c); if (v === 'cat') c.cat = 1; else c[v] = 2; return c; }
+  function dn(c, v){ c = Object.assign({}, c); c[v] = 0; return c; }
+  var pat = pick([0, 1, 2]), order;
+  if (v1 === 'cat' && pat !== 1) pat = 1;
+  if (pat === 2 && v2 === 'cat'){ var tmp = v1; v1 = v2; v2 = tmp; pat = 1; }
+  if (pat === 0){ if (v2 === 'cat'){ var t2 = v1; v1 = v2; v2 = t2; } order = [up(base, v1), base, dn(base, v2)]; }
+  else if (pat === 1) order = [up(up(base, v1), v2), up(base, v1), base];
+  else order = [base, dn(base, v1), dn(dn(base, v1), v2)];
+  /* order[] is fastest → slowest. Give them shuffled letters. */
+  var letters = shuffle(['A', 'B', 'C']);
+  var cards = order.map(function(c, k){ return {id:letters[k], c:c, rank:k}; });
+  cards.sort(function(a, b){ return a.id < b.id ? -1 : 1; });
+  return {kind:'rank', si:si, cards:cards};
+}
+function rateScore(c){ return c.temp + c.conc + c.size + c.cat * 2; }
+function beakerFor(sys, card, bub, maxRank){
+  var c = card.c, rate = [1, 0.55, 0.18][card.rank];
+  return beakerSVG({temp:sys.vars.indexOf('temp') >= 0 ? TEMPS[c.temp] : undefined, conc:sys.vars.indexOf('conc') >= 0 ? c.conc : 0, solid:sys.sv ? sys.sv[c.size] : null, cat:!!c.cat, rate:rate, label:card.id}, bub);
+}
+function diffWords(sys, fast, slow){
+  var out = [];
+  sys.vars.forEach(function(v){
+    if (fast[v] === slow[v]) return;
+    if (v === 'temp') out.push('it’s hotter (' + TEMPS[fast.temp] + ' °C vs ' + TEMPS[slow.temp] + ' °C)');
+    if (v === 'conc') out.push('its solution is more concentrated (' + sys.cc[fast.conc] + ' vs ' + sys.cc[slow.conc] + ')');
+    if (v === 'size') out.push('it has more surface area (' + sys.sz[fast.size] + ' vs ' + sys.sz[slow.size] + ')');
+    if (v === 'cat') out.push('it has a catalyst');
+  });
+  return out.join(' and ');
+}
+
+/* ---------- making problems ---------- */
+function newScen(){
+  var pr = S.prac, pool = SCEN.map(function(s, i){ return i; }).filter(function(i){ return pr.recent.indexOf(i) < 0; });
+  /* rotate through factors so every factor shows up */
+  var want = FORDER[(pr.count || 0) % 5];
+  var pref = pool.filter(function(i){ return SCEN[i].f === want; });
+  var i = pick(pref.length ? pref : pool);
+  pr.recent.push(i); if (pr.recent.length > 12) pr.recent.shift();
+  return i;
+}
+function reasonOpts(sc){
+  var dk = sc.d > 0 ? 'u' : 'd', others = shuffle(FORDER.filter(function(f){ return f !== sc.f; })).slice(0, 2);
+  var mis = sc.f === 'T' ? MISC[0] : sc.f === 'K' ? MISC[1] : sc.f === 'S' ? MISC[2] : sc.f === 'C' ? MISC[3] : pick(MISC.slice(0, 2));
+  var o = [{lbl:REASON[sc.f][dk], ok:1, why:REASON[sc.f][dk] + '.'}];
+  others.forEach(function(f){ o.push({lbl:REASON[f][dk], t:'That’s how ' + FACT[f].n.toLowerCase() + ' works', why:'This change is about ' + FACT[sc.f].n.toLowerCase() + ': ' + sc.clue + '.', mk:'reason'}); });
+  o.push({lbl:mis.t, t:'Mistake: that isn’t true', why:mis.why, mk:'reason'});
+  return shuffle(o);
+}
+function newPracProblem(){
+  var pr = S.prac, l = pr.lvl, p;
+  pr.count = (pr.count || 0) + 1;
+  if (l <= 2){ var i = newScen(); p = {kind:'scen', i:i}; if (l === 2) p.ropts = reasonOpts(SCEN[i]); }
+  else p = genRank();
+  p.lvl = l; p.step = 0; p.miss = 0; p.wrong = []; p.fb = null; p.done = false; p.picks = [];
+  pr.p = p;
+}
+function stepName(p){ return STEPS[p.lvl][p.step]; }
+function factorOpts(){ return FORDER.map(function(f){ return {f:f, h:'<span class="ic">' + FACT[f].ic + '</span>' + esc(FACT[f].n)}; }); }
+function dirOpts(){ return [{d:1, h:'⬆ Faster', cls:'dir'}, {d:-1, h:'⬇ Slower', cls:'dir'}]; }
+function curOpts(p){
+  var sc = SCEN[p.i], s = stepName(p);
+  if (s === 'factor') return factorOpts().map(function(o){ o.ok = o.f === sc.f; return o; });
+  if (s === 'dir') return dirOpts().map(function(o){ o.ok = o.d === sc.d; return o; });
+  if (s === 'reason') return p.ropts;
+  return [];
+}
+function stepQ(p){
+  var s = stepName(p);
+  if (s === 'factor') return {q:'Which <span class="kw">factor</span> changed?', hint:'Look for what is different between Before and After.'};
+  if (s === 'dir') return {q:'Will the reaction go <span class="kw">faster or slower</span>?', hint:'Think about what the change does to the particles.'};
+  if (s === 'reason') return {q:'<span class="kw">Why?</span> Explain with collision theory.', hint:'Pick the reason that matches this factor.'};
+  return {q:'', hint:''};
+}
+function stepDoneText(p, s){
+  var sc = p.kind === 'scen' ? SCEN[p.i] : null;
+  if (s === 'factor') return 'Factor: <b>' + fname(sc.f) + '</b>';
+  if (s === 'dir') return 'It goes <b>' + (sc.d > 0 ? '⬆ faster' : '⬇ slower') + '</b>';
+  if (s === 'reason') return 'Why: <b>' + esc(REASON[sc.f][sc.d > 0 ? 'u' : 'd']) + '</b>';
+  return '';
+}
+function pracAnswer(k){
+  var p = S.prac.p; if (!p || p.done) return;
+  var s = stepName(p), opts = curOpts(p), o = opts[k]; if (!o) return;
+  var sc = p.kind === 'scen' ? SCEN[p.i] : null;
+  if (o.ok){
+    p.fb = null; p.wrong = [];
+    p.step++;
+    if (p.step >= STEPS[p.lvl].length) finishPrac(p);
+  } else {
+    p.miss++; if (p.wrong.indexOf(k) < 0) p.wrong.push(k);
+    if (s === 'factor'){ S.mis.factor++; p.fb = {ok:false, title:'Not ' + FACT[o.f].n.toLowerCase(), why:NOTF[o.f] + ' Clue: ' + sc.clue + '.'}; }
+    else if (s === 'dir'){ S.mis.dir++; p.fb = {ok:false, title:'Mistake: it goes the other way', why:'Clue: ' + sc.clue + '. ' + DIRWHY[sc.f][sc.d > 0 ? 'u' : 'd']}; }
+    else if (s === 'reason'){ S.mis.reason++; p.fb = {ok:false, title:o.t, why:o.why}; }
+  }
+  save(); render();
+}
+function finishPrac(p){
+  p.done = true;
+  var pr = S.prac, l = p.lvl;
+  if (p.miss === 0){
+    pr.streak[l] = Math.min(3, pr.streak[l] + 1);
+    if (pr.streak[l] >= 3 && !pr.done[l]){ pr.done[l] = 1; p.lvlDone = 1; p.pmsg = 'No mistakes! Level ' + (l + 1) + ' complete ✓'; }
+    else p.pmsg = pr.done[l] ? 'No mistakes! (This level is already complete.)' : 'No mistakes! Streak: ' + pr.streak[l] + ' of 3.';
+  } else { pr.streak[l] = 0; p.pmsg = 'Done, but there was a mistake, so the streak starts over. You need 3 in a row with no mistakes.'; }
+}
+/* rank */
+function rankTap(id){
+  var p = S.prac.p; if (!p || p.done || p.kind !== 'rank') return;
+  var i = p.picks.indexOf(id);
+  if (i >= 0) p.picks.splice(i, 1); else if (p.picks.length < 3) p.picks.push(id);
+  p.fb = null; render();
+}
+function rankCheck(){
+  var p = S.prac.p; if (!p || p.done || p.picks.length < 3) return;
+  var sys = RSYS[p.si], byId = {}; p.cards.forEach(function(c){ byId[c.id] = c; });
+  var bad = null;
+  for (var k = 0; k < 2 && !bad; k++){
+    for (var j = k + 1; j < 3; j++){ var a = byId[p.picks[k]], b = byId[p.picks[j]]; if (a.rank > b.rank){ bad = [b, a]; break; } }
+  }
+  if (!bad){ p.fb = null; finishPrac(p); }
+  else {
+    p.miss++; S.mis.rank++;
+    p.fb = {ok:false, title:'Mistake: ' + bad[0].id + ' should be faster than ' + bad[1].id, why:bad[0].id + ' is faster because ' + diffWords(sys, bad[0].c, bad[1].c) + '. Try the order again.'};
+    p.picks = [];
+  }
+  save(); render();
+}
+function rankCardsHTML(p, quiz){
+  var sys = RSYS[p.si], others = p.cards;
+  return '<div class="rcards">' + p.cards.map(function(cd){
+    var at = cfgAttrs(sys, cd.c).map(function(a){
+      var differs = others.some(function(o){ var v = a.v; return (v === 'cat' ? !!o.c.cat !== !!cd.c.cat : o.c[v] !== cd.c[v]); });
+      return '<span' + (differs ? ' class="chg"' : '') + '>' + a.ic + ' ' + esc(a.t) + '</span>';
+    }).join('');
+    var pos = p.picks.indexOf(cd.id), done = p.done || (quiz && quiz.answered);
+    var lab = done ? ['1st · fastest', '2nd', '3rd · slowest'][cd.rank] : pos >= 0 ? ['1st · fastest', '2nd', '3rd · slowest'][pos] : 'tap';
+    return '<button class="rcard' + (pos >= 0 ? ' picked' : '') + '" data-act="' + (quiz ? 'qrank' : 'rtap') + '" data-arg="' + cd.id + '"' + (done ? ' disabled' : '') + '><span class="lt">' + cd.id + '</span><span class="at">' + at + '</span><span class="badge' + (pos < 0 && !done ? ' empty' : '') + '">' + lab + '</span></button>';
+  }).join('') + '</div>';
+}
+function rankRightHTML(p, bub){
+  var sys = RSYS[p.si];
+  return '<div class="vis"><div class="trio">' + p.cards.map(function(cd){ return '<div>' + beakerFor(sys, cd, bub) + '</div>'; }).join('') + '</div>' +
+    (bub ? '<div class="why">Watch the bubbles: ' + p.cards.slice().sort(function(a, b){ return a.rank - b.rank; }).map(function(c){ return c.id; }).join(' > ') + '</div>' : '<div class="qhint">Highlighted = what’s different between the setups.' + (sys.vars.indexOf('cat') >= 0 ? ' Black specks = catalyst.' : '') + ' Darker liquid = more concentrated.</div>') + '</div>';
+}
+
+/* ---------- render practice ---------- */
+function renderPractice(){
+  var pr = S.prac;
+  if (!pr.p || pr.p.lvl !== pr.lvl) newPracProblem();
+  var p = pr.p, l = pr.lvl;
+  var pills = '<div class="pills"><span class="lbl">Level</span>' + LEVELS.map(function(n, k){
+    var en = UNLOCK || k === 0 || pr.done[k - 1] || pr.done[k];
+    return '<button class="pill' + (k === l ? ' cur' : '') + (pr.done[k] ? ' done' : '') + '" data-act="plvl" data-arg="' + k + '"' + (en ? '' : ' disabled') + ' title="' + esc(n) + '">' + (pr.done[k] ? '✓' : 'L' + (k + 1)) + '</button>';
+  }).join('') + '<span class="streak" aria-label="streak ' + pr.streak[l] + ' of 3">' + (pr.done[l] ? '✓ done' : 'Streak') + [0,1,2].map(function(i){ return '<span class="dot' + (i < pr.streak[l] ? ' on' : '') + '">' + (i < pr.streak[l] ? '✓' : '') + '</span>'; }).join('') + '</span></div>';
+  var head = '<div class="t">Level ' + (l + 1) + ' of 4 · ' + esc(LEVELS[l]) + '</div>';
+  var story, body = '', right;
+  if (p.kind === 'scen'){
+    var sc = SCEN[p.i];
+    story = '<div class="gray story">' + head + esc(sc.t) + '</div>';
+    right = scenRight(p);
+  } else {
+    story = '<div class="gray story">' + head + '<b>' + esc(RSYS[p.si].name) + '.</b> Same amount of reactants in each beaker.</div>';
+    right = '<div class="panel"><div class="boardt"><h2>Three setups</h2></div>' + rankRightHTML(p, p.done) + '</div>';
+  }
+  /* finished steps */
+  var steps = STEPS[p.lvl];
+  for (var s = 0; s < Math.min(p.step, steps.length); s++) if (steps[s] !== 'rank') body += '<div class="stepdone">✓ ' + stepDoneText(p, steps[s]) + '</div>';
+  if (!p.done){
+    if (p.kind === 'rank'){
+      body += qbox('STEP 1 OF 1', 'Rank the setups from <span class="kw">fastest to slowest</span>.', 'Tap the fastest first, then the next, then the slowest. Tap again to undo.',
+        rankCardsHTML(p) + '<div class="nextrow" style="margin-top:8px"><button class="big" data-act="rcheck"' + (p.picks.length < 3 ? ' disabled' : '') + '>Check ✓</button><button class="big ghost" data-act="rclear">Clear</button></div>', fbHTML(p.fb));
+    } else {
+      var sq = stepQ(p), opts = curOpts(p), vert = stepName(p) === 'reason';
+      body += qbox('STEP ' + (p.step + 1) + ' OF ' + steps.length, sq.q, sq.hint, optsHTML(opts, 'popt', {wrong:p.wrong}, vert), fbHTML(p.fb));
+    }
+  } else {
+    if (p.kind === 'rank') body += rankCardsHTML(p);
+    body += fbHTML({ok:p.miss === 0, title:p.pmsg, why:p.kind === 'scen' ? ' ' + DIRWHY[SCEN[p.i].f][SCEN[p.i].d > 0 ? 'u' : 'd'] : ''});
+    var allDone = cnt(pr.done) === 4, nb;
+    if (p.lvlDone && l < 3) nb = '<button class="big green" data-act="pnext" data-arg="lvl">Next level ▶</button>';
+    else if (p.lvlDone && allDone) nb = '<button class="big green" data-act="tab" data-arg="lab">Go to the Lab ▶</button>';
+    else nb = '<button class="big" data-act="pnext">Next problem ▶</button>' + (allDone ? '<button class="big ghost" data-act="tab" data-arg="lab">Go to the Lab ▶</button>' : '');
+    body += '<div class="nextrow">' + nb + '</div>';
+  }
+  LEFT.innerHTML = pills + story + body;
+  RIGHT.innerHTML = right;
+}
+function scenRight(p){
+  var sc = SCEN[p.i];
+  var scene = sceneHTML(sc);
+  var zoom = '';
+  if (p.done){
+    var z = ZOOM[sc.f], slow = z[0], fast = z[1], bef = sc.d > 0 ? slow : fast, aft = sc.d > 0 ? fast : slow;
+    zoom = '<div class="boardt" style="margin-top:4px"><h2>🔍 Zoom in: what the particles are doing</h2></div><div class="duo">' +
+      simView('pz' + p.i + 'a', 'Before', bef) + simView('pz' + p.i + 'b', 'After', aft) + '</div>' + legendHTML(sc.f === 'S') +
+      '<div class="why">' + fname(sc.f) + ': ' + esc(REASON[sc.f][sc.d > 0 ? 'u' : 'd']) + '. The reaction goes <u>' + dirWord(sc.d) + '</u>.</div>';
+  } else zoom = '<div class="qhint">Finish the problem to zoom in on the particles.</div>';
+  return '<div class="panel"><div class="boardt"><h2>What changed?</h2></div><div class="vis" style="justify-content:flex-start">' + scene + zoom + '</div></div>';
+}
+
+/* ===================================================================
+   PART 3: LAB
+   =================================================================== */
+var EXPS = [
+  {f:'T', key:'temp', vals:[['low','❄️ Cold (10 °C)'], ['high','🔥 Hot (50 °C)']], base:{mode:'gas', conc:'med', cat:false, ea:'high'},
+   consts:['🧪 Concentration: medium', '✨ No catalyst', '⚛️ Same reactants (A + B)'], ask:'Does temperature change the reaction rate?',
+   pred:'If you <span class="kw">raise the temperature</span>, the reaction will…', concl:'Look at your data. Raising the temperature made the reaction…'},
+  {f:'C', key:'conc', vals:[['low','Low (7 A + 7 B)'], ['high','High (20 A + 20 B)']], base:{mode:'gas', temp:'med', cat:false, ea:'high'},
+   consts:['🌡️ Temperature: medium', '✨ No catalyst', '⚛️ Same reactants (A + B)', '📦 Same size box'], ask:'Does concentration change the reaction rate?',
+   pred:'If you pack <span class="kw">more particles</span> into the same box, the reaction will…', concl:'Look at your data. A higher concentration made the reaction…'},
+  {f:'S', key:'surface', vals:[['block','🧱 One big block'], ['powder','✨ Powder']], base:{mode:'solid', temp:'med', conc:'med', cat:false, ea:'high'},
+   consts:['🌡️ Temperature: medium', '🧪 Same acid', '⚖️ Same amount of solid (36 particles)'], ask:'Does surface area change the reaction rate?',
+   pred:'If you grind the solid into <span class="kw">powder</span>, the reaction will…', concl:'Look at your data. Using powder made the reaction…'},
+  {f:'K', key:'cat', vals:[['off','No catalyst'], ['on','✨ Catalyst added']], base:{mode:'gas', temp:'med', conc:'med', ea:'high'},
+   consts:['🌡️ Temperature: medium', '🧪 Concentration: medium', '⚛️ Same reactants (A + B)'], ask:'Does a catalyst change the reaction rate?',
+   pred:'If you <span class="kw">add a catalyst</span>, the reaction will…', concl:'Look at your data. Adding a catalyst made the reaction…'},
+  {f:'N', metals:true, key:'metal', vals:[['Li','Lithium (Li)'], ['Na','Sodium (Na)'], ['K','Potassium (K)']],
+   consts:['💧 Same amount of water', '🌡️ Same temperature', '📏 Same-size pieces'], ask:'Do different metals react with water at different rates?',
+   pred:'Which metal will react with water the <span class="kw">fastest</span>?', concl:'Look at your data. Which metal reacted the fastest?'}
+];
+var TRIAL = 12;
+var GCOL = ['#2b6cb0', '#d9480f', '#1d7a35'];
+function exState(i){ var e = S.lab.ex[i]; if (!e.runs){ e.runs = {}; e.curves = {}; e.sel = EXPS[i].vals[0][0]; e.wc = []; e.ww = []; } return e; }
+function expCfg(i, v){ var X = EXPS[i], c = Object.assign({}, X.base); c[X.key] = X.key === 'cat' ? v === 'on' : v; return c; }
+function valLabel(X, v){ for (var k = 0; k < X.vals.length; k++) if (X.vals[k][0] === v) return X.vals[k][1]; return v; }
+function whyOpts(f){
+  var others = shuffle(FORDER.filter(function(x){ return x !== f; })).slice(0, 2);
+  var mis = f === 'T' ? MISC[0] : f === 'K' ? MISC[1] : f === 'S' ? MISC[2] : f === 'C' ? MISC[3] : {t:'The metal is a catalyst for the water', why:'The metal gets used up (it disappears), so it’s a reactant, not a catalyst.'};
+  var o = [{lbl:REASON[f].u, ok:1}];
+  others.forEach(function(x){ o.push({lbl:REASON[x].u, t:'That’s how ' + FACT[x].n.toLowerCase() + ' works', why:'In this experiment, the only thing you changed was ' + FACT[f].n.toLowerCase() + '.'}); });
+  o.push({lbl:mis.t, t:'Mistake: that isn’t true', why:mis.why});
+  return shuffle(o);
+}
+function trialsDone(i){ var e = exState(i); return EXPS[i].vals.every(function(v){ return e.runs[v[0]] !== undefined; }); }
+function dataOK(i){
+  var e = exState(i), X = EXPS[i];
+  if (X.metals) return true;
+  return e.runs[X.vals[1][0]] > e.runs[X.vals[0][0]];
+}
+function fastestMetal(e){ var best = null; ['Li', 'Na', 'K'].forEach(function(m){ if (e.runs[m] !== undefined && (best === null || e.runs[m] < e.runs[best])) best = m; }); return best; }
+function dataTable(i){
+  var X = EXPS[i], e = exState(i);
+  var head = X.metals ? '<tr><th>Trial</th><th>Metal</th><th>Time to react completely</th></tr>' : '<tr><th>Trial</th><th>' + esc(FACT[X.f].n) + '</th><th>Reactions in ' + TRIAL + ' s</th></tr>';
+  return '<table class="dtab">' + head + X.vals.map(function(v, k){
+    var r = e.runs[v[0]];
+    return '<tr><td><span style="color:' + GCOL[k] + ';font-weight:900">●</span> ' + (k + 1) + '</td><td>' + esc(v[1]) + '</td>' + (r === undefined ? '<td class="wait">not run yet</td>' : '<td class="v">' + (X.metals ? r.toFixed(1) + ' s' : r) + '</td>') + '</tr>';
+  }).join('') + '</table>';
+}
+function labPills(){
+  return '<div class="pills"><span class="lbl">Lab</span>' + EXPS.map(function(X, k){
+    var en = UNLOCK || k === 0 || S.lab.done[k - 1] || S.lab.done[k];
+    return '<button class="pill' + (S.lab.cur === k ? ' cur' : '') + (S.lab.done[k] ? ' done' : '') + '" data-act="lexp" data-arg="' + k + '"' + (en ? '' : ' disabled') + ' title="' + esc(FACT[X.f].n) + '">' + (S.lab.done[k] ? '✓' : (k + 1)) + ' ' + FACT[X.f].ic + '</button>';
+  }).join('') + '<button class="pill' + (S.lab.cur === 5 ? ' cur' : '') + '" data-act="lexp" data-arg="5">🔬 Explore</button></div>';
+}
+function renderLab(){
+  if (S.lab.cur === 5){ renderExplore(); return; }
+  var i = S.lab.cur, X = EXPS[i], e = exState(i), body = '';
+  var info = '<div class="gray story"><div class="t">Experiment ' + (i + 1) + ' of 5 · ' + fname(X.f) + '</div><b>Question:</b> ' + esc(X.ask) +
+    '<div style="margin-top:4px;font-size:.92rem"><b>Fair test:</b> you change only ' + esc(FACT[X.f].n.toLowerCase()) + '. These stay the same:</div><div class="row" style="gap:5px;margin-top:3px">' + X.consts.map(function(c){ return '<span class="lockchip">🔒 ' + esc(c) + '</span>'; }).join('') + '</div></div>';
+  var predOpts = X.metals ? X.vals.map(function(v){ return {lbl:v[1]}; }) : [{h:'⬆ Go faster', cls:'dir'}, {h:'⬇ Go slower', cls:'dir'}, {h:'↔ Stay the same', cls:'dir'}];
+  /* step 1: predict */
+  if (e.pred === undefined || e.pred === null){
+    body += qbox('STEP 1 OF 4 · PREDICT', X.pred, 'Any answer is OK. Scientists test their predictions.', optsHTML(predOpts, 'lpred', {}, false));
+  } else {
+    body += '<div class="stepdone">✓ Your prediction: <b>' + (predOpts[e.pred].lbl ? esc(predOpts[e.pred].lbl) : predOpts[e.pred].h) + '</b></div>';
+    /* step 2: run trials */
+    var tdone = trialsDone(i);
+    if (!tdone){
+      var running = SIMS.lab && SIMS.lab.run;
+      body += qbox('STEP 2 OF 4 · TEST', 'Run a trial for <span class="kw">each</span> setting.', (X.metals ? 'Pick a metal on the ' : 'Pick a setting on the ') + (window.innerWidth <= 900 ? 'controls below' : 'right') + ', then press ' + (X.metals ? '“💧 Drop it in”' : '“▶ Run trial”') + '.' + (running ? ' <b>Running…</b>' : ''), dataTable(i));
+    } else {
+      body += '<div class="stepdone">✓ Trials done</div>' + dataTable(i);
+      /* step 3: conclude */
+      var cOpts = X.metals ? X.vals.map(function(v){ return {lbl:v[1], ok:v[0] === fastestMetal(e)}; }) : [{h:'⬆ Faster', cls:'dir', ok:1}, {h:'⬇ Slower', cls:'dir'}, {h:'↔ No change', cls:'dir'}];
+      if (!e.concl){
+        if (!dataOK(i)) body += fbHTML({info:true, title:'Hmm, your two trials came out close.', why:'Particles move randomly, so a trial can come out odd once in a while. Real scientists repeat trials. Run both again.'}) + '<div class="nextrow"><button class="big" data-act="lredo">↻ Redo both trials</button></div>';
+        else {
+          var cfb = null;
+          if (e.wc.length){ cfb = {ok:false, title:'Check your data table', why:X.metals ? 'The fastest metal is the one with the SHORTEST time.' : 'Compare the two numbers: more reactions in ' + TRIAL + ' s means a faster rate.'}; }
+          body += qbox('STEP 3 OF 4 · CONCLUDE', esc(X.concl), 'Use your data, not your prediction.', optsHTML(cOpts, 'lconc', {wrong:e.wc}, false), fbHTML(cfb));
+        }
+      } else {
+        var right = X.metals ? 'Potassium reacted the fastest' : 'It made the reaction faster';
+        var predRight = X.metals ? X.vals[e.pred][0] === fastestMetal(e) : e.pred === 0;
+        body += '<div class="stepdone">✓ ' + right + '. ' + (predRight ? 'Your prediction was right! 🎯' : 'Your prediction didn’t match, and that’s OK: now you know.') + '</div>';
+        /* step 4: why */
+        if (!e.wo) e.wo = whyOpts(X.f);
+        if (!e.why){
+          var wfb = null; if (e.ww.length){ var w = e.wo[e.wlast]; wfb = {ok:false, title:w.t, why:w.why}; }
+          body += qbox('STEP 4 OF 4 · EXPLAIN', '<span class="kw">Why?</span> Explain with collision theory.', 'Watch the particles in the box.', optsHTML(e.wo, 'lwhy', {wrong:e.ww}, true), fbHTML(wfb));
+        } else {
+          body += '<div class="stepdone">✓ Why: <b>' + esc(REASON[X.f].u) + '</b></div>';
+          body += fbHTML({ok:true, title:'Experiment ' + (i + 1) + ' complete!', why:''});
+          var nx = i < 4 ? '<button class="big green" data-act="lexp" data-arg="' + (i + 1) + '">Next experiment ▶</button>' :
+            (unlocked('quiz') ? '<button class="big green" data-act="tab" data-arg="quiz">Go to the Quiz ▶</button>' : '');
+          body += '<div class="nextrow">' + nx + '<button class="big ghost" data-act="lexp" data-arg="5">🔬 Free explore</button></div>';
+        }
+      }
+    }
+  }
+  LEFT.innerHTML = labPills() + info + body;
+  RIGHT.innerHTML = X.metals ? metalRight(i) : labRight(i);
+}
+function labRight(i){
+  var X = EXPS[i], e = exState(i), running = SIMS.lab && SIMS.lab.run && SIMS.lab.exp === i;
+  var cfg = expCfg(i, running ? SIMS.lab.val : e.sel);
+  if (!running){ var cur = SIMS.lab; if (cur && (cur.exp !== i || cur.val !== e.sel || cur.done)){ delete SIMS.lab; } }
+  var sv = simView('lab', 'Trial: ' + valLabel(X, running ? SIMS.lab.val : e.sel), cfg, {loop:false, run:false});
+  SIMS.lab.exp = i; SIMS.lab.val = SIMS.lab.val || e.sel; SIMS.lab.keep = true; SIMS.lab.showT = true; SIMS.lab.until = TRIAL;
+  var seg = '<div class="seg">' + X.vals.map(function(v){ return '<button data-act="lsel" data-arg="' + v[0] + '" class="' + (e.sel === v[0] ? 'on' : '') + '"' + (running ? ' disabled' : '') + '>' + esc(v[1]) + (e.runs[v[0]] !== undefined ? ' ✓' : '') + '</button>'; }).join('') + '</div>';
+  return '<div class="panel"><div class="boardt"><h2>' + FACT[X.f].ic + ' Collision Lab: ' + esc(FACT[X.f].n) + '</h2></div>' +
+    '<div class="ctl"><span class="nm">' + esc(FACT[X.f].n) + ':</span>' + seg + '</div>' +
+    '<div class="ctl"><button class="big green" data-act="lrun"' + (running ? ' disabled' : '') + '>' + (running ? '⏳ Running…' : '▶ Run trial (' + TRIAL + ' s)') + '</button><div class="prog" style="flex:1;min-width:120px"><i id="lprog"></i></div></div>' +
+    '<div class="labgrid"><div>' + sv + legendHTML(X.f === 'S') + '</div>' +
+    '<div><div class="boardt"><h2>📈 Reactions vs. time</h2></div><canvas data-lgraph="exp" width="640" height="420" style="width:100%;height:auto;border:1px solid #d5dbe2;border-radius:10px;background:#fff"></canvas>' +
+    '<div class="legend" style="margin-top:4px">' + X.vals.map(function(v, k){ return '<span><i style="background:' + GCOL[k] + '"></i>' + esc(v[1]) + '</span>'; }).join('') + '</div></div></div></div>';
+}
+function metalRight(i){
+  var X = EXPS[i], e = exState(i), M = METS.lab5, running = M && M.items[0].run && !M.items[0].done;
+  if (!running && M && (M.items[0].m !== e.sel || M.items[0].done)) delete METS.lab5;
+  var mv = metalView('lab5', [running ? M.items[0].m : e.sel], {loop:false});
+  METS.lab5.keep = true;
+  var seg = '<div class="seg">' + X.vals.map(function(v){ return '<button data-act="lsel" data-arg="' + v[0] + '" class="' + (e.sel === v[0] ? 'on' : '') + '"' + (running ? ' disabled' : '') + '>' + esc(v[1]) + (e.runs[v[0]] !== undefined ? ' ✓' : '') + '</button>'; }).join('') + '</div>';
+  return '<div class="panel"><div class="boardt"><h2>⚛️ Metals in Water</h2></div><div style="max-width:420px;width:100%;margin:0 auto">' + mv + '</div>' +
+    '<div class="ctl"><span class="nm">Metal:</span>' + seg + '</div>' +
+    '<div class="ctl"><button class="big green" data-act="ldrop"' + (running ? ' disabled' : '') + '>' + (running ? '⏳ Reacting…' : '💧 Drop it in') + '</button></div>' +
+    '<div class="qhint">The stopwatch stops when the piece is completely gone. Bubbles are hydrogen gas. (Don’t try this at home: these metals are dangerous!)</div></div>';
+}
+function startTrial(){
+  var i = S.lab.cur, e = exState(i), X = EXPS[i];
+  delete SIMS.lab;
+  render();
+  var L = SIMS.lab; if (!L) return;
+  L.val = e.sel; L.exp = i; L.run = true; L.until = TRIAL; L.showT = true; L.keep = true;
+  var lastG = 0;
+  L.onTick = function(en){
+    var pg = document.getElementById('lprog'); if (pg) pg.style.width = Math.min(100, en.sim.t / TRIAL * 100) + '%';
+    if (en.sim.t - lastG > 0.25){ lastG = en.sim.t; var cv = document.querySelector('canvas[data-lgraph]'); if (cv) drawLabGraph(cv); }
+  };
+  L.onEnd = function(en){
+    var ex = S.lab.ex[en.exp]; ex.runs[en.val] = en.sim.made; ex.curves[en.val] = en.sim.samples.slice(); en.done = true;
+    var nxt = EXPS[en.exp].vals.filter(function(v){ return ex.runs[v[0]] === undefined; })[0]; if (nxt) ex.sel = nxt[0];
+    save(); if (S.tab === 'lab' && S.lab.cur === en.exp) render();
+  };
+  render();
+}
+function dropMetal(){
+  var i = S.lab.cur, e = exState(i);
+  delete METS.lab5; render();
+  var M = METS.lab5; if (!M) return;
+  M.items[0].run = true;
+  M.onDone = function(it){
+    var ex = S.lab.ex[4]; ex.runs[it.m] = Math.round(it.t * 10) / 10;
+    var nxt = EXPS[4].vals.filter(function(v){ return ex.runs[v[0]] === undefined; })[0]; if (nxt) ex.sel = nxt[0];
+    save(); setTimeout(function(){ if (S.tab === 'lab' && S.lab.cur === 4) render(); }, 700);
+  };
+  render();
+}
+/* live graph on a canvas */
+function drawLabGraph(cv){
+  var x = cv.getContext('2d'), W = cv.width, H = cv.height, X0 = 84, Y0 = 18, GW = W - X0 - 22, GH = H - Y0 - 70;
+  var series = [], tmax = TRIAL, ymax = 10;
+  if (cv.dataset.lgraph === 'exp'){
+    var i = S.lab.cur, X = EXPS[i], e = exState(i);
+    X.vals.forEach(function(v, k){ if (e.curves[v[0]]) series.push({pts:e.curves[v[0]], col:GCOL[k], lbl:v[1]}); });
+    var L = SIMS.lab; if (L && L.run && L.exp === i) series.push({pts:L.sim.samples.concat([[L.sim.t, L.sim.made]]), col:GCOL[X.vals.map(function(v){ return v[0]; }).indexOf(L.val)], lbl:'running', live:true});
+  } else {
+    var E = SIMS.xp; if (E){ series.push({pts:E.sim.samples.concat([[E.sim.t, E.sim.made]]), col:'#d9480f', lbl:'now'}); tmax = Math.max(12, Math.ceil(E.sim.t / 6) * 6); }
+  }
+  series.forEach(function(s){ s.pts.forEach(function(p){ if (p[1] > ymax) ymax = p[1]; }); });
+  ymax = Math.ceil((ymax + 1) / 5) * 5;
+  x.clearRect(0, 0, W, H); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  x.strokeStyle = '#e1e6ec'; x.lineWidth = 1; x.font = '22px system-ui, sans-serif'; x.fillStyle = '#5a6672'; x.textAlign = 'center';
+  var stepT = tmax <= 12 ? 2 : tmax <= 30 ? 6 : 12;
+  for (var t = 0; t <= tmax; t += stepT){ var gx = X0 + t / tmax * GW; x.beginPath(); x.moveTo(gx, Y0); x.lineTo(gx, Y0 + GH); x.stroke(); x.fillText(t, gx, Y0 + GH + 26); }
+  x.textAlign = 'right';
+  for (var y = 0; y <= ymax; y += 5){ var gy = Y0 + GH - y / ymax * GH; x.beginPath(); x.moveTo(X0, gy); x.lineTo(X0 + GW, gy); x.stroke(); x.fillText(y, X0 - 8, gy + 8); }
+  x.strokeStyle = '#3b4652'; x.lineWidth = 3; x.beginPath(); x.moveTo(X0, Y0); x.lineTo(X0, Y0 + GH); x.lineTo(X0 + GW, Y0 + GH); x.stroke();
+  x.fillStyle = '#3b4652'; x.font = 'bold 24px system-ui, sans-serif'; x.textAlign = 'center'; x.fillText('Time (s)', X0 + GW / 2, H - 10);
+  x.save(); x.translate(24, Y0 + GH / 2); x.rotate(-Math.PI / 2); x.fillText('Reactions', 0, 0); x.restore();
+  series.forEach(function(s){
+    x.strokeStyle = s.col; x.lineWidth = 6; x.lineJoin = 'round'; x.beginPath();
+    s.pts.forEach(function(p, k){ var px = X0 + Math.min(p[0], tmax) / tmax * GW, py = Y0 + GH - p[1] / ymax * GH; if (k) x.lineTo(px, py); else x.moveTo(px, py); });
+    x.stroke();
+  });
+  if (!series.length){ x.fillStyle = '#8a95a1'; x.font = 'italic 24px system-ui, sans-serif'; x.textAlign = 'center'; x.fillText('Run a trial to see its line here', X0 + GW / 2, Y0 + GH / 2); }
+}
+/* ---------- explore ---------- */
+var XCTL = [
+  ['temp', '🌡️ Temperature', [['low','Cold'], ['med','Medium'], ['high','Hot']], true],
+  ['conc', '🧪 Concentration', [['low','Low'], ['med','Medium'], ['high','High']], false],
+  ['mode', '⚗️ Reactants', [['gas','A + B (both moving)'], ['solid','Solid + acid']], false],
+  ['surface', '🔨 Solid', [['block','One block'], ['pieces','4 pieces'], ['powder','Powder']], false],
+  ['cat', '✨ Catalyst', [['off','Off'], ['on','On']], true],
+  ['ea', '⚛️ Bonds', [['high','Strong'], ['low','Weak']], true]
+];
+function xpVal(k){ var v = S.lab.xp[k]; return k === 'cat' ? (v ? 'on' : 'off') : v; }
+function renderExplore(){
+  LEFT.innerHTML = labPills() + '<div class="gray story"><div class="t">🔬 Free explore</div>Change anything you want. The box runs until everything has reacted. Changing temperature, catalyst or bonds takes effect right away. The others restart the run.</div>' +
+    '<div class="gray" style="margin-bottom:8px"><div class="t">Challenges · try these</div><ul style="margin:4px 0 0 18px;padding:0;line-height:1.5"><li>Make the <b>fastest</b> reaction you can. What did you pick for every control?</li><li>It’s <b>cold</b>. Can you still make it react quickly? (Two controls can help.)</li><li>Set “Solid + acid.” Compare <b>one block</b>, <b>4 pieces</b> and <b>powder</b>.</li><li>Watch for gray rings: collisions that <b>bounced</b> without reacting.</li></ul></div>' +
+    (S.lab.done.every(function(x){ return x; }) && unlocked('quiz') ? '<div class="nextrow"><button class="big green" data-act="tab" data-arg="quiz">Go to the Quiz ▶</button></div>' : '');
+  var c = S.lab.xp, cfg = {temp:c.temp, conc:c.conc, mode:c.mode, surface:c.surface, cat:c.cat, ea:c.ea};
+  var sv = simView('xp', 'Explore', {conc:c.conc, mode:c.mode, surface:c.surface}, {loop:false});
+  SIMS.xp.sim.set(cfg); SIMS.xp.keep = true; SIMS.xp.showT = true;
+  if (!SIMS.xp.onTick){ var lg = 0; SIMS.xp.onTick = function(en){ if (en.sim.left() <= 0 && en.run){ en.run = false; setTimeout(render, 0); } if (en.sim.t - lg > 0.3 || !en.run){ lg = en.sim.t; var cv = document.querySelector('canvas[data-lgraph]'); if (cv) drawLabGraph(cv); } }; }
+  var ctl = XCTL.filter(function(d){ return d[0] !== 'surface' || c.mode === 'solid'; }).map(function(d){
+    return '<div class="ctl"><span class="nm">' + d[1] + ':</span><div class="seg">' + d[2].map(function(v){ return '<button data-act="xset" data-arg="' + d[0] + ':' + v[0] + '" class="' + (xpVal(d[0]) === v[0] ? 'on' : '') + '">' + esc(v[1]) + '</button>'; }).join('') + '</div></div>';
+  }).join('');
+  RIGHT.innerHTML = '<div class="panel"><div class="boardt"><h2>🔬 Collision Lab: Free Explore</h2></div>' +
+    '<div class="labgrid"><div>' + sv + legendHTML(c.mode === 'solid') + '</div><div><div class="boardt"><h2>📈 Reactions vs. time</h2></div><canvas data-lgraph="xp" width="640" height="420" style="width:100%;height:auto;border:1px solid #d5dbe2;border-radius:10px;background:#fff"></canvas></div></div>' +
+    '<div class="ctl"><button class="big" data-act="xrun">' + (SIMS.xp.run ? '⏸ Pause' : '▶ Play') + '</button><button class="big ghost" data-act="xreset">↻ Reset</button></div>' +
+    '<div class="xgrid">' + ctl + '</div></div>';
+}
+function xpSet(a){
+  var p = a.split(':'), k = p[0], v = p[1], c = S.lab.xp;
+  c[k] = k === 'cat' ? v === 'on' : v;
+  var live = XCTL.filter(function(d){ return d[0] === k; })[0][3];
+  if (live && SIMS.xp){ SIMS.xp.sim.set({temp:c.temp, cat:c.cat, ea:c.ea}); }
+  else delete SIMS.xp;
+  save(); render();
+}
+
+/* ===================================================================
+   PART 4: QUIZ
+   =================================================================== */
+var TAGN = {G:'Rate & collision theory', T:'Temperature', C:'Concentration', S:'Surface area', K:'Catalyst', N:'Nature of reactants', R:'Ranking setups'};
+var TAGO = ['G', 'T', 'C', 'S', 'K', 'N', 'R'];
+/* first option is the right one (options get shuffled) */
+var MCQ = [
+  {tag:'G', em:'💥', q:'According to collision theory, what must particles do to react?', o:['Collide with enough energy AND the right orientation', 'Just get close to each other', 'Collide as gently as possible', 'Stay perfectly still'], why:'A collision only works if it has enough energy and hits the right spot.'},
+  {tag:'G', em:'⛰️', q:'What is the activation energy?', o:['The minimum energy a collision needs to cause a reaction', 'The energy released by the reaction', 'The energy of the products', 'How fast the particles are moving'], why:'Activation energy is the “hill” a collision has to get over.'},
+  {tag:'G', em:'⏱️', q:'What does “reaction rate” mean?', o:['How fast reactants turn into products', 'How much product is made in total', 'How hot the reaction gets', 'How many reactants you start with'], why:'Rate is about speed: how fast, not how much.'},
+  {tag:'G', em:'📈', q:'On a graph of product made vs. time, a faster reaction has a line that is…', o:['steeper at the start', 'higher at the very end', 'flatter at the start', 'a different color'], why:'Steeper means more product is made each second.'},
+  {tag:'G', em:'📉', q:'Why does a reaction slow down and finally stop?', o:['Reactants get used up, so there are fewer collisions', 'The particles get tired', 'The products block the reactants from moving', 'The activation energy keeps rising'], why:'As reactants run out, there are fewer particles left to collide.'},
+  {tag:'G', em:'💢', q:'Most collisions between particles do NOT cause a reaction. Why?', o:['Most don’t have enough energy or the right orientation', 'Particles never really touch', 'Only product particles can collide', 'Collisions always destroy the particles'], why:'Only collisions with enough energy AND the right orientation react.'},
+  {tag:'T', em:'🥛', q:'Why does milk spoil more slowly in the refrigerator?', o:['Lower temperature: particles move slower, so fewer collisions have enough energy', 'Cold kills all of the particles', 'The fridge acts as a catalyst', 'Cold milk has more surface area'], why:'Colder particles move slower: fewer collisions, and fewer with enough energy.'},
+  {tag:'T', em:'🔥', q:'Raising the temperature speeds up a reaction mainly because…', o:['more collisions have enough energy to get over the activation energy', 'the activation energy gets lower', 'new reactant particles are created', 'the particles get bigger'], why:'Faster particles collide more often and harder, so more get over the hill.'},
+  {tag:'T', em:'✨', q:'A glow stick in hot water glows ___ than one in ice water.', o:['brighter, because the reaction is faster', 'dimmer, because the reaction is slower', 'the same, because temperature doesn’t matter', 'not at all, because heat stops it'], why:'Higher temperature → faster reaction → more light each second.'},
+  {tag:'C', em:'🫙', q:'Why does a glowing splint burst into flame in pure oxygen?', o:['More O₂ particles in the same space means more collisions', 'Pure oxygen is hotter than air', 'Oxygen is a catalyst', 'The splint gets more surface area'], why:'Pure oxygen is more concentrated than air (21% O₂), so there are more collisions.'},
+  {tag:'C', em:'🎈', q:'Raising the pressure of a gas reaction speeds it up because…', o:['the gas particles are squeezed closer together (higher concentration)', 'pressure makes the particles bigger', 'pressure lowers the activation energy', 'pressure adds a catalyst'], why:'Same particles in less space = more crowded = more collisions.'},
+  {tag:'C', em:'💧', q:'Adding water to acid before it reacts with zinc will…', o:['slow it down: fewer acid particles in the same space', 'speed it up: more liquid to react', 'make no change at all', 'speed it up: water is a catalyst'], why:'Water dilutes the acid, lowering its concentration.'},
+  {tag:'S', em:'🌾', q:'Flour dust in the air can explode near a spark, but a bag of flour just burns slowly. Why?', o:['The dust has a huge surface area, so many particles touch oxygen at once', 'Flour dust is hotter', 'Flour dust is a catalyst', 'Flour dust is less concentrated'], why:'Tiny particles expose far more surface to the oxygen.'},
+  {tag:'S', em:'🧂', q:'Which will react FASTEST with the same acid?', o:['1 g of magnesium powder', '1 g magnesium ribbon', '1 g solid magnesium block', 'They all react at the same rate'], why:'Powder has the most surface area, so the most particles are exposed.'},
+  {tag:'S', em:'🔨', q:'Breaking a solid into smaller pieces speeds up a reaction because…', o:['more particles are exposed on the surface where collisions happen', 'the pieces move faster', 'it adds more particles', 'it lowers the activation energy'], why:'Only surface particles can be hit. Smaller pieces = more surface.'},
+  {tag:'K', em:'⛰️', q:'A catalyst speeds up a reaction by…', o:['giving it a path with a lower activation energy', 'raising the temperature', 'getting used up as it reacts', 'adding more reactant particles'], why:'A lower hill means more collisions have enough energy.'},
+  {tag:'K', em:'⚫', q:'At the end of a reaction, the catalyst is…', o:['still there, chemically unchanged', 'completely used up', 'turned into product', 'doubled in amount'], why:'Catalysts are not used up. They can be used again.'},
+  {tag:'K', em:'🧬', q:'Enzymes in your body are…', o:['biological catalysts', 'reactants that get used up in digestion', 'a kind of activation energy', 'a way to raise body temperature'], why:'Enzymes are catalysts made by living things.'},
+  {tag:'N', em:'💥', q:'Potassium reacts with water much faster than lithium, even with the same size pieces and same temperature. Which factor explains this?', o:['⚛️ Nature of reactants', '🌡️ Temperature', '🔨 Surface area', '✨ Catalyst'], why:'Only the substance changed. Potassium reacts more easily by nature.'},
+  {tag:'N', em:'🔩', q:'Sodium tarnishes in seconds in air, but iron takes days to rust. This shows the effect of…', o:['⚛️ Nature of reactants', '🧪 Concentration', '🌡️ Temperature', '✨ Catalyst'], why:'Different substances react at different rates.'},
+  {tag:'N', em:'🟫', q:'Copper barely reacts with hydrochloric acid, but zinc fizzes quickly. Why?', o:['Zinc reacts more easily by nature (lower activation energy)', 'The acid around the copper is colder', 'Copper is a catalyst', 'Zinc has less surface area'], why:'Zinc gives up electrons more easily than copper.'}
+];
+function mcItem(m){
+  var o = m.o.map(function(t, k){ return {lbl:t, ok:k === 0}; });
+  return {type:'mc', tag:m.tag, em:m.em, q:m.q, opts:shuffle(o), why:m.why};
+}
+var DIRUSED = {};
+function dirItem(f){
+  var sc = pick(SCEN.filter(function(s){ return s.f === f && !DIRUSED[s.t]; })); DIRUSED[sc.t] = 1;
+  return {type:'dir', tag:f, sc:SCEN.indexOf(sc), q:esc(sc.t) + ' Will the reaction go <span class="kw">faster or slower</span>?', opts:[{h:'⬆ Faster', cls:'dir', ok:sc.d > 0}, {h:'⬇ Slower', cls:'dir', ok:sc.d < 0}], why:DIRWHY[f][sc.d > 0 ? 'u' : 'd']};
+}
+function drawQuiz(){
+  var list = [], used = {}; DIRUSED = {};
+  function fromPool(tag){
+    var pool = MCQ.filter(function(m){ return m.tag === tag && !used[m.q]; });
+    var m = pick(pool); used[m.q] = 1; return mcItem(m);
+  }
+  list.push(fromPool('G'));
+  list.push(Math.random() < 0.5 ? fromPool('G') : {type:'diag', which:'ea', tag:'G', q:'Tap the arrow that shows the <span class="kw">activation energy</span>.', opts:[{lbl:'Arrow 1', ok:1}, {lbl:'Arrow 2'}, {lbl:'Arrow 3'}], why:'Activation energy is the climb from the reactants to the top of the hill (Arrow 1). Arrow 2 is the energy given off, and Arrow 3 is the energy of the reactants.'});
+  FORDER.forEach(function(f){
+    if (f === 'K' && Math.random() < 0.4) list.push({type:'diag', which:'cat', tag:'K', q:'Which curve shows the reaction <span class="kw">with a catalyst</span>?', opts:[{lbl:'Curve X'}, {lbl:'Curve Y', ok:1}], why:'The catalyst path has the LOWER hill (lower activation energy): Curve Y.'});
+    else list.push(Math.random() < 0.6 ? fromPool(f) : dirItem(f));
+  });
+  var r = genRank(); r.picks = []; list.push({type:'rank', tag:'R', r:r, q:'Rank these from <span class="kw">fastest to slowest</span>.'});
+  shuffle(['T', 'C', 'S', 'K', 'N']).slice(0, 2).forEach(function(f){ list.push(Math.random() < 0.5 ? fromPool(f) : dirItem(f)); });
+  return shuffle(list);
+}
+function startQuiz(){
+  S.quiz.attempts++;
+  S.quiz.run = {list:drawQuiz(), i:0, ans:[], answered:false, pick:null, attempt:S.quiz.attempts, done:false};
+  save(); render();
+}
+function qcur(){ var R = S.quiz.run; return R && !R.done ? R.list[R.i] : null; }
+function quizAnswer(k){
+  var R = S.quiz.run, it = qcur(); if (!it || R.answered) return;
+  var o = it.opts[k]; if (!o) return;
+  R.answered = true; R.pick = k; R.ans[R.i] = !!o.ok; save(); render();
+}
+function quizRankTap(id){
+  var R = S.quiz.run, it = qcur(); if (!it || R.answered) return;
+  var p = it.r, i = p.picks.indexOf(id);
+  if (i >= 0) p.picks.splice(i, 1); else if (p.picks.length < 3) p.picks.push(id);
+  render();
+}
+function quizRankCheck(){
+  var R = S.quiz.run, it = qcur(); if (!it || R.answered || it.r.picks.length < 3) return;
+  var p = it.r, byId = {}; p.cards.forEach(function(c){ byId[c.id] = c; });
+  var ok = p.picks.every(function(id, k){ return byId[id].rank === k; });
+  R.answered = true; R.ans[R.i] = ok; R.rankWas = p.picks.slice(); save(); render();
+}
+function quizNext(){
+  var R = S.quiz.run; if (!R) return;
+  if (R.i < R.list.length - 1){ R.i++; R.answered = false; R.pick = null; }
+  else finishQuiz();
+  save(); render(); LEFT.scrollTop = 0;
+}
+function quizBy(R){
+  var by = {};
+  R.list.forEach(function(it, k){ var t = it.tag; by[t] = by[t] || [0, 0]; by[t][1]++; if (R.ans[k]) by[t][0]++; });
+  return by;
+}
+function finishQuiz(){
+  var R = S.quiz.run; R.done = true;
+  var score = cnt(R.ans);
+  var d = new Date();
+  S.quiz.last = {score:score, by:quizBy(R), attempt:R.attempt, when:d.toLocaleDateString(undefined, {weekday:'short', year:'numeric', month:'short', day:'numeric'}) + ' ' + d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'})};
+  S.quiz.best = S.quiz.best === null ? score : Math.max(S.quiz.best, score);
+  setTimeout(openCard, 400);
+}
+function quizDots(R){
+  return '<div class="qdots">' + R.list.map(function(it, k){
+    var cls = 'dot' + (R.ans[k] === true ? ' on' : R.ans[k] === false ? ' bad' : '') + (k === R.i && !R.done ? ' cur' : '');
+    return '<span class="' + cls + '">' + (R.ans[k] === true ? '✓' : R.ans[k] === false ? '✗' : k + 1) + '</span>';
+  }).join('') + '</div>';
+}
+function renderQuiz(){
+  var R = S.quiz.run;
+  if (!R){
+    LEFT.innerHTML = '<div class="gray story"><div class="t">Quiz</div><b>10 questions</b> drawn at random: multiple choice, faster/slower, tap the diagram, and rank the setups.<ul style="margin:6px 0 0 18px;padding:0;line-height:1.5"><li>One try per question, with feedback after each.</li><li>Unlimited retakes. Each attempt draws a new set.</li><li>At the end you get a <b>score card</b> to copy, save, or email.</li></ul></div>' +
+      '<p class="teach">Attempts so far: <b>' + S.quiz.attempts + '</b>' + (S.quiz.best !== null ? ' · Best score: <b>' + S.quiz.best + '/10</b>' : '') + '</p>' +
+      '<div class="nextrow"><button class="big green" data-act="qstart">▶ Start attempt #' + (S.quiz.attempts + 1) + '</button>' + (S.quiz.last ? '<button class="big ghost" data-act="card">🏆 Last score card</button>' : '') + '</div>';
+    RIGHT.innerHTML = '<div class="panel"><div class="boardt"><h2>The five factors</h2></div><div class="vis"><div class="trio" style="grid-template-columns:repeat(5,1fr)">' + FORDER.map(function(f){ return '<div class="vcard"><div style="font-size:2rem">' + FACT[f].ic + '</div><b>' + esc(FACT[f].n) + '</b></div>'; }).join('') + '</div><div class="why">More collisions, or more collisions with enough energy → faster.</div></div></div>';
+    return;
+  }
+  if (R.done){ renderQuizResults(); return; }
+  var it = qcur(), ans = '', fb = null, right = '';
+  var head = 'QUESTION ' + (R.i + 1) + ' OF ' + R.list.length + ' · ' + TAGN[it.tag].toUpperCase();
+  if (it.type === 'rank'){
+    var p = it.r;
+    var cards = rankCardsHTML(p, {answered:R.answered});
+    ans = cards + (R.answered ? '' : '<div class="nextrow" style="margin-top:8px"><button class="big" data-act="qrcheck"' + (p.picks.length < 3 ? ' disabled' : '') + '>Check ✓</button><button class="big ghost" data-act="qrclear">Clear</button></div>');
+    if (R.answered){
+      var sys = RSYS[p.si], order = p.cards.slice().sort(function(a, b){ return a.rank - b.rank; });
+      fb = {ok:R.ans[R.i], title:R.ans[R.i] ? 'Correct!' : 'Not quite. The right order is ' + order.map(function(c){ return c.id; }).join(' > '), why:order[0].id + ' is fastest because ' + diffWords(sys, order[0].c, order[1].c) + ' than ' + order[1].id + '. ' + order[1].id + ' beats ' + order[2].id + ' because ' + diffWords(sys, order[1].c, order[2].c) + '.'};
+    }
+    right = rankRightHTML(p, R.answered);
+    LEFT.innerHTML = quizHeader(R) + '<div class="gray story"><b>' + esc(RSYS[p.si].name) + '.</b> Same amount of reactants in each beaker.</div>' + qbox(head, it.q, R.answered ? '' : 'Tap fastest first. Tap again to undo.', ans, fbHTML(fb)) + quizNextBtn(R);
+    RIGHT.innerHTML = '<div class="panel">' + quizDots(R) + right + '</div>';
+    return;
+  }
+  var st = {done:R.answered, wrong:R.answered && !R.ans[R.i] ? [R.pick] : []};
+  ans = optsHTML(it.opts, 'qopt', st, it.type === 'mc' && it.opts.some(function(o){ return (o.lbl || '').length > 26; }));
+  if (R.answered) fb = {ok:R.ans[R.i], title:R.ans[R.i] ? 'Correct!' : 'Not quite.', why:it.why};
+  if (it.type === 'diag'){
+    ARROWACT = R.answered ? 'none' : 'qopt';
+    right = '<div class="vis">' + (it.which === 'ea' ? energySVG({tap:'arrows', done:R.answered, wrong:st.wrong}) : energySVG({tap:'curves', act:R.answered ? 'none' : 'qopt', done:R.answered, wrong:st.wrong})) + '</div>';
+  } else if (it.type === 'dir'){
+    var sc = SCEN[it.sc];
+    right = '<div class="vis">' + sceneHTML(sc) + '</div>';
+  } else {
+    var u = 'qe' + (++UID), tc = FACT[it.tag] ? FACT[it.tag].col : '#1f3a5f';
+    right = '<div class="vis"><svg viewBox="0 0 220 220" width="70%" style="max-width:260px" role="img" aria-label="' + esc(TAGN[it.tag]) + '"><defs><radialGradient id="' + u + '" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="' + tc + '" stop-opacity=".28"/></radialGradient><filter id="' + u + 'f"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity=".25"/></filter></defs>' +
+      '<circle cx="110" cy="100" r="88" fill="url(#' + u + ')" stroke="' + tc + '" stroke-width="4"/><text x="110" y="128" text-anchor="middle" font-size="84" filter="url(#' + u + 'f)">' + it.em + '</text>' +
+      '<rect x="20" y="192" width="180" height="26" rx="13" fill="' + tc + '"/><text x="110" y="210" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">' + esc(TAGN[it.tag]) + '</text></svg></div>';
+  }
+  LEFT.innerHTML = quizHeader(R) + qbox(head, it.q, '', ans, fbHTML(fb)) + quizNextBtn(R);
+  RIGHT.innerHTML = '<div class="panel">' + quizDots(R) + right + '</div>';
+}
+function quizHeader(R){ return '<div class="pills"><span class="lbl">Quiz · attempt #' + R.attempt + '</span><span class="streak">Score: ' + cnt(R.ans) + ' / ' + R.list.length + '</span></div>'; }
+function quizNextBtn(R){ return R.answered ? '<div class="nextrow"><button class="big" data-act="qnext">' + (R.i < R.list.length - 1 ? 'Next question ▶' : 'Finish & see score ▶') + '</button></div>' : ''; }
+function renderQuizResults(){
+  var R = S.quiz.run, L = S.quiz.last, sc = cnt(R.ans);
+  var rows = R.list.map(function(it, k){
+    var q = it.type === 'rank' ? 'Rank the setups' : it.q.replace(/<[^>]+>/g, '');
+    return '<tr><td>' + (R.ans[k] ? '✅' : '❌') + '</td><td>' + esc(q) + '</td></tr>';
+  }).join('');
+  LEFT.innerHTML = '<div class="gray story"><div class="t">Quiz complete · attempt #' + R.attempt + '</div><div class="score">' + sc + ' / 10</div>' + (sc >= 8 ? 'Great work! 🎉' : 'Review the Notes for the ones you missed, then try a new set.') + '</div>' +
+    '<div class="nextrow"><button class="big green" data-act="card">🏆 Score card</button><button class="big ghost" data-act="qretake">↻ Retake (new questions)</button></div>' +
+    '<table class="mtab">' + rows + '</table>';
+  RIGHT.innerHTML = '<div class="panel"><div class="boardt"><h2>By topic</h2></div>' + quizDots(R) + byTable(L.by) + '</div>';
+}
+function byTable(by){
+  return '<table class="mtab"><tr><th>Topic</th><th>Right</th></tr>' + TAGO.filter(function(t){ return by[t]; }).map(function(t){ return '<tr><td>' + esc(TAGN[t]) + '</td><td class="' + (by[t][0] === by[t][1] ? 'r' : 'w') + '">' + by[t][0] + ' / ' + by[t][1] + '</td></tr>'; }).join('') + '</table>';
+}
+
+/* ----- score card ----- */
+function cardData(){
+  var L = S.quiz.last || {score:null, by:{}, attempt:0, when:''};
+  var d = new Date();
+  return {when:L.when || d.toLocaleDateString(), score:L.score, attempt:L.attempt, best:S.quiz.best, by:L.by, notes:pct('notes'), prac:pct('prac'), lab:pct('lab')};
+}
+function cardText(c){
+  return 'Reaction Rates — Score Card\n' + c.when + '\nQuiz: ' + (c.score === null ? 'not taken' : c.score + '/10') + ' (attempt #' + c.attempt + ', best ' + (c.best === null ? '—' : c.best + '/10') + ')\n' +
+    'Notes: ' + c.notes + '%   Practice: ' + c.prac + '%   Lab: ' + c.lab + '%\n\nBy topic:\n' +
+    TAGO.filter(function(t){ return c.by[t]; }).map(function(t){ return '  • ' + TAGN[t] + ': ' + c.by[t][0] + '/' + c.by[t][1]; }).join('\n') + '\n\n' + PAGE;
+}
+function cardCanvas(c){
+  var cv = document.createElement('canvas'); cv.width = 900; cv.height = 620;
+  var x = cv.getContext('2d'), F2 = 'system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 620);
+  x.fillStyle = '#1f3a5f'; x.fillRect(0, 0, 900, 90);
+  x.fillStyle = '#fff'; x.font = 'bold 34px ' + F2; x.fillText('Reaction Rates', 30, 52);
+  x.font = '20px ' + F2; x.fillText('Score Card · ' + c.when, 30, 80);
+  x.fillStyle = c.score !== null && c.score >= 8 ? '#1d7a35' : '#1f3a5f'; x.font = 'bold 64px ' + F2; x.fillText(c.score === null ? '—' : c.score + ' / 10', 30, 170);
+  x.fillStyle = '#3b4652'; x.font = '22px ' + F2; x.fillText('Quiz attempt #' + c.attempt + '   ·   Best: ' + (c.best === null ? '—' : c.best + '/10'), 300, 160);
+  [['Notes', c.notes], ['Practice', c.prac], ['Lab', c.lab]].forEach(function(r, i){
+    var bx = 30 + i * 285; x.fillStyle = r[1] === 100 ? '#1d7a35' : '#6a7682'; x.fillRect(bx, 200, 265, 56);
+    x.fillStyle = '#fff'; x.font = 'bold 24px ' + F2; x.fillText(r[0] + ': ' + (r[1] === 100 ? '✓ 100%' : r[1] + '%'), bx + 18, 237);
+  });
+  x.fillStyle = '#1f3a5f'; x.font = 'bold 24px ' + F2; x.fillText('Quiz by topic', 30, 300);
+  var rows = TAGO.filter(function(t){ return c.by[t]; });
+  rows.forEach(function(t, i){
+    var yy = 336 + i * 32; x.fillStyle = '#15191e'; x.font = '21px ' + F2; x.fillText(TAGN[t], 50, yy);
+    x.font = 'bold 21px ' + F2; x.fillStyle = c.by[t][0] === c.by[t][1] ? '#1d7a35' : '#b3261e'; x.fillText(c.by[t][0] + ' / ' + c.by[t][1], 790, yy);
+    x.strokeStyle = '#e1e6ec'; x.lineWidth = 1; x.beginPath(); x.moveTo(40, yy + 10); x.lineTo(860, yy + 10); x.stroke();
+  });
+  x.fillStyle = '#5a6672'; x.font = '16px ' + F2; x.fillText('Notes → Practice → Lab → Quiz · No name or personal information is recorded on this card.', 30, 580);
+  x.fillText(PAGE, 30, 604);
+  x.strokeStyle = '#1f3a5f'; x.lineWidth = 6; x.strokeRect(3, 3, 894, 614);
+  return cv;
+}
+function openCard(){
+  var c = cardData();
+  modal('<div class="card"><h3>🏆 Reaction Rates: Score Card</h3><div>' + esc(c.when) + '</div><div class="score">' + (c.score === null ? '—' : c.score + ' / 10') + '</div>' +
+    '<div class="qhint">Quiz attempt #' + c.attempt + ' · Best ' + (c.best === null ? '—' : c.best + '/10') + '</div>' +
+    '<div class="row" style="margin:10px 0">' + [['Notes', c.notes], ['Practice', c.prac], ['Lab', c.lab]].map(function(r){ return '<span class="opt ' + (r[1] === 100 ? 'right' : '') + '">' + r[0] + ': ' + (r[1] === 100 ? '✓ 100%' : r[1] + '%') + '</span>'; }).join('') + '</div>' +
+    byTable(c.by) + '</div><div id="cardmsg" class="qhint" style="min-height:1.3em;margin-top:6px"></div>' +
+    '<div class="mbtns"><button class="big" data-act="cardcopy">📋 Copy</button><button class="big" data-act="cardpng">⬇ Save PNG</button><button class="big" data-act="cardmail">✉ Email using Google</button><button class="big ghost" data-act="close">Close</button></div>');
+}
+function cardMsg(t){ var el = document.getElementById('cardmsg'); if (el) el.textContent = t; }
+
+/* ===================================================================
+   RENDER + ACTIONS
+   =================================================================== */
+function render(){
+  if (!unlocked(S.tab)) S.tab = 'notes';
+  renderTabs();
+  if (S.tab === 'notes') renderNotes();
+  else if (S.tab === 'prac') renderPractice();
+  else if (S.tab === 'lab') renderLab();
+  else renderQuiz();
+  mountViews();
+}
+function goTab(t){
+  if (!unlocked(t)){ modal('<h3>🔒 ' + esc(LOCKMSG[t]) + '</h3><p>The parts unlock in order: Notes → Practice → Lab → Quiz.</p><div class="mbtns"><button class="big" data-act="close">OK</button></div>'); return; }
+  S.tab = t; NV = {wrong:[]}; save(); render();
+  LEFT.scrollTop = 0; window.scrollTo(0, 0);
+}
+var ACT = {
+  tab:function(a){ goTab(a); },
+  close:function(){ closeModal(); },
+  none:function(){},
+  /* notes */
+  nstop:function(a){ S.notes.cur = +a; NV = {wrong:[]}; save(); render(); },
+  lopt:function(a){ notesAnswer(+a); },
+  lgraph:function(a){ notesAnswer(a === 'A' ? 0 : 1); },
+  nnext:function(){ if (S.notes.cur < 9){ S.notes.cur++; NV = {wrong:[]}; save(); render(); LEFT.scrollTop = 0; } else goTab('prac'); },
+  /* practice */
+  plvl:function(a){ S.prac.lvl = +a; S.prac.p = null; save(); render(); },
+  popt:function(a){ pracAnswer(+a); },
+  rtap:function(a){ rankTap(a); },
+  rclear:function(){ var p = S.prac.p; if (p){ p.picks = []; p.fb = null; render(); } },
+  rcheck:function(){ rankCheck(); },
+  pnext:function(a){ var pr = S.prac; if (a === 'lvl' && pr.lvl < 3) pr.lvl++; newPracProblem(); save(); render(); LEFT.scrollTop = 0; },
+  /* lab */
+  lexp:function(a){ S.lab.cur = +a; save(); render(); LEFT.scrollTop = 0; },
+  lpred:function(a){ var e = exState(S.lab.cur); e.pred = +a; save(); render(); },
+  lsel:function(a){ var e = exState(S.lab.cur); e.sel = a; save(); render(); },
+  lrun:function(){ if (SIMS.lab && SIMS.lab.run) return; startTrial(); },
+  ldrop:function(){ var M = METS.lab5; if (M && M.items[0].run && !M.items[0].done) return; dropMetal(); },
+  lredo:function(){ var e = exState(S.lab.cur); e.runs = {}; e.curves = {}; e.sel = EXPS[S.lab.cur].vals[0][0]; delete SIMS.lab; save(); render(); },
+  lconc:function(a){
+    var i = S.lab.cur, X = EXPS[i], e = exState(i), k = +a;
+    var ok = X.metals ? X.vals[k][0] === fastestMetal(e) : k === 0;
+    if (ok){ e.concl = true; e.wc = []; } else if (e.wc.indexOf(k) < 0) e.wc.push(k);
+    save(); render();
+  },
+  lwhy:function(a){
+    var i = S.lab.cur, e = exState(i), k = +a, o = e.wo[k];
+    if (o.ok){ e.why = true; e.ww = []; S.lab.done[i] = 1; if (cnt(S.lab.done) === 5) setTimeout(function(){ toast('Lab complete! The Quiz is unlocked.'); }, 300); }
+    else { if (e.ww.indexOf(k) < 0) e.ww.push(k); e.wlast = k; }
+    save(); render();
+  },
+  xset:function(a){ xpSet(a); },
+  xrun:function(){ var E = SIMS.xp; if (!E) return; if (E.sim.left() <= 0){ delete SIMS.xp; render(); SIMS.xp.run = true; } else E.run = !E.run; render(); },
+  xreset:function(){ delete SIMS.xp; render(); },
+  /* quiz */
+  qstart:function(){ startQuiz(); },
+  qretake:function(){ startQuiz(); LEFT.scrollTop = 0; },
+  qopt:function(a){ quizAnswer(+a); },
+  qrank:function(a){ quizRankTap(a); },
+  qrclear:function(){ var it = qcur(); if (it){ it.r.picks = []; render(); } },
+  qrcheck:function(){ quizRankCheck(); },
+  qnext:function(){ quizNext(); },
+  card:function(){ openCard(); },
+  cardcopy:function(){
+    var c = cardData(), text = cardText(c), cv = cardCanvas(c);
+    try {
+      if (navigator.clipboard && window.ClipboardItem){
+        cv.toBlob(function(blob){
+          navigator.clipboard.write([new ClipboardItem({'image/png':blob, 'text/plain':new Blob([text], {type:'text/plain'})})]).then(function(){ cardMsg('✓ Copied (picture + text). Paste it into Google Classroom or an email.'); },
+            function(){ copyText(text, function(ok){ cardMsg(ok ? '✓ Copied the text (this browser blocked the picture; use ⬇ Save PNG for it).' : 'Copy was blocked. Use ⬇ Save PNG instead.'); }); });
+        });
+        return;
+      }
+    } catch(e){}
+    copyText(text, function(ok){ cardMsg(ok ? '✓ Copied the text. Use ⬇ Save PNG for the picture.' : 'Copy was blocked. Use ⬇ Save PNG instead.'); });
+  },
+  cardpng:function(){
+    var cv = cardCanvas(cardData());
+    cv.toBlob(function(blob){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'reaction-rates-score-card.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000); cardMsg('✓ Saved the PNG to your Downloads.'); });
+  },
+  cardmail:function(){ gmail('Reaction Rates: Score Card', cardText(cardData())); }
+};
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  var fn = ACT[el.getAttribute('data-act')]; if (fn) fn(el.getAttribute('data-arg'), el);
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') ACT.close(); });
+
+/* ---------- start ---------- */
+var md = Q.get('mode');
+if (md === 'lab' && unlocked('lab')) S.tab = 'lab';
+if (md === 'explore'){ S.tab = unlocked('lab') ? 'lab' : S.tab; if (S.tab === 'lab') S.lab.cur = 5; }
+render();
+requestAnimationFrame(tick);
+var anyProgress = cnt(S.notes.done) || cnt(S.prac.done) || cnt(S.lab.done) || S.quiz.attempts;
+if (hadSave && anyProgress) setTimeout(function(){ toast('Welcome back! You’re right where you left off.'); }, 300);
+window.__S = function(){ return S; };
+})();
+
+</script>
+</body>
+</html>
