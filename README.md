@@ -6,7 +6,7 @@ Free for classroom use. Please link to ChemistryTeacher.net rather than re-hosti
 
 <!-- ACTIVITIES:START (made by make_readme.py from site.json; edit site.json, not this list) -->
 
-## All activities (29)
+## All activities (30)
 
 Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones) and needs no login. Open them at [chemistryteacher.net](https://chemistryteacher.net).
 
@@ -82,6 +82,7 @@ Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones
 
 | Activity | What students do | Topics |
 |---|---|---|
+| **[Reaction Rates](https://chemistryteacher.net/reaction-rates)** | Why do some reactions go faster? Animated particle notes on collision theory and activation energy, practice on the five factors, a fair-test collision lab with live graphs plus lithium, sodium and potassium in water, and a 10-question quiz. No calculations. | reaction rate, collision theory, enough energy and the right orientation, activation energy (Eₐ), energy diagrams, temperature, concentration and gas pressure, surface area and particle size |
 | **[Le Chatelier’s Principle](https://chemistryteacher.net/le-chateliers-principle)** | Which way will it shift? Animated notes, step-by-step practice and a predict-then-watch lab for concentration, temperature, pressure and catalysts, with cobalt chloride, an NO₂/N₂O₄ syringe and an ammonia reactor. No calculations. | Le Chatelier’s principle, dynamic equilibrium, forward rate = reverse rate, shift right favors products, shift left favors reactants, adding or removing a reactant or product, heat as a reactant or product, exothermic and endothermic (ΔH sign) |
 
 <!-- ACTIVITIES:END -->

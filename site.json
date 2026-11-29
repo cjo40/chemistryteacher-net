@@ -255,7 +255,21 @@
     "/le-chatelier-lab": "/le-chateliers-principle",
     "/cobalt-chloride-equilibrium": "/le-chateliers-principle",
     "/no2-n2o4": "/le-chateliers-principle",
-    "/haber-process": "/le-chateliers-principle"
+    "/haber-process": "/le-chateliers-principle",
+    "/reaction-rate": "/reaction-rates",
+    "/rate-of-reaction": "/reaction-rates",
+    "/rates-of-reaction": "/reaction-rates",
+    "/reaction-rates-lab": "/reaction-rates",
+    "/factors-affecting-reaction-rate": "/reaction-rates",
+    "/factors-affecting-reaction-rates": "/reaction-rates",
+    "/collision-theory": "/reaction-rates",
+    "/activation-energy": "/reaction-rates",
+    "/catalyst": "/reaction-rates",
+    "/catalysts": "/reaction-rates",
+    "/kinetics": "/reaction-rates",
+    "/chemical-kinetics": "/reaction-rates",
+    "/collision-lab": "/reaction-rates",
+    "/surface-area": "/reaction-rates"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1226,6 +1240,39 @@
         "Teachers: ?unlock=all opens every part for a demo, and ?email=you@school.org fills in your address on the email button."
       ],
       "classroom": "Project the Notes animations and discuss each stop together, then let students work through Practice on their own. The Lab works well as a virtual version (or pre-lab) of the cobalt chloride and NO₂/N₂O₄ demos: have students write their predictions before each test. Walk around and check for the green ✓ 100% tabs, and collect the completion card in Google Classroom.",
+      "bar": "tl"
+    },
+    "reaction-rates": {
+      "name": "Reaction Rates",
+      "title": "Reaction Rates: Five Factors & Collision Theory | Interactive Notes, Practice, Virtual Lab & Quiz",
+      "description": "Free interactive reaction rates activity: collision theory, activation energy and the five factors that change reaction rate (temperature, concentration, surface area, catalysts, nature of reactants). Animated particle notes, tap-to-answer practice, a virtual collision lab and a self-checking quiz. No calculations.",
+      "unit": "Reaction Rates & Equilibrium",
+      "order": 0,
+      "card": "Why do some reactions go faster? Animated particle notes on collision theory and activation energy, practice on the five factors, a fair-test collision lab with live graphs plus lithium, sodium and potassium in water, and a 10-question quiz. No calculations.",
+      "topics": [
+        "reaction rate",
+        "collision theory",
+        "enough energy and the right orientation",
+        "activation energy (Eₐ)",
+        "energy diagrams",
+        "temperature",
+        "concentration and gas pressure",
+        "surface area and particle size",
+        "catalysts and enzymes",
+        "nature of reactants",
+        "Li, Na and K in water",
+        "fair tests and controlled variables",
+        "ranking setups fastest to slowest"
+      ],
+      "about": "Students often say heat makes particles bigger, that a catalyst gets used up, or that bigger pieces react faster because there is more stuff. This activity covers the five main factors that affect reaction rate with no calculations, all explained through collision theory: more collisions, or more collisions with enough energy. Notes has 10 stops: what reaction rate is, reading rate from a graph, an animated collision demo (too slow, wrong orientation, reacts), tapping the activation energy on an energy diagram, then one stop per factor with live side-by-side particle boxes (cold vs hot, low vs high concentration, one block vs powder, with and without a catalyst) and lithium, sodium and potassium dropped into water, ending with a summary table. Each stop ends with a question, and every wrong answer names the mistake. Practice has 4 levels built from 40 everyday examples (the fridge, kindling, glow sticks, enzymes, a catalytic converter): name the factor, faster or slower, explain with collision theory, and rank three beakers fastest to slowest. 3 in a row with no mistakes completes a level, and each finished problem zooms in to show the particles before and after. The Lab is a fair-test collision lab: for each factor students predict, run two 12-second trials where only one thing changes, read their own data table and live graph, conclude, and explain why. The fifth experiment times Li, Na and K reacting with water, and Free Explore unlocks every control. The Quiz draws 10 random questions (multiple choice, faster/slower, tap the energy diagram, rank the setups) with feedback after each. Progress saves on the device, tabs show % complete, and the score card (copy, PNG or email) shows results by topic. No student names are collected.",
+      "how": [
+        "Notes: watch each animation and answer the yellow question box. Every stop must be answered to unlock Practice.",
+        "Practice: tap to answer each step. Get 3 in a row with no mistakes to finish a level, then watch the particle zoom-in.",
+        "Lab: predict, run both trials, then use your own data to conclude and explain. Finish all 5 experiments to unlock the Quiz. Free Explore is always open.",
+        "Quiz: 10 random questions with feedback after each. Retake for a new set and save or email the score card.",
+        "Teachers: ?unlock=all opens every part for a demo, ?mode=explore opens the free-explore lab, and ?email=you@school.org fills in your address on the email button."
+      ],
+      "classroom": "Project the Notes particle boxes and have students count the flashes (reactions) in each box before answering. Practice works well as independent work. Use the Lab as a virtual pre-lab for a marble chips and acid or antacid tablet lab: students write predictions before each trial and copy the data table into their notebooks. Walk around and check for the green ✓ 100% tabs, and collect the score card in Google Classroom.",
       "bar": "tl"
     }
   }
