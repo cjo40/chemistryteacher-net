@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equilibrium &amp; Le Chatelier’s Principle</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#eef1f5;color:#15191e;-webkit-tap-highlight-color:transparent;font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+/* header */
+header{display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 10px 5px 64px;background:#1f3a5f;color:#fff}
+header h1{font-size:1.05rem;margin:0;font-weight:700;line-height:1.15}
+header h1 small{display:block;font-weight:500;font-size:.75rem;opacity:.85}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab{min-height:46px;min-width:96px;padding:3px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#2d4f7c;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.tab small{font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px}
+.tab.on{background:#fff;color:#1f3a5f;border-color:#fff}
+.tab.full{background:#1d7a35;border-color:#9fe0b0;color:#fff}
+.tab.full.on{box-shadow:0 0 0 3px #fff inset}
+.tab.lock{opacity:.62}
+/* layout */
+main{height:calc(100% - 56px);display:grid;grid-template-columns:minmax(380px,44%) 1fr;gap:12px;padding:10px 12px}
+.col{overflow:auto;min-height:0;padding-bottom:6px}
+.panel{background:#fff;border:1px solid #d5dbe2;border-radius:14px;padding:12px}
+#right .panel{min-height:100%;display:flex;flex-direction:column;gap:10px;background:linear-gradient(#fff,#fbfcfe)}
+/* step pills */
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pills .lbl{font-weight:700;color:#3b4652;margin-right:2px;font-size:.9rem}
+.pill{min-width:44px;min-height:40px;padding:2px 10px;border-radius:20px;border:2px solid #b9c3ce;background:#fff;font-weight:700;color:#3b4652}
+.pill.cur{border-color:#1f3a5f;background:#1f3a5f;color:#fff}
+.pill.done{border-color:#1d7a35;color:#1d7a35;background:#e6f4ea}
+.pill.cur.done{background:#1d7a35;color:#fff}
+.pill:disabled{opacity:.45}
+.pill.cur:disabled,.pill.done:disabled{opacity:1}
+.streak{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:.85rem;font-weight:700;color:#3b4652}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid #1d7a35;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff}
+.dot.on{background:#1d7a35}
+/* gray reference boxes */
+.gray{background:#eceff3;border:1px solid #cfd6de;border-radius:10px;padding:8px 12px;color:#26303a}
+.gray .t{font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#5a6672;text-transform:uppercase;margin-bottom:2px}
+.teach{font-size:1.02rem;line-height:1.4;margin:0 0 8px}
+.teach ul{margin:4px 0 0;padding-left:22px}
+.teach li{margin:2px 0}
+.story{margin-bottom:8px;font-size:1rem;line-height:1.38}
+.story .rxwrap{margin-top:6px}
+.story .rx{font-size:1.15rem;justify-content:flex-start}
+/* question box */
+.qbox{border:5px solid #f29d12;border-radius:14px;background:#fffdf7;overflow:hidden;margin-bottom:8px}
+.qhead{background:#f29d12;color:#2b1a00;font-weight:800;font-size:.85rem;letter-spacing:.04em;padding:4px 10px;display:flex;gap:8px}
+.qhead span{margin-left:auto}
+.qbody{padding:8px 12px 10px}
+.qtext{font-size:1.22rem;font-weight:800;line-height:1.3}
+.qtext .rx{font-size:1em;display:inline-flex;vertical-align:middle;justify-content:flex-start}
+.kw{color:#b3141a;text-decoration:underline;text-decoration-color:#d4202a;text-decoration-thickness:3px;text-underline-offset:3px}
+.qhint{font-size:.92rem;color:#4a5560;margin-top:3px}
+.ans{border:2px dashed #9aa6b2;border-radius:10px;padding:5px 8px 7px;margin-top:6px;background:#fff}
+.anslbl{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#6a7682;margin-bottom:5px}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.row+.row{margin-top:7px}
+.opt{min-height:48px;padding:6px 14px;border-radius:10px;border:2px solid #9aa6b2;background:#f7f9fb;font-weight:700;font-size:1.05rem;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.opt:hover:not(:disabled){border-color:#1f3a5f}
+.opt.right{background:#e6f4ea;border-color:#1d7a35;color:#145a27}
+.opt.wrong{background:#fdecea;border-color:#b3261e;color:#8c1d18}
+.opt.num{min-width:52px;justify-content:center;font-size:1.25rem}
+.opt.dir{min-width:130px;justify-content:center;font-size:1.1rem}
+.opt.col{flex-direction:column;align-items:flex-start;gap:2px}
+.opt.col small{font-weight:600;font-size:.8rem;color:#5a6672}
+.opt.done{border-color:#1d7a35;background:#e6f4ea;color:#145a27}
+.opt.cur{border-color:#f29d12;background:#fff7e6;box-shadow:0 0 0 3px rgba(242,157,18,.35)}
+.big{min-height:52px;padding:6px 22px;border-radius:12px;border:none;background:#1f3a5f;color:#fff;font-weight:800;font-size:1.15rem}
+.big.green{background:#1d7a35}
+.big.ghost{background:#fff;color:#1f3a5f;border:2px solid #1f3a5f}
+.nextrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.fb{margin-top:8px;border-radius:10px;padding:7px 10px;font-size:.98rem;line-height:1.35}
+.fb.bad{background:#fdecea;border:2px solid #b3261e;color:#6f1510}
+.fb.good{background:#e6f4ea;border:2px solid #1d7a35;color:#0f4720}
+.fb.info{background:#eef5fd;border:2px solid #2b6cb0;color:#123456}
+.fb>b{display:block}
+.fb ol{margin:4px 0 0;padding-left:22px}
+.doneline{background:#e6f4ea;border:1px solid #8fcca0;border-left:6px solid #1d7a35;color:#0f4720;border-radius:8px;padding:4px 10px;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.trail{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.trail div{background:#f1faf3;border:1px solid #b9e0c3;border-radius:8px;padding:3px 10px;font-size:.92rem;color:#0f4720}
+.trail div b{color:#145a27}
+.measuring *,.measuring *::after{animation:none!important;transition:none!important}
+.glow{animation:glow 1.1s ease-in-out infinite;position:relative;z-index:1}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(242,157,18,.9)}50%{box-shadow:0 0 0 7px rgba(242,157,18,.35)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.boardt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.boardt h2{margin:0;font-size:1rem;color:#1f3a5f}
+.frame{font-size:1rem;font-weight:800;color:#c56a00;min-height:1.4em;text-align:center}
+/* ===== reaction equation ===== */
+.rxwrap{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.rx{display:flex;align-items:flex-start;justify-content:center;gap:.3em;font-size:1.7rem;font-weight:700;white-space:nowrap;max-width:100%}
+.rcol{display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:.35em;padding:.05em .15em}
+.rcol.hside{background:#fff7e6;outline:2px dashed #f29d12}
+.rxs{display:inline-flex;align-items:center;gap:.18em;min-height:1.6em}
+.sp{display:inline-flex;align-items:baseline;padding:.04em .22em;border-radius:.3em;border:2px solid transparent;line-height:1.2}
+.sp .co{font-style:normal;color:#6a2fb0;margin-right:.06em}
+.sp small{font-size:.48em;color:#66727e;font-weight:600;margin-left:.06em}
+.sp.hl{border-color:#f29d12;background:#fff7e6}
+.sp.add{border-color:#e8590c;background:#fff0e3;color:#a63d00}
+.sp.rem{border-color:#6a7682;background:#f1f3f5;color:#6a7682;border-style:dashed}
+.sp.y{border-color:#2b6cb0;background:#eef5fd}
+.sp.heat{background:#ffe3cc;border-color:#e8590c;color:#a63d00;font-size:.78em;align-self:center}
+.sp.heat.nw{animation:pop .6s}
+.sp.heat.hot{background:#e8590c;color:#fff}
+.sp.heat.cold{background:#dbeafe;border-color:#2b6cb0;color:#174a80}
+.plus{color:#5d6975;font-weight:600}
+.arrc{display:flex;align-items:center;min-height:1.6em;padding:0 .1em}
+.arrs{width:2.3em;height:1.3em}
+.mol{font-size:.5em;font-weight:800;color:#fff;background:#1f3a5f;border-radius:20px;padding:1px 9px}
+.mol.nw{animation:pop .6s}
+.mol.ghost{background:transparent}
+.dh{font-size:1rem;font-weight:800;color:#a63d00}
+.shiftp{font-size:1rem;font-weight:800;border-radius:20px;padding:3px 14px;color:#fff;background:#6a2fb0;animation:pop .6s}
+.shiftp.N{background:#5a6672}
+@keyframes pop{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+.stress{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:800;font-size:1.05rem;color:#7a3300;background:#fff0e3;border:2px solid #e8590c;border-radius:12px;padding:5px 12px;align-self:center}
+.stress.cat{color:#3d1f6b;background:#f5effc;border-color:#6a2fb0}
+/* ===== bar graph ===== */
+.vrow{display:flex;gap:14px;align-items:flex-end;justify-content:center;flex-wrap:wrap;width:100%}
+.barbox{flex:1;min-width:230px;max-width:460px}
+.barbox .bt{font-size:.75rem;font-weight:800;letter-spacing:.05em;color:#5a6672;text-transform:uppercase;text-align:center;margin-bottom:4px}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:150px;padding:0 6px;border-bottom:3px solid #6a7682;position:relative}
+.bcol{flex:1;max-width:62px;height:100%;position:relative;display:flex;align-items:flex-end;background:linear-gradient(#f6f8fa,#eef1f4);border-radius:9px 9px 0 0}
+.bfill{width:100%;border-radius:9px 9px 0 0;animation:bar .9s ease both;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 1px 3px rgba(0,0,0,.18)}
+@keyframes bar{from{height:var(--f)}to{height:var(--t)}}
+.bghost{position:absolute;left:-4px;right:-4px;border-top:3px dashed #1f3a5f;opacity:.55}
+.btag{position:absolute;left:50%;transform:translateX(-50%);font-weight:900;font-size:1.05rem;white-space:nowrap;animation:pop .6s}
+.btag.up{color:#1d7a35}.btag.dn{color:#b3261e}.btag.nc{color:#5a6672}
+.bcol.hl .bfill{outline:3px solid #f29d12;outline-offset:2px}
+.bdiv{width:2px;align-self:stretch;background:repeating-linear-gradient(#9aa6b2 0 6px,transparent 6px 11px);margin:0 4px}
+.blabs{display:flex;justify-content:center;gap:10px;padding:3px 6px 0}
+.blabs div{flex:1;max-width:62px;text-align:center;font-weight:800;font-size:.82rem;white-space:nowrap}
+.blabs .bdiv{background:none;flex:0 0 2px;margin:0 4px}
+.bgrp{display:flex;justify-content:space-around;font-size:.72rem;font-weight:800;color:#5a6672;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.legend{font-size:.78rem;color:#5a6672;text-align:center;margin-top:3px}
+.legend i{display:inline-block;width:18px;border-top:3px dashed #1f3a5f;opacity:.6;vertical-align:middle;margin-right:4px}
+/* gas box + thermometer */
+.gbox{width:270px;max-width:100%;height:auto}
+.gauge{width:104px;height:auto}
+.gico{vertical-align:middle;margin-right:3px;overflow:visible}
+.blabs .gico{margin:0 auto 1px}
+.bub{animation:bub 1.8s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-100px);opacity:0}}
+.gstack{display:flex;flex-direction:column;align-items:center;gap:6px}
+.gbox circle.pt{animation:jig 1.6s ease-in-out infinite}
+@keyframes jig{0%,100%{transform:translate(0,0)}33%{transform:translate(1.6px,-1.2px)}66%{transform:translate(-1.4px,1.4px)}}
+.thermo{width:78px;height:auto}
+.keyrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:.85rem;font-weight:700}
+.keyrow span{display:inline-flex;align-items:center;gap:4px}
+.keyrow i{width:14px;height:14px;border-radius:50%;display:inline-block}
+/* learn visuals */
+.vis{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.vcard{border:2px solid #d5dbe2;border-radius:12px;padding:10px 16px;background:#fbfcfe;min-width:260px;max-width:100%}
+.vcard .h{font-weight:800;margin-bottom:6px}
+.vcard .rx{font-size:1.35rem}
+.vcards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}
+.vcards .vcard{flex:1;min-width:240px}
+.mtab{border-collapse:collapse;font-size:.95rem;width:100%;max-width:620px}
+.mtab td,.mtab th{border:1px solid #d5dbe2;padding:5px 8px;text-align:left;vertical-align:middle}
+.mtab th{background:#eceff3;font-size:.82rem}
+.mtab .w{color:#8c1d18;background:#fdf3f2}
+.mtab .r{color:#145a27;background:#f1faf3}
+.mtab td.f{font-weight:800;color:#1f3a5f;white-space:nowrap}
+.frow{display:flex;gap:6px;justify-content:center;align-items:center}
+.ratearr{display:flex;flex-direction:column;gap:4px;align-items:stretch;font-weight:800;font-size:.85rem}
+.ratearr div{display:flex;align-items:center;gap:6px}
+.ratearr b{display:inline-block;height:7px;width:90px;background:#6a2fb0;border-radius:4px;position:relative}
+.counts{font-size:1.1rem;font-weight:800;display:flex;gap:16px;justify-content:center}
+/* lab */
+.stage{display:flex;align-items:center;justify-content:center;min-height:250px;width:100%}
+.stage svg{max-width:100%;height:auto}
+.tube{width:270px}
+.syr{width:470px}
+.drop{animation:drop .7s ease-in forwards}
+@keyframes drop{from{transform:translateY(0);opacity:1}to{transform:translateY(120px);opacity:0}}
+.steam{animation:steam 2.2s ease-in-out infinite;opacity:.6}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}40%{opacity:.7}100%{transform:translateY(-16px);opacity:0}}
+.checklist{display:flex;flex-direction:column;gap:6px;margin:6px 0 8px}
+.checklist .opt{width:100%;justify-content:space-between}
+.timer{font-weight:800;font-size:1rem;color:#1f3a5f}
+.race{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}
+.race .barbox{min-width:200px}
+.badge{display:inline-block;font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:12px;background:#f5effc;color:#3d1f6b;border:1px solid #6a2fb0}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px}
+.mbox{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:96vh;overflow:auto;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.mbox h3{margin:0 0 8px;color:#1f3a5f}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f3a5f;color:#fff;padding:10px 18px;border-radius:24px;font-weight:700;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .6s}
+.card{border:3px solid #1f3a5f;border-radius:14px;padding:12px 16px}
+.card table{border-collapse:collapse;width:100%}
+.card td{padding:4px 6px;border-bottom:1px solid #e1e6ec}
+.card td:last-child{text-align:right;font-weight:800}
+.qprog{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.qprog span{width:30px;height:30px;border-radius:50%;border:2px solid #b9c3ce;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;background:#fff;color:#3b4652}
+.qprog span.cur{border-color:#1f3a5f;background:#1f3a5f;color:#fff}
+.qprog span.ok{border-color:#1d7a35;background:#1d7a35;color:#fff}
+.qprog span.no{border-color:#b3261e;background:#b3261e;color:#fff}
+.bigscore{font-size:3rem;font-weight:900;color:#1f3a5f;text-align:center}
+.lockbox{text-align:left}
+.lockbox li{margin:3px 0}
+@media (max-width:900px){
+  main{display:block;height:auto}
+  .col{overflow:visible}
+  #right{margin-top:10px}
+  .rx{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Equilibrium &amp; Le Chatelier’s Principle<small>Which way will it shift?</small></h1>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main>
+  <section class="col" id="left"></section>
+  <section class="col" id="right"></section>
+</main>
+<script>
+/* ===== Equilibrium & Le Chatelier's Principle — chemistryteacher.net ===== */
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var UNLOCK = Q.get('unlock') === 'all';
+var EMAIL = Q.get('email') || '';
+var KEY = 'ctn-le-chateliers-principle-v2';
+var PAGE = 'chemistryteacher.net/le-chateliers-principle';
+var LEFT = document.getElementById('left'), RIGHT = document.getElementById('right'), TABS = document.getElementById('tabs');
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function cnt(a){ return a.reduce(function(s, x){ return s + (x ? 1 : 0); }, 0); }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+/* ---------- state ---------- */
+var NSTOPS = 7, NLVL = 4;
+function fresh(){
+  return {tab:'notes',
+    notes:{cur:0, done:[0,0,0,0,0,0,0]},
+    prac:{lvl:0, streak:[0,0,0,0], done:[0,0,0,0], count:[0,0,0,0]},
+    lab:{st:0, done:{}},
+    mis:{conc:0, temp:0, pres:0, cat:0, idfac:0}};
+}
+var S, hadSave = false;
+try { var raw = localStorage.getItem(KEY); if (raw){ S = JSON.parse(raw); hadSave = true; } } catch(e){}
+if (!S || !S.notes || !S.prac || !S.lab){ S = fresh(); hadSave = false; }
+var saveT = null;
+function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); });
+var FACNAME = {conc:'Concentration', temp:'Temperature', pres:'Pressure', cat:'Catalyst', idfac:'Naming the stress'};
+
+/* ---------- reactions ---------- */
+/* each side: [coefficient, formula, phase]; dH in kJ (sign is what matters) */
+var RX = {
+  haber:{L:[[1,'N₂','g'],[3,'H₂','g']], R:[[2,'NH₃','g']], dH:-92, name:'making ammonia'},
+  so3:{L:[[2,'SO₂','g'],[1,'O₂','g']], R:[[2,'SO₃','g']], dH:-198, name:'making SO₃'},
+  n2o4:{L:[[1,'N₂O₄','g']], R:[[2,'NO₂','g']], dH:57, name:'N₂O₄ breaking apart'},
+  hi:{L:[[1,'H₂','g'],[1,'I₂','g']], R:[[2,'HI','g']], dH:-9, name:'making HI'},
+  pcl5:{L:[[1,'PCl₅','g']], R:[[1,'PCl₃','g'],[1,'Cl₂','g']], dH:88, name:'PCl₅ breaking apart'},
+  meoh:{L:[[1,'CO','g'],[2,'H₂','g']], R:[[1,'CH₃OH','g']], dH:-91, name:'making methanol'},
+  no2:{L:[[2,'NO','g'],[1,'O₂','g']], R:[[2,'NO₂','g']], dH:-114, name:'making NO₂'},
+  wgs:{L:[[1,'CO','g'],[1,'H₂O','g']], R:[[1,'CO₂','g'],[1,'H₂','g']], dH:-41, name:'the water–gas shift'},
+  no:{L:[[1,'N₂','g'],[1,'O₂','g']], R:[[2,'NO','g']], dH:180, name:'making NO'},
+  smr:{L:[[1,'CH₄','g'],[1,'H₂O','g']], R:[[1,'CO','g'],[3,'H₂','g']], dH:206, name:'steam reforming'},
+  caco3:{L:[[1,'CaCO₃','s']], R:[[1,'CaO','s'],[1,'CO₂','g']], dH:178, name:'heating limestone'},
+  carbon:{L:[[1,'C','s'],[1,'H₂O','g']], R:[[1,'CO','g'],[1,'H₂','g']], dH:131, name:'making water gas'},
+  fescn:{L:[[1,'Fe³⁺','aq'],[1,'SCN⁻','aq']], R:[[1,'FeSCN²⁺','aq']], dH:-5, name:'blood-red FeSCN²⁺'},
+  cocl:{L:[[1,'[Co(H₂O)₆]²⁺','aq'],[4,'Cl⁻','aq']], R:[[1,'[CoCl₄]²⁻','aq'],[6,'H₂O','l']], dH:50, name:'cobalt chloride'}
+};
+var PAL = ['#2b6cb0','#e8590c','#6a2fb0','#1d7a35','#c2255c','#0b7285'];
+function spList(rx){
+  var out = [], k = 0;
+  ['L','R'].forEach(function(S0){ rx[S0].forEach(function(t, i){ out.push({id:S0 + i, side:S0, c:t[0], f:t[1], ph:t[2], color:PAL[k++ % PAL.length]}); }); });
+  return out;
+}
+function counted(sp){ return sp.ph === 'g' || sp.ph === 'aq'; }
+function gasMoles(rx, S0){ return rx[S0].reduce(function(s, t){ return s + (t[2] === 'g' ? t[0] : 0); }, 0); }
+function nSpecies(rx, S0){ return rx[S0].length; }
+function allMoles(rx, S0){ return rx[S0].reduce(function(s, t){ return s + t[0]; }, 0); }
+function heatSide(rx){ return rx.dH < 0 ? 'R' : 'L'; }
+function fmtDH(dH){ return (dH < 0 ? '−' : '+') + Math.abs(dH) + ' kJ'; }
+function spName(sp){ return sp.f; }
+function rxText(rx, heat){
+  function sd(S0){ var a = rx[S0].map(function(t){ return (t[0] > 1 ? t[0] : '') + t[1] + '(' + t[2] + ')'; }); if (heat === S0) a.push('heat'); return a.join(' + '); }
+  return sd('L') + ' ⇌ ' + sd('R');
+}
+
+/* ---------- equation HTML ---------- */
+function arrSVG(shift){
+  var top = '#1f3a5f', bot = '#1f3a5f', tw = 3, bw = 3;
+  if (shift === 'R'){ top = '#6a2fb0'; tw = 6; bot = '#9aa6b2'; bw = 2.5; }
+  if (shift === 'L'){ bot = '#6a2fb0'; bw = 6; top = '#9aa6b2'; tw = 2.5; }
+  if (shift === 'N'){ top = bot = '#5a6672'; }
+  return '<svg class="arrs" viewBox="0 0 64 34" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M6 12 H56 M46 4 L56 12" stroke="' + top + '" stroke-width="' + tw + '"/>' +
+    '<path d="M58 22 H8 M18 30 L8 22" stroke="' + bot + '" stroke-width="' + bw + '"/></g></svg>';
+}
+function shiftWord(s){ return s === 'R' ? '→ Shifts RIGHT · favors products' : s === 'L' ? '← Shifts LEFT · favors reactants' : '⇌ No shift'; }
+function shiftPill(s){ return '<div class="shiftp ' + s + '">' + shiftWord(s) + '</div>'; }
+/* o: {hl:{id:cls}, heat:'L'|'R', heatCls, moles:{L:1,R:1}, molNew:{L:1}, shift, side:'L'|'R' (highlight side), dh:true} */
+function rxHTML(rx, o){
+  o = o || {};
+  function side(S0){
+    var parts = rx[S0].map(function(t, i){
+      var id = S0 + i, cls = 'sp' + (o.hl && o.hl[id] ? ' ' + o.hl[id] : '');
+      return '<span class="' + cls + '">' + (t[0] > 1 ? '<i class="co">' + t[0] + '</i>' : '') + esc(t[1]) + '<small>(' + t[2] + ')</small></span>';
+    });
+    if (o.heat === S0) parts.push('<span class="sp heat' + (o.heatCls ? ' ' + o.heatCls : '') + '">heat</span>');
+    var m = '';
+    if (o.moles) m = o.moles[S0] ? '<div class="mol' + (o.molNew && o.molNew[S0] ? ' nw' : '') + '">' + gasMoles(rx, S0) + ' mol gas</div>' : '<div class="mol ghost">&nbsp;</div>';
+    return '<div class="rcol' + (o.side === S0 ? ' hside' : '') + '"><div class="rxs">' + parts.join('<span class="plus">+</span>') + '</div>' + m + '</div>';
+  }
+  return '<div class="rxwrap"><div class="rx">' + side('L') + '<div class="arrc">' + arrSVG(o.shift) + '</div>' + side('R') + '</div>' +
+    (o.dh ? '<div class="dh">ΔH = ' + fmtDH(rx.dH) + '</div>' : '') + (o.shift && !o.noPill ? shiftPill(o.shift) : '') + '</div>';
+}
+function fitRx(){
+  document.body.classList.add('measuring');
+  document.querySelectorAll('#right .rx, .story .rx, .vcard .rx').forEach(function(el){
+    el.style.fontSize = '';
+    var fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 11 && n < 40){ fs -= 1; el.style.fontSize = fs + 'px'; n++; }
+  });
+  document.body.classList.remove('measuring');
+}
+
+
+/* ---------- visual memory (so bars/pistons/needles animate from their last value) ---------- */
+var VM = {};
+function lighten(c, t){ return mix(c, '#ffffff', t); }
+function darken(c, t){ return mix(c, '#000000', t); }
+
+/* ---------- molecule models (CPK colors) ---------- */
+var ELC = {H:['#f8f9fa', 3.7], C:['#495057', 5.4], N:['#4263eb', 5.4], O:['#e03131', 5.4], S:['#fcc419', 6.2], P:['#f76707', 6.2], Cl:['#40c057', 6.2], I:['#7950f2', 7.2]};
+var SUBD = '₀₁₂₃₄₅₆₇₈₉';
+function parseF(f){
+  var s = f.replace(/[₀-₉]/g, function(d){ return String(SUBD.indexOf(d)); }), m, re = /([A-Z][a-z]?)(\d*)/g, tot = {}, order = [];
+  while ((m = re.exec(s))){ var el = m[1], n = m[2] ? +m[2] : 1; if (!ELC[el]) continue; if (!(el in tot)){ tot[el] = 0; order.push(el); } tot[el] += n; }
+  return order.map(function(el){ return [el, tot[el]]; });
+}
+var GCACHE = {};
+function glyphAtoms(f){
+  if (GCACHE[f]) return GCACHE[f];
+  var pc = parseF(f), atoms = [];
+  if (!pc.length) return (GCACHE[f] = [{el:'C', x:0, y:0}]);
+  if (pc.length === 1){
+    var e0 = pc[0][0], n0 = pc[0][1], r0 = ELC[e0][1];
+    for (var i = 0; i < n0; i++) atoms.push({el:e0, x:(i - (n0 - 1) / 2) * r0 * 1.45, y:0});
+  } else {
+    var cands = pc.filter(function(p){ return p[0] !== 'H'; });
+    var cen = cands.reduce(function(a, b){ return b[1] < a[1] ? b : a; });
+    var others = []; pc.forEach(function(p){ if (p !== cen) for (var i = 0; i < p[1]; i++) others.push(p[0]); });
+    var rc = ELC[cen[0]][1], k = others.length;
+    function place(el, cx, cy, deg){ var ro = ELC[el][1], d = rc + ro * 0.8, a = deg * Math.PI / 180; atoms.push({el:el, x:cx + Math.cos(a) * d, y:cy + Math.sin(a) * d}); }
+    if (cen[1] === 1){
+      var angs = k === 1 ? [0] : k === 2 ? (f === 'CO₂' ? [0, 180] : [-145, -35]) : k === 3 ? [-90, 30, 150] : [];
+      if (!angs.length) for (var j = 0; j < k; j++) angs.push(-90 + j * 360 / k);
+      others.forEach(function(el, i){ place(el, 0, 0, angs[i]); });
+      atoms.push({el:cen[0], x:0, y:0});
+    } else {
+      var dx = rc * 0.95, half = Math.ceil(k / 2);
+      others.forEach(function(el, i){ var left = i < half, m2 = left ? half : k - half, idx = left ? i : i - half, spread = m2 === 1 ? [0] : [-38, 38];
+        place(el, left ? -dx : dx, 0, (left ? 180 : 0) + (left ? -1 : 1) * spread[idx % spread.length]); });
+      for (var c = 0; c < cen[1]; c++) atoms.push({el:cen[0], x:c ? dx : -dx, y:0});
+    }
+  }
+  return (GCACHE[f] = atoms);
+}
+function glyphSVG(f, s){
+  return '<g transform="scale(' + (s || 1) + ')">' + glyphAtoms(f).map(function(a){
+    var c = ELC[a.el], r = c[1];
+    return '<circle cx="' + a.x.toFixed(1) + '" cy="' + a.y.toFixed(1) + '" r="' + r + '" fill="' + c[0] + '" stroke="#1b1f24" stroke-opacity=".55" stroke-width=".7"/>' +
+      '<circle cx="' + (a.x - r * .33).toFixed(1) + '" cy="' + (a.y - r * .33).toFixed(1) + '" r="' + (r * .36).toFixed(1) + '" fill="#fff" opacity=".6"/>';
+  }).join('') + '</g>';
+}
+function glyphIcon(f, h){
+  var at = glyphAtoms(f), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  at.forEach(function(a){ var r = ELC[a.el][1]; x0 = Math.min(x0, a.x - r); x1 = Math.max(x1, a.x + r); y0 = Math.min(y0, a.y - r); y1 = Math.max(y1, a.y + r); });
+  var w = x1 - x0 + 2, hh = y1 - y0 + 2;
+  return '<svg class="gico" style="height:' + (h || 18) + 'px" viewBox="' + (x0 - 1).toFixed(1) + ' ' + (y0 - 1).toFixed(1) + ' ' + w.toFixed(1) + ' ' + hh.toFixed(1) + '" aria-hidden="true">' + glyphSVG(f, 1) + '</svg>';
+}
+function allGas(sps){ return sps.filter(counted).every(function(s){ return s.ph === 'g'; }); }
+/* legend: items [{lab, color} or {lab, f}] */
+function keyRow(items){ return '<div class="keyrow">' + items.map(function(it){ return '<span>' + (it.f ? glyphIcon(it.f, 20) : '<i style="background:' + it.color + '"></i>') + esc(it.lab) + '</span>'; }).join('') + '</div>'; }
+
+/* ---------- bar graph ---------- */
+/* items: [{id, lab, f, side, color, v (0-100), base, tag:'up'|'dn'|'nc', hl}] */
+function barsHTML(key, items, o){
+  o = o || {};
+  var prev = VM[key] || {}, now = {};
+  var L = items.filter(function(i){ return i.side === 'L'; }), Rr = items.filter(function(i){ return i.side === 'R'; });
+  function col(it){
+    var f = prev[it.id] !== undefined ? prev[it.id] : it.v; now[it.id] = it.v;
+    var dur = (o.dur && o.dur[it.id]) || o.d || 0.9;
+    var tag = it.tag ? '<div class="btag ' + it.tag + '" style="bottom:calc(' + Math.max(it.v, it.base || 0) + '% + 4px)">' + {up:'↑', dn:'↓', nc:'—'}[it.tag] + '</div>' : '';
+    return '<div class="bcol' + (it.hl ? ' hl' : '') + '"><div class="bfill" style="--f:' + f + '%;--t:' + it.v + '%;height:' + it.v + '%;animation-duration:' + dur + 's;background:linear-gradient(90deg,' + darken(it.color, .12) + ',' + lighten(it.color, .28) + ' 45%,' + it.color + ')"></div>' +
+      (it.base != null ? '<div class="bghost" style="bottom:' + it.base + '%"></div>' : '') + tag + '</div>';
+  }
+  function lab(it){ return '<div style="color:' + darken(it.color, .1) + '">' + (o.glyph && it.f ? glyphIcon(it.f, 16) + '<br>' : '') + esc(it.lab) + '</div>'; }
+  VM[key] = now;
+  var bars = L.map(col).join('') + (L.length && Rr.length ? '<div class="bdiv"></div>' : '') + Rr.map(col).join('');
+  var labs = L.map(lab).join('') + (L.length && Rr.length ? '<div class="bdiv"></div>' : '') + Rr.map(lab).join('');
+  return '<div class="barbox">' + (o.title !== '' ? '<div class="bt">' + (o.title || 'Amount of each substance') + '</div>' : '') +
+    '<div class="bars">' + bars + '</div><div class="blabs">' + labs + '</div>' +
+    (o.groups === false ? '' : '<div class="bgrp"><span>Reactants</span><span>Products</span></div>') +
+    (o.legend ? '<div class="legend"><i></i>dashed line = amount before the change</div>' : '') + '</div>';
+}
+/* seeded positions */
+function rnd(seed){ var x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); }
+function hashStr(s){ var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100000; return h; }
+
+/* ---------- gas cylinder with piston + molecules ---------- */
+/* o: {vol 0..1, parts:[{id, f, color, n}], live:true (no SMIL), cat:true, w:px} */
+var SVGDEFS = '<defs>' +
+  '<linearGradient id="gMetal" x1="0" x2="1"><stop offset="0" stop-color="#868e96"/><stop offset=".35" stop-color="#dee2e6"/><stop offset=".6" stop-color="#adb5bd"/><stop offset="1" stop-color="#6c757d"/></linearGradient>' +
+  '<linearGradient id="gMetalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dee2e6"/><stop offset=".5" stop-color="#adb5bd"/><stop offset="1" stop-color="#6c757d"/></linearGradient>' +
+  '<linearGradient id="gGlass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff" stop-opacity=".75"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+  '<linearGradient id="gGlassH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff" stop-opacity=".8"/><stop offset=".32" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>' +
+  '<linearGradient id="gShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>' +
+  '<radialGradient id="gInside" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e7f0fa"/></radialGradient>' +
+  '<linearGradient id="gRed" x1="0" x2="1"><stop offset="0" stop-color="#a51111"/><stop offset=".45" stop-color="#ff6b6b"/><stop offset="1" stop-color="#c92a2a"/></linearGradient>' +
+  '<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c08552"/><stop offset="1" stop-color="#8d5a2b"/></linearGradient>' +
+  '<radialGradient id="gGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff922b" stop-opacity=".9"/><stop offset="1" stop-color="#ff922b" stop-opacity="0"/></radialGradient>' +
+  '</defs>';
+function boxSVG(key, o){
+  var prev = o.live ? null : VM[key], X0 = 22, X1 = 238, YB = 200, HMAX = 170;
+  var pv = prev ? prev.vol : o.vol, pn = prev ? prev.n : {};
+  function py(v){ return YB - HMAX * v; }
+  function cy(ry, v){ return YB - 13 - ry * (HMAX * v - 30); }
+  var an = !o.live && pv !== o.vol, D = o.dur || .9;
+  var s = '<svg class="gbox" viewBox="0 0 260 224" style="' + (o.w ? 'width:' + o.w + 'px' : '') + '" aria-label="gas container">' + SVGDEFS +
+    '<rect x="' + (X0 - 9) + '" y="6" width="' + (X1 - X0 + 18) + '" height="' + (YB + 9 - 6) + '" rx="12" fill="url(#gMetal)" stroke="#495057" stroke-width="2"/>' +
+    '<rect x="' + X0 + '" y="10" width="' + (X1 - X0) + '" height="' + (YB - 10) + '" rx="5" fill="url(#gInside)"/>';
+  if (o.cat) for (var cx = X0 + 8; cx < X1 - 8; cx += 17) s += '<rect x="' + cx + '" y="' + (YB - 9) + '" width="12" height="8" rx="2.5" fill="#5c5f66" stroke="#2b2d31" stroke-width=".8"/>';
+  var now = {}, NS = Math.max(1, (o.parts || []).length), COLS = 6, ROWS = Math.ceil(NS * 9 / COLS);
+  (o.parts || []).forEach(function(p, si){
+    var cur = Math.round(p.n), old = pn[p.id] !== undefined ? pn[p.id] : cur, m = Math.max(cur, old); now[p.id] = cur;
+    for (var i = 0; i < m; i++){
+      var seed = hashStr(p.id + (p.f || '')) + i * 17 + si * 131, slot = (i * NS + si) * 7 % (COLS * ROWS), rot = Math.round(rnd(seed + 11) * 360);
+      var rx = ((slot % COLS) + .25 + rnd(seed) * .5) / COLS, ry = (Math.floor(slot / COLS) + .25 + rnd(seed + 7) * .5) / ROWS;
+      var x = X0 + 15 + rx * (X1 - X0 - 30), y1 = cy(ry, pv), y2 = cy(ry, o.vol);
+      var anim = '', op = 1;
+      if (an) anim += '<animateTransform attributeName="transform" type="translate" from="' + x.toFixed(1) + ' ' + y1.toFixed(1) + '" to="' + x.toFixed(1) + ' ' + y2.toFixed(1) + '" dur="' + D + 's" fill="freeze"/>';
+      if (!o.live && i >= cur){ op = 0; anim += '<animate attributeName="opacity" from="1" to="0" dur="' + D + 's" fill="freeze"/>'; }
+      else if (!o.live && i >= old){ anim += '<animate attributeName="opacity" values="0;0;1" dur="' + (D * 1.2).toFixed(2) + 's" fill="freeze"/>'; }
+      var body = p.f ? glyphSVG(p.f, p.s || 1.25) : '<circle r="7" fill="' + p.color + '" stroke="#15191e"/>';
+      s += '<g transform="translate(' + x.toFixed(1) + ' ' + y2.toFixed(1) + ')" opacity="' + op + '">' + anim + '<g transform="rotate(' + rot + ')"><g class="pt" style="animation-delay:-' + (rnd(seed + 3) * 1.6).toFixed(2) + 's">' + body + '</g></g></g>';
+    }
+  });
+  var y1p = py(pv), y2p = py(o.vol);
+  function piston(y){ return 'translate(0 ' + (y - 14).toFixed(1) + ')'; }
+  s += '<g transform="' + piston(y2p) + '">' + (an ? '<animateTransform attributeName="transform" type="translate" from="0 ' + (y1p - 14).toFixed(1) + '" to="0 ' + (y2p - 14).toFixed(1) + '" dur=".9s" fill="freeze"/>' : '') +
+    '<rect x="121" y="-260" width="18" height="260" fill="url(#gMetal)" stroke="#495057" stroke-width="1"/>' +
+    '<rect x="' + X0 + '" y="0" width="' + (X1 - X0) + '" height="14" rx="3" fill="url(#gMetalV)" stroke="#495057" stroke-width="1"/>' +
+    '<rect x="' + (X0 + 4) + '" y="2" width="' + (X1 - X0 - 8) + '" height="2.5" rx="1" fill="#fff" opacity=".6"/></g>';
+  s += '</svg>';
+  if (!o.live) VM[key] = {vol:o.vol, n:now};
+  return s;
+}
+function partsFrom(items, scale){ return items.map(function(it){ return {id:it.id, f:it.f, color:it.color, n:Math.round(it.v / (scale || 10))}; }); }
+function totalN(parts){ return parts.reduce(function(s, p){ return s + Math.round(p.n); }, 0); }
+/* pressure gauge, val 0..1 */
+function gaugeSVG(key, val, live){
+  val = clamp(val, 0.03, 0.97);
+  var prev = live ? val : (VM[key] !== undefined ? VM[key] : val); if (!live) VM[key] = val;
+  function ang(v){ return -120 + 240 * v; }
+  function arc(a0, a1, col){
+    var r = 34, p0 = [50 + r * Math.sin(a0 * Math.PI / 180), 52 - r * Math.cos(a0 * Math.PI / 180)], p1 = [50 + r * Math.sin(a1 * Math.PI / 180), 52 - r * Math.cos(a1 * Math.PI / 180)];
+    return '<path d="M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="7"/>';
+  }
+  var ticks = '';
+  for (var t = 0; t <= 10; t++){ var a = (-120 + 24 * t) * Math.PI / 180, r1 = 26, r2 = t % 5 ? 30 : 23; ticks += '<line x1="' + (50 + r1 * Math.sin(a)).toFixed(1) + '" y1="' + (52 - r1 * Math.cos(a)).toFixed(1) + '" x2="' + (50 + r2 * Math.sin(a)).toFixed(1) + '" y2="' + (52 - r2 * Math.cos(a)).toFixed(1) + '" stroke="#343a40" stroke-width="' + (t % 5 ? 1.2 : 2) + '"/>'; }
+  var an = prev !== val;
+  return '<svg class="gauge" viewBox="0 0 100 104" aria-label="pressure gauge">' + SVGDEFS +
+    '<circle cx="50" cy="52" r="46" fill="url(#gMetal)" stroke="#495057" stroke-width="2"/><circle cx="50" cy="52" r="40" fill="#fff" stroke="#adb5bd"/>' +
+    arc(-120, -24, '#51cf66') + arc(-24, 48, '#fcc419') + arc(48, 120, '#ff6b6b') + ticks +
+    '<text x="50" y="80" text-anchor="middle" font-size="9" font-weight="800" fill="#495057">PRESSURE</text>' +
+    '<g transform="rotate(' + ang(val).toFixed(1) + ' 50 52)">' + (an ? '<animateTransform attributeName="transform" type="rotate" from="' + ang(prev).toFixed(1) + ' 50 52" to="' + ang(val).toFixed(1) + ' 50 52" dur="1s" fill="freeze"/>' : '') +
+    '<path d="M48 54 L50 18 L52 54 Z" fill="#c92a2a"/></g><circle cx="50" cy="52" r="4.5" fill="#343a40"/></svg>';
+}
+/* thermometer, level 0..1 */
+function thermoSVG(key, lvl, live){
+  var prev = live ? lvl : (VM[key] !== undefined ? VM[key] : lvl); if (!live) VM[key] = lvl;
+  var top = 20, bot = 160, h2 = (bot - top) * lvl, h1 = (bot - top) * prev, an = prev !== lvl;
+  var ticks = '';
+  for (var i = 0; i <= 10; i++){ var y = bot - (bot - top) * i / 10; ticks += '<line x1="47" y1="' + y.toFixed(1) + '" x2="' + (i % 5 ? 53 : 57) + '" y2="' + y.toFixed(1) + '" stroke="#495057" stroke-width="' + (i % 5 ? 1 : 1.8) + '"/>'; }
+  return '<svg class="thermo" viewBox="0 0 84 220" aria-label="thermometer">' + SVGDEFS +
+    '<rect x="26" y="8" width="20" height="164" rx="10" fill="#f8f9fa" stroke="#868e96" stroke-width="2.5"/>' +
+    '<rect x="32" y="' + (bot - h2).toFixed(1) + '" width="8" height="' + (h2 + 22).toFixed(1) + '" rx="4" fill="url(#gRed)">' +
+    (an ? '<animate attributeName="y" from="' + (bot - h1).toFixed(1) + '" to="' + (bot - h2).toFixed(1) + '" dur="1s" fill="freeze"/><animate attributeName="height" from="' + (h1 + 22).toFixed(1) + '" to="' + (h2 + 22).toFixed(1) + '" dur="1s" fill="freeze"/>' : '') + '</rect>' +
+    '<circle cx="36" cy="188" r="20" fill="url(#gRed)" stroke="#868e96" stroke-width="2.5"/><circle cx="30" cy="181" r="6" fill="#fff" opacity=".55"/>' +
+    '<rect x="29" y="12" width="4" height="150" rx="2" fill="#fff" opacity=".7"/>' + ticks +
+    '<text x="66" y="' + (top + 4) + '" font-size="15" text-anchor="middle">🔥</text><text x="66" y="' + (bot + 4) + '" font-size="15" text-anchor="middle">❄️</text></svg>';
+}
+/* color mixing */
+function hex2rgb(h){
+  if (h.indexOf('rgb') === 0){ return h.replace(/[^\d,]/g, '').split(',').map(Number); }
+  h = h.replace('#', ''); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)];
+}
+function mix(a, b, t){ var A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + [0, 1, 2].map(function(i){ return Math.round(A[i] + (B[i] - A[i]) * t); }).join(',') + ')'; }
+var PINK = '#f06595', BLUE = '#2347c9';
+
+/* ---------- test tube on a stand, with optional bath / dropper / precipitate ---------- */
+function tubeSVG(o){
+  o = o || {};
+  var liq = o.color || mix(PINK, BLUE, .5), s = '<svg class="tube" viewBox="0 0 280 332" aria-label="test tube">' + SVGDEFS;
+  /* stand */
+  s += '<rect x="20" y="296" width="240" height="14" rx="4" fill="url(#gWood)"/><rect x="38" y="30" width="8" height="268" rx="3" fill="url(#gMetal)"/>' +
+    '<rect x="42" y="66" width="86" height="7" rx="3" fill="url(#gMetalV)"/><rect x="118" y="58" width="44" height="22" rx="6" fill="#495057"/><rect x="122" y="62" width="36" height="14" rx="4" fill="#868e96"/>';
+  if (o.bath === 'hot') s += '<ellipse cx="160" cy="292" rx="88" ry="10" fill="url(#gGlow)"/><rect x="76" y="282" width="168" height="14" rx="4" fill="#343a40"/><rect x="88" y="286" width="144" height="4" rx="2" fill="#ff6b6b"/>';
+  if (o.bath){
+    var water = o.bath === 'hot' ? '#ffd8a8' : '#d0ebff', wtop = 168;
+    s += '<path d="M86 132 L86 270 Q86 282 98 282 L222 282 Q234 282 234 270 L234 132" fill="none" stroke="#868e96" stroke-width="3"/>' +
+      '<path d="M88 ' + wtop + ' L232 ' + wtop + ' L232 270 Q232 280 222 280 L98 280 Q88 280 88 270 Z" fill="' + water + '" opacity=".85"/>' +
+      '<ellipse cx="160" cy="' + wtop + '" rx="72" ry="4" fill="#fff" opacity=".55"/>';
+    if (o.bath === 'ice') [[96,170,-12],[188,166,14],[100,226,8],[192,214,-8],[150,252,20],[110,198,25],[196,250,-18]].forEach(function(p){
+      s += '<g transform="translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')"><rect width="26" height="22" rx="5" fill="#f8fbff" stroke="#a5d8ff" stroke-width="2" opacity=".92"/><path d="M5 5 L13 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>'; });
+    if (o.bath === 'hot'){
+      [100, 120, 196, 214, 108, 204].forEach(function(x, i){ s += '<circle class="bub" style="animation-delay:' + (i * .35) + 's" cx="' + x + '" cy="270" r="' + (2.5 + (i % 3)) + '" fill="#fff" opacity=".8"/>'; });
+      [104, 160, 214].forEach(function(x, i){ s += '<path class="steam" style="animation-delay:' + (i * .6) + 's" d="M' + x + ' 150 q9 -11 0 -22 q-9 -11 0 -22" fill="none" stroke="#adb5bd" stroke-width="3.5" stroke-linecap="round"/>'; });
+    }
+    s += '<rect x="86" y="132" width="148" height="150" fill="url(#gGlass)" opacity=".6"/>';
+  }
+  /* tube */
+  var tx0 = 140, tx1 = 180, tb = 250, ltop = 120;
+  s += '<path d="M' + tx0 + ' 40 V' + tb + ' a20 20 0 0 0 40 0 V40" fill="#fff" fill-opacity=".55" stroke="#868e96" stroke-width="3"/>';
+  s += '<path d="M' + (tx0 + 2) + ' ' + ltop + ' Q160 ' + (ltop + 7) + ' ' + (tx1 - 2) + ' ' + ltop + ' V' + tb + ' a18 18 0 0 1 -36 0 Z" fill="' + liq + '"/>' +
+    '<path d="M' + (tx0 + 2) + ' ' + ltop + ' Q160 ' + (ltop + 7) + ' ' + (tx1 - 2) + ' ' + ltop + ' V' + tb + ' a18 18 0 0 1 -36 0 Z" fill="url(#gShade)"/>';
+  if (o.ppt){ for (var i = 0; i < 26; i++){ var a = rnd(i * 5) * Math.PI, rr = rnd(i * 7) * 15; s += '<circle cx="' + (160 + Math.cos(a) * rr).toFixed(1) + '" cy="' + (tb + 4 + Math.sin(a) * rr * .8).toFixed(1) + '" r="' + (1.8 + rnd(i) * 1.6).toFixed(1) + '" fill="#f8f9fa" stroke="#ced4da" stroke-width=".6"/>'; }
+    s += '<text x="196" y="270" font-size="12" font-weight="800" fill="#495057">AgCl(s)</text>'; }
+  s += '<rect x="' + (tx0 + 5) + '" y="46" width="6" height="' + (tb - 40) + '" rx="3" fill="#fff" opacity=".75"/><rect x="' + (tx0 - 3) + '" y="34" width="46" height="8" rx="4" fill="#ced4da" stroke="#868e96" stroke-width="1.5"/>';
+  if (o.bath) s += '<text x="160" y="328" text-anchor="middle" font-size="13" font-weight="800" fill="#1f3a5f">' + (o.bath === 'hot' ? '🔥 HOT WATER BATH' : '🧊 ICE WATER BATH') + '</text>';
+  if (o.dropper){
+    s += '<g><ellipse cx="160" cy="2" rx="11" ry="14" fill="#c92a2a"/><ellipse cx="156" cy="-2" rx="3" ry="5" fill="#fff" opacity=".4"/><path d="M155 12 L165 12 L162 34 L158 34 Z" fill="#e9f2fb" stroke="#868e96"/>' +
+      '<circle class="drop" cx="160" cy="40" r="4.5" fill="' + (o.dropColor || '#d0ebff') + '" stroke="#74c0fc"/></g>' +
+      '<text x="178" y="22" font-size="14" font-weight="800" fill="#1f3a5f">' + esc(o.dropper) + '</text>';
+  }
+  return s + '</svg>';
+}
+/* ---------- syringe of NO2 / N2O4 with molecules. vol relative (1 = start) ---------- */
+function syringeSVG(vol, brown, bath, nNO2, nN2O4){
+  var x0 = 50, L = 175 * vol, gx = x0 + L, yT = 52, yB = 112;
+  var s = '<svg class="syr" viewBox="0 0 480 170" aria-label="syringe">' + SVGDEFS;
+  if (bath){ var w = bath === 'hot' ? '#ffd8a8' : '#d0ebff'; s += '<rect x="14" y="28" width="350" height="110" rx="14" fill="' + w + '" stroke="#adb5bd" stroke-width="2"/><text x="190" y="156" text-anchor="middle" font-size="12" font-weight="800" fill="#1f3a5f">' + (bath === 'hot' ? 'HOT WATER' : 'ICE WATER') + '</text>';
+    if (bath === 'ice') [[30,36],[300,110],[60,112],[330,40]].forEach(function(p){ s += '<rect x="' + p[0] + '" y="' + p[1] + '" width="20" height="17" rx="4" fill="#f8fbff" stroke="#a5d8ff" stroke-width="1.5"/>'; });
+    if (bath === 'hot') [80, 200, 320].forEach(function(x, i){ s += '<path class="steam" style="animation-delay:' + (i * .6) + 's" d="M' + x + ' 26 q7 -8 0 -16 q-7 -8 0 -16" fill="none" stroke="#adb5bd" stroke-width="3" stroke-linecap="round"/>'; }); }
+  /* nozzle + cap */
+  s += '<path d="M' + x0 + ' 70 L30 75 L30 89 L' + x0 + ' 94 Z" fill="#dee2e6" stroke="#868e96"/><rect x="14" y="72" width="18" height="20" rx="4" fill="#495057"/>';
+  /* gas */
+  s += '<rect x="' + x0 + '" y="' + (yT + 2) + '" width="' + Math.max(0, L).toFixed(1) + '" height="' + (yB - yT - 4) + '" fill="rgb(139,58,14)" fill-opacity="' + clamp(brown, 0, 1).toFixed(3) + '"/>';
+  function mols(n, f, sc, off, si){
+    var out = '';
+    for (var i = 0; i < n; i++){ var sd = off + i * 13, slot = (i * 2 + si) * 5 % 24, cx = slot % 8, cy0 = Math.floor(slot / 8);
+      var x = x0 + 9 + ((cx + .2 + rnd(sd) * .6) / 8) * Math.max(1, L - 18), y = yT + 11 + ((cy0 + .2 + rnd(sd + 5) * .6) / 3) * (yB - yT - 22);
+      out += '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + Math.round(rnd(sd + 9) * 360) + ')"><g class="pt" style="animation-delay:-' + (rnd(sd + 2) * 1.6).toFixed(2) + 's">' + glyphSVG(f, sc) + '</g></g>'; }
+    return out;
+  }
+  if (nNO2 != null){ s += mols(Math.min(10, Math.round(nNO2)), 'NO₂', .85, 3, 0) + mols(Math.min(10, Math.round(nN2O4)), 'N₂O₄', .75, 701, 1); }
+  /* barrel glass */
+  s += '<rect x="' + x0 + '" y="' + yT + '" width="300" height="' + (yB - yT) + '" rx="6" fill="url(#gGlassH)" stroke="#868e96" stroke-width="3"/>';
+  for (var t = 0; t <= 14; t++){ var xx = x0 + 10 + t * 20; s += '<line x1="' + xx + '" y1="' + yT + '" x2="' + xx + '" y2="' + (yT + (t % 2 ? 8 : 14)) + '" stroke="#495057" stroke-width="1.5"/>' + (t % 2 || !t ? '' : '<text x="' + xx + '" y="' + (yT - 4) + '" font-size="9" text-anchor="middle" fill="#495057" font-weight="700">' + (t * 5) + '</text>'); }
+  s += '<text x="' + (x0 + 2) + '" y="' + (yT - 4) + '" font-size="9" fill="#495057" font-weight="700">mL</text>';
+  /* flange */
+  s += '<rect x="' + (x0 + 298) + '" y="30" width="10" height="104" rx="4" fill="#dee2e6" stroke="#868e96" stroke-width="2"/>';
+  /* plunger */
+  s += '<rect x="' + (gx + 14).toFixed(1) + '" y="74" width="112" height="16" fill="url(#gMetalV)" stroke="#868e96"/>' +
+    '<rect x="' + (gx + 122).toFixed(1) + '" y="40" width="12" height="84" rx="5" fill="#495057"/>' +
+    '<rect x="' + gx.toFixed(1) + '" y="' + (yT + 3) + '" width="16" height="' + (yB - yT - 6) + '" rx="3" fill="#212529"/>' +
+    '<line x1="' + (gx + 5).toFixed(1) + '" y1="' + (yT + 4) + '" x2="' + (gx + 5).toFixed(1) + '" y2="' + (yB - 4) + '" stroke="#495057" stroke-width="2"/><line x1="' + (gx + 11).toFixed(1) + '" y1="' + (yT + 4) + '" x2="' + (gx + 11).toFixed(1) + '" y2="' + (yB - 4) + '" stroke="#495057" stroke-width="2"/>';
+  return s + '</svg>';
+}
+
+/* ---------- live equilibrium engine (used by the Lab) ---------- */
+function Eng(def){
+  this.sp = def.sp.map(function(x){ return {k:x.k, nu:x.side * x.c, n:x.n}; });
+  this.V = def.V; this.Vt = def.V; this.T = 0; this.dHs = def.dHs; this.kT = def.kT; this.k = def.k; this.cat = 1;
+  this.lnK0 = this.lnQ(0);
+}
+Eng.prototype.get = function(k){ for (var i = 0; i < this.sp.length; i++) if (this.sp[i].k === k) return this.sp[i]; };
+Eng.prototype.lnQ = function(xi){ var V = this.V; return this.sp.reduce(function(s, x){ return s + x.nu * Math.log(Math.max(1e-9, (x.n + x.nu * xi) / V)); }, 0); };
+Eng.prototype.lnK = function(){ return this.lnK0 + this.dHs * this.T * Math.log(this.kT); };
+Eng.prototype.xiEq = function(){
+  var lo = -1e9, hi = 1e9;
+  this.sp.forEach(function(x){ if (x.nu > 0) lo = Math.max(lo, -x.n / x.nu); else hi = Math.min(hi, x.n / -x.nu); });
+  var lk = this.lnK(), a = lo + (hi - lo) * 1e-6, b = hi - (hi - lo) * 1e-6;
+  for (var i = 0; i < 60; i++){ var m = (a + b) / 2; if (this.lnQ(m) > lk) b = m; else a = m; }
+  return (a + b) / 2;
+};
+Eng.prototype.step = function(dt){
+  this.V += (this.Vt - this.V) * (1 - Math.exp(-7 * dt));
+  var xe = this.xiEq(), d = xe * (1 - Math.exp(-this.k * this.cat * dt));
+  this.sp.forEach(function(x){ x.n = Math.max(1e-6, x.n + x.nu * d); });
+  return Math.abs(xe);
+};
+
+/* ---------- UI helpers ---------- */
+function qbox(head, qtext, hint, ansHTML, fb, extra, right){
+  return '<div class="qbox"><div class="qhead">❓ ' + head + (right ? '<span>' + right + '</span>' : '') + '</div><div class="qbody"><div class="qtext">' + qtext + '</div>' +
+    (hint ? '<div class="qhint">' + hint + '</div>' : '') +
+    (ansHTML ? '<div class="ans"><div class="anslbl">✎ YOUR ANSWER</div>' + ansHTML + '</div>' : '') +
+    fbHTML(fb) + (extra || '') + '</div></div>';
+}
+function fbHTML(fb){
+  if (!fb) return '';
+  return '<div class="fb ' + (fb.cls || (fb.ok ? 'good' : 'bad')) + '" role="status">' + (fb.title ? '<b>' + (fb.cls === 'info' ? '' : fb.ok ? '✓ ' : '✗ ') + fb.title + '</b>' : '') + (fb.why ? '<span>' + fb.why + '</span>' : '') + (fb.html || '') + '</div>';
+}
+function toast(msg){
+  var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(function(){ t.style.opacity = '0'; }, 3200); setTimeout(function(){ t.remove(); }, 4000);
+}
+var modalEl = null;
+function modal(html){
+  closeModal();
+  modalEl = document.createElement('div'); modalEl.className = 'modal';
+  modalEl.innerHTML = '<div class="mbox" role="dialog" aria-modal="true">' + html + '</div>';
+  modalEl.addEventListener('click', function(e){ if (e.target === modalEl) closeModal(); });
+  document.body.appendChild(modalEl);
+}
+function closeModal(){ if (modalEl){ modalEl.remove(); modalEl = null; } }
+function copyText(text, done){
+  function fallback(){
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(true); } catch(e){ done(false); } ta.remove();
+  }
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); else fallback(); } catch(e){ fallback(); }
+}
+function gmail(subject, body){
+  var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  window.open(url, '_blank', 'noopener');
+}
+var DIROPTS = [{v:'L', lbl:'← Shifts left'}, {v:'N', lbl:'No shift'}, {v:'R', lbl:'Shifts right →'}];
+
+/* ---------- progress + tabs ---------- */
+var LABTOTAL = 0; /* set after STATIONS is defined */
+function labCount(){ var n = 0; for (var k in S.lab.done) if (S.lab.done[k]) n++; return n; }
+function pct(which){
+  if (which === 'notes') return Math.round(cnt(S.notes.done) / NSTOPS * 100);
+  if (which === 'prac') return Math.round(cnt(S.prac.done) / NLVL * 100);
+  if (which === 'lab') return Math.round(labCount() / LABTOTAL * 100);
+  return 0;
+}
+function unlocked(t){
+  if (UNLOCK || t === 'notes') return true;
+  if (t === 'prac') return pct('notes') === 100;
+  if (t === 'lab') return pct('notes') === 100 && pct('prac') === 100;
+}
+var TABDEF = [['notes','1 Notes'],['prac','2 Practice'],['lab','3 Lab']];
+var LOCKMSG = {prac:'Finish Notes first', lab:'Finish Practice first'};
+function renderTabs(){
+  TABS.innerHTML = TABDEF.map(function(d){
+    var t = d[0], on = S.tab === t, lk = !unlocked(t), p = pct(t);
+    var full = p === 100;
+    var cls = 'tab' + (on ? ' on' : '') + (full ? ' full' : '') + (lk ? ' lock' : '');
+    var sub = lk ? '🔒 ' + LOCKMSG[t] : (p === 100 ? '✓ 100%' : p + '%');
+    return '<button class="' + cls + '" data-act="tab" data-arg="' + t + '"' + (on ? ' aria-current="page"' : '') + '>' + d[1] + '<small>' + sub + '</small></button>';
+  }).join('');
+}
+
+/* ===================================================================
+   PART 1: NOTES
+   =================================================================== */
+var H = RX.haber, HS = spList(H);
+function hItems(v, o){
+  o = o || {};
+  return HS.map(function(sp){ return {id:sp.id, lab:sp.f, f:sp.f, side:sp.side, color:sp.color, v:v[sp.id], base:o.base ? o.base[sp.id] : null, tag:o.tags ? o.tags[sp.id] : null, hl:o.hl && o.hl[sp.id]}; });
+}
+var HB = {L0:50, L1:65, R0:40};
+var LV = {pick:null, wrong:null, frame:0, timer:null, dyn:null};
+
+function stressTag(t, cat){ return '<div class="stress' + (cat ? ' cat' : '') + '">' + t + '</div>'; }
+var STOPS = [
+  {title:'Equilibrium is a two-way street',
+   teach:'A <b>reversible</b> reaction runs both ways at once (⇌). At <b>equilibrium</b>:<ul><li>the <b>forward rate = reverse rate</b></li><li>the amounts <b>stop changing</b>, but the reactions <b>don’t stop</b></li><li>the amounts do <b>not</b> have to be equal</li></ul>',
+   q:'At equilibrium, which is <span class="kw">true</span>?', hint:'Watch the particles: they keep changing, but the counts stay the same.',
+   opts:[
+     {lbl:'The reaction has stopped', t:'Mistake: thinking it stops', why:'Watch the box: particles keep flipping both ways. It never stops, the two rates are just equal.'},
+     {lbl:'Forward rate = reverse rate', ok:1, why:'Both directions go at the same speed, so the amounts stay steady.'},
+     {lbl:'Reactants = products', t:'Mistake: thinking the amounts are equal', why:'The counts stay steady, but they are not equal (look: 6 vs 10).'}],
+   take:'Equilibrium: forward rate = reverse rate, amounts steady.',
+   dyn:true},
+  {title:'Le Chatelier’s Principle',
+   teach:'If you change (<b>stress</b>) a system at equilibrium, it <b>shifts</b> to undo part of the change.<ul><li><b>Shift right →</b> makes more products: it <b>favors products</b></li><li><b>Shift left ←</b> makes more reactants: it <b>favors reactants</b></li></ul>',
+   q:'An equilibrium <span class="kw">shifts right</span>. Which side is favored?', hint:'Right side of the ⇌ = products.',
+   opts:[
+     {lbl:'Products', ok:1, why:'Shift right means the forward reaction wins for a while, so more products are made.'},
+     {lbl:'Reactants', t:'Mistake: mixed up left and right', why:'Reactants are on the LEFT. Shift right makes more of what’s on the right: products.'},
+     {lbl:'Neither', t:'Mistake: thinking a shift changes nothing', why:'A shift always favors one side. Right = products.'}],
+   take:'Shift right favors products; shift left favors reactants.',
+   vis:function(){
+     return '<div class="vis"><div class="vcards">' +
+       '<div class="vcard"><div class="h">Shift RIGHT → favors products</div>' + rxHTML(H, {shift:'R', noPill:1}) + barsHTML('n2a', hItems({L0:35, L1:45, R0:70}, {base:HB, tags:{L0:'dn', L1:'dn', R0:'up'}}), {title:''}) + '<div>Reactants ↓ &nbsp; Products ↑</div></div>' +
+       '<div class="vcard"><div class="h">Shift LEFT ← favors reactants</div>' + rxHTML(H, {shift:'L', noPill:1}) + barsHTML('n2b', hItems({L0:68, L1:85, R0:18}, {base:HB, tags:{L0:'up', L1:'up', R0:'dn'}}), {title:''}) + '<div>Reactants ↑ &nbsp; Products ↓</div></div>' +
+       '</div><div class="legend"><i></i>dashed line = amount before the shift</div><div class="qhint" style="max-width:520px">A stress could be a change in <b>concentration</b>, <b>temperature</b>, or <b>pressure</b>. A <b>catalyst</b> is the one that causes <b>no</b> shift. You’ll see all four next.</div></div>';
+   }},
+  {title:'Factor 1: Concentration',
+   teach:'<b>Add</b> a substance → it shifts <b>AWAY</b> from it (to use it up).<br><b>Remove</b> a substance → it shifts <b>TOWARD</b> it (to make more).',
+   q:'In N₂ + 3H₂ ⇌ 2NH₃, some <span class="kw">NH₃ is removed</span>. Which way does it shift?', hint:'Removed → shift TOWARD it. Where is NH₃?',
+   dir:'R', dwrong:{L:{t:'Mistake: shifted AWAY from what was removed', why:'Removing NH₃ means the system makes more NH₃. NH₃ is on the right, so it shifts toward it: right.'}, N:{t:'Mistake: said no shift', why:'Changing the amount of a (g) or (aq) substance always causes a shift. Removed → toward it: right.'}},
+   dwhy:'NH₃ was removed, so the system makes more of it. NH₃ is on the right, so it shifts right.',
+   take:'Add → shift away. Remove → shift toward.',
+   frames:[
+     {cap:'At equilibrium: amounts are steady', v:HB},
+     {cap:'STRESS: extra N₂ is ADDED', v:{L0:85, L1:65, R0:40}, hl:{L0:'add'}, st:'➕ N₂ added'},
+     {cap:'Shift RIGHT, away from the added N₂, to use it up', v:{L0:73, L1:47, R0:62}, hl:{L0:'add'}, st:'➕ N₂ added', sh:'R'},
+     {cap:'New equilibrium: more NH₃ was made ✓', v:{L0:73, L1:47, R0:62}, sh:'R', tags:{L1:'dn', R0:'up'}},
+     {cap:'Back at equilibrium', v:HB},
+     {cap:'STRESS: some NH₃ is REMOVED', v:{L0:50, L1:65, R0:12}, hl:{R0:'rem'}, st:'➖ NH₃ removed'},
+     {cap:'Shift RIGHT, toward the removed NH₃, to make more', v:{L0:38, L1:47, R0:30}, hl:{R0:'rem'}, st:'➖ NH₃ removed', sh:'R'},
+     {cap:'Removed → shift TOWARD it ✓', v:{L0:38, L1:47, R0:30}, sh:'R', tags:{L0:'dn', L1:'dn'}}],
+   frameHTML:function(f){ return (f.st ? stressTag(f.st) : '<div style="height:36px"></div>') + rxHTML(H, {hl:f.hl, shift:f.sh}) + barsHTML('n3', hItems(f.v, {base:HB, tags:f.tags}), {legend:1, glyph:1}); }},
+  {title:'Factor 2: Temperature',
+   teach:'Treat <b>heat</b> like a reactant or product.<ul><li><b>Exothermic</b> (ΔH <b>−</b>): heat is a <b>product</b> (right)</li><li><b>Endothermic</b> (ΔH <b>+</b>): heat is a <b>reactant</b> (left)</li></ul><b>Raise</b> temperature = add heat → shift <b>away</b> from heat.<br><b>Lower</b> temperature = remove heat → shift <b>toward</b> heat.',
+   q:'N₂ + 3H₂ ⇌ 2NH₃ + heat. The temperature is <span class="kw">lowered</span>. Which way does it shift?', hint:'Lowering temperature removes heat. Heat is on the right.',
+   dir:'R', dwrong:{L:{t:'Mistake: shifted away from heat', why:'Lowering the temperature REMOVES heat, so the system makes more heat. Heat is on the right: shift right.'}, N:{t:'Mistake: said no shift', why:'A temperature change always shifts an equilibrium. Heat removed → shift toward heat: right.'}},
+   dwhy:'Lowering the temperature removes heat, so it shifts toward heat (right) to make more.',
+   take:'Raise T → away from heat. Lower T → toward heat.',
+   frames:[
+     {cap:'ΔH = −92 kJ is negative: EXOTHERMIC (gives off heat)', dh:1, th:.5},
+     {cap:'Exothermic → heat is a PRODUCT, so write it on the right', heat:'R', hc:'nw', th:.5},
+     {cap:'Raise the temperature = ADD heat', heat:'R', hc:'hot', th:.88, st:'🌡️ Temperature raised'},
+     {cap:'Shift LEFT, away from the added heat', heat:'R', hc:'hot', th:.88, st:'🌡️ Temperature raised', sh:'L', v:{L0:64, L1:82, R0:22}},
+     {cap:'Back at equilibrium', heat:'R', th:.5},
+     {cap:'Lower the temperature = REMOVE heat', heat:'R', hc:'cold', th:.12, st:'❄️ Temperature lowered'},
+     {cap:'Shift RIGHT, toward heat, to make more of it', heat:'R', hc:'cold', th:.12, st:'❄️ Temperature lowered', sh:'R', v:{L0:36, L1:48, R0:62}}],
+   frameHTML:function(f){
+     var v = f.v || HB;
+     return (f.st ? stressTag(f.st) : '<div style="height:36px"></div>') + rxHTML(H, {heat:f.heat, heatCls:f.hc, shift:f.sh, dh:f.dh}) +
+       '<div class="vrow">' + thermoSVG('n4t', f.th) + barsHTML('n4', hItems(v, {base:HB}), {legend:1, glyph:1}) + '</div>';
+   }},
+  {title:'Factor 3: Pressure',
+   teach:'Pressure only affects <b>gases</b>. Count the <b>moles of gas</b> on each side using the <b>coefficients</b> (skip (s), (l), and (aq)).<ul><li><b>Raise</b> pressure → shift toward <b>FEWER</b> gas moles</li><li><b>Lower</b> pressure → shift toward <b>MORE</b> gas moles</li><li><b>Equal</b> gas moles on both sides → <b>no shift</b></li></ul>',
+   q:'2SO₂(g) + O₂(g) ⇌ 2SO₃(g). The pressure is <span class="kw">increased</span>. Which way does it shift?', hint:'Count gas moles: left = 2 + 1, right = 2. Higher pressure → fewer.',
+   dir:'R', dwrong:{L:{t:'Mistake: shifted toward MORE gas moles', why:'Left has 3 moles of gas, right has 2. Higher pressure → toward FEWER gas moles: right.'}, N:{t:'Mistake: said no shift', why:'The sides are not equal (3 vs 2), so it shifts toward fewer gas moles: right.'}},
+   dwhy:'Left has 2 + 1 = 3 moles of gas, right has 2. Higher pressure → fewer gas moles → right.',
+   take:'↑ pressure → fewer gas moles. ↓ pressure → more.',
+   frames:[
+     {cap:'Count gas moles: 1 + 3 = 4 on the left, 2 on the right', n:{L0:4, L1:9, R0:3}, vol:.9},
+     {cap:'Pressure INCREASED: the gas is squeezed', n:{L0:4, L1:9, R0:3}, vol:.55, st:'⬆️ Pressure increased'},
+     {cap:'Shift RIGHT, toward FEWER gas moles (2)', n:{L0:3, L1:6, R0:5}, vol:.55, st:'⬆️ Pressure increased', sh:'R'},
+     {cap:'Fewer particles → less crowded → pressure partly relieved ✓', n:{L0:3, L1:6, R0:5}, vol:.55, sh:'R'},
+     {cap:'Pressure DECREASED: more room', n:{L0:3, L1:6, R0:5}, vol:1, st:'⬇️ Pressure decreased'},
+     {cap:'Shift LEFT, toward MORE gas moles (4)', n:{L0:4, L1:9, R0:3}, vol:1, st:'⬇️ Pressure decreased', sh:'L'}],
+   frameHTML:function(f){
+     var parts = HS.map(function(sp){ return {id:sp.id, f:sp.f, n:f.n[sp.id]}; }), tot = f.n.L0 + f.n.L1 + f.n.R0;
+     return (f.st ? stressTag(f.st) : '<div style="height:36px"></div>') + rxHTML(H, {moles:{L:1, R:1}, shift:f.sh}) +
+       '<div class="vrow" style="align-items:center">' + boxSVG('n5', {vol:f.vol, parts:parts}) + '<div class="gstack">' + gaugeSVG('n5g', .42 * (tot / f.vol) / (16 / .9)) + '<div class="counts">' + tot + ' molecules</div></div></div>' + keyRow(HS.map(function(s){ return {lab:s.f, f:s.f}; }));
+   }},
+  {title:'Factor 4: Catalyst',
+   teach:'A <b>catalyst</b> speeds up the forward <b>and</b> reverse reactions by the <b>same</b> amount.<ul><li>Equilibrium is reached <b>faster</b></li><li>There is <b>NO shift</b>: the amounts don’t change</li></ul>',
+   q:'A catalyst is <span class="kw">added</span> to a reaction at equilibrium. Which way does it shift?', hint:'Watch the race: do the two reactors end up with different amounts?',
+   dir:'N', dwrong:{R:{t:'Mistake: thinking a catalyst makes more product', why:'A catalyst speeds up BOTH directions equally, so neither side wins. No shift.'}, L:{t:'Mistake: thinking a catalyst shifts it', why:'A catalyst speeds up BOTH directions equally, so neither side wins. No shift.'}},
+   dwhy:'Both directions speed up by the same amount, so nothing shifts. It just gets to equilibrium faster.',
+   take:'Catalyst → faster, but NO shift.',
+   frames:[
+     {cap:'Two reactors start with only N₂ and H₂', v:{L0:80, L1:96, R0:2}, ms:1800},
+     {cap:'Go! The one with the catalyst gets there FASTER…', v:{L0:58, L1:52, R0:46}, ms:3800, go:1},
+     {cap:'…but both end with the SAME amounts. No shift ✓', v:{L0:58, L1:52, R0:46}, ms:2600, same:1}],
+   frameHTML:function(f){
+     var dA = {L0:3.4, L1:3.4, R0:3.4}, dB = {L0:.8, L1:.8, R0:.8};
+     return rxHTML(H, {shift:f.same ? 'N' : null}) + '<div class="race">' +
+       '<div class="barbox"><div class="bt">No catalyst</div><div class="gstack">' + boxSVG('n7xa', {vol:.75, parts:partsFrom(hItems(f.v), 10), w:190, dur:f.go ? 3.4 : null}) + '</div>' + barsHTML('n7a', hItems(f.v), {title:'', groups:false, glyph:1, dur:f.go ? dA : null}).replace('<div class="barbox">', '<div>') + '</div>' +
+       '<div class="barbox"><div class="bt">⚡ With catalyst</div><div class="gstack">' + boxSVG('n7xb', {vol:.75, parts:partsFrom(hItems(f.v), 10), w:190, cat:1, dur:f.go ? .8 : null}) + '</div>' + barsHTML('n7b', hItems(f.v), {title:'', groups:false, glyph:1, dur:f.go ? dB : null}).replace('<div class="barbox">', '<div>') + '</div></div>' +
+       '<div class="ratearr"><div>forward → <b></b></div><div>reverse ← <b></b></div></div><div class="qhint">A catalyst makes both arrows faster by the same amount.</div>';
+   }},
+  {title:'Summary & common mistakes',
+   teach:'You now know all four factors. Use the table on the right, and watch out for the common mistakes.',
+   q:'A student says: “Adding a catalyst shifts it right because products form faster.” <span class="kw">What’s wrong?</span>', hint:'What does a catalyst do to the REVERSE reaction?',
+   opts:[
+     {lbl:'A catalyst speeds up BOTH directions equally, so no shift', ok:1, why:'Products form faster, but they also break apart faster. Neither side wins.'},
+     {lbl:'A catalyst shifts it left, not right', t:'Not this one', why:'A catalyst doesn’t shift it either way. Both directions speed up equally.'},
+     {lbl:'Nothing: the student is right', t:'Not this one', why:'A catalyst speeds up the reverse reaction too, so there is no shift.'}],
+   take:'Notes complete!',
+   vis:function(){
+     function rw(f, change, shift){ return '<tr><td class="f">' + f + '</td><td>' + change + '</td><td class="r"><b>' + shift + '</b></td></tr>'; }
+     return '<div class="vis"><table class="mtab"><tr><th>Factor</th><th>Change</th><th>Shift</th></tr>' +
+       rw('Concentration', 'Add a substance', 'AWAY from it') + rw('', 'Remove a substance', 'TOWARD it') +
+       rw('Temperature', 'Raise (add heat)', 'AWAY from heat') + rw('', 'Lower (remove heat)', 'TOWARD heat') +
+       rw('Pressure', 'Raise', 'Toward FEWER gas moles') + rw('', 'Lower', 'Toward MORE gas moles') +
+       rw('Catalyst', 'Add', 'NO shift (just faster)') + '</table>' +
+       '<table class="mtab"><tr><th>Common mistake</th><th>Fix</th></tr>' +
+       '<tr><td class="w">Shifting toward what was added</td><td class="r">Added → shift AWAY</td></tr>' +
+       '<tr><td class="w">“Hotter always shifts right”</td><td class="r">Find heat first. Exothermic: heat is a product</td></tr>' +
+       '<tr><td class="w">Counting (s) or (l), or forgetting coefficients</td><td class="r">Count only (g), and use the coefficients</td></tr>' +
+       '<tr><td class="w">“A catalyst makes more product”</td><td class="r">Catalyst = faster, NO shift</td></tr></table></div>';
+   }}
+];
+/* stops with a direction question get the three direction buttons */
+STOPS.forEach(function(st){
+  if (st.dir){
+    st.opts = DIROPTS.map(function(o){
+      return o.v === st.dir ? {lbl:o.lbl, ok:1, why:st.dwhy, dir:1} : {lbl:o.lbl, t:st.dwrong[o.v].t, why:st.dwrong[o.v].why, dir:1};
+    });
+  }
+});
+
+/* stop 1: live particle box (A ⇌ B), counts stay the same */
+function dynHTML(){
+  var s = '<svg class="gbox" id="dyn" viewBox="0 0 240 200" style="width:280px">' + SVGDEFS + '<rect x="2" y="2" width="236" height="196" rx="14" fill="url(#gMetal)" stroke="#495057" stroke-width="2"/><rect x="10" y="10" width="220" height="180" rx="8" fill="url(#gInside)"/>';
+  for (var i = 0; i < 16; i++){
+    var x = 36 + (i % 4) * 54 + rnd(i * 3) * 12, y = 34 + Math.floor(i / 4) * 42 + rnd(i * 5) * 10;
+    s += '<g class="pt" style="animation-delay:-' + (rnd(i) * 1.6).toFixed(2) + 's"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="13" data-k="' + (i < 6 ? 'A' : 'B') + '" fill="' + (i < 6 ? '#3b82f6' : '#f97316') + '" stroke="#1b1f24" stroke-opacity=".6" style="transition:fill .5s"/>' +
+      '<circle cx="' + (x - 4).toFixed(1) + '" cy="' + (y - 4).toFixed(1) + '" r="4.5" fill="#fff" opacity=".55" pointer-events="none"/></g>';
+  }
+  s += '</svg>';
+  return '<div class="vis">' + rxHTML({L:[[1,'A','g']], R:[[1,'B','g']]}, {}) + s +
+    '<div class="counts"><span style="color:#2563eb">A: <b>6</b></span><span style="color:#ea580c">B: <b>10</b></span></div>' +
+    '<div class="ratearr"><div>forward rate (A → B) <b></b></div><div>reverse rate (B → A) <b></b></div></div>' +
+    '<div class="frame" id="dyncap">Particles keep changing, but the counts stay the same</div></div>';
+}
+function startDyn(){
+  clearInterval(LV.dyn);
+  LV.dyn = setInterval(function(){
+    var svg = document.getElementById('dyn'); if (!svg){ clearInterval(LV.dyn); return; }
+    var c = [].slice.call(svg.querySelectorAll('circle[data-k]'));
+    var a = shuffle(c.filter(function(x){ return x.dataset.k === 'A'; }))[0], b = shuffle(c.filter(function(x){ return x.dataset.k === 'B'; }))[0];
+    a.dataset.k = 'B'; a.setAttribute('fill', '#f97316'); b.dataset.k = 'A'; b.setAttribute('fill', '#3b82f6');
+    [a, b].forEach(function(el){ el.setAttribute('stroke-width', '4'); setTimeout(function(){ el.setAttribute('stroke-width', '1'); }, 450); });
+  }, 900);
+}
+function playFrames(){
+  clearTimeout(LV.timer); LV.frame = 0;
+  var stop = STOPS[S.notes.cur];
+  if (stop.dyn){ startDyn(); return; }
+  clearInterval(LV.dyn);
+  if (!stop.frames) return;
+  function tick(){
+    if (S.tab !== 'notes' || STOPS[S.notes.cur] !== stop) return;
+    var f = stop.frames[LV.frame];
+    LV.timer = setTimeout(function(){
+      if (S.tab !== 'notes' || STOPS[S.notes.cur] !== stop) return;
+      LV.frame = (LV.frame + 1) % stop.frames.length;
+      renderNotesRight(); tick();
+    }, f.ms || (LV.frame === stop.frames.length - 1 ? 2800 : 2100));
+  }
+  tick();
+}
+function framesHTML(stop){
+  var f = stop.frames[Math.min(LV.frame, stop.frames.length - 1)];
+  var dots = stop.frames.map(function(x, k){ return '<span class="dot' + (k <= LV.frame ? ' on' : '') + '"></span>'; }).join('');
+  return '<div class="vis"><div class="frame">' + f.cap + '</div>' + stop.frameHTML(f) +
+    '<div class="row" style="justify-content:center;gap:6px" aria-hidden="true">' + dots + '</div><div class="qhint">The animation repeats. Watch it as many times as you need.</div></div>';
+}
+function renderNotesRight(){
+  var st = STOPS[S.notes.cur], body;
+  if (st.dyn){ if (!document.getElementById('dyn')) body = dynHTML(); else return; }
+  else if (st.frames) body = framesHTML(st);
+  else body = st.vis();
+  RIGHT.innerHTML = '<div class="panel"><div class="boardt"><h2>' + esc(st.title) + '</h2></div>' + body + '</div>';
+  fitRx();
+}
+function renderNotes(){
+  var i = S.notes.cur, st = STOPS[i], done = S.notes.done[i];
+  var pills = '<div class="pills"><span class="lbl">Notes</span>' + STOPS.map(function(s, k){
+    var en = UNLOCK || k === 0 || S.notes.done[k - 1] || S.notes.done[k];
+    return '<button class="pill' + (k === i ? ' cur' : '') + (S.notes.done[k] ? ' done' : '') + '" data-act="nstop" data-arg="' + k + '"' + (en ? '' : ' disabled') + ' title="' + esc(s.title) + '">' + (S.notes.done[k] ? '✓' : k + 1) + '</button>';
+  }).join('') + '</div>';
+  var prev = i > 0 && S.notes.done[i - 1] ? '<div class="doneline">✓ ' + esc(STOPS[i - 1].take) + '</div>' : '';
+  var opts = '<div class="row">' + st.opts.map(function(o, k){
+    var cls = 'opt' + (o.dir ? ' dir' : '') + ((done && o.ok) || LV.pick === k ? ' right' : '') + (LV.wrong === k ? ' wrong' : '');
+    var mark = cls.indexOf('right') >= 0 ? '✓ ' : cls.indexOf('wrong') >= 0 ? '✗ ' : '';
+    return '<button class="' + cls + '" data-act="nopt" data-arg="' + k + '"' + (done ? ' disabled' : '') + '>' + mark + esc(o.lbl) + '</button>';
+  }).join('') + '</div>';
+  var fb = null;
+  if (LV.wrong !== null && !done){ var w = st.opts[LV.wrong]; fb = {ok:false, title:w.t, why:esc(w.why)}; }
+  if (done){ var r = st.opts.filter(function(o){ return o.ok; })[0]; fb = {ok:true, title:'Right!', why:esc(r.why)}; }
+  var next = done ? '<div class="nextrow"><button class="big" data-act="nnext">' + (i < NSTOPS - 1 ? 'Next ▶' : 'Go to Practice ▶') + '</button></div>' : '';
+  LEFT.innerHTML = pills + prev + '<div class="gray" style="margin-bottom:8px"><div class="t">Stop ' + (i + 1) + ' of ' + NSTOPS + '</div><p class="teach" style="margin:0">' + st.teach + '</p></div>' +
+    qbox('QUESTION ' + (i + 1) + ' OF ' + NSTOPS, st.q, st.hint, opts, fb) + next;
+  renderNotesRight();
+}
+
+/* ===================================================================
+   PART 2: PRACTICE
+   =================================================================== */
+var LEVELS = ['Concentration', 'Temperature', 'Pressure', 'Mixed: all four'];
+var POOL = {
+  conc:['haber','so3','n2o4','pcl5','meoh','no2','wgs','smr','fescn','cocl','hi','no'],
+  temp:['haber','so3','n2o4','pcl5','meoh','no2','no','smr','caco3','carbon','cocl','wgs'],
+  presU:['haber','so3','n2o4','pcl5','meoh','no2','smr'],
+  presE:['hi','wgs','no'],
+  presS:['caco3','carbon']
+};
+var STRESS = {
+  conc:function(p){ return p.add ? '➕ ' + p.X.f + ' added' : '➖ ' + p.X.f + ' removed'; },
+  temp:function(p){ return p.up ? '🌡️ Temperature raised' : '❄️ Temperature lowered'; },
+  pres:function(p){ return p.up ? '⬆️ Pressure increased' : '⬇️ Pressure decreased'; },
+  cat:function(){ return '⚡ Catalyst added'; }
+};
+var BASEV = [55, 66, 46, 52, 60, 48];
+function sideWord(S0){ return S0 === 'L' ? 'left (reactant side)' : 'right (product side)'; }
+function other(S0){ return S0 === 'L' ? 'R' : 'L'; }
+function dirName(d){ return d === 'L' ? 'left' : d === 'R' ? 'right' : 'no shift'; }
+
+function genPrac(lvl, idx){
+  var fac = ['conc','temp','pres'][lvl], mixed = lvl === 3;
+  if (mixed) fac = ['conc','temp','pres','cat','conc','temp','pres','temp'][idx % 8];
+  var p = {lvl:lvl, fac:fac, mixed:mixed, si:0, miss:0, wrong:null, fb:null, steps:[], trail:[], vis:{hl:{}, moles:{}, heat:null, shifted:null, reveal:false}};
+  var key, mode;
+  if (fac === 'conc') key = POOL.conc[(idx * 5 + 3) % POOL.conc.length];
+  else if (fac === 'temp') key = POOL.temp[(idx * 7 + 2) % POOL.temp.length];
+  else if (fac === 'cat') key = pick(POOL.presU.concat(['fescn','cocl']));
+  else {
+    var j = mixed ? Math.floor(idx / 5) : idx, k4 = j % 5;
+    key = k4 === 3 ? pick(POOL.presE) : k4 === 4 && !mixed ? pick(POOL.presS) : POOL.presU[(idx * 3 + 1) % POOL.presU.length];
+  }
+  var rx = RX[key], sps = spList(rx), cs = sps.filter(counted);
+  p.rx = rx; p.key = key; p.sps = sps;
+  var verb = '';
+  if (fac === 'conc'){
+    p.X = cs[(idx * 3 + 1) % cs.length]; p.add = [true, false, true, false, false, true][idx % 6];
+    p.dir = p.add ? other(p.X.side) : p.X.side;
+    verb = p.add ? 'Extra <b>' + esc(p.X.f) + '</b> is added.' : 'Some <b>' + esc(p.X.f) + '</b> is removed.';
+  } else if (fac === 'temp'){
+    p.up = idx % 2 === 0; mode = ['shown', 'word', 'dh'][idx % 3]; if (mixed) mode = idx % 2 ? 'dh' : 'word';
+    p.mode = mode; p.hs = heatSide(rx);
+    p.dir = p.up ? other(p.hs) : p.hs;
+    if (mode === 'shown') p.vis.heat = p.hs;
+    verb = (mode === 'word' ? 'This reaction is <b>' + (rx.dH < 0 ? 'exothermic' : 'endothermic') + '</b>. ' : '') + 'The temperature is <b>' + (p.up ? 'raised' : 'lowered') + '</b>.';
+  } else if (fac === 'pres'){
+    p.up = [true, false, true, true, false][(mixed ? Math.floor(idx / 5) : idx) % 5];
+    var gl = gasMoles(rx, 'L'), gr = gasMoles(rx, 'R'), pUp = p.up;
+    p.gl = gl; p.gr = gr; p.pUp = pUp;
+    p.dir = gl === gr ? 'N' : pUp ? (gl < gr ? 'L' : 'R') : (gl > gr ? 'L' : 'R');
+    verb = 'The pressure is <b>' + (p.up ? 'increased' : 'decreased') + '</b>.';
+  } else { p.dir = 'N'; verb = 'A <b>catalyst</b> is added.'; }
+  var ys = cs.filter(function(s){ return !p.X || s.id !== p.X.id; });
+  p.Y = ys[(idx * 7 + 2) % ys.length];
+  p.story = 'This reaction is at equilibrium:' + rxHTML(rx, {heat:p.mode === 'shown' ? p.hs : null, dh:p.mode === 'dh'}) + '<div style="margin-top:6px">' + verb + '</div>';
+  p.stress = STRESS[fac](p);
+  buildSteps(p);
+  return p;
+}
+function dirWrongConc(p, v){
+  if (v === 'N') return {t:'Mistake: said no shift', why:'Changing the amount of a (g) or (aq) substance always causes a shift.'};
+  return p.add ? {t:'Mistake: shifted TOWARD what was added', why:'Added → shift AWAY from it, to use it up. ' + esc(p.X.f) + ' is on the ' + (p.X.side === 'L' ? 'left' : 'right') + ', so it shifts ' + dirName(p.dir) + '.'}
+    : {t:'Mistake: shifted AWAY from what was removed', why:'Removed → shift TOWARD it, to make more. ' + esc(p.X.f) + ' is on the ' + (p.X.side === 'L' ? 'left' : 'right') + ', so it shifts ' + dirName(p.dir) + '.'};
+}
+function dirWrongTemp(p, v){
+  if (v === 'N') return {t:'Mistake: said no shift', why:'A temperature change always shifts an equilibrium, because heat is part of the reaction.'};
+  return p.up ? {t:'Mistake: shifted toward the heat', why:'Raising the temperature ADDS heat, so it shifts AWAY from heat. Heat is on the ' + (p.hs === 'L' ? 'left' : 'right') + ', so it shifts ' + dirName(p.dir) + '.'}
+    : {t:'Mistake: shifted away from the heat', why:'Lowering the temperature REMOVES heat, so it shifts TOWARD heat to make more. Heat is on the ' + (p.hs === 'L' ? 'left' : 'right') + ', so it shifts ' + dirName(p.dir) + '.'};
+}
+function dirWrongPres(p, v){
+  var gl = p.gl, gr = p.gr;
+  if (gl === gr) return {t:'Mistake: there are equal gas moles', why:'Both sides have ' + gl + ' moles of gas. Shifting either way can’t change the pressure, so there is no shift.'};
+  if (v === 'N') return {t:'Mistake: said no shift', why:'The sides aren’t equal (' + gl + ' vs ' + gr + ' moles of gas), so it shifts.'};
+  return p.pUp ? {t:'Mistake: shifted toward MORE gas moles', why:'Higher pressure → toward FEWER gas moles (fewer particles = less crowded). Left has ' + gl + ', right has ' + gr + ', so it shifts ' + dirName(p.dir) + '.'}
+    : {t:'Mistake: shifted toward FEWER gas moles', why:'Lower pressure → toward MORE gas moles. Left has ' + gl + ', right has ' + gr + ', so it shifts ' + dirName(p.dir) + '.'};
+}
+function buildSteps(p){
+  var rx = p.rx, st = p.steps, fac = p.fac;
+  var YN = esc(p.Y.f);
+  if (p.mixed){
+    st.push({q:'What kind of <span class="kw">stress</span> is this?', hint:'Look at what changed in the problem.', cat:'idfac',
+      opts:[{v:'conc', lbl:'Concentration'}, {v:'temp', lbl:'Temperature'}, {v:'pres', lbl:'Pressure'}, {v:'cat', lbl:'Catalyst'}], ans:fac,
+      wrong:function(){ return {t:'Mistake: wrong kind of stress', why:{conc:'A substance was added or removed: that’s a concentration change.', temp:'The temperature changed.', pres:'The pressure changed.', cat:'A catalyst was added.'}[fac]}; },
+      trail:'Stress: <b>' + FACNAME[fac].toLowerCase() + '</b>'});
+  }
+  if (fac === 'conc'){
+    st.push({q:'Where is <span class="kw">' + esc(p.X.f) + '</span> in the equation?', hint:'Left of ⇌ = reactants. Right of ⇌ = products.',
+      opts:[{v:'L', lbl:'Left (reactant)'}, {v:'R', lbl:'Right (product)'}], ans:p.X.side,
+      wrong:function(){ return {t:'Mistake: wrong side', why:esc(p.X.f) + ' is written on the ' + (p.X.side === 'L' ? 'left' : 'right') + ' of the ⇌, so it’s a ' + (p.X.side === 'L' ? 'reactant' : 'product') + '.'}; },
+      on:function(){ p.vis.hl[p.X.id] = p.add ? 'add' : 'rem'; p.vis.side = p.X.side; },
+      trail:esc(p.X.f) + ' is on the <b>' + sideWord(p.X.side) + '</b>'});
+    st.push({q:esc(p.X.f) + ' was <span class="kw">' + (p.add ? 'added' : 'removed') + '</span>. Which way does it shift?', hint:'Added → shift AWAY from it. Removed → shift TOWARD it.',
+      dirq:1, ans:p.dir, wrong:function(v){ return dirWrongConc(p, v); },
+      trail:(p.add ? 'Added' : 'Removed') + ' → shift ' + (p.add ? 'away from' : 'toward') + ' it: <b>' + dirName(p.dir) + '</b>'});
+  } else if (fac === 'temp'){
+    var exo = rx.dH < 0;
+    if (p.mode === 'dh') st.push({q:'ΔH = <span class="kw">' + fmtDH(rx.dH) + '</span>. This reaction is…', hint:'Negative ΔH = heat given off. Positive ΔH = heat taken in.',
+      opts:[{v:'exo', lbl:'Exothermic (gives off heat)'}, {v:'endo', lbl:'Endothermic (takes in heat)'}], ans:exo ? 'exo' : 'endo',
+      wrong:function(){ return {t:'Mistake: mixed up the sign of ΔH', why:exo ? 'A negative ΔH means the system LOST heat: exothermic.' : 'A positive ΔH means the system GAINED heat: endothermic.'}; },
+      trail:'ΔH ' + (exo ? 'negative' : 'positive') + ' → <b>' + (exo ? 'exothermic' : 'endothermic') + '</b>'});
+    var hq = p.mode === 'shown' ? 'Is heat a <span class="kw">reactant or a product</span> here?' : p.mode === 'word' ? 'This reaction is ' + (exo ? 'exothermic' : 'endothermic') + '. <span class="kw">Where does heat go?</span>' : 'So <span class="kw">where does heat go</span> in the equation?';
+    st.push({q:hq, hint:p.mode === 'shown' ? 'Find the word “heat” in the equation.' : 'Exothermic: heat comes OUT (product). Endothermic: heat goes IN (reactant).',
+      opts:[{v:'L', lbl:'Left (reactant)'}, {v:'R', lbl:'Right (product)'}], ans:p.hs,
+      wrong:function(){ return p.mode === 'shown' ? {t:'Mistake: wrong side', why:'Look at the equation: heat is written on the ' + (p.hs === 'L' ? 'left, so it’s a reactant.' : 'right, so it’s a product.')} :
+        {t:'Mistake: heat on the wrong side', why:exo ? 'Exothermic means heat is given off (comes OUT), so heat is a product: right side.' : 'Endothermic means heat is taken in (goes IN), so heat is a reactant: left side.'}; },
+      on:function(){ p.vis.heat = p.hs; p.vis.heatNew = true; },
+      trail:'Heat is a <b>' + (p.hs === 'L' ? 'reactant (left)' : 'product (right)') + '</b>'});
+    st.push({q:'The temperature is <span class="kw">' + (p.up ? 'raised' : 'lowered') + '</span>. Which way does it shift?', hint:'Raise T = add heat → AWAY from heat. Lower T = remove heat → TOWARD heat.',
+      dirq:1, ans:p.dir, wrong:function(v){ return dirWrongTemp(p, v); },
+      trail:(p.up ? 'Raise T = add heat → away from heat' : 'Lower T = remove heat → toward heat') + ': <b>' + dirName(p.dir) + '</b>'});
+  } else if (fac === 'pres'){
+    if (!p.mixed){
+      ['L', 'R'].forEach(function(S0){
+        var ans = gasMoles(rx, S0), all = allMoles(rx, S0), nsp = rx[S0].filter(function(t){ return t[2] === 'g'; }).length;
+        var hasSolid = rx[S0].some(function(t){ return t[2] !== 'g'; });
+        st.push({q:'Count the moles of <span class="kw">gas</span> on the ' + (S0 === 'L' ? 'LEFT' : 'RIGHT') + '.', hint:'Add the coefficients of the (g) substances only. No coefficient means 1.', numq:1,
+          opts:[0,1,2,3,4,5].map(function(n){ return {v:n, lbl:String(n)}; }), ans:ans,
+          wrong:function(v){
+            if (hasSolid && v === all) return {t:'Mistake: counted a solid or liquid', why:'Only gases count for pressure. Skip the (s) and (l) substances.'};
+            if (v === nsp && nsp !== ans) return {t:'Mistake: forgot the coefficients', why:'Use the coefficients: a 3 in front means 3 moles. No number means 1.'};
+            return {t:'Count again', why:'Add up the coefficients of only the (g) substances on the ' + (S0 === 'L' ? 'left' : 'right') + '.'};
+          },
+          on:function(){ p.vis.moles[S0] = 1; p.vis.molNew = {}; p.vis.molNew[S0] = 1; },
+          trail:(S0 === 'L' ? 'Left' : 'Right') + ': <b>' + ans + ' mol gas</b>'});
+      });
+    } else {
+      var fw = p.gl === p.gr ? 'E' : p.gl < p.gr ? 'L' : 'R';
+      st.push({q:'Which side has <span class="kw">FEWER</span> moles of gas?', hint:'Count only (g) substances, and use the coefficients.',
+        opts:[{v:'L', lbl:'Left'}, {v:'R', lbl:'Right'}, {v:'E', lbl:'They’re equal'}], ans:fw,
+        wrong:function(){ return {t:'Count again', why:'Left has ' + p.gl + ' mol of gas and right has ' + p.gr + ' (only (g), using coefficients).'}; },
+        on:function(){ p.vis.moles = {L:1, R:1}; p.vis.molNew = {L:1, R:1}; },
+        trail:'Gas moles: left <b>' + p.gl + '</b>, right <b>' + p.gr + '</b>'});
+    }
+    st.push({q:'The pressure is <span class="kw">' + (p.pUp ? 'increased' : 'decreased') + '</span>. Which way does it shift?',
+      hint:'Higher pressure → FEWER gas moles. Lower pressure → MORE gas moles. Equal → no shift.',
+      dirq:1, ans:p.dir, wrong:function(v){ return dirWrongPres(p, v); },
+      trail:(p.gl === p.gr ? 'Equal gas moles → <b>no shift</b>' : (p.pUp ? 'Higher pressure → fewer gas moles' : 'Lower pressure → more gas moles') + ': <b>' + dirName(p.dir) + '</b>')});
+  } else {
+    st.push({q:'A catalyst speeds up…', hint:'Think about the activation energy for each direction.',
+      opts:[{v:'f', lbl:'Only the forward reaction (→)'}, {v:'b', lbl:'Both directions equally (⇌)'}, {v:'r', lbl:'Only the reverse reaction (←)'}], ans:'b',
+      wrong:function(){ return {t:'Mistake: a catalyst helps both ways', why:'A catalyst lowers the activation energy for BOTH directions, so both speed up equally.'}; },
+      trail:'Catalyst speeds up <b>both directions equally</b>'});
+    st.push({q:'So which way does it <span class="kw">shift</span>?', hint:'If both directions speed up the same, does either side win?',
+      dirq:1, ans:'N', wrong:function(){ return {t:'Mistake: thinking a catalyst shifts it', why:'Both directions get faster by the same amount, so neither side wins: no shift. It just gets to equilibrium faster.'}; },
+      trail:'Catalyst → <b>no shift</b>'});
+  }
+  /* last step: amount of Y */
+  var yAns = p.dir === 'N' ? 'nc' : (p.dir === 'R') === (p.Y.side === 'R') ? 'up' : 'dn';
+  st.push({q:'What happens to the amount of <span class="kw">' + YN + '</span>?', hint:'Shift right: reactants ↓, products ↑. Shift left: reactants ↑, products ↓.',
+    opts:[{v:'up', lbl:'↑ Increases'}, {v:'dn', lbl:'↓ Decreases'}, {v:'nc', lbl:'— No change'}], ans:yAns, amt:1,
+    wrong:function(){
+      if (p.dir === 'N') return {t:'Mistake: no shift means no change', why:'There is no shift, so the amount of ' + YN + ' stays the same.'};
+      var role = p.Y.side === 'L' ? 'reactant (left)' : 'product (right)';
+      return {t:'Mistake: wrong direction for ' + YN, why:'It shifts ' + dirName(p.dir) + ', so it ' + (p.dir === 'R' ? 'uses up reactants and makes products' : 'uses up products and makes reactants') + '. ' + YN + ' is a ' + role + ', so it ' + (yAns === 'up' ? 'increases' : 'decreases') + '.'};
+    },
+    on:function(){ p.vis.reveal = true; p.vis.hl[p.Y.id] = p.vis.hl[p.Y.id] || 'y'; },
+    trail:YN + ' <b>' + {up:'increases ↑', dn:'decreases ↓', nc:'doesn’t change —'}[yAns] + '</b>'});
+  /* the direction step reveals the shift arrow */
+  st.forEach(function(s){ if (s.dirq){ s.opts = DIROPTS; var prevOn = s.on; s.on = function(){ p.vis.shifted = p.dir; if (prevOn) prevOn(); }; } });
+}
+/* visual amounts */
+function pracItems(p, final){
+  var cs = p.sps.filter(counted);
+  return cs.map(function(sp, k){
+    var base = BASEV[k], v = base;
+    if (p.fac === 'conc' && sp.id === p.X.id) v = p.add ? Math.min(95, base + 32) : Math.max(8, base - 34);
+    if (final && p.dir !== 'N') v = clamp(v + ((sp.side === p.dir) ? 14 : -12), 5, 98);
+    var tag = final && (!p.X || sp.id !== p.X.id) ? (p.dir === 'N' ? 'nc' : sp.side === p.dir ? 'up' : 'dn') : null;
+    return {id:sp.id, lab:sp.f, f:sp.f, side:sp.side, color:sp.color, v:v, base:base, tag:tag, hl:p.Y && sp.id === p.Y.id && final};
+  });
+}
+function pracVol(p){ if (p.fac !== 'pres') return .72; return p.pUp ? .45 : 1; }
+function resetPracVM(p){
+  var cs = p.sps.filter(counted), base = {}, n = {};
+  cs.forEach(function(sp, k){ base[sp.id] = BASEV[k]; n[sp.id] = Math.round(BASEV[k] / 10); });
+  VM.pbars = base; VM.pbox = {vol:.72, n:n}; VM.pth = .5; VM.pg = .42;
+}
+function newPracProblem(){
+  var pr = S.prac, idx = pr.count[pr.lvl]++;
+  PR = genPrac(pr.lvl, idx); resetPracVM(PR); save();
+}
+var PR = null;
+function pracAnswer(v){
+  var p = PR; if (!p || p.done) return;
+  var st = p.steps[p.si];
+  if (String(v) === String(st.ans)){
+    p.wrong = null; p.fb = null;
+    if (st.on) st.on();
+    p.trail.push(st.trail);
+    p.si++;
+    if (p.si >= p.steps.length){ p.done = true; pracScore(p); }
+  } else {
+    p.wrong = String(v); var w = st.wrong(v); p.fb = {ok:false, title:w.t, why:w.why};
+    p.miss++; S.mis[st.cat || p.fac] = (S.mis[st.cat || p.fac] || 0) + 1;
+    S.prac.streak[p.lvl] = 0;
+  }
+  save(); render();
+}
+function pracScore(p){
+  var pr = S.prac, l = p.lvl;
+  if (p.miss === 0){
+    pr.streak[l] = Math.min(3, pr.streak[l] + 1);
+    if (pr.streak[l] >= 3 && !pr.done[l]){ pr.done[l] = 1; p.pmsg = 'No mistakes! Level ' + (l + 1) + ' complete ✓'; p.lvlDone = 1; }
+    else p.pmsg = pr.done[l] ? 'No mistakes! (This level is already complete.)' : 'No mistakes! Streak: ' + pr.streak[l] + ' of 3.';
+  } else p.pmsg = 'Finished, but there was a mistake, so the streak starts over. You need 3 in a row with no mistakes.';
+}
+function renderPractice(){
+  var pr = S.prac;
+  if (!PR || PR.lvl !== pr.lvl) newPracProblem();
+  var p = PR, l = pr.lvl;
+  var pills = '<div class="pills"><span class="lbl">Level</span>' + LEVELS.map(function(n, k){
+    var en = UNLOCK || k === 0 || pr.done[k - 1] || pr.done[k];
+    return '<button class="pill' + (k === l ? ' cur' : '') + (pr.done[k] ? ' done' : '') + '" data-act="plvl" data-arg="' + k + '"' + (en ? '' : ' disabled') + ' title="' + esc(n) + '">' + (pr.done[k] ? '✓' : 'L' + (k + 1)) + '</button>';
+  }).join('') + '<span class="streak" aria-label="streak ' + pr.streak[l] + ' of 3">' + (pr.done[l] ? '✓ done' : 'Streak') + [0,1,2].map(function(i){ return '<span class="dot' + (i < pr.streak[l] ? ' on' : '') + '">' + (i < pr.streak[l] ? '✓' : '') + '</span>'; }).join('') + '</span></div>';
+  var story = '<div class="gray story"><div class="t">Level ' + (l + 1) + ' of ' + NLVL + ' · ' + esc(LEVELS[l]) + '</div>' + p.story + '</div>';
+  var trail = p.trail.length ? '<div class="trail">' + p.trail.map(function(t){ return '<div>✓ ' + t + '</div>'; }).join('') + '</div>' : '';
+  var box = '', next = '';
+  if (!p.done){
+    var st = p.steps[p.si];
+    var opts = '<div class="row">' + st.opts.map(function(o){
+      var w = p.wrong === String(o.v);
+      return '<button class="opt' + (st.dirq ? ' dir' : st.numq ? ' num' : '') + (w ? ' wrong' : '') + '" data-act="pans" data-arg="' + o.v + '">' + (w ? '✗ ' : '') + esc(o.lbl) + '</button>';
+    }).join('') + '</div>';
+    box = qbox('STEP ' + (p.si + 1) + ' OF ' + p.steps.length, st.q, st.hint, opts, p.fb);
+  } else {
+    var allDone = cnt(pr.done) === NLVL;
+    box = '<div class="fb ' + (p.miss ? 'bad' : 'good') + '" style="margin-top:0"><b>' + (p.miss ? '⚠ ' : '✓ ') + esc(p.pmsg) + '</b>' + p.stress.replace(/^\S+\s/, '') + ' → ' + shiftWord(p.dir).replace(/·.*/, '').trim() + '.</div>';
+    if (p.lvlDone && l < NLVL - 1) next = '<button class="big green" data-act="pnext" data-arg="lvl">Next level ▶</button>';
+    else if (allDone && p.lvlDone) next = '<button class="big green" data-act="tab" data-arg="lab">Go to the Lab ▶</button>';
+    else next = '<button class="big" data-act="pnext">Next problem ▶</button>' + (allDone ? '<button class="big ghost" data-act="tab" data-arg="lab">Go to the Lab ▶</button>' : '');
+    next = '<div class="nextrow">' + next + '</div>';
+  }
+  LEFT.innerHTML = pills + story + trail + box + next;
+  RIGHT.innerHTML = pracRight(p);
+  fitRx();
+}
+function pracRight(p){
+  var v = p.vis, fac = p.fac;
+  var heatCls = fac === 'temp' && v.heat ? (p.up ? 'hot' : 'cold') + (v.heatNew ? ' nw' : '') : '';
+  v.heatNew = false;
+  var rxo = {hl:v.hl, heat:v.heat, heatCls:heatCls, shift:v.shifted, side:v.side, dh:p.mode === 'dh'};
+  if (fac === 'pres') { rxo.moles = v.moles; rxo.molNew = v.molNew; v.molNew = null; }
+  var items = pracItems(p, v.reveal);
+  var mid = '';
+  if (fac === 'temp') mid = thermoSVG('pth', p.up ? .88 : .12);
+  if (fac === 'pres'){ var parts = partsFrom(items, 10), ref = p.sps.filter(counted).reduce(function(s, sp, k){ return s + Math.round(BASEV[k] / 10); }, 0) / .72;
+    mid = '<div>' + boxSVG('pbox', {vol:pracVol(p), parts:parts}) + '</div><div class="gstack">' + gaugeSVG('pg', .42 * (totalN(parts) / pracVol(p)) / ref) + '<div class="counts">' + totalN(parts) + ' molecules</div></div>'; }
+  var extra = fac === 'cat' ? '<div class="ratearr"><div>forward → <b></b></div><div>reverse ← <b></b></div></div><div class="qhint">⚡ Both arrows speed up by the same amount.</div>' : '';
+  var sum = p.done ? '<div class="fb good" style="text-align:center"><b>' + esc(p.stress.replace(/^\S+\s/, '')) + ' → ' + shiftWord(p.dir) + '</b></div>' : '';
+  return '<div class="panel"><div class="boardt"><h2>Equilibrium board</h2><span class="badge">' + esc(FACNAME[fac]) + '</span></div>' +
+    stressTag(p.stress, fac === 'cat') + rxHTML(p.rx, rxo) +
+    '<div class="vrow" style="align-items:center">' + mid + (fac === 'pres' ? '</div><div class="vrow">' : '') + barsHTML('pbars', items, {legend:1, glyph:allGas(p.sps), title:v.reveal ? 'Amounts after the shift' : 'Amount of each substance'}) + '</div>' +
+    (fac === 'pres' ? keyRow(p.sps.filter(counted).map(function(s){ return {lab:s.f, f:s.f}; })) : '') + extra + sum + '</div>';
+}
+
+/* ===================================================================
+   PART 3: LAB
+   =================================================================== */
+var STATIONS = [
+  {id:'A', name:'Cobalt Chloride Tube', sub:'Concentration & temperature', rx:RX.cocl, heat:'L',
+   intro:'Pink <b>[Co(H₂O)₆]²⁺</b> and blue <b>[CoCl₄]²⁻</b> are in equilibrium, so the tube starts <b>purple</b> (a mix of both). The forward reaction is <b>endothermic</b>, so heat is a <b>reactant</b>.',
+   key:[{lab:'[Co(H₂O)₆]²⁺ = pink', color:PINK}, {lab:'[CoCl₄]²⁻ = blue', color:BLUE}],
+   eng:{sp:[{k:'pink', side:-1, c:1, n:1}, {k:'cl', side:-1, c:4, n:20}, {k:'blue', side:1, c:1, n:1}], V:1, dHs:1, kT:10, k:1.1},
+   bars:[{k:'pink', lab:'[Co(H₂O)₆]²⁺', side:'L', color:PINK}, {k:'cl', lab:'Cl⁻', side:'L', color:'#2f9e44'}, {k:'blue', lab:'[CoCl₄]²⁻', side:'R', color:BLUE}],
+   actions:[
+     {id:'hcl', lbl:'💧 Add concentrated HCl', ask:'You add concentrated <b>HCl</b>. HCl adds <b>Cl⁻</b> ions. Which way will it shift?', stress:'➕ Cl⁻ added (from HCl)', ans:'R', fac:'conc', drop:'HCl',
+      go:function(e){ e.get('cl').n += 20; },
+      why:['HCl adds Cl⁻, a <b>reactant</b>.', 'Added → shift <b>AWAY</b> from it → <b>right</b>.', 'More blue [CoCl₄]²⁻ forms.'], obs:'The tube turns <b>BLUE</b>.'},
+     {id:'ag', lbl:'💧 Add silver nitrate (AgNO₃)', ask:'You add <b>AgNO₃</b>. Ag⁺ grabs Cl⁻ and makes solid AgCl, so Cl⁻ is <b>removed</b>. Which way will it shift?', stress:'➖ Cl⁻ removed (by Ag⁺)', ans:'L', fac:'conc', drop:'AgNO₃', ppt:1,
+      go:function(e){ e.get('cl').n *= 0.4; },
+      why:['Ag⁺ + Cl⁻ → AgCl(s), so Cl⁻ (a <b>reactant</b>) is <b>removed</b>.', 'Removed → shift <b>TOWARD</b> it → <b>left</b>.', 'More pink [Co(H₂O)₆]²⁺ forms.'], obs:'A white solid (AgCl) forms and the liquid turns <b>PINK</b>.'},
+     {id:'hot', lbl:'🔥 Put it in hot water', ask:'You put the tube in <b>hot water</b>. Which way will it shift?', stress:'🌡️ Temperature raised', ans:'R', fac:'temp', bath:'hot',
+      go:function(e){ e.T = 1; },
+      why:['Endothermic → heat is a <b>reactant</b> (left).', 'Hot water <b>adds</b> heat → shift <b>AWAY</b> from heat → <b>right</b>.', 'More blue [CoCl₄]²⁻ forms.'], obs:'The tube turns <b>BLUE</b>.'},
+     {id:'ice', lbl:'🧊 Put it in ice water', ask:'You put the tube in <b>ice water</b>. Which way will it shift?', stress:'❄️ Temperature lowered', ans:'L', fac:'temp', bath:'ice',
+      go:function(e){ e.T = -1; },
+      why:['Endothermic → heat is a <b>reactant</b> (left).', 'Ice water <b>removes</b> heat → shift <b>TOWARD</b> heat → <b>left</b>.', 'More pink [Co(H₂O)₆]²⁺ forms.'], obs:'The tube turns <b>PINK</b>.'}]},
+  {id:'B', name:'NO₂ / N₂O₄ Syringe', sub:'Pressure & temperature', rx:{L:[[2,'NO₂','g']], R:[[1,'N₂O₄','g']], dH:-57}, heat:'R',
+   intro:'A sealed syringe holds brown <b>NO₂</b> gas and colorless <b>N₂O₄</b> gas. The forward reaction is <b>exothermic</b>, so heat is a <b>product</b>. Darker brown = more NO₂ packed in.',
+   key:[{lab:'NO₂ (brown gas)', f:'NO₂'}, {lab:'N₂O₄ (colorless gas)', f:'N₂O₄'}],
+   eng:{sp:[{k:'no2', side:-1, c:2, n:1}, {k:'n2o4', side:1, c:1, n:1}], V:1, dHs:-1, kT:6, k:1.0},
+   bars:[{k:'no2', lab:'NO₂', side:'L', color:'#b5541a'}, {k:'n2o4', lab:'N₂O₄', side:'R', color:'#e6a23c'}],
+   actions:[
+     {id:'push', lbl:'👉 Push the plunger in (raise the pressure)', ask:'You <b>push the plunger in</b> to squeeze the gas and <b>raise the pressure</b>. Which way will it shift?', stress:'⬆️ Pressure increased', ans:'R', fac:'pres',
+      go:function(e){ e.Vt = 0.5; },
+      why:['Left has <b>2</b> mol gas, right has <b>1</b>.', 'Higher pressure → toward <b>FEWER</b> gas moles → <b>right</b>.', 'Brown NO₂ turns into colorless N₂O₄.'], obs:'It gets darker right away (the gas is squeezed together), then gets <b>LIGHTER</b> as brown NO₂ turns into colorless N₂O₄.'},
+     {id:'pull', lbl:'👈 Pull the plunger out (lower the pressure)', ask:'You <b>pull the plunger out</b> to give the gas more room and <b>lower the pressure</b>. Which way will it shift?', stress:'⬇️ Pressure decreased', ans:'L', fac:'pres',
+      go:function(e){ e.Vt = 1.6; },
+      why:['Left has <b>2</b> mol gas, right has <b>1</b>.', 'Lower pressure → toward <b>MORE</b> gas moles → <b>left</b>.', 'Colorless N₂O₄ breaks into brown NO₂.'], obs:'It gets lighter right away (the gas spreads out), then a little <b>browner</b> as N₂O₄ breaks into NO₂.'},
+     {id:'hot', lbl:'🔥 Put it in hot water', ask:'You put the syringe in <b>hot water</b>. Which way will it shift?', stress:'🌡️ Temperature raised', ans:'L', fac:'temp', bath:'hot',
+      go:function(e){ e.T = 1; },
+      why:['Exothermic → heat is a <b>product</b> (right).', 'Hot water <b>adds</b> heat → shift <b>AWAY</b> from heat → <b>left</b>.', 'More brown NO₂ forms.'], obs:'The gas turns <b>darker brown</b>.'},
+     {id:'ice', lbl:'🧊 Put it in ice water', ask:'You put the syringe in <b>ice water</b>. Which way will it shift?', stress:'❄️ Temperature lowered', ans:'R', fac:'temp', bath:'ice',
+      go:function(e){ e.T = -1; },
+      why:['Exothermic → heat is a <b>product</b> (right).', 'Ice water <b>removes</b> heat → shift <b>TOWARD</b> heat → <b>right</b>.', 'Brown NO₂ turns into colorless N₂O₄.'], obs:'The gas gets <b>much lighter</b> (almost colorless).'}]},
+  {id:'C', name:'Ammonia Reactor', sub:'Haber process: all four factors', rx:RX.haber, heat:'R',
+   intro:'A factory makes ammonia: <b>N₂ + 3H₂ ⇌ 2NH₃</b>. The forward reaction is <b>exothermic</b> (ΔH = −92 kJ), so heat is a <b>product</b>. Your goal: make as much NH₃ as you can.',
+   key:HS.map(function(s){ return {lab:s.f, f:s.f}; }),
+   eng:{sp:[{k:'n2', side:-1, c:1, n:2}, {k:'h2', side:-1, c:3, n:3}, {k:'nh3', side:1, c:2, n:2}], V:1, dHs:-1, kT:8, k:0.9},
+   bars:[{k:'n2', lab:'N₂', side:'L', color:HS[0].color}, {k:'h2', lab:'H₂', side:'L', color:HS[1].color}, {k:'nh3', lab:'NH₃', side:'R', color:HS[2].color}],
+   actions:[
+     {id:'addn2', lbl:'➕ Pump in more N₂', ask:'You pump in <b>more N₂</b>. Which way will it shift?', stress:'➕ N₂ added', ans:'R', fac:'conc',
+      go:function(e){ e.get('n2').n += 2; },
+      why:['N₂ is a <b>reactant</b>.', 'Added → shift <b>AWAY</b> from it → <b>right</b>.', 'N₂ and H₂ are used up and more NH₃ is made.'], obs:'NH₃ goes <b>up</b>, H₂ goes <b>down</b>. N₂ comes down some, but stays above where it started.'},
+     {id:'remnh3', lbl:'➖ Remove NH₃ as it forms', ask:'The factory <b>removes NH₃</b> (it cools it into a liquid and drains it). Which way will it shift?', stress:'➖ NH₃ removed', ans:'R', fac:'conc',
+      go:function(e){ e.get('nh3').n *= 0.3; },
+      why:['NH₃ is a <b>product</b>.', 'Removed → shift <b>TOWARD</b> it → <b>right</b>.', 'More NH₃ is made to replace what was removed.'], obs:'NH₃ climbs back up. N₂ and H₂ go <b>down</b>.'},
+     {id:'heat', lbl:'🔥 Raise the temperature', ask:'You <b>raise the temperature</b> of the reactor. Which way will it shift?', stress:'🌡️ Temperature raised', ans:'L', fac:'temp',
+      go:function(e){ e.T = 1; },
+      why:['Exothermic → heat is a <b>product</b> (right).', 'Raising the temperature <b>adds</b> heat → shift <b>AWAY</b> from heat → <b>left</b>.', 'NH₃ breaks down into N₂ and H₂.'], obs:'NH₃ goes <b>down</b>. N₂ and H₂ go <b>up</b>. (Bad news for the factory!)'},
+     {id:'press', lbl:'⬆️ Raise the pressure', ask:'You squeeze the gas to <b>raise the pressure</b>. Which way will it shift?', stress:'⬆️ Pressure increased', ans:'R', fac:'pres',
+      go:function(e){ e.Vt = 0.4; },
+      why:['Left has 1 + 3 = <b>4</b> mol gas, right has <b>2</b>.', 'Higher pressure → toward <b>FEWER</b> gas moles → <b>right</b>.', 'Fewer particles → less crowded.'], obs:'The particle count drops: NH₃ goes <b>up</b>, N₂ and H₂ go <b>down</b>. Real ammonia factories use very high pressure for this reason.'},
+     {id:'cat', lbl:'⚡ Add an iron catalyst', ask:'You add an <b>iron catalyst</b> to the reactor. Which way will it shift?', stress:'⚡ Catalyst added', ans:'N', fac:'cat', race:1,
+      go:function(e){ e.cat = 6; },
+      why:['A catalyst speeds up the forward <b>and</b> reverse reactions <b>equally</b>.', 'Neither side wins → <b>no shift</b>.', 'It just reaches equilibrium <b>faster</b>.'], obs:'At equilibrium, nothing changes. In the race, both reactors end with the <b>same</b> amounts, but the one with the catalyst gets there much faster.'}]}
+];
+STATIONS.forEach(function(s){ LABTOTAL += s.actions.length; });
+var LB = {phase:'pick', act:null, pred:null, eng:null, raf:null, t:0, last:0, bath:null, ppt:false, dropping:false, n0:null, race:null};
+function stn(){ return STATIONS[S.lab.st]; }
+function actDone(st, a){ return !!S.lab.done[st.id + '-' + a.id]; }
+function stDone(st){ return st.actions.every(function(a){ return actDone(st, a); }); }
+function labReset(){
+  var st = stn();
+  cancelAnimationFrame(LB.raf);
+  LB.eng = new Eng(st.eng); LB.bath = null; LB.ppt = false; LB.dropping = false; LB.race = null; LB.t = 0;
+  LB.n0 = {}; st.eng.sp.forEach(function(x){ LB.n0[x.k] = x.n; });
+}
+function labStart(id){
+  var st = stn(), a = st.actions.filter(function(x){ return x.id === id; })[0];
+  if (!a || LB.phase === 'run') return;
+  labReset(); LB.act = a; LB.phase = 'predict'; LB.pred = null;
+  render();
+}
+function labPredict(v){
+  if (LB.phase !== 'predict') return;
+  var st = stn(), a = LB.act, k = st.id + '-' + a.id;
+  LB.pred = v;
+  if (v !== a.ans){ S.mis[a.fac] = (S.mis[a.fac] || 0) + 1; }
+  if (!S.lab.right) S.lab.right = {};
+  if (S.lab.right[k] === undefined) S.lab.right[k] = v === a.ans ? 1 : 0;
+  LB.phase = 'run'; LB.t = 0; LB.applied = false;
+  if (a.bath) LB.bath = a.bath;
+  if (a.drop) LB.dropping = true;
+  save(); render();
+  LB.last = performance.now(); LB.raf = requestAnimationFrame(labTick);
+}
+function labTick(now){
+  if (S.tab !== 'lab' || !LB.eng) return;
+  var dt = Math.min(0.05, (now - LB.last) / 1000); LB.last = now; LB.t += dt;
+  var a = LB.act, delay = a && a.drop ? 0.8 : a && a.bath ? 0.5 : 0.25;
+  if (LB.phase === 'run' && !LB.applied && LB.t > delay){ LB.applied = true; a.go(LB.eng); if (a.ppt) LB.ppt = true; LB.dropping = false; drawStage(); }
+  if (LB.race){ LB.race.forEach(function(r){ var left = r.e.step(dt); if (!r.done && left < 0.02 * r.start){ r.done = true; r.time = LB.t - LB.raceT0; } }); }
+  else LB.eng.step(dt);
+  drawLive();
+  if (LB.phase === 'run'){
+    if (a.race && !LB.race && LB.t > 2.0) startRace();
+    var end = a.race ? (LB.race && LB.race.every(function(r){ return r.done; }) && LB.t - LB.raceT0 > Math.max(LB.race[0].time || 0, LB.race[1].time || 0) + 0.8) : LB.t > delay + 3.4;
+    if (end){ LB.phase = 'explain'; S.lab.done[stn().id + '-' + a.id] = 1; save(); render(); if (pct('lab') === 100 && !S.lab.toasted){ S.lab.toasted = 1; save(); toast('Lab complete! 🎉 Your completion card is ready'); setTimeout(openCard, 900); } }
+  }
+  if (LB.phase === 'run' || LB.t < 8) LB.raf = requestAnimationFrame(labTick);
+}
+function startRace(){
+  var st = stn(), def = {sp:[{k:'n2', side:-1, c:1, n:3.2}, {k:'h2', side:-1, c:3, n:6.2}, {k:'nh3', side:1, c:2, n:0.02}], V:1, dHs:-1, kT:8, k:0.6};
+  var e1 = new Eng(def), e2 = new Eng(def); e1.lnK0 = e2.lnK0 = LB.eng.lnK0; e2.k = 0.6 * 6;
+  LB.race = [{e:e1, name:'No catalyst'}, {e:e2, name:'⚡ With catalyst'}];
+  LB.race.forEach(function(r){ r.start = Math.abs(r.e.xiEq()); });
+  LB.raceT0 = LB.t;
+  RIGHT.querySelector('#lviz').innerHTML = raceHTML();
+}
+function reactorParts(e){ return [['n2','N₂'],['h2','H₂'],['nh3','NH₃']].map(function(k){ return {id:k[0], f:k[1], n:e.get(k[0]).n * 3}; }); }
+function raceHTML(){
+  return '<div class="frame">Race: two reactors start with only N₂ and H₂. Which reaches equilibrium first?</div><div class="race">' + LB.race.map(function(r, i){
+    return '<div class="barbox"><div class="bt">' + r.name + '</div><div class="gstack" id="rb' + i + '">' + boxSVG('rb', {vol:.8, parts:reactorParts(r.e), live:true, w:200, cat:i === 1}) + '</div>' + labBarsHTML('r' + i, {N:1}) + '<div class="timer" id="rt' + i + '">⏱ 0.0 s</div></div>';
+  }).join('') + '</div>';
+}
+function labBarsHTML(pre, o){
+  var st = stn();
+  return '<div class="bars">' + st.bars.map(function(b, i){
+    var div = i > 0 && st.bars[i - 1].side === 'L' && b.side === 'R' ? '<div class="bdiv"></div>' : '';
+    return div + '<div class="bcol"><div class="bfill" id="' + pre + '-' + b.k + '" style="animation:none;height:45%;background:linear-gradient(90deg,' + darken(b.color, .12) + ',' + lighten(b.color, .28) + ' 45%,' + b.color + ')"></div>' + (o && o.N ? '' : '<div class="bghost" style="bottom:45%"></div>') + '</div>';
+  }).join('') + '</div><div class="blabs">' + st.bars.map(function(b, i){
+    var div = i > 0 && st.bars[i - 1].side === 'L' && b.side === 'R' ? '<div class="bdiv"></div>' : '';
+    return div + '<div style="color:' + darken(b.color, .1) + '">' + (st.id !== 'A' ? glyphIcon(b.lab, 16) + '<br>' : '') + esc(b.lab) + '</div>';
+  }).join('') + '</div>' + (o && o.N ? '' : '<div class="bgrp"><span>Reactants</span><span>Products</span></div>');
+}
+function setBars(pre, e){
+  var st = stn();
+  st.bars.forEach(function(b){
+    var el = document.getElementById(pre + '-' + b.k); if (!el) return;
+    var v = clamp(45 * e.get(b.k).n / LB.n0[b.k], 1, 100);
+    el.style.height = v.toFixed(1) + '%';
+  });
+}
+function stageHTML(){
+  var st = stn(), e = LB.eng;
+  if (st.id === 'A'){
+    var p = e.get('pink').n, b = e.get('blue').n;
+    return tubeSVG({color:mix(PINK, BLUE, b / (p + b)), bath:LB.bath, ppt:LB.ppt, dropper:LB.dropping ? LB.act.drop : null});
+  }
+  if (st.id === 'B'){
+    var c = e.get('no2').n / e.V;
+    return syringeSVG(e.V, 0.05 + c * 0.3, LB.bath, e.get('no2').n * 5, e.get('n2o4').n * 5);
+  }
+  var parts = reactorParts(e);
+  var lvl = e.T > 0 ? .88 : e.T < 0 ? .12 : .5, pr = .42 * (e.sp.reduce(function(s, x){ return s + x.n; }, 0) / e.V) / 7;
+  return '<div class="vrow" style="align-items:center">' + boxSVG('lab', {vol:clamp(e.V, .2, 1) * .9, parts:parts, live:true, cat:e.cat > 1}) +
+    '<div class="gstack">' + gaugeSVG('labg', pr, true) + (e.cat > 1 ? '<span class="badge">⚡ iron catalyst</span>' : '') + '</div>' + thermoSVG('labth', lvl, true) + '</div>';
+}
+var lastStage = 0;
+function drawStage(){ var el = document.getElementById('lstage'); if (el) el.innerHTML = stageHTML(); }
+function drawLive(){
+  var now = performance.now();
+  if (LB.race){
+    var redraw = now - lastStage > 60; if (redraw) lastStage = now;
+    LB.race.forEach(function(r, i){ setBars('r' + i, r.e); if (redraw){ var bx = document.getElementById('rb' + i); if (bx) bx.innerHTML = boxSVG('rb', {vol:.8, parts:reactorParts(r.e), live:true, w:200, cat:i === 1}); } var t = document.getElementById('rt' + i); if (t) t.textContent = r.done ? '✓ Reached equilibrium in ' + r.time.toFixed(1) + ' s' : '⏱ ' + (LB.t - LB.raceT0).toFixed(1) + ' s'; });
+    return;
+  }
+  if (now - lastStage > 45){ lastStage = now; drawStage(); }
+  setBars('lb', LB.eng);
+}
+function labRightHTML(){
+  var st = stn(), a = LB.act, ph = LB.phase;
+  var stress = a && ph !== 'predict' && ph !== 'pick' ? stressTag(a.stress, a.fac === 'cat') : '<div class="stress" style="visibility:hidden">·</div>';
+  var shift = ph === 'explain' ? a.ans : null;
+  var inner = LB.race ? raceHTML() : '<div class="stage" id="lstage">' + stageHTML() + '</div>' + rxHTML(st.rx, {heat:st.heat, shift:shift}) +
+    '<div class="barbox" style="width:100%;max-width:420px"><div class="bt">Amounts (dashed line = start)</div>' + labBarsHTML('lb') + '</div>';
+  return '<div class="panel"><div class="boardt"><h2>Station ' + st.id + ': ' + esc(st.name) + '</h2><span class="badge">' + esc(st.sub) + '</span></div>' + stress +
+    '<div id="lviz" style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100%">' + inner + '</div>' + keyRow(st.key) + '</div>';
+}
+function renderLab(){
+  if (!LB.eng || LB.st !== S.lab.st){ LB.st = S.lab.st; LB.phase = 'pick'; LB.act = null; labReset(); }
+  var st = stn(), a = LB.act, ph = LB.phase;
+  var pills = '<div class="pills"><span class="lbl">Station</span>' + STATIONS.map(function(s, k){
+    var en = UNLOCK || k === 0 || stDone(STATIONS[k - 1]) || stDone(s);
+    return '<button class="pill' + (k === S.lab.st ? ' cur' : '') + (stDone(s) ? ' done' : '') + '" data-act="lst" data-arg="' + k + '"' + (en && ph !== 'run' ? '' : ' disabled') + ' title="' + esc(s.name) + '">' + (stDone(s) ? '✓ ' : '') + s.id + '</button>';
+  }).join('') + '<span class="streak">' + labCount() + ' of ' + LABTOTAL + ' tests</span>' + (pct('lab') === 100 && ph !== 'explain' ? '<button class="pill done" data-act="card">🏆 Card</button>' : '') + '</div>';
+  var intro = '<div class="gray story"><div class="t">Station ' + st.id + ' · ' + esc(st.sub) + '</div>' + st.intro + rxHTML(st.rx, {heat:st.heat}) + '</div>';
+  var list = '<div class="checklist">' + st.actions.map(function(x){
+    var d = actDone(st, x), cur = a && a.id === x.id;
+    return '<button class="opt' + (d ? ' done' : '') + (cur ? ' cur' : '') + '" data-act="lact" data-arg="' + x.id + '"' + (ph === 'run' ? ' disabled' : '') + '><span>' + x.lbl + '</span><span>' + (d ? '✓ done' : 'test ▶') + '</span></button>';
+  }).join('') + '</div>';
+  var box = '';
+  if (ph === 'pick') box = '<div class="fb info" style="margin-top:0"><b>Pick a test above.</b><span>Each test starts with a fresh sample. You’ll <b>predict</b> first, then <b>watch</b>, then see <b>why</b>.</span></div>';
+  else if (ph === 'predict'){
+    var opts = '<div class="row">' + DIROPTS.map(function(o){ return '<button class="opt dir" data-act="lpred" data-arg="' + o.v + '">' + esc(o.lbl) + '</button>'; }).join('') + '</div>';
+    box = qbox('PREDICT', a.ask, 'Use the rules from the Notes. Then watch what happens.', opts, null);
+  } else if (ph === 'run'){
+    box = qbox('WATCH', a.ask, null, '<div class="row"><span class="opt dir right">You predicted: ' + esc(DIROPTS.filter(function(o){ return o.v === LB.pred; })[0].lbl) + '</span></div>', {cls:'info', title:'👀 Watch the ' + (st.id === 'A' ? 'tube' : st.id === 'B' ? 'syringe' : 'reactor') + ' and the bars…'});
+  } else {
+    var ok = LB.pred === a.ans;
+    var fb = {ok:ok, title:ok ? 'Your prediction was right!' : (a.ans === 'N' ? 'Not quite: there was no shift' : 'Not quite: it shifted ' + dirName(a.ans)),
+      html:'<ol>' + a.why.map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ol><div style="margin-top:4px"><b style="display:inline">You see:</b> ' + a.obs + '</div>'};
+    box = qbox('RESULT', a.ask, null, '<div class="row"><span class="opt dir ' + (ok ? 'right' : 'wrong') + '">' + (ok ? '✓ ' : '✗ ') + 'You predicted: ' + esc(DIROPTS.filter(function(o){ return o.v === LB.pred; })[0].lbl) + '</span></div>', fb);
+    var nxt = st.actions.filter(function(x){ return !actDone(st, x); })[0], btn;
+    if (nxt) btn = '<button class="big" data-act="lact" data-arg="' + nxt.id + '">Next test ▶</button>';
+    else if (S.lab.st < STATIONS.length - 1) btn = '<button class="big green" data-act="lst" data-arg="' + (S.lab.st + 1) + '">Station ' + STATIONS[S.lab.st + 1].id + ' ▶</button>';
+    else btn = '';
+    if (pct('lab') === 100) btn += '<button class="big green" data-act="card">🏆 Completion card</button>';
+    box += '<div class="nextrow">' + btn + '<button class="big ghost" data-act="lact" data-arg="' + a.id + '">↻ Run it again</button></div>';
+  }
+  LEFT.innerHTML = pills + intro + list + box;
+  RIGHT.innerHTML = labRightHTML();
+  if (!LB.race) setBars('lb', LB.eng); else drawLive();
+  fitRx();
+}
+
+/* ===================================================================
+   COMPLETION CARD
+   =================================================================== */
+/* ----- score card ----- */
+var MISNAMES = [['conc','Concentration'],['temp','Temperature'],['pres','Pressure'],['cat','Catalyst'],['idfac','Naming the stress (Mixed level)']];
+function cardData(){
+  var d = new Date(), r = S.lab.right || {}, rk = Object.keys(r);
+  return {when:d.toLocaleDateString(undefined, {weekday:'short', year:'numeric', month:'short', day:'numeric'}) + ' ' + d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'}),
+    notes:pct('notes'), prac:pct('prac'), lab:pct('lab'), mis:S.mis,
+    pr:rk.filter(function(k){ return r[k]; }).length, pt:LABTOTAL};
+}
+function cardText(c){
+  return 'Equilibrium & Le Chatelier’s Principle — Completion Card\n' + c.when + '\nNotes: ' + c.notes + '%   Practice: ' + c.prac + '%   Lab: ' + c.lab + '%\n' +
+    'Lab predictions right on the first try: ' + c.pr + ' of ' + c.pt + '\n\nMistakes by factor (Practice + Lab):\n' +
+    MISNAMES.map(function(m){ return '  • ' + m[1] + ': ' + (c.mis[m[0]] || 0); }).join('\n') + '\n\n' + PAGE;
+}
+function cardCanvas(c){
+  var cv = document.createElement('canvas'); cv.width = 900; cv.height = 600;
+  var x = cv.getContext('2d'), F2 = 'system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 600);
+  x.fillStyle = '#1f3a5f'; x.fillRect(0, 0, 900, 90);
+  x.fillStyle = '#fff'; x.font = 'bold 32px ' + F2; x.fillText('Equilibrium & Le Chatelier’s Principle', 30, 50);
+  x.font = '20px ' + F2; x.fillText('Completion Card · ' + c.when, 30, 80);
+  var y = 140;
+  [['Notes', c.notes], ['Practice', c.prac], ['Lab', c.lab]].forEach(function(r, i){
+    var bx = 30 + i * 285; x.fillStyle = r[1] === 100 ? '#1d7a35' : '#6a7682'; x.fillRect(bx, y - 34, 265, 66);
+    x.fillStyle = '#fff'; x.font = 'bold 26px ' + F2; x.fillText(r[0] + ': ' + (r[1] === 100 ? '✓ 100%' : r[1] + '%'), bx + 18, y + 8);
+  });
+  x.fillStyle = '#1f3a5f'; x.font = 'bold 30px ' + F2; x.fillText('Lab predictions right on the first try: ' + c.pr + ' of ' + c.pt, 30, 222);
+  y = 280; x.font = 'bold 24px ' + F2; x.fillText('Mistakes by factor (Practice + Lab)', 30, y);
+  x.font = '22px ' + F2;
+  MISNAMES.forEach(function(m, i){
+    var yy = y + 44 + i * 44; x.fillStyle = '#15191e'; x.fillText(m[1], 50, yy);
+    x.font = 'bold 22px ' + F2; x.fillText(String(c.mis[m[0]] || 0), 820, yy); x.font = '22px ' + F2;
+    x.strokeStyle = '#e1e6ec'; x.beginPath(); x.moveTo(40, yy + 14); x.lineTo(860, yy + 14); x.stroke();
+  });
+  x.fillStyle = '#5a6672'; x.font = '17px ' + F2; x.fillText(PAGE + ' · No name or personal info is recorded.', 30, 580);
+  x.strokeStyle = '#1f3a5f'; x.lineWidth = 6; x.strokeRect(3, 3, 894, 594);
+  return cv;
+}
+function openCard(){
+  var c = cardData();
+  var rows = MISNAMES.map(function(m){ return '<tr><td>' + esc(m[1]) + '</td><td>' + (c.mis[m[0]] || 0) + '</td></tr>'; }).join('');
+  modal('<div class="card"><h3>🏆 Equilibrium &amp; Le Chatelier’s Principle: Completion Card</h3><div>' + esc(c.when) + '</div>' +
+    '<div class="row" style="margin:10px 0">' + [['Notes', c.notes], ['Practice', c.prac], ['Lab', c.lab]].map(function(r){ return '<span class="opt ' + (r[1] === 100 ? 'right' : '') + '">' + r[0] + ': ' + (r[1] === 100 ? '✓ 100%' : r[1] + '%') + '</span>'; }).join('') + '</div>' +
+    '<div style="margin-bottom:8px">Lab predictions right on the first try: <b>' + c.pr + ' of ' + c.pt + '</b></div>' +
+    '<b>Mistakes by factor (Practice + Lab)</b><table>' + rows + '</table></div>' +
+    '<div id="cardmsg" class="qhint" style="min-height:1.3em;margin-top:6px"></div>' +
+    '<div class="mbtns"><button class="big" data-act="cardcopy">📋 Copy</button><button class="big" data-act="cardpng">⬇ Save PNG</button><button class="big" data-act="cardmail">✉ Email using Google</button><button class="big ghost" data-act="close">Close</button></div>');
+}
+function cardMsg(t){ var el = document.getElementById('cardmsg'); if (el) el.textContent = t; }
+
+/* ===================================================================
+   RENDER + EVENTS
+   =================================================================== */
+function render(){
+  renderTabs();
+  if (S.tab !== 'notes'){ clearTimeout(LV.timer); clearInterval(LV.dyn); }
+  if (S.tab !== 'lab') cancelAnimationFrame(LB.raf);
+  if (S.tab === 'notes') renderNotes();
+  else if (S.tab === 'prac') renderPractice();
+  else renderLab();
+}
+function goTab(t){
+  if (!unlocked(t)){ toast('🔒 ' + LOCKMSG[t]); return; }
+  closeModal();
+  S.tab = t; save();
+  if (t === 'lab' && LB.phase === 'run'){ LB.phase = 'pick'; LB.act = null; LB.eng = null; }
+  render(); window.scrollTo(0, 0); LEFT.scrollTop = 0;
+  if (t === 'notes') playFrames();
+}
+function startStop(){ LV.pick = null; LV.wrong = null; render(); LEFT.scrollTop = 0; playFrames(); }
+
+var ACT = {
+  tab:function(a){ goTab(a); },
+  close:function(){ closeModal(); },
+  /* notes */
+  nstop:function(a){ S.notes.cur = +a; save(); startStop(); },
+  nopt:function(a){
+    var i = S.notes.cur, st = STOPS[i], k = +a; if (S.notes.done[i]) return;
+    if (st.opts[k].ok){ S.notes.done[i] = 1; LV.pick = k; LV.wrong = null; save(); renderTabs(); renderNotes();
+      if (pct('notes') === 100 && i === NSTOPS - 1) toast('Notes complete! Practice is unlocked 🎉'); }
+    else { LV.wrong = k; renderNotes(); }
+  },
+  nnext:function(){ var i = S.notes.cur; if (i < NSTOPS - 1){ S.notes.cur = i + 1; save(); startStop(); } else goTab('prac'); },
+  /* practice */
+  plvl:function(a){ S.prac.lvl = +a; PR = null; save(); render(); LEFT.scrollTop = 0; },
+  pans:function(a){ pracAnswer(a); },
+  pnext:function(a){ if (a === 'lvl' && S.prac.lvl < NLVL - 1) S.prac.lvl++; PR = null; save(); render(); LEFT.scrollTop = 0; },
+  /* lab */
+  lst:function(a){ if (LB.phase === 'run') return; S.lab.st = +a; LB.eng = null; save(); render(); LEFT.scrollTop = 0; },
+  lact:function(a){ labStart(a); },
+  lpred:function(a){ labPredict(a); },
+  card:function(){ openCard(); },
+  cardcopy:function(){
+    var c = cardData(), text = cardText(c);
+    try {
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+        cardCanvas(c).toBlob(function(blob){
+          navigator.clipboard.write([new ClipboardItem({'image/png':blob, 'text/plain':new Blob([text], {type:'text/plain'})})]).then(function(){ cardMsg('✓ Copied the card. Paste it into Google Classroom or an email.'); },
+            function(){ copyText(text, function(ok){ cardMsg(ok ? '✓ Copied the text. Use ⬇ Save PNG for the picture.' : 'Copy was blocked. Use ⬇ Save PNG instead.'); }); });
+        });
+        return;
+      }
+    } catch(e){}
+    copyText(text, function(ok){ cardMsg(ok ? '✓ Copied the text. Use ⬇ Save PNG for the picture.' : 'Copy was blocked. Use ⬇ Save PNG instead.'); });
+  },
+  cardpng:function(){
+    var cv = cardCanvas(cardData());
+    cv.toBlob(function(blob){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'le-chatelier-completion-card.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000); cardMsg('✓ Saved the PNG to your Downloads.'); });
+  },
+  cardmail:function(){ gmail('Equilibrium & Le Chatelier’s Principle: Completion Card', cardText(cardData())); }
+};
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  var fn = ACT[el.dataset.act]; if (fn) fn(el.dataset.arg, el);
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') ACT.close(); });
+var rzT = null;
+window.addEventListener('resize', function(){ clearTimeout(rzT); rzT = setTimeout(fitRx, 120); });
+
+/* ---------- start ---------- */
+var mode = Q.get('tab');
+if (mode && TABDEF.some(function(d){ return d[0] === mode; }) && unlocked(mode)) S.tab = mode;
+if (!unlocked(S.tab)) S.tab = 'notes';
+render();
+if (S.tab === 'notes') playFrames();
+var anyProgress = cnt(S.notes.done) || cnt(S.prac.done) || labCount();
+if (hadSave && anyProgress) setTimeout(function(){ toast('Welcome back — you’re right where you left off'); }, 300);
+window.__S = function(){ return S; };
+})();
+</script>
+</body>
+</html>
