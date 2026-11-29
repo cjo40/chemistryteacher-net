@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molarity &amp; Dilution Lab: Make, Dilute &amp; Match Solutions</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#eef1f5;color:#15191e;-webkit-tap-highlight-color:transparent;font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+/* header */
+header{display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 10px 5px 64px;background:#1f3a5f;color:#fff;flex-wrap:wrap}
+.tp-dil header{background:#0f5157}
+/* topic switch (big + color-coded so the teacher can read it from across the room) */
+.tsw{display:flex;gap:4px;padding:4px;border-radius:14px;border:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.28);min-height:56px;cursor:pointer;color:#fff}
+.tsw:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tsw .seg{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:128px;padding:2px 14px;border-radius:10px;color:rgba(255,255,255,.62);line-height:1.05;transition:background .2s,color .2s}
+.tsw .seg b{font-size:1.25rem;font-weight:900;letter-spacing:.05em}
+.tsw .seg small{font-size:.78rem;font-weight:800;margin-top:2px}
+.tp-mol .tsw .s-mol{background:#f29d12;color:#2b1a00;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.tp-dil .tsw .s-dil{background:#44d6cc;color:#06302e;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.tp-dil .tab{background:#17707a}
+.tp-dil .tab.on{background:#fff;color:#0f5157}
+.tp-dil .tab.full{background:#1d7a35}
+header h1{font-size:1.05rem;margin:0;font-weight:700;line-height:1.15}
+header h1 small{display:block;font-weight:500;font-size:.75rem;opacity:.85}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab{min-height:46px;min-width:110px;padding:3px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#2d4f7c;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.tab small{font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px}
+.tab.on{background:#fff;color:#1f3a5f;border-color:#fff}
+.tab.full{background:#1d7a35;border-color:#9fe0b0;color:#fff}
+.tab.full.on{box-shadow:0 0 0 3px #fff inset}
+.tab.lock{opacity:.62}
+/* layout */
+main{height:calc(100% - 70px);display:grid;grid-template-columns:minmax(370px,40%) 1fr;gap:12px;padding:10px 12px}
+.col{overflow:auto;min-height:0;padding-bottom:6px}
+.panel{background:#fff;border:1px solid #d5dbe2;border-radius:14px;padding:12px}
+#right .panel{min-height:100%;display:flex;flex-direction:column;gap:8px}
+/* step pills */
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pills .lbl{font-weight:700;color:#3b4652;margin-right:2px;font-size:.9rem}
+.pill{min-width:40px;min-height:38px;padding:2px 9px;border-radius:20px;border:2px solid #b9c3ce;background:#fff;font-weight:700;color:#3b4652}
+.pill.cur{border-color:#1f3a5f;background:#1f3a5f;color:#fff}
+.pill.done{border-color:#1d7a35;color:#1d7a35;background:#e6f4ea}
+.pill:disabled{opacity:.45}
+.pill.cur:disabled,.pill.done:disabled{opacity:1}
+.streak{margin-left:auto;font-size:.85rem;font-weight:700;color:#3b4652}
+/* gray reference boxes */
+.gray{background:#eceff3;border:1px solid #cfd6de;border-radius:10px;padding:8px 12px;color:#26303a;margin-bottom:8px;line-height:1.38}
+.gray .t{font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#5a6672;text-transform:uppercase;margin-bottom:2px}
+.recipe{background:#fff7e6;border:2px solid #f29d12;border-radius:10px;padding:6px 12px;margin-bottom:8px;line-height:1.35}
+.recipe .t{font-size:.75rem;font-weight:900;letter-spacing:.05em;color:#8a5200;text-transform:uppercase}
+.teach{font-size:1.02rem;line-height:1.4;margin:0 0 8px}
+/* question box */
+.qbox{border:5px solid #f29d12;border-radius:14px;background:#fffdf7;overflow:hidden;margin-bottom:8px}
+.qhead{background:#f29d12;color:#2b1a00;font-weight:800;font-size:.85rem;letter-spacing:.04em;padding:4px 10px}
+.qbody{padding:8px 12px 10px}
+.qtext{font-size:1.18rem;font-weight:800;line-height:1.32}
+.kw{color:#b3141a;text-decoration:underline;text-decoration-color:#d4202a;text-decoration-thickness:3px;text-underline-offset:3px}
+.qhint{font-size:.92rem;color:#4a5560;margin-top:4px;line-height:1.35}
+.ans{border:2px dashed #9aa6b2;border-radius:10px;padding:5px 8px 7px;margin-top:6px;background:#fff}
+.anslbl{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#6a7682;margin-bottom:5px}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.row+.row{margin-top:7px}
+.opt{min-height:48px;padding:6px 14px;border-radius:10px;border:2px solid #9aa6b2;background:#f7f9fb;font-weight:700;font-size:1.02rem;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.opt:hover:not(:disabled){border-color:#1f3a5f}
+.opt.right{background:#e6f4ea;border-color:#1d7a35;color:#145a27}
+.opt.wrong{background:#fdecea;border-color:#b3261e;color:#8c1d18}
+.col1 .opt{width:100%}
+.big{min-height:52px;padding:6px 22px;border-radius:12px;border:none;background:#1f3a5f;color:#fff;font-weight:800;font-size:1.12rem}
+.big.green{background:#1d7a35}
+.big.ghost{background:#fff;color:#1f3a5f;border:2px solid #1f3a5f}
+.big.orange{background:#f29d12;color:#2b1a00}
+.nextrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.qbody .nextrow{margin:8px 0 0}
+.fb{margin-top:8px;border-radius:10px;padding:7px 10px;font-size:.98rem;line-height:1.35}
+.fb.bad{background:#fdecea;border:2px solid #b3261e;color:#6f1510}
+.fb.good{background:#e6f4ea;border:2px solid #1d7a35;color:#0f4720}
+.fb.note{background:#eef5fd;border:2px solid #2b6cb0;color:#123a66}
+.fb b{display:block}
+.doneline{background:#e6f4ea;border:1px solid #8fcca0;border-left:6px solid #1d7a35;color:#0f4720;border-radius:8px;padding:4px 10px;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.glow{animation:glow 1.1s ease-in-out infinite;position:relative;z-index:1}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(242,157,18,.9)}50%{box-shadow:0 0 0 7px rgba(242,157,18,.35)}}
+.boardt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.boardt h2{margin:0;font-size:1rem;color:#1f3a5f}
+.boardt .sub{margin-left:auto;font-size:.82rem;font-weight:700;color:#5a6672}
+/* notebook */
+.ntab{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:6px}
+.ntab th,.ntab td{border:1px solid #d5dbe2;padding:4px 6px;text-align:left;vertical-align:middle}
+.ntab th{background:#e2e7ed;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em}
+.ntab tr.cur td{background:#fff7e6}
+.ntab td.ok{color:#145a27;font-weight:800}
+.sw{display:inline-block;width:22px;height:16px;border-radius:4px;border:1px solid #6a7682;vertical-align:middle}
+.chk{list-style:none;margin:4px 0 0;padding:0}
+.chk li{padding:3px 0;font-weight:600;color:#5a6672}
+.chk li.y{color:#145a27}
+.chk li.n2{color:#1f3a5f;font-weight:800}
+/* lab bench */
+.bench{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid #e1e6ec;border-radius:14px;background:#fbfcfe}
+.bench .ldrag{cursor:grab}
+.bench .ldrag:active{cursor:grabbing}
+.bench [data-act]{cursor:pointer}
+.bench text{pointer-events:none}
+.hotz{pointer-events:none;animation:hot 1.1s ease-in-out infinite}
+.halo{pointer-events:none;animation:hot 1.1s ease-in-out infinite}
+@keyframes hot{0%,100%{opacity:1}50%{opacity:.3}}
+.flip{animation:flip 1s ease-in-out;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes flip{0%{transform:rotate(0)}45%,55%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+.shk{animation:shk .5s;transform-box:fill-box;transform-origin:50% 0}
+@keyframes shk{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.flow{stroke-dasharray:6 6;animation:flow .4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.pop{animation:popin .5s ease-out}
+@keyframes popin{from{opacity:0}to{opacity:1}}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px}
+.mbox{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:96vh;overflow:auto;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.mbox h3{margin:0 0 8px;color:#1f3a5f}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f3a5f;color:#fff;padding:10px 18px;border-radius:24px;font-weight:700;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .6s;max-width:92vw;text-align:center}
+.card{border:3px solid #1f3a5f;border-radius:14px;padding:12px 16px}
+.card table{border-collapse:collapse;width:100%}
+.card td{padding:2px 6px;border-bottom:1px solid #e1e6ec;font-size:.9rem}
+.card .opt{min-height:36px;padding:3px 10px;font-size:.92rem}
+.card td:last-child{text-align:right;font-weight:800}
+@media (max-width:900px){
+  main{display:block;height:auto}
+  .col{overflow:visible}
+  #right{margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="tp-mol">
+<header>
+  <h1>Molarity &amp; Dilution Lab<small>Make solutions · Dilute them · Identify unknowns</small></h1>
+  <button class="tsw" id="topicSw" role="switch" aria-checked="false" aria-label="Topic: Molarity or Dilution" title="Switch topic: Molarity or Dilution">
+    <span class="seg s-mol" data-topic="mol"><b>MOLARITY</b><small>Labs 1 &amp; 2</small></span>
+    <span class="seg s-dil" data-topic="dil"><b>DILUTION</b><small>Labs 3 &amp; 4</small></span>
+  </button>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main>
+  <section class="col" id="left"></section>
+  <section class="col" id="right"></section>
+</main>
+<script>
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var UNLOCK = Q.get('unlock') === 'all';
+var EMAIL = Q.get('email') || '';
+var KEY = 'ctn-molarity-dilution-lab-v1';
+var PAGE = 'chemistryteacher.net/molarity-dilution-lab';
+var LEFT = document.getElementById('left'), RIGHT = document.getElementById('right'), TABS = document.getElementById('tabs');
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+function R(a, b){ return a + Math.random() * (b - a); }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function has(a, x){ return !!a && a.indexOf(x) >= 0; }
+function f2(x){ return (Math.round(x * 100) / 100).toFixed(2); }
+function fM(M){ return M >= 0.995 ? M.toFixed(2) : M >= 0.1 ? M.toFixed(3) : M.toFixed(3); }
+
+/* ===== COLOR: concentration → blue ===== */
+var C0 = [212,234,251], C1 = [8,58,145];
+function tOf(M){ return 1 - Math.exp(-2.6 * Math.max(0, M)); }
+function colorFor(M){ var t = tOf(M); return 'rgb(' + C0.map(function(c, i){ return Math.round(c + (C1[i] - c) * t); }).join(',') + ')'; }
+
+/* ===== particle positions (fixed, so dots don't jump around) ===== */
+var PTS = (function(){
+  var s = 20261129;
+  function r(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  var out = [], tries = 0;
+  while (out.length < 48 && tries < 8000){
+    tries++;
+    var a = r() * 2 * Math.PI, rr = Math.sqrt(r()) * 0.84, x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+    if (out.every(function(p){ return (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y) > 0.03; })) out.push([x, y]);
+  }
+  return out;
+})();
+var UID = 0;
+
+/* ===== state ===== */
+var BOAT = 2.15;
+function freshD(i){
+  if (i === 0) return {n:0, V:0.5, log:[], m1:0};
+  if (i === 1) return {boatAt:'shelf', tare:0, m:0, hist:[], inFlask:0, stuck:0, decoy:0, V:0, diss:0, Vmix:0, inv:0, stopper:0, over:0, busy:0};
+  if (i === 2) return {beaker:0, pip:0, fpart:0, V:0, Vmix:10, inv:0, stopper:0, over:0, busy:0};
+  return {tubes:[{V:10, M:1, mixed:1}, {V:0, M:0, mixed:1}, {V:0, M:0, mixed:1}, {V:0, M:0, mixed:1}],
+    pip:{V:0, M:0, src:-1}, got:[0,0,0,0], reveal:0, uA:pick([0.5, 0.25, 0.125]), uB:pick([0.7, 0.35, 0.18]), atA:-1, atB:-1, aRes:'', bRes:''};
+}
+function freshLab(i){ return {step:0, ready:false, fb:null, pick:null, wrong:null, done:0, ever:0, d:freshD(i)}; }
+function fresh(){ return {topic:'mol', tab:0, last:{mol:0, dil:2}, labs:[0, 1, 2, 3].map(freshLab), mis:{mol:{}, dil:{}}}; }
+var S, hadSave = false;
+try { var raw = localStorage.getItem(KEY); if (raw){ S = JSON.parse(raw); hadSave = true; } } catch(e){}
+if (!S || !S.labs || S.labs.length !== 4 || !S.mis){ S = fresh(); hadSave = false; }
+if (!S.mis.mol){ S.mis = {mol:S.mis, dil:{}}; }
+if (!S.last) S.last = {mol:0, dil:2};
+S.topic = S.tab >= 2 ? 'dil' : 'mol';
+var TOPIC = {mol:[0, 1], dil:[2, 3]};
+function topicOf(i){ return i >= 2 ? 'dil' : 'mol'; }
+S.labs.forEach(function(L){ if (L.d){ L.d.over = L.d.over || 0; L.d.busy = 0; } });
+var saveT = null;
+function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); });
+
+/* ===== UI helpers ===== */
+function qbox(head, qtext, hint, ansHTML, fb, extra){
+  return '<div class="qbox"><div class="qhead">' + head + '</div><div class="qbody"><div class="qtext">' + qtext + '</div>' +
+    (hint ? '<div class="qhint">' + hint + '</div>' : '') +
+    (ansHTML ? '<div class="ans"><div class="anslbl">✎ YOUR ANSWER</div>' + ansHTML + '</div>' : '') +
+    fbHTML(fb) + (extra || '') + '</div></div>';
+}
+function fbHTML(fb){
+  if (!fb) return '';
+  var cls = fb.ok ? 'good' : fb.note ? 'note' : 'bad', mark = fb.ok ? '✓ ' : fb.note ? '💡 ' : '✗ ';
+  return '<div class="fb ' + cls + '" role="status">' + (fb.title ? '<b>' + mark + esc(fb.title) + '</b>' : '') + (fb.why || '') + '</div>';
+}
+function toast(msg){
+  document.querySelectorAll('.toast').forEach(function(t){ t.remove(); });
+  var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(function(){ t.style.opacity = '0'; }, 3000); setTimeout(function(){ t.remove(); }, 3800);
+}
+var modalEl = null;
+function modal(html){
+  closeModal();
+  modalEl = document.createElement('div'); modalEl.className = 'modal';
+  modalEl.innerHTML = '<div class="mbox" role="dialog" aria-modal="true">' + html + '</div>';
+  modalEl.addEventListener('click', function(e){ if (e.target === modalEl) closeModal(); });
+  document.body.appendChild(modalEl);
+}
+function closeModal(){ if (modalEl){ modalEl.remove(); modalEl = null; } }
+
+/* ===== step engine ===== */
+var END = {id:'end', kind:'end', drag:[], glow:[], hot:[]};
+function cur(){ return S.labs[S.tab]; }
+function stp(){ var L = cur(); return L.done ? END : (LABS[S.tab].steps[L.step] || END); }
+function sid(){ return stp().id; }
+function idx(lab, id){ var s = LABS[lab].steps; for (var i = 0; i < s.length; i++) if (s[i].id === id) return i; return -1; }
+function past(lab, id){ var L = S.labs[lab]; return L.done || L.step > idx(lab, id); }
+function good(why, title){ var L = cur(); if (L.ready) return; L.ready = true; L.fb = {ok:true, title:title || 'Nice work!', why:why}; save(); }
+function bad(mis, title, why){ var M = S.mis[topicOf(S.tab)]; M[mis] = (M[mis] || 0) + 1; cur().fb = {ok:false, title:title, why:why}; save(); }
+function note(title, why){ cur().fb = {note:true, title:title, why:why}; }
+function busyStep(){ var L = cur(); if (L.done) { toast('This lab is done. Tap ↻ Redo to do it again.'); return true; } if (L.ready && stp().kind === 'do'){ toast('Step done! Tap Next ▶ to keep going.'); return true; } return false; }
+function notNow(){ toast('Not that one yet. Follow the orange box on the left.'); }
+function pct(i){ var L = S.labs[i]; if (L.done || L.ever) return 100; return Math.round(L.step / LABS[i].steps.length * 100); }
+function unlocked(i){ return UNLOCK || i === 0 || i === 2 || S.labs[i - 1].done || S.labs[i - 1].ever; }
+function topicDone(t){ return TOPIC[t || S.topic].every(function(i){ var L = S.labs[i]; return L.done || L.ever; }); }
+
+/* ===================================================================
+   SVG PARTS (bench viewBox 660 × 420)
+   =================================================================== */
+var ZONES = [], ST = END, ANIM = null;
+function zone(k, x, y, w, h, label){
+  ZONES.push({k:k, x:x, y:y, w:w, h:h});
+  if (!has(ST.hot, k) || cur().ready || cur().d.over) return '';
+  return '<rect class="hotz" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="rgba(242,157,18,.08)" stroke="#f29d12" stroke-width="3" stroke-dasharray="8 5"/>' +
+    (label ? '<text class="hotz" x="' + (x + w / 2) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="12.5" font-weight="900" fill="#c56a00">' + label + '</text>' : '');
+}
+/* a draggable/tappable thing. halo = [cx, cy, r] relative to its own origin */
+function item(k, inner, x, y, halo){
+  var on = has(ST.drag, k), gl = has(ST.glow, k) && !cur().ready && !cur().d.over, bx = x, by = y;
+  if (DR && DR.k === k && DR.moved){ x += DR.dx; y += DR.dy; }
+  var sn = POUR && DR && DR.k === k ? snapPos(k) : null; if (sn){ x = sn[0]; y = sn[1]; }
+  return '<g data-k="' + k + '" data-bx="' + bx + '" data-by="' + by + '"' + (on ? ' class="ldrag"' : '') + ' transform="translate(' + x + ',' + y + ')">' +
+    (gl && halo ? '<circle class="halo" cx="' + halo[0] + '" cy="' + halo[1] + '" r="' + halo[2] + '" fill="rgba(242,157,18,.18)" stroke="#f29d12" stroke-width="3" stroke-dasharray="7 5"/>' : '') + inner + '</g>';
+}
+function T(x, y, s, o){
+  o = o || {};
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || 'middle') + '" font-size="' + (o.fs || 12) + '" font-weight="' + (o.fw || 800) + '" fill="' + (o.c || '#3b4652') + '"' + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.halo ? ' stroke="#fff" stroke-width="3.5" paint-order="stroke"' : '') + '>' + s + '</text>';
+}
+function grad(top, bot){ var id = 'g' + (UID++); return {id:id, def:'<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + top + '"/><stop offset="1" stop-color="' + bot + '"/></linearGradient>', fill:'url(#' + id + ')'}; }
+/* ----- shared graphics: gradients, glass shine, shadows, lab bench ----- */
+function parseCol(c){
+  var m = /rgb\((\d+),\s*(\d+),\s*(\d+)\)/.exec(c); if (m) return [+m[1], +m[2], +m[3]];
+  if (c && c.charAt(0) === '#'){ var h = c.slice(1); if (h.length === 3) h = h.replace(/./g, '$&$&'); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+  return null;
+}
+function shade(c, f){ var a = parseCol(c); if (!a) return c; return 'rgb(' + a.map(function(v){ return Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f); }).join(',') + ')'; }
+/* liquid fill: a little lighter on top, deeper at the bottom (like real colored solutions) */
+function liq(fill){ if (!fill || fill.indexOf('url(') === 0) return {def:'', fill:fill}; return grad(shade(fill, .14), shade(fill, -.16)); }
+function surf(x1, x2, y, clip){ return '<line x1="' + x1 + '" x2="' + x2 + '" y1="' + (y + 2.2).toFixed(1) + '" y2="' + (y + 2.2).toFixed(1) + '" stroke="rgba(13,42,85,.25)" stroke-width="1.2"' + (clip ? ' clip-path="url(#' + clip + ')"' : '') + '/><line x1="' + x1 + '" x2="' + x2 + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(255,255,255,.7)" stroke-width="2.2"' + (clip ? ' clip-path="url(#' + clip + ')"' : '') + '/>'; }
+function shine(x, y, w, h){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (w / 2) + '" fill="url(#gShine)" pointer-events="none"/>'; }
+function shadowE(cx, cy, rx, ry){ return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + (ry || 6) + '" fill="url(#gShadow)" pointer-events="none"/>'; }
+var DEFS = '<defs>' +
+  '<linearGradient id="gShine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+  '<linearGradient id="gGlass" x1="0" x2="1"><stop offset="0" stop-color="#dcebf7" stop-opacity=".75"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".25"/><stop offset="1" stop-color="#c9dcee" stop-opacity=".7"/></linearGradient>' +
+  '<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafd"/><stop offset="1" stop-color="#e4eaf1"/></linearGradient>' +
+  '<linearGradient id="gCounter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7884"/><stop offset=".08" stop-color="#4d5965"/><stop offset="1" stop-color="#343d47"/></linearGradient>' +
+  '<linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f6f9"/><stop offset=".45" stop-color="#c3ccd6"/><stop offset="1" stop-color="#8794a2"/></linearGradient>' +
+  '<linearGradient id="gMetalH" x1="0" x2="1"><stop offset="0" stop-color="#8794a2"/><stop offset=".35" stop-color="#eef2f6"/><stop offset="1" stop-color="#9aa6b2"/></linearGradient>' +
+  '<linearGradient id="gBal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55667a"/><stop offset=".15" stop-color="#3a4857"/><stop offset="1" stop-color="#1f2832"/></linearGradient>' +
+  '<linearGradient id="gLCD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4fde0"/><stop offset="1" stop-color="#9fe6b4"/></linearGradient>' +
+  '<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c194"/><stop offset=".5" stop-color="#c99c69"/><stop offset="1" stop-color="#9c6e40"/></linearGradient>' +
+  '<linearGradient id="gPlastic" x1="0" x2="1"><stop offset="0" stop-color="#dfe9f2"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#c8d6e3"/></linearGradient>' +
+  '<linearGradient id="gCrys" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cc0ff"/><stop offset=".5" stop-color="#2f7fd6"/><stop offset="1" stop-color="#1550b8"/></linearGradient>' +
+  '<linearGradient id="gCork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e8d2"/><stop offset="1" stop-color="#c7b18a"/></linearGradient>' +
+  '<linearGradient id="gRubber" x1="0" x2="1"><stop offset="0" stop-color="#e46a5f"/><stop offset=".5" stop-color="#c62828"/><stop offset="1" stop-color="#8e1a14"/></linearGradient>' +
+  '<linearGradient id="gCap" x1="0" x2="1"><stop offset="0" stop-color="#5b9ae0"/><stop offset="1" stop-color="#1e4f8f"/></linearGradient>' +
+  '<radialGradient id="gDot" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#8dbcff"/><stop offset=".45" stop-color="#1d5fcb"/><stop offset="1" stop-color="#0a2c6e"/></radialGradient>' +
+  '<radialGradient id="gLens" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfeaf6"/></radialGradient>' +
+  '<radialGradient id="gShadow"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".6" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
+  '<clipPath id="bclip"><rect x="0" y="0" width="660" height="420" rx="12"/></clipPath>' +
+  '</defs>';
+var COUNTERY = [391, 397, 389, 333];
+function benchBG(cy){
+  var s = '<g clip-path="url(#bclip)" pointer-events="none"><rect x="0" y="0" width="660" height="420" fill="url(#gWall)"/>';
+  for (var x = 66; x < 660; x += 66) s += '<line x1="' + x + '" x2="' + x + '" y1="0" y2="' + cy + '" stroke="#dde4eb" stroke-width="1"/>';
+  for (var y = 60; y < cy; y += 60) s += '<line x1="0" x2="660" y1="' + y + '" y2="' + y + '" stroke="#dde4eb" stroke-width="1"/>';
+  s += '<rect x="0" y="' + (cy - 6) + '" width="660" height="6" fill="#cfd8e1"/>';
+  s += '<rect x="0" y="' + cy + '" width="660" height="' + (420 - cy) + '" fill="url(#gCounter)"/><line x1="0" x2="660" y1="' + (cy + .5) + '" y2="' + (cy + .5) + '" stroke="#7d8b99" stroke-width="2"/>';
+  return s + '</g>';
+}
+function crystals(cx, y, n, spread){
+  var h = '';
+  for (var i = 0; i < n; i++){
+    var x = cx + ((i * 37) % 19 - 9) / 9 * spread, yy = y - (i % 3) * 4 - ((i * 13) % 5);
+    h += '<rect x="' + (x - 3).toFixed(1) + '" y="' + (yy - 3).toFixed(1) + '" width="6" height="6" fill="url(#gCrys)" stroke="#0d47a1" stroke-width="1" transform="rotate(' + (i * 29 % 90) + ' ' + x.toFixed(1) + ' ' + yy.toFixed(1) + ')"/>';
+  }
+  return h;
+}
+function lensSVG(cx, cy, r, n, title, sub){
+  var id = 'cl' + (UID++), h = '';
+  if (title) h += T(cx, cy - r - 9, title, {fs:11, fw:900, c:'#4a5866', ls:'.5', halo:1});
+  h += '<circle cx="' + cx + '" cy="' + (cy + 3) + '" r="' + (r + 4) + '" fill="rgba(0,0,0,.12)"/>';
+  h += '<clipPath id="' + id + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#gLens)"/><g clip-path="url(#' + id + ')">';
+  for (var j = 0; j < 22; j++){ var q = PTS[PTS.length - 1 - j]; h += '<circle cx="' + (cx + q[1] * r).toFixed(1) + '" cy="' + (cy + q[0] * r).toFixed(1) + '" r="' + (r * .035).toFixed(1) + '" fill="#b6cde3"/>'; }
+  n = Math.min(n, PTS.length);
+  for (var i = 0; i < n; i++){ var p = PTS[i]; h += '<circle cx="' + (cx + p[0] * r).toFixed(1) + '" cy="' + (cy + p[1] * r).toFixed(1) + '" r="' + Math.max(3, r * .085).toFixed(1) + '" fill="url(#gDot)" stroke="#fff" stroke-width="1"/>'; }
+  h += '</g><circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 1.5) + '" fill="none" stroke="#2d3b4c" stroke-width="5"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 1.5) + '" fill="none" stroke="#8a97a5" stroke-width="1.2"/>';
+  h += '<path d="M' + (cx - r * .62).toFixed(1) + ' ' + (cy - r * .3).toFixed(1) + ' A' + (r * .72).toFixed(1) + ' ' + (r * .72).toFixed(1) + ' 0 0 1 ' + (cx - r * .18).toFixed(1) + ' ' + (cy - r * .7).toFixed(1) + '" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="' + Math.max(2, r * .07).toFixed(1) + '" stroke-linecap="round"/>';
+  if (sub) h += T(cx, cy + 4, sub, {fs:11, c:'#7a8692'});
+  return h;
+}
+function beakerSVG(x, y, w, h, frac, fill, o){
+  o = o || {};
+  var id = 'cb' + (UID++), lh = clamp(frac, 0, 1.05) * h * .85, ly = y + h - lh;
+  var path = 'M' + x + ' ' + y + ' L' + x + ' ' + (y + h - 10) + ' Q' + x + ' ' + (y + h) + ' ' + (x + 10) + ' ' + (y + h) + ' L' + (x + w - 10) + ' ' + (y + h) + ' Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w) + ' ' + (y + h - 10) + ' L' + (x + w) + ' ' + y;
+  var s = '<clipPath id="' + id + '"><path d="' + path + ' Z"/></clipPath>';
+  s += '<path d="' + path + ' Z" fill="url(#gGlass)"/>';
+  if (lh > 0){ var lq = liq(fill); s += lq.def + '<rect x="' + x + '" y="' + ly.toFixed(1) + '" width="' + w + '" height="' + (lh + 2).toFixed(1) + '" fill="' + lq.fill + '" clip-path="url(#' + id + ')"/>' + surf(x, x + w, ly, id); }
+  if (o.marks) o.marks.forEach(function(m){ var my = y + h - m[0] * h * .85; s += '<line x1="' + x + '" x2="' + (x + 18) + '" y1="' + my + '" y2="' + my + '" stroke="#4a5866" stroke-width="2"/>' + T(x + 22, my + 4, m[1], {a:'start', fs:11, c:'#26303a', halo:1}); });
+  s += shine(x + 6, y + 10, Math.max(5, w * .05), h - 26) + shine(x + w - 10, y + 16, 3, h - 40);
+  s += '<path d="M' + (x - 8) + ' ' + (y - 3) + ' L' + x + ' ' + y + path.slice(path.indexOf(' L')) + ' L' + (x + w + 6) + ' ' + (y - 3) + '" fill="none" stroke="#4a5866" stroke-width="2.5" stroke-linejoin="round"/>';
+  s += '<line x1="' + (x + 8) + '" x2="' + (x + w - 8) + '" y1="' + (y + h - 1.5) + '" y2="' + (y + h - 1.5) + '" stroke="#6f7f8f" stroke-width="3" stroke-linecap="round"/>';
+  return s;
+}
+/* 100-mL volumetric flask. o: V, top, bot (colors), cr (crystals), stopper, funnel, flip */
+var FL = {nw:9};
+function flaskGeom(cx, by){ return {cx:cx, by:by, y0:by - 235, y1:by - 108, yl:by - 190}; }
+function flaskLevel(g, V){ if (V <= 90) return g.by - (V / 90) * (g.by - g.y1); return g.y1 - (V - 90) / 10 * (g.y1 - g.yl); }
+function flaskSVG(cx, by, o){
+  var g = flaskGeom(cx, by), nw = FL.nw, id = 'cf' + (UID++);
+  var p = 'M' + (cx - nw) + ' ' + g.y0 + ' L' + (cx - nw) + ' ' + g.y1 + ' C' + (cx - nw) + ' ' + (g.y1 + 14) + ' ' + (cx - 58) + ' ' + (by - 78) + ' ' + (cx - 58) + ' ' + (by - 36) +
+    ' C' + (cx - 58) + ' ' + (by - 10) + ' ' + (cx - 40) + ' ' + by + ' ' + (cx - 30) + ' ' + by + ' L' + (cx + 30) + ' ' + by + ' C' + (cx + 40) + ' ' + by + ' ' + (cx + 58) + ' ' + (by - 10) + ' ' + (cx + 58) + ' ' + (by - 36) +
+    ' C' + (cx + 58) + ' ' + (by - 78) + ' ' + (cx + nw) + ' ' + (g.y1 + 14) + ' ' + (cx + nw) + ' ' + g.y1 + ' L' + (cx + nw) + ' ' + g.y0;
+  var s = '<clipPath id="' + id + '"><path d="' + p + ' Z"/></clipPath><path d="' + p + ' Z" fill="url(#gGlass)"/>';
+  if (o.V > 0){
+    var ly = flaskLevel(g, o.V), f;
+    if (o.bot && o.bot !== o.top){ var gr = grad(o.top, o.bot); s += gr.def; f = gr.fill; } else { var lq = liq(o.top); s += lq.def; f = lq.fill; }
+    s += '<rect x="' + (cx - 60) + '" y="' + ly.toFixed(1) + '" width="120" height="' + (by - ly + 2).toFixed(1) + '" fill="' + f + '" clip-path="url(#' + id + ')"/>';
+    s += surf(cx - 60, cx + 60, ly, id);
+  }
+  if (o.cr) s += crystals(cx, by - 6, o.cr, 30);
+  s += '<ellipse cx="' + (cx - 33) + '" cy="' + (by - 44) + '" rx="7" ry="24" transform="rotate(14 ' + (cx - 33) + ' ' + (by - 44) + ')" fill="url(#gShine)" pointer-events="none"/>' + shine(cx - nw + 2, g.y0 + 8, 3.5, g.y1 - g.y0 - 4);
+  s += '<path d="' + p + '" fill="none" stroke="#4a5866" stroke-width="2.5" stroke-linejoin="round"/>';
+  s += '<line x1="' + (cx - 26) + '" x2="' + (cx + 26) + '" y1="' + (by - 1.5) + '" y2="' + (by - 1.5) + '" stroke="#6f7f8f" stroke-width="3" stroke-linecap="round"/>';
+  s += '<rect x="' + (cx - nw - 4) + '" y="' + (g.y0 - 4) + '" width="' + (2 * nw + 8) + '" height="6" rx="3" fill="#4a5866"/>';
+  s += '<line x1="' + (cx - nw - 4) + '" x2="' + (cx + nw + 4) + '" y1="' + g.yl + '" y2="' + g.yl + '" stroke="#b3261e" stroke-width="2.5"/>' + T(cx + nw + 8, g.yl + 4, '← line', {a:'start', fs:11, c:'#b3261e', fw:900, halo:1});
+  s += T(cx, by - 28, '100 mL', {fs:11, c:'#26303a', fw:900, halo:1});
+  if (o.funnel) s += '<path d="M' + (cx - 36) + ' ' + (g.y0 - 46) + ' L' + (cx + 36) + ' ' + (g.y0 - 46) + ' L' + (cx + 6) + ' ' + (g.y0 - 8) + ' L' + (cx + 6) + ' ' + (g.y0 + 18) + ' L' + (cx - 6) + ' ' + (g.y0 + 18) + ' L' + (cx - 6) + ' ' + (g.y0 - 8) + ' Z" fill="url(#gPlastic)" fill-opacity=".9" stroke="#4a5866" stroke-width="2"/>';
+  if (o.stopper) s += '<path d="M' + (cx - 11) + ' ' + (g.y0 - 4) + ' L' + (cx + 11) + ' ' + (g.y0 - 4) + ' L' + (cx + 8) + ' ' + (g.y0 + 12) + ' L' + (cx - 8) + ' ' + (g.y0 + 12) + ' Z" fill="url(#gCork)" stroke="#7a6a50" stroke-width="2"/><rect x="' + (cx - 14) + '" y="' + (g.y0 - 12) + '" width="28" height="9" rx="3" fill="url(#gCork)" stroke="#7a6a50" stroke-width="2"/>';
+  return o.flip ? '<g class="flip">' + s + '</g>' : s;
+}
+function neckInset(x, y, V, col){
+  var w = 130, hh = 182, cx = x + 65, ly = y + 104, sc = 30, id = 'ci' + (UID++);
+  var lev = ly - (V - 100) * sc, top = y + 24, bot = y + hh - 4;
+  var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" rx="12" fill="#fff" stroke="#1f3a5f" stroke-width="2.5"/>' + T(cx, y + 16, '🔍 ZOOM: NECK', {fs:11, fw:900, c:'#1f3a5f', ls:'.5'});
+  s += '<clipPath id="' + id + '"><rect x="' + (cx - 24) + '" y="' + top + '" width="48" height="' + (bot - top) + '"/></clipPath>';
+  s += '<rect x="' + (cx - 24) + '" y="' + top + '" width="48" height="' + (bot - top) + '" fill="rgba(225,238,250,.5)"/>';
+  if (lev < bot + 10){
+    var L2 = clamp(lev, top - 20, bot + 20);
+    s += '<path d="M' + (cx - 24) + ' ' + (L2 - 9) + ' Q' + cx + ' ' + (L2 + 9) + ' ' + (cx + 24) + ' ' + (L2 - 9) + ' L' + (cx + 24) + ' ' + (bot + 30) + ' L' + (cx - 24) + ' ' + (bot + 30) + ' Z" fill="' + col + '" clip-path="url(#' + id + ')"/>';
+    s += '<path d="M' + (cx - 24) + ' ' + (L2 - 9) + ' Q' + cx + ' ' + (L2 + 9) + ' ' + (cx + 24) + ' ' + (L2 - 9) + '" fill="none" stroke="#0d2a55" stroke-width="2" clip-path="url(#' + id + ')"/>';
+  }
+  s += '<line x1="' + (cx - 24) + '" x2="' + (cx - 24) + '" y1="' + top + '" y2="' + bot + '" stroke="#4a5866" stroke-width="3"/><line x1="' + (cx + 24) + '" x2="' + (cx + 24) + '" y1="' + top + '" y2="' + bot + '" stroke="#4a5866" stroke-width="3"/>';
+  s += '<line x1="' + (cx - 30) + '" x2="' + (cx + 30) + '" y1="' + ly + '" y2="' + ly + '" stroke="#b3261e" stroke-width="3"/>' + T(x + w - 5, ly - 5, 'LINE', {a:'end', fs:11, fw:900, c:'#b3261e'});
+  s += '<text x="' + (x + 13) + '" y="' + (ly + 6) + '" font-size="16" text-anchor="middle">👁</text>';
+  if (V > 100.15){
+    var ex = clamp(lev, top, ly);
+    s += '<rect x="' + (cx - 24) + '" y="' + ex.toFixed(1) + '" width="48" height="' + (ly - ex).toFixed(1) + '" fill="rgba(179,38,30,.35)" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 3"/>';
+    s += '<rect x="' + (x + 6) + '" y="' + (y + hh - 40) + '" width="' + (w - 12) + '" height="32" rx="6" fill="#b3261e"/>' + T(cx, y + hh - 19, '✗ TOO MUCH WATER', {fs:11, fw:900, c:'#fff'});
+    if (lev < top) s += T(cx, top + 16, '▲ way above!', {fs:11, fw:900, c:'#b3261e', halo:1});
+  }
+  return s;
+}
+function overBanner(fx){
+  return '<g class="pop"><rect x="' + (fx - 82) + '" y="58" width="164" height="50" rx="10" fill="#fdecea" stroke="#b3261e" stroke-width="3"/>' + T(fx, 80, '✗ PAST THE LINE', {fs:15, fw:900, c:'#8c1d18'}) + T(fx, 98, 'more than 100.0 mL', {fs:11.5, fw:800, c:'#8c1d18'}) +
+    '<path d="M' + (fx + 30) + ' 108 L' + (fx + 14) + ' 196" stroke="#b3261e" stroke-width="3" marker-end="url(#arR)" fill="none"/></g>' +
+    '<defs><marker id="arR" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b3261e"/></marker></defs>';
+}
+function jarSVG(x, y, w, h, l1, l2){
+  return shadowE(x + w / 2, y + h + 1, w * .55, 5) + '<rect x="' + (x + 12) + '" y="' + (y - 12) + '" width="' + (w - 24) + '" height="16" rx="4" fill="url(#gMetal)" stroke="#5a6672" stroke-width="2"/>' +
+    '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="url(#gGlass)" stroke="#4a5866" stroke-width="2.5"/>' +
+    '<rect x="' + (x + 6) + '" y="' + (y + h * .38) + '" width="' + (w - 12) + '" height="' + (h * .62 - 6) + '" rx="10" fill="url(#gCrys)"/>' +
+    crystals(x + w / 2, y + h * .42, 9, w * .38) + crystals(x + w / 2, y + h * .72, 7, w * .36) +
+    shine(x + 6, y + 8, 6, h - 18) +
+    '<rect x="' + (x + 8) + '" y="' + (y + 10) + '" width="' + (w - 16) + '" height="34" rx="6" fill="#fff" stroke="#9aa6b2"/>' +
+    T(x + w / 2, y + 25, l1, {fs:13, fw:900, c:'#1f3a5f'}) + T(x + w / 2, y + 39, l2, {fs:9.5, fw:700, c:'#5a6672'});
+}
+function scoopShape(lbl){
+  return '<rect x="-24" y="-20" width="90" height="38" fill="transparent"/><rect x="12" y="-4" width="54" height="8" rx="4" fill="url(#gMetal)" stroke="#5a6672" stroke-width="1.5"/>' +
+    '<ellipse cx="0" cy="1" rx="17" ry="10" fill="url(#gMetal)" stroke="#5a6672" stroke-width="2"/><ellipse cx="0" cy="-3" rx="12" ry="6" fill="url(#gCrys)"/>' + crystals(0, -4, 4, 7) + T(22, 24, lbl, {fs:11, fw:800, c:'#3b4652', halo:1});
+}
+function spatShape(){
+  return '<rect x="-20" y="-18" width="92" height="40" fill="transparent"/><rect x="0" y="-3" width="62" height="6" rx="3" fill="url(#gMetal)" stroke="#5a6672" stroke-width="1.2"/>' +
+    '<path d="M-12 -5 L2 -4 L2 4 L-12 5 Z" fill="url(#gMetal)" stroke="#5a6672" stroke-width="1.2"/><circle cx="-6" cy="-5" r="3.5" fill="url(#gCrys)"/>' + T(26, 18, 'small spatula', {fs:11, fw:800, halo:1});
+}
+function washShape(){
+  return '<rect x="-46" y="-6" width="76" height="146" fill="transparent"/>' +
+    '<path d="M0 22 L0 9 Q0 1 -10 1 L-38 3" fill="none" stroke="#7a8692" stroke-width="4" stroke-linecap="round"/><path d="M0 22 L0 9 Q0 1 -10 1 L-38 3" fill="none" stroke="#dfe6ec" stroke-width="1.2" stroke-linecap="round"/>' +
+    '<rect x="-10" y="17" width="20" height="15" rx="3" fill="url(#gCap)"/><rect x="-24" y="30" width="48" height="92" rx="12" fill="url(#gPlastic)" stroke="#4a5866" stroke-width="2.5"/>' +
+    '<rect x="-21" y="62" width="42" height="57" rx="9" fill="#cfe7fa" fill-opacity=".85"/><line x1="-21" x2="21" y1="62.5" y2="62.5" stroke="#fff" stroke-width="2"/>' + shine(-19, 36, 6, 78) +
+    '<rect x="-15" y="82" width="30" height="20" rx="4" fill="#fff" stroke="#9aa6b2"/>' + T(0, 97, 'H₂O', {fs:13, fw:900, c:'#1f3a5f'}) + T(0, 136, 'wash bottle', {fs:11, halo:1});
+}
+var WTIP = [-38, 3];
+function dropperShape(){
+  return '<rect x="-24" y="-8" width="48" height="112" fill="transparent"/><ellipse cx="0" cy="12" rx="9" ry="13" fill="url(#gPlastic)" stroke="#5a6672" stroke-width="2"/>' +
+    '<path d="M-3.5 24 L-3.5 76 L0 86 L3.5 76 L3.5 24 Z" fill="url(#gPlastic)" stroke="#5a6672" stroke-width="2"/><rect x="-2" y="58" width="4" height="22" fill="#bfe0f8"/>' + T(0, 100, 'dropper', {fs:11, halo:1});
+}
+function stopperShape(){
+  return '<rect x="-28" y="-20" width="56" height="52" fill="transparent"/><path d="M-11 -4 L11 -4 L8 12 L-8 12 Z" fill="url(#gCork)" stroke="#7a6a50" stroke-width="2"/><rect x="-14" y="-12" width="28" height="9" rx="3" fill="url(#gCork)" stroke="#7a6a50" stroke-width="2"/>' + T(0, 26, 'stopper', {fs:11, halo:1});
+}
+function pileEll(m){ var rx = 6 + Math.min(m, 9) * 2.3, ry = 3 + Math.min(m, 9) * .7; return '<ellipse cx="0" cy="-8" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="url(#gCrys)" stroke="#0d47a1" stroke-width="1"/>' + crystals(0, -9, Math.min(8, 2 + Math.round(m)), rx * .55); }
+function pileShape(m){ return '<rect x="-36" y="-30" width="72" height="30" fill="transparent"/>' + pileEll(m); }
+function boatShape(m, stuck){
+  var s = '<rect x="-38" y="-30" width="76" height="44" fill="transparent"/><ellipse cx="0" cy="11" rx="30" ry="3" fill="rgba(0,0,0,.12)"/><path d="M-34 -8 L34 -8 L25 9 L-25 9 Z" fill="url(#gPlastic)" stroke="#6a7682" stroke-width="2"/><line x1="-31" x2="31" y1="-7" y2="-7" stroke="#fff" stroke-width="1.5"/>';
+  if (m > 0) s += pileEll(m);
+  if (stuck) s += crystals(0, -6, 4, 18);
+  return s;
+}
+function balanceSVG(x, y, reading){
+  var gl = has(ST.glow, 'tare') && !cur().ready;
+  return shadowE(x + 90, y + 103, 100, 5) + '<rect x="' + (x + 80) + '" y="' + (y + 10) + '" width="20" height="18" fill="url(#gMetalH)"/><rect x="' + (x + 14) + '" y="' + (y + 1) + '" width="152" height="12" rx="6" fill="url(#gMetal)" stroke="#5a6672" stroke-width="1.5"/>' +
+    '<rect x="' + x + '" y="' + (y + 24) + '" width="180" height="78" rx="14" fill="url(#gBal)" stroke="#1a222b" stroke-width="1.5"/><rect x="' + (x + 6) + '" y="' + (y + 27) + '" width="168" height="3" rx="1.5" fill="rgba(255,255,255,.18)"/>' +
+    '<rect x="' + (x + 10) + '" y="' + (y + 38) + '" width="116" height="46" rx="8" fill="#16202a"/><rect x="' + (x + 13) + '" y="' + (y + 41) + '" width="110" height="40" rx="6" fill="url(#gLCD)" stroke="#0f4720" stroke-width="1.5"/>' +
+    '<text x="' + (x + 118) + '" y="' + (y + 70) + '" text-anchor="end" font-size="23" font-weight="900" font-family="ui-monospace,Menlo,Consolas,monospace" fill="#0f4720">' + reading + ' g</text>' +
+    '<g data-act="tare"><rect x="' + (x + 124) + '" y="' + (y + 30) + '" width="56" height="64" fill="transparent"/>' + (gl ? '<rect class="halo" x="' + (x + 126) + '" y="' + (y + 36) + '" width="52" height="50" rx="12" fill="none" stroke="#f29d12" stroke-width="3" stroke-dasharray="6 4"/>' : '') +
+    '<rect x="' + (x + 132) + '" y="' + (y + 44) + '" width="40" height="38" rx="8" fill="#7a4a00"/><rect x="' + (x + 132) + '" y="' + (y + 41) + '" width="40" height="38" rx="8" fill="#f29d12" stroke="#7a4a00" stroke-width="1.5"/><text x="' + (x + 152) + '" y="' + (y + 65) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#2b1a00">TARE</text></g>' +
+    T(x + 68, y + 97, 'BALANCE · 0.01 g', {fs:9.5, fw:900, c:'#aeb9c5', ls:'1'});
+}
+function streamSVG(tx, ty, mx, my){
+  return '<path class="flow" d="M' + tx + ' ' + ty + ' L' + mx + ' ' + my + '" fill="none" stroke="#5aa9e6" stroke-width="4" stroke-linecap="round"/>' + T(tx - 50, ty - 4, '💧 pouring…', {fs:12, fw:900, c:'#2b6cb0', halo:1});
+}
+function counterBox(x, y, title, n){
+  var s = '<rect x="' + (x + 2) + '" y="' + (y + 3) + '" width="128" height="66" rx="10" fill="rgba(0,0,0,.1)"/><rect x="' + x + '" y="' + y + '" width="128" height="66" rx="10" fill="#fff" stroke="#9aa6b2" stroke-width="2"/>' + T(x + 64, y + 15, title, {fs:10.5, fw:900, c:'#5a6672', ls:'.4'});
+  for (var i = 0; i < 10; i++){ var cx = x + 20 + (i % 5) * 22, cy = y + 28 + Math.floor(i / 5) * 16; s += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="' + (i < n ? 'url(#gDot)' : '#e8eef4') + '" stroke="' + (i < n ? '#fff' : '#c9d3dd') + '" stroke-width="1.2"/>'; }
+  return s + T(x + 64, y + 61, n + ' particles = ' + (n * 0.001).toFixed(4) + ' mol', {fs:9.5, fw:800, c:'#1f3a5f'});
+}
+function tubeSVG(cx, top, h, w, frac, fill, o){
+  o = o || {};
+  var bot = top + h, id = 'ct' + (UID++), r = w / 2;
+  var p = 'M' + (cx - r) + ' ' + top + ' L' + (cx - r) + ' ' + (bot - r) + ' A' + r + ' ' + r + ' 0 0 0 ' + (cx + r) + ' ' + (bot - r) + ' L' + (cx + r) + ' ' + top;
+  var s = '<clipPath id="' + id + '"><path d="' + p + ' Z"/></clipPath><path d="' + p + ' Z" fill="url(#gGlass)"/>';
+  if (frac > 0){ var ly = bot - frac * (h - 6), lq = liq(fill); s += lq.def + '<rect x="' + (cx - r) + '" y="' + ly.toFixed(1) + '" width="' + w + '" height="' + (bot - ly + 2).toFixed(1) + '" fill="' + lq.fill + '" clip-path="url(#' + id + ')"/>' + surf(cx - r, cx + r, ly, id); }
+  s += shine(cx - r + 4, top + 8, Math.max(3, w * .13), h - r - 10);
+  s += '<path d="' + p + '" fill="none" stroke="#4a5866" stroke-width="2.5"/><rect x="' + (cx - r - 4) + '" y="' + (top - 4) + '" width="' + (w + 8) + '" height="6" rx="3" fill="#4a5866"/>';
+  return s;
+}
+
+/* ===================================================================
+   LAB 1: WHAT IS CONCENTRATION?
+   =================================================================== */
+var SCOOP = 0.10, SCOOPG = 15.96, TARGET = 0.20;   /* 1 scoop = 15.96 g CuSO4 (159.61 g/mol) = 0.10 mol */
+function M1(d){ return d.V > 0 ? d.n * SCOOP / d.V : 0; }
+function l1log(d, tag){ d.log.push({n:d.n, V:d.V, M:M1(d), tag:tag || ''}); }
+function isCh(id){ return id === 'm1' || id === 'm2'; }
+function l1Scoop(){
+  var d = cur().d, id = sid();
+  if (id === 's1'){ d.n = 1; l1log(d); good('The solid dissolved and the water turned blue. The particle view shows the dissolved CuSO₄ spread all through the water.', 'It dissolved!'); return; }
+  if (id === 's3'){ d.n++; if (d.n >= 3){ d.n = 3; l1log(d); good('Darker blue, a higher meter reading, and more particles in every drop. More solute in the same volume = higher concentration.', 'Your prediction is tested!'); } return; }
+  if (isCh(id)){ if (d.n >= 8) toast('That’s plenty of solute!'); else d.n++; return; }
+  if (id === 'water') toast('Just water this time. Drag the water jug.'); else notNow();
+}
+function l1Water(){
+  var d = cur().d, id = sid();
+  if (id === 'water'){ d.V = Math.min(1, d.V + 0.25); if (d.V >= 0.999){ d.V = 1; l1log(d); good('Lighter blue and fewer particles in each drop. The same 3 scoops are now spread through twice the volume, so the meter reading dropped to half.', 'It got lighter!'); } return; }
+  if (isCh(id)){ if (d.V >= 0.999) toast('The beaker is full (1.00 L). Drag it to the sink to start over.'); else d.V = Math.min(1, d.V + 0.25); return; }
+  if (id === 's3') toast('Just solute this time. Drag the scoop.'); else notNow();
+}
+function l1Check(){
+  var d = cur().d, id = sid(), M = M1(d);
+  if (d.n === 0){ note('Add some solute', 'The target is blue, so it needs some CuSO₄.'); return; }
+  if (d.V === 0){ note('Add water', 'The solid can’t dissolve until there’s water.'); return; }
+  if (Math.abs(M - TARGET) < 1e-6){
+    if (id === 'm2' && d.n === d.m1){ note('That’s the same recipe', 'It matches, but you used ' + d.n + ' scoop' + (d.n > 1 ? 's' : '') + ' again. Empty the beaker in the sink and use a different number of scoops.'); return; }
+    l1log(d, '✓ match');
+    if (id === 'm1'){ d.m1 = d.n; good(d.n + ' scoop' + (d.n > 1 ? 's' : '') + ' in ' + f2(d.V) + ' L matches the target: 0.20 M.', 'Match!'); }
+    else good('Both are 0.20 M! ' + Math.min(d.n, d.m1) + ' scoop in 0.50 L and ' + Math.max(d.n, d.m1) + ' scoops in 1.00 L: double the solute in double the volume gives the same concentration.', 'Match, a different way!');
+    return;
+  }
+  if (M > TARGET) bad('match', 'Too dark', 'Yours is more concentrated than the target: more particles in each drop. Add water, or empty it and use fewer scoops.');
+  else bad('match', 'Too light', 'Yours is less concentrated than the target: fewer particles in each drop. Add a scoop, or empty it and use less water.');
+}
+function meterSVG(x, y, w, M, off){
+  var txt = off ? 'OFF' : (M === null ? '— M' : M.toFixed(2) + ' M');
+  return '<path d="M' + (x + w - 28) + ' ' + (y + 54) + ' L' + (x + w - 28) + ' 352" stroke="#2d3b4c" stroke-width="4" fill="none"/><rect x="' + (x + w - 33) + '" y="340" width="10" height="26" rx="3" fill="#2d3b4c"/>' +
+    '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="56" rx="10" fill="#2d3b4c"/>' + T(x + 12, y + 18, 'CONCENTRATION METER', {a:'start', fs:10.5, fw:900, c:'#c9d3dd', ls:'1'}) +
+    '<rect x="' + (x + 10) + '" y="' + (y + 24) + '" width="' + (w - 20) + '" height="26" rx="5" fill="' + (off ? '#6a7682' : '#b9f6c9') + '" stroke="#0f4720" stroke-width="1.5"/>' +
+    '<text x="' + (x + w - 16) + '" y="' + (y + 44) + '" text-anchor="end" font-size="19" font-weight="900" font-family="ui-monospace,Menlo,Consolas,monospace" fill="' + (off ? '#e1e6ec' : '#0f4720') + '">' + txt + '</text>' +
+    (off ? T(x + 16, y + 43, 'match by eye!', {a:'start', fs:11, fw:900, c:'#fff'}) : '');
+}
+function jugShape(){
+  return '<rect x="-52" y="-6" width="104" height="146" fill="transparent"/><rect x="-14" y="0" width="28" height="16" rx="4" fill="url(#gCap)"/>' +
+    '<path d="M-40 26 Q-40 14 -26 14 L26 14 Q40 14 40 26 L40 112 Q40 124 28 124 L-28 124 Q-40 124 -40 112 Z" fill="url(#gPlastic)" stroke="#4a5866" stroke-width="2.5"/>' +
+    '<rect x="-36" y="40" width="72" height="80" rx="9" fill="#bfe0f8" fill-opacity=".85"/><line x1="-36" x2="36" y1="40.5" y2="40.5" stroke="#fff" stroke-width="2"/>' + shine(-34, 20, 8, 96) + '<rect x="-24" y="56" width="48" height="46" rx="6" fill="#fff" fill-opacity=".9" stroke="#9aa6b2"/><path d="M40 40 Q58 40 58 60 Q58 80 40 80" fill="none" stroke="#4a5866" stroke-width="5"/>' +
+    '<path d="M-40 96 L-54 98 L-54 106 L-40 106" fill="#9aa6b2" stroke="#4a5866" stroke-width="2"/>' + T(0, 76, 'H₂O', {fs:17, fw:900, c:'#1f3a5f'}) + T(0, 96, '+0.25 L', {fs:12, fw:800, c:'#1f3a5f'}) + T(0, 138, 'water jug', {fs:11});
+}
+function l1Draw(d){
+  var h = '', id = ST.id, ch = isCh(id), M = M1(d), col = colorFor(M);
+  if (ch){
+    h += '<rect x="12" y="14" width="150" height="196" rx="12" fill="#fff7e6" stroke="#f29d12" stroke-width="3"/>' + T(87, 34, '🎯 TARGET', {fs:14, fw:900, c:'#8a5200'});
+    h += '<rect x="34" y="44" width="106" height="52" rx="8" fill="' + colorFor(TARGET) + '" stroke="#4a5866" stroke-width="2"/>' + lensSVG(87, 156, 40, Math.round(TARGET * 30), '', '') + T(87, 110, '1 drop:', {fs:11, c:'#5a6672'});
+  }
+  h += meterSVG(190, 12, 230, d.V > 0 ? M : null, ch && cur().ready === false);
+  h += jarSVG(20, 268, 110, 116, 'CuSO₄(s)', 'copper(II) sulfate');
+  h += item('scoop', scoopShape('1 scoop = 15.96 g'), 62, 214, [10, 0, 34]);
+  h += shadowE(305, 392, 128, 7);
+  var bk = beakerSVG(190, 110, 230, 280, d.V, col, {marks:[[.25, '0.25 L'], [.5, '0.50 L'], [.75, '0.75 L'], [1, '1.00 L']]});
+  if (d.V === 0 && d.n > 0) bk += crystals(305, 382, Math.min(4 + d.n * 3, 20), 70);
+  h += item('beaker', '<rect x="186" y="106" width="238" height="288" fill="transparent"/>' + bk, 0, 0, [305, 250, 150]);
+  h += zone('beaker', 186, 104, 238, 290, ST.id === 's1' || ST.id === 's3' ? 'drop the scoop here' : ST.id === 'water' ? 'pour here' : '');
+  h += item('water', jugShape(), 548, 24, [0, 66, 70]);
+  h += lensSVG(575, 254, 58, d.V > 0 ? Math.round(M * 30) : 0, 'PARTICLE VIEW · 1 drop', d.V > 0 ? '' : '(empty)');
+  if (ch){
+    h += '<rect x="470" y="340" width="180" height="66" rx="12" fill="url(#gMetal)" stroke="#6a7682" stroke-width="2"/><ellipse cx="560" cy="381" rx="56" ry="16" fill="#7d8996"/><ellipse cx="560" cy="383" rx="50" ry="12" fill="#a9b4bf"/><circle cx="560" cy="380" r="6" fill="#4a5866"/>' + T(560, 358, 'SINK · empty the beaker', {fs:11, fw:900, c:'#26303a'});
+    h += zone('sink', 466, 336, 188, 74, '');
+  }
+  return h;
+}
+function l1Note(d){
+  var rows = d.log.map(function(r){ return '<tr><td><span class="sw" style="background:' + colorFor(r.M) + '"></span></td><td>' + r.n + '</td><td>' + (r.n * SCOOPG).toFixed(2) + ' g</td><td>' + (r.n * SCOOP).toFixed(2) + ' mol</td><td>' + f2(r.V) + ' L</td><td class="ok">' + r.M.toFixed(2) + ' M ' + r.tag + '</td></tr>'; }).join('');
+  var ch = isCh(sid()), M = M1(cur().d);
+  rows += '<tr class="cur"><td><span class="sw" style="background:' + colorFor(M) + '"></span></td><td>' + d.n + '</td><td>' + (d.n * SCOOPG).toFixed(2) + ' g</td><td>' + (d.n * SCOOP).toFixed(2) + ' mol</td><td>' + f2(d.V) + ' L</td><td>' + (ch ? '? (meter off)' : d.V > 0 ? M.toFixed(2) + ' M' : '—') + ' ← now</td></tr>';
+  return '<div class="gray"><div class="t">Lab notebook</div><table class="ntab"><tr><th>Color</th><th>Scoops</th><th>Mass</th><th>Moles</th><th>Solution</th><th>Meter (M)</th></tr>' + rows + '</table></div>';
+}
+
+/* ===================================================================
+   LAB 2: MAKE A SOLUTION (volumetric flask)
+   =================================================================== */
+var FX2 = 450, FB2 = 395, TARGM = 7.98;
+function boatPos(d){ return d.boatAt === 'bal' ? [240, 297] : d.boatAt === 'funnel' ? [FX2, 104] : [240, 160]; }
+function reading2(d){ var g = d.boatAt === 'bal' ? BOAT + d.m : 0; return Math.max(0, g - d.tare); }
+function l2conc(d){ return d.V > 0 ? (d.inFlask ? 0.0500 * d.diss : 0) / (d.V / 1000) : 0; }
+function mixCols(avg, d){
+  var m = d.V > d.Vmix + 4 ? Math.min(1, d.inv / 3) : 1, add = d.Vmix > 0 && d.V > d.Vmix + 4 ? (1 - d.Vmix / d.V) : 0;
+  if (m >= 1 || !add) return {top:colorFor(avg), bot:colorFor(avg)};
+  var spread = add * (1 - m);
+  return {top:colorFor(avg * (1 - spread * .9)), bot:colorFor(avg * (1 + spread * .9))};
+}
+function l2Draw(d){
+  var h = '', id = ST.id, avg = l2conc(d), cols = mixCols(avg, d);
+  if (has(['fill', 'invert', 'whatif', 'end'], id)) h += neckInset(160, 12, d.V, cols.top);
+  h += jarSVG(15, 270, 100, 114, 'CuSO₄(s)', 'copper(II) sulfate');
+  h += zone('jar', 10, 258, 110, 130, id === 'weigh' && cur().d.m > TARGM + 0.03 ? 'put extra back here' : '');
+  h += item('scoop', scoopShape('big scoop ≈ 1 g'), 40, 190, [12, 0, 30]);
+  h += item('spat', spatShape(), 40, 232, [10, 0, 26]);
+  h += balanceSVG(150, 300, f2(reading2(d)));
+  h += zone('pan', 160, 252, 160, 58, id === 'boat' ? 'put the boat here' : '');
+  if (d.boatAt !== 'gone'){
+    var bp = boatPos(d), pile = id === 'weigh' && d.boatAt === 'bal';
+    if (d.boatAt === 'shelf') h += T(240, 186, 'weigh boat', {fs:11});
+    h += item('boat', boatShape(pile ? 0 : (d.inFlask ? 0 : d.m), d.stuck), bp[0], bp[1], [0, -4, 42]);
+    if (pile && d.m > 0) h += item('pile', pileShape(d.m), bp[0], bp[1], null);
+    h += zone('boat', bp[0] - 42, bp[1] - 34, 84, 52, id === 'weigh' || id === 'rinse' ? 'here' : '');
+  }
+  if (!past(1, 'transfer')){
+    var dc = d.decoy;
+    h += T(595, 238, '100.0 mL of water', {fs:11.5, fw:900, c:'#1f3a5f'}) + T(595, 251, '(from a graduated cylinder)', {fs:9.5, fw:700, c:'#5a6672'});
+    h += shadowE(595, 390, 58, 5);
+    h += beakerSVG(545, 260, 100, 128, dc ? .78 : .74, dc ? colorFor(0.48) : '#d6ecfb', {marks:[[.74, '100']]});
+    if (dc) h += '<rect x="540" y="300" width="110" height="44" rx="8" fill="#fdecea" stroke="#b3261e" stroke-width="2"/>' + T(595, 317, '≈103 mL of', {fs:12, fw:900, c:'#8c1d18'}) + T(595, 333, 'solution ✗', {fs:12, fw:900, c:'#8c1d18'});
+    h += zone('decoy', 538, 256, 114, 136, '');
+  }
+  h += shadowE(FX2, FB2 + 2, 66, 6);
+  var fl = flaskSVG(FX2, FB2, {V:d.V, top:cols.top, bot:cols.bot, cr:d.inFlask ? Math.round((1 - d.diss) * 14) : 0, stopper:d.stopper, funnel:d.boatAt === 'funnel', flip:ANIM === 'flip'});
+  h += item('flask', '<rect x="' + (FX2 - 62) + '" y="' + (FB2 - 245) + '" width="124" height="250" fill="transparent"/>' + fl, 0, 0, [FX2, FB2 - 70, 75]);
+  h += zone('flask', FX2 - 64, 96, 128, FB2 - 92, id === 'transfer' ? 'flask' : id === 'half' || id === 'fill' ? 'hold the bottle here' : id === 'invert' && !d.stopper ? 'stopper here' : '');
+  if (d.over) h += overBanner(FX2);
+  h += item('wash', washShape(), 596, 22, [-6, 74, 56]);
+  if (has(['fill', 'invert', 'whatif', 'end'], id) || id === 'fill') h += item('drop', dropperShape(), 525, 40, [0, 44, 40]);
+  if (has(['fill', 'invert', 'whatif', 'end'], id) && !d.stopper) h += item('stop', stopperShape(), 525, 172, [0, 2, 26]);
+  if (POUR && DR && DR.k === 'wash') h += streamSVG(FX2, 136, FX2, 164);
+  if (POUR && DR && DR.k === 'spat'){ var bq = boatPos(d); h += '<path class="flow" d="M' + (bq[0] - 4) + ' ' + (bq[1] - 26) + ' L' + (bq[0] - 2) + ' ' + (bq[1] - 10) + '" stroke="#2f7fd6" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 5"/>' + T(bq[0] + 70, bq[1] - 40, 'tap, tap, tap…', {fs:12, fw:900, c:'#2b6cb0', halo:1}); }
+  return h;
+}
+function l2Note(d){
+  var L = S.labs[1], items = [['tare', 'Boat on the balance, then TARE'], ['weigh', 'Weighed 7.98 g of CuSO₄'], ['transfer', 'Solid into the volumetric flask'], ['rinse', 'Rinsed every crystal in'], ['swirl', 'Dissolved in about half the water'], ['fill', 'Filled to the line'], ['invert', 'Stoppered and inverted 3×']];
+  return '<div class="gray"><div class="t">Technique checklist</div><ul class="chk">' + items.map(function(it){
+    var y = past(1, it[0]), c = !y && sid() === it[0];
+    return '<li class="' + (y ? 'y' : c ? 'n2' : '') + '">' + (y ? '✅ ' : c ? '▶ ' : '⬜ ') + esc(it[1]) + '</li>';
+  }).join('') + '</ul></div>';
+}
+function l2Weigh(add){
+  var d = cur().d, id = sid();
+  if (id === 'tare'){ bad('tare', 'Mistake: forgot to tare', 'The balance still counts the 2.15 g boat. You’d think you had 2.15 g more CuSO₄ than you really do. Tap TARE first.'); return; }
+  if (id !== 'weigh'){ notNow(); return; }
+  d.hist = d.hist || []; d.hist.push(d.m);
+  d.m = Math.max(0, d.m + add); cur().fb = null;
+}
+function weighStatus(d){
+  var r = reading2(d), diff = r - TARGM;
+  if (Math.abs(diff) <= 0.03) return '<b style="color:#145a27">✅ ' + f2(r) + ' g: in range. Tap ✓ Done weighing.</b>';
+  if (diff < 0) return '<b>Reading ' + f2(r) + ' g → need ' + f2(-diff) + ' g more.</b>';
+  return '<b style="color:#8c1d18">Reading ' + f2(r) + ' g → ' + f2(diff) + ' g too much. Tap ↩ Undo.</b>';
+}
+
+/* ===================================================================
+   LAB 3: DILUTION
+   =================================================================== */
+var FX3 = 432, FB3 = 395;
+function l3conc(d){ return d.V > 0 ? d.fpart * 0.001 / (d.V / 1000) : 0; }
+function pipShape(full){
+  var s = '<rect x="-24" y="-8" width="48" height="320" fill="transparent"/>';
+  if (full){ var c = colorFor(1); s += '<rect x="-2.5" y="44" width="5" height="74" fill="' + c + '"/><ellipse cx="0" cy="152" rx="11" ry="33" fill="' + c + '"/><path d="M-2.5 184 L-2.5 288 L0 298 L2.5 288 L2.5 184 Z" fill="' + c + '"/>'; }
+  s += '<path d="M-3.5 0 L-3.5 118 C-3.5 122 -13 128 -13 152 C-13 176 -3.5 182 -3.5 186 L-3.5 288 L0 300 L3.5 288 L3.5 186 C3.5 182 13 176 13 152 C13 128 3.5 122 3.5 118 L3.5 0 Z" fill="' + (full ? 'none' : 'url(#gGlass)') + '" stroke="#4a5866" stroke-width="2"/>' + '<ellipse cx="-5" cy="146" rx="3" ry="18" fill="url(#gShine)"/>';
+  s += '<line x1="-8" x2="8" y1="44" y2="44" stroke="#b3261e" stroke-width="2.5"/>' + T(16, 156, '10.00 mL', {a:'start', fs:11, fw:900, c:'#1f3a5f'}) + T(16, 48, 'line', {a:'start', fs:10, fw:900, c:'#b3261e'});
+  return s;
+}
+function bottleShape(){
+  return '<rect x="-4" y="-4" width="108" height="214" fill="transparent"/>' + shadowE(50, 207, 58, 5) + '<rect x="32" y="4" width="36" height="40" rx="5" fill="url(#gGlass)" stroke="#4a5866" stroke-width="2"/>' +
+    '<rect x="0" y="40" width="100" height="166" rx="18" fill="url(#gGlass)" stroke="#4a5866" stroke-width="2.5"/>' + (function(){ var lq = liq(colorFor(1)); return lq.def + '<rect x="5" y="66" width="90" height="136" rx="14" fill="' + lq.fill + '"/>'; })() + '<line x1="6" x2="94" y1="67" y2="67" stroke="rgba(255,255,255,.6)" stroke-width="2"/>' + shine(7, 46, 9, 150) +
+    '<rect x="10" y="96" width="80" height="50" rx="6" fill="#fff" stroke="#9aa6b2"/>' + T(50, 116, 'STOCK', {fs:14, fw:900, c:'#b3141a', ls:'1'}) + T(50, 135, '1.00 M CuSO₄', {fs:11.5, fw:900, c:'#1f3a5f'});
+}
+function l3Draw(d){
+  var h = '', id = ST.id, avg = l3conc(d), cols = mixCols(avg, d);
+  if (has(['fill', 'invert', 'cmp1', 'cmp2', 'rule', 'end'], id)) h += neckInset(136, 12, d.V, cols.top);
+  h += item('bottle', bottleShape(), 18, 180, [50, 120, 92]);
+  h += zone('bottle', 14, 176, 112, 214, '');
+  h += T(186, 285, 'small beaker', {fs:11});
+  h += shadowE(186, 388, 54, 5);
+  h += beakerSVG(140, 292, 92, 94, d.beaker / 50, colorFor(1), {});
+  h += zone('sbeaker', 134, 270, 106, 120, id === 'pour' ? 'pour stock here' : id === 'draw' ? 'fill the pipet here' : '');
+  h += shadowE(FX3, FB3 + 2, 66, 6);
+  var fl = flaskSVG(FX3, FB3, {V:d.V, top:cols.top, bot:cols.bot, stopper:d.stopper, flip:ANIM === 'flip'});
+  h += item('flask', '<rect x="' + (FX3 - 62) + '" y="' + (FB3 - 245) + '" width="124" height="250" fill="transparent"/>' + fl, 0, 0, [FX3, FB3 - 70, 75]);
+  h += zone('flask', FX3 - 64, 96, 128, FB3 - 92, id === 'deliver' ? 'empty the pipet here' : id === 'fill' ? 'hold the bottle here' : id === 'invert' && !d.stopper ? 'stopper here' : '');
+  if (!past(2, 'deliver') || d.pip > 0) h += item('pip', pipShape(d.pip > 0), 296, 34, [0, 150, 60]);
+  if (d.over) h += overBanner(FX3);
+  h += item('wash', washShape(), 610, 16, [-6, 74, 54]);
+  if (has(['fill', 'invert', 'cmp1', 'cmp2', 'rule', 'end'], id)) h += item('drop', dropperShape(), 528, 22, [0, 44, 38]);
+  if (has(['fill', 'invert', 'cmp1', 'cmp2', 'rule', 'end'], id) && !d.stopper) h += item('stop', stopperShape(), 345, 62, [0, 2, 26]);
+  h += counterBox(526, 160, 'CuSO₄ IN THE PIPET', d.pip > 0 ? 10 : 0);
+  h += counterBox(526, 232, 'CuSO₄ IN THE FLASK', d.fpart);
+  h += T(591, 316, 'PARTICLE VIEW · 1 drop', {fs:10.5, fw:900, c:'#5a6672', ls:'.4'});
+  h += lensSVG(558, 355, 31, 20, '', '') + T(558, 404, 'stock', {fs:11, fw:900, c:'#e1e6ec'});
+  h += lensSVG(624, 355, 31, d.V > 0 ? Math.max(1, Math.round(avg * 20)) : 0, '', d.V > 0 ? '' : 'empty') + T(624, 404, 'flask', {fs:11, fw:900, c:'#e1e6ec'});
+  if (POUR && DR && DR.k === 'wash') h += streamSVG(FX3, 136, FX3, 164);
+  return h;
+}
+function l3Note(d){
+  var done = past(2, 'invert');
+  return '<div class="gray"><div class="t">Lab notebook: before and after</div><table class="ntab"><tr><th></th><th>Volume</th><th>Concentration</th><th>CuSO₄ particles</th></tr>' +
+    '<tr><td><b>In the pipet</b> (stock)</td><td>10.00 mL</td><td>1.00 M</td><td>' + (d.pip > 0 || d.fpart ? '10 (0.0100 mol)' : '—') + '</td></tr>' +
+    '<tr class="' + (done ? '' : 'cur') + '"><td><b>In the flask</b> (diluted)</td><td>' + (done ? '100.0 mL' : d.V > 0 ? 'filling…' : '—') + '</td><td>' + (done ? '<b>0.100 M</b>' : '?') + '</td><td>' + (d.fpart ? '10 (0.0100 mol)' : '—') + '</td></tr></table></div>';
+}
+
+/* ===================================================================
+   LAB 4: SERIAL DILUTION + UNKNOWNS
+   =================================================================== */
+var TX = [62, 152, 242, 332], TT = 112, TH = 196, TW = 40;
+var XFER = {t12:[0, 1], t23:[1, 2], t34:[2, 3]};
+function tubeFill(t){
+  if (t.V <= 0) return '';
+  if (t.mixed) return colorFor(t.M);
+  var g = grad(colorFor(t.M * .35), colorFor(t.M * 1.6)); GDEF += g.def; return g.fill;
+}
+var GDEF = '';
+function gpipShape(p){
+  var s = '<rect x="-24" y="-8" width="48" height="252" fill="transparent"/><circle cx="0" cy="12" r="12" fill="url(#gRubber)" stroke="#7f1414" stroke-width="2"/><ellipse cx="-4" cy="7" rx="3.5" ry="2.5" fill="#fff" fill-opacity=".5"/>';
+  if (p.V > 0) s += '<rect x="-3.5" y="' + (218 - p.V * 30) + '" width="7" height="' + (p.V * 30 + 2) + '" fill="' + colorFor(p.M) + '"/>';
+  s += '<path d="M-5 24 L-5 218 L0 236 L5 218 L5 24 Z" fill="url(#gGlass)" stroke="#4a5866" stroke-width="2"/>' + shine(-4, 28, 2.5, 186);
+  for (var i = 0; i <= 5; i++) s += '<line x1="-5" x2="1" y1="' + (218 - i * 30) + '" y2="' + (218 - i * 30) + '" stroke="#4a5866" stroke-width="1.5"/>';
+  return s + T(12, 74, '5.0 mL', {a:'start', fs:11, fw:900, c:'#1f3a5f'}) + T(12, 88, 'pipet', {a:'start', fs:10.5});
+}
+function unkShape(lbl, M){
+  return '<rect x="-24" y="-30" width="48" height="190" fill="transparent"/>' + tubeSVG(0, 0, 150, 30, .62, colorFor(M)) +
+    '<rect x="-15" y="-24" width="30" height="20" rx="5" fill="#6a2fb0"/>' + T(0, -9, lbl, {fs:13, fw:900, c:'#fff'});
+}
+function l4Draw(d){
+  var h = '', id = ST.id; GDEF = '';
+  h += shadowE(197, 335, 195, 6);
+  d.tubes.forEach(function(t, i){
+    var cx = TX[i], target = XFER[id], hot = '';
+    h += T(cx, TT - 12, 'Tube ' + (i + 1), {fs:12.5, fw:900, c:'#1f3a5f'});
+    var tb = tubeSVG(cx, TT, TH, TW, t.V / 12, tubeFill(t));
+    h += '<g data-act="tube" data-arg="' + i + '">' + '<rect x="' + (cx - 38) + '" y="' + (TT - 20) + '" width="76" height="' + (TH + 30) + '" fill="transparent"/>' + (ANIM === 'shk' + i ? '<g class="shk">' + tb + '</g>' : tb) + '</g>';
+    if (!t.mixed && t.V > 0) h += T(cx, TT + 22, 'tap to mix', {fs:10, fw:900, c:'#b3261e'});
+    h += zone('t' + i, cx - 34, TT - 30, 68, TH + 36, '');
+    h += lensSVG(cx, 384, 24, t.V > 0 ? Math.round(t.M * 16) : 0, '', t.V > 0 ? '' : '—');
+    if (d.reveal && t.V > 0) h += '<rect x="' + (cx - 30) + '" y="' + (TT + TH + 26) + '" width="60" height="20" rx="6" fill="#e6f4ea" stroke="#1d7a35"/>' + T(cx, TT + TH + 41, fM(t.M) + ' M', {fs:12, fw:900, c:'#145a27'});
+  });
+  h += '<rect x="22" y="252" width="350" height="16" rx="4" fill="url(#gWood)" stroke="#7d5632" stroke-width="2" pointer-events="none"/>';
+  h += '<rect x="22" y="' + (TT + TH + 6) + '" width="350" height="14" rx="4" fill="url(#gWood)" stroke="#7d5632" stroke-width="2"/>';
+  h += T(197, 418, 'particle view · 1 drop of each tube', {fs:10, fw:800, c:'#c9d3dd'});
+  // hot rings on tubes for transfers
+  var X = XFER[id];
+  if (X && !cur().ready){
+    var src = X[0], dst = X[1], wantDst = d.pip.V > 0, k = wantDst ? dst : src;
+    if (!(d.got[dst] && !d.tubes[dst].mixed)) h += '<rect class="hotz" x="' + (TX[k] - 34) + '" y="' + (TT - 30) + '" width="68" height="' + (TH + 36) + '" rx="12" fill="none" stroke="#f29d12" stroke-width="3" stroke-dasharray="8 5"/>' + '<text class="hotz" x="' + TX[k] + '" y="' + (TT - 34) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#c56a00">' + (wantDst ? 'empty it here' : 'fill from here') + '</text>';
+    else h += '<rect class="hotz" x="' + (TX[dst] - 34) + '" y="' + (TT - 30) + '" width="68" height="' + (TH + 36) + '" rx="12" fill="none" stroke="#b3261e" stroke-width="3" stroke-dasharray="8 5"/>';
+  }
+  if (id === 'w' && !cur().ready) [1, 2, 3].forEach(function(i){ if (d.tubes[i].V < 5) h += '<rect class="hotz" x="' + (TX[i] - 34) + '" y="' + (TT - 30) + '" width="68" height="' + (TH + 36) + '" rx="12" fill="none" stroke="#f29d12" stroke-width="3" stroke-dasharray="8 5"/>'; });
+  h += item('pip', gpipShape(d.pip), 420, 26, [0, 120, 40]);
+  h += item('wash', washShape(), 612, 12, [-6, 74, 54]);
+  if (past(3, 'half')){
+    if (d.atA < 0 || ((past(3, 'uA') || id === 'uB') && d.atB < 0)) h += T(560, 196, 'MYSTERY SAMPLES', {fs:11, fw:900, c:'#6a2fb0', ls:'.5'});
+    h += item('uA', unkShape('A', d.uA), d.atA >= 0 ? TX[d.atA] + 42 : 520, d.atA >= 0 ? TT + 46 : 232, [0, 70, 40]);
+    if (past(3, 'uA') || id === 'uB') h += item('uB', unkShape('B', d.uB), d.atB >= 0 ? TX[d.atB] + 42 : 596, d.atB >= 0 ? TT + 46 : 232, [0, 70, 40]);
+  }
+  return GDEF ? '<defs>' + GDEF + '</defs>' + h : h;
+}
+function l4Note(d){
+  var rows = d.tubes.map(function(t, i){ return '<tr><td><b>Tube ' + (i + 1) + '</b></td><td><span class="sw" style="background:' + colorFor(t.M) + '"></span></td><td>' + (t.V ? t.V.toFixed(1) + ' mL' : '—') + '</td><td>' + (t.V && !t.mixed ? '⚠ not mixed' : t.V ? 'mixed' : '') + '</td><td class="ok">' + (d.reveal && t.V ? fM(t.M) + ' M' : '?') + '</td></tr>'; }).join('');
+  if (past(3, 'half')) rows += '<tr><td><b>Unknown A</b></td><td><span class="sw" style="background:' + colorFor(d.uA) + '"></span></td><td colspan="2"></td><td class="ok">' + esc(d.aRes || '?') + '</td></tr>';
+  if (past(3, 'uA')) rows += '<tr><td><b>Unknown B</b></td><td><span class="sw" style="background:' + colorFor(d.uB) + '"></span></td><td colspan="2"></td><td class="ok">' + esc(d.bRes || '?') + '</td></tr>';
+  return '<div class="gray"><div class="t">Lab notebook</div><table class="ntab"><tr><th></th><th>Color</th><th>Volume</th><th>Mixed?</th><th>Concentration</th></tr>' + rows + '</table></div>';
+}
+function l4Pip(i){
+  var d = cur().d, id = sid(), X = XFER[id];
+  if (!X){ toast(id === 'w' ? 'Add water to tubes 2–4 first: drag the wash bottle.' : 'The transfers are done.'); return; }
+  var src = X[0], dst = X[1], t = d.tubes[i];
+  if (d.pip.V === 0){
+    if (d.got[dst]){ if (!d.tubes[dst].mixed) toast('Now tap tube ' + (dst + 1) + ' to mix it.'); return; }
+    if (i !== src){
+      if (t.M === 0) bad('tube', 'Mistake: tube ' + (i + 1) + ' is just water', 'Serial dilution: each transfer comes from the tube right before. Fill the pipet from tube ' + (src + 1) + '.');
+      else bad('tube', 'Mistake: wrong tube', 'Each new tube is made from the tube right before it. Fill the pipet from tube ' + (src + 1) + '.');
+      return;
+    }
+    if (!t.mixed){ bad('mix', 'Mistake: tube ' + (i + 1) + ' isn’t mixed', 'Its top is lighter than its bottom. A sample from an unmixed tube isn’t the right concentration. Tap tube ' + (i + 1) + ' to mix it first.'); return; }
+    d.pip = {V:5, M:t.M, src:i}; t.V -= 5; cur().fb = null; return;
+  }
+  if (i === d.pip.src){ toast('That’s where it came from. Empty it into tube ' + (dst + 1) + '.'); return; }
+  if (i !== dst){ bad('tube', 'Mistake: wrong tube', 'This transfer goes into tube ' + (dst + 1) + ' (the next tube in the chain).'); return; }
+  t.M = (t.M * t.V + d.pip.M * d.pip.V) / (t.V + d.pip.V); t.V += d.pip.V; t.mixed = 0; d.got[i] = 1; d.pip = {V:0, M:0, src:-1}; cur().fb = null;
+  if (id === 't23') good('Tube 3 now has 10.0 mL.', 'Transferred!');
+}
+function l4Tube(i){
+  var d = cur().d, id = sid(), t = d.tubes[i];
+  if (cur().done){ toast('Tube ' + (i + 1) + (d.reveal ? ': ' + fM(t.M) + ' M' : '')); return; }
+  if (t.V > 0 && !t.mixed){
+    t.mixed = 1; ANIM = 'shk' + i;
+    var X = XFER[id];
+    if (X && i === X[1] && d.got[i] && (id === 't12' || id === 't34')) good(id === 't12' ? 'Tube 2: 5.0 mL of tube 1 + 5.0 mL of water, mixed. Look at the particle views: half as many particles per drop as tube 1.' : 'All four tubes are made and mixed. Compare the colors and particle views.', 'Mixed!');
+    return;
+  }
+  if (id === 'uA' || id === 'uB') toast('Drag the mystery tube next to a tube to compare.');
+  else toast(t.V > 0 ? 'Tube ' + (i + 1) + ' is already mixed.' : 'Tube ' + (i + 1) + ' is empty.');
+}
+
+/* ===================================================================
+   STEPS
+   =================================================================== */
+function fillStep(lab, msg){
+  return {id:'fill', kind:'do', t:'Fill to the line', head:'FILL TO THE LINE',
+    text:'Hold the <span class="kw">wash bottle</span> over the flask to add water. Use the <span class="kw">dropper</span> for the last few drops. Stop when the <b>bottom of the meniscus</b> sits on the line.',
+    hint:'Watch the zoom window. Each dropper tap = 1 drop. Then tap ✓ At the line.',
+    drag:['wash', 'drop'], glow:['wash', 'drop'], hot:['flask'],
+    enter:function(d){ d.Vmix = d.V; d.over = 0; },
+    extra:function(d){ return '<div class="nextrow">' + (d.over ? '<button class="big orange glow" data-act="redofill">↻ Do-over</button>' : '<button class="big" data-act="atline">✓ At the line</button>') + '</div>'; },
+    take:'Filled to the line: exactly 100.0 mL of solution.', ok:msg};
+}
+function invertStep(msg){
+  return {id:'invert', kind:'do', t:'Stopper & invert', head:'MIX IT',
+    text:'Drag the <span class="kw">stopper</span> onto the flask, then <b>tap the flask 3 times</b> to turn it upside down and mix.',
+    hint:function(d){ return 'Look: the top is lighter than the bottom. ' + (d.stopper ? 'Inversions: ' + d.inv + ' of 3.' : ''); },
+    drag:['stop', 'flask'], glow:['stop', 'flask'], hot:['flask'], take:'Mixed: the same color everywhere.', ok:msg};
+}
+var LABS = [
+{name:'What Is Concentration?', short:'Concentration', draw:l1Draw, notebook:l1Note,
+ intro:function(L){ return L.step <= 1 ? '<div class="gray"><div class="t">Key words</div><b>Solute</b>: the substance that dissolves (CuSO₄). <b>Solvent</b>: what does the dissolving (water). <b>Solution</b>: solute + solvent, mixed evenly. <b>Concentration</b>: how much solute is packed into the solution.</div>' : ''; },
+ wrap:'More solute → higher concentration. More water → lower concentration, but the moles of solute stay the same. Molarity = moles of solute per liter of solution.',
+ steps:[
+  {id:'s1', kind:'do', head:'ADD THE SOLUTE', text:'The beaker has <b>0.50 L of water</b>. Drag the <span class="kw">scoop</span> of solid copper(II) sulfate into the beaker.', hint:'Each scoop adds 15.96 g of CuSO₄ (that’s 0.10 mol). You can also just tap the scoop.', drag:['scoop'], glow:['scoop'], hot:['beaker'], take:'CuSO₄ dissolved in water.'},
+  {id:'solute', kind:'q', head:'SOLUTE OR SOLVENT?', text:'Copper(II) sulfate dissolved in the water. Which one is the <span class="kw">solute</span>?', hint:'The solute is the thing that gets dissolved.',
+   opts:[{lbl:'The water', t:'Mistake: that’s the solvent', why:'Water is the solvent: it does the dissolving. The solute is what gets dissolved.', mis:'solvent'},
+         {lbl:'The copper(II) sulfate', ok:1, why:'The solute is the substance that dissolves. Water is the solvent. Mixed together, they make a solution.'},
+         {lbl:'The blue liquid', t:'Mistake: that’s the solution', why:'The blue liquid is the solution: solute + solvent mixed together.', mis:'solvent'}], take:'CuSO₄ is the solute, water is the solvent.'},
+  {id:'pmore', kind:'q', head:'PREDICT', text:'Predict: you add <b>2 more scoops</b> but <b>no</b> more water. The concentration will…', hint:'Concentration = how much solute is packed into the solution.',
+   opts:[{lbl:'go up', ok:1, why:'More solute in the same volume packs more particles into every drop. Now test it.'},
+         {lbl:'go down', t:'Mistake: backwards', why:'Adding solute packs MORE particles into the same space, not fewer.', mis:'predict'},
+         {lbl:'stay the same', t:'Not quite', why:'The volume stays the same, but there’s more solute, so each drop has more particles.', mis:'predict'}], take:'Prediction made: more solute → ?'},
+  {id:'s3', kind:'do', head:'TEST IT', text:'Drag <span class="kw">2 more scoops</span> into the beaker.', hint:function(d){ return 'Watch the color, the meter and the particle view. Scoops in the beaker: <b>' + d.n + '</b> of 3.'; }, drag:['scoop', 'water'], glow:['scoop'], hot:['beaker'], take:'More solute, same volume → higher concentration.'},
+  {id:'pwater', kind:'q', head:'PREDICT', text:'Predict: now you add water until the beaker reaches <b>1.00 L</b>. The concentration will…', hint:'Think about how crowded the particles will be.',
+   opts:[{lbl:'go up', t:'Mistake: backwards', why:'Water doesn’t add any solute. It spreads the same particles out.', mis:'predict'},
+         {lbl:'stay the same', t:'Not quite', why:'The solute stays the same, but it spreads into more volume, so each drop has fewer particles.', mis:'predict'},
+         {lbl:'go down', ok:1, why:'The same particles spread out through twice the volume, so each drop has fewer. Now test it.'}], take:'Prediction made: more water → ?'},
+  {id:'water', kind:'do', head:'TEST IT', text:'Drag the <span class="kw">water jug</span> to the beaker until it reaches the <b>1.00 L</b> line.', hint:function(d){ return 'Each pour adds 0.25 L. Now: <b>' + f2(d.V) + ' L</b>.'; }, drag:['water', 'scoop'], glow:['water'], hot:['beaker'], take:'Same solute, more volume → lower concentration.'},
+  {id:'same', kind:'q', head:'WHAT STAYED THE SAME?', text:'You added water. What stayed the <span class="kw">same</span>?', hint:'Look at your lab notebook below.',
+   opts:[{lbl:'The concentration', t:'Not this one', why:'The meter went from 0.60 M down to 0.30 M.', mis:'predict'},
+         {lbl:'The amount (moles) of solute', ok:1, why:'Still 3 scoops = 47.88 g = 0.30 mol. Adding water spreads the solute out. It doesn’t add or remove any.'},
+         {lbl:'The volume of the solution', t:'Not this one', why:'It doubled, from 0.50 L to 1.00 L.', mis:'predict'}], take:'Adding water: moles of solute stay the same.'},
+  {id:'define', kind:'q', head:'MOLARITY', text:'The meter reads <b>molarity (M)</b>. Look at your notebook. Molarity is…', hint:'Which two columns does the meter depend on?',
+   opts:[{lbl:'moles of solute per liter of water', t:'Mistake: water, not solution', why:'Molarity uses the volume of the whole SOLUTION (solute + water), not just the water.', mis:'solvent'},
+         {lbl:'grams of solute per liter of solution', t:'Mistake: grams, not moles', why:'Molarity counts particles, so it uses moles, not grams.', mis:'predict'},
+         {lbl:'moles of solute per liter of solution', ok:1, why:'M = mol of solute / L of solution. 0.30 mol spread through 1.00 L of solution = 0.30 M.'}], take:'Molarity = moles of solute per liter of solution.'},
+  {id:'m1', kind:'do', head:'COLOR MATCH CHALLENGE', text:'Make your beaker <span class="kw">match the target</span> color. Use scoops and water in any order, then tap Check.', hint:'The meter is off, so match by eye and by the particle view. Too dark? Add water. Too light? Add solute. Drag the beaker to the sink to start over.',
+   enter:function(d){ d.n = 0; d.V = 0; }, drag:['scoop', 'water', 'beaker'], glow:['scoop', 'water'], hot:[],
+   extra:function(){ return '<div class="nextrow"><button class="big" data-act="match">🎯 Check the match</button></div>'; }, take:'Matched the target.'},
+  {id:'m2', kind:'do', head:'MATCH IT A DIFFERENT WAY', text:'Now make the <span class="kw">same color a different way</span>: use a different number of scoops.', hint:'Drag the beaker to the sink to empty it first.',
+   drag:['scoop', 'water', 'beaker'], glow:['beaker'], hot:['sink'],
+   extra:function(){ return '<div class="nextrow"><button class="big" data-act="match">🎯 Check the match</button></div>'; }, take:'Same concentration, two different recipes.'}
+ ],
+ drop:function(k, z){
+   var id = sid();
+   if (k === 'scoop' && z === 'beaker') return l1Scoop();
+   if (k === 'water' && z === 'beaker') return l1Water();
+   if (k === 'beaker' && z === 'sink'){ var d = cur().d; d.n = 0; d.V = 0; cur().fb = null; toast('Emptied and rinsed. Start fresh.'); return; }
+ },
+ tap:function(k){
+   if (k === 'scoop') return l1Scoop();
+   if (k === 'water') return l1Water();
+   if (k === 'beaker') toast('Drag the beaker to the sink to empty it.');
+ }},
+
+{name:'Make a Solution', short:'Make a Solution', draw:l2Draw, notebook:l2Note, pourIds:['half', 'fill'],
+ intro:function(){ return '<div class="recipe"><div class="t">📋 Recipe</div>Make <b>100.0 mL</b> of <b>0.500 M CuSO₄</b>. That takes 0.0500 mol of CuSO₄ = <b>7.98 g</b>, in a 100-mL <b>volumetric flask</b>.</div>'; },
+ wrap:'The volumetric flask makes the SOLUTION exactly 100.0 mL: solid first, dissolve it, then water up to the line, then invert to mix.',
+ steps:[
+  {id:'boat', kind:'do', head:'WEIGH BOAT', text:'Drag the <span class="kw">weigh boat</span> onto the balance.', hint:'You can also just tap it.', drag:['boat'], glow:['boat'], hot:['pan'], take:'Boat on the balance.'},
+  {id:'tare', kind:'do', head:'TARE', text:'Tap <span class="kw">TARE</span> on the balance.', hint:'TARE resets the balance to 0.00 g with the boat on it, so the reading is only your chemical.', drag:['scoop', 'spat'], glow:['tare'], hot:[], take:'Balance tared to 0.00 g.'},
+  {id:'weigh', kind:'do', head:'WEIGH 7.98 g', text:'Add <span class="kw">7.98 g</span> of CuSO₄ to the boat, then tap Done.', hint:function(d){ return 'Big scoop ≈ 1 g: get close with these. Then <b>drag the small spatula over the boat and hold it</b>: it taps in crystals a little at a time. Let go when you hit 7.98 g. Too much? Tap ↩ Undo.<br><span id="wstat">' + weighStatus(d) + '</span>'; },
+   drag:['scoop', 'spat', 'pile'], glow:['scoop', 'spat'], hot:['boat'],
+   extra:function(d){ var h = d.hist && d.hist.length ? '<button class="big ghost" data-act="wundo">↩ Undo</button>' : ''; if (d.m > 0) h += '<button class="big ghost" data-act="wempty">🗑 Empty the boat</button>'; return '<div class="nextrow">' + h + '<button class="big" data-act="wdone">✓ Done weighing</button></div>'; }, take:'Weighed 7.98 g of CuSO₄.'},
+  {id:'transfer', kind:'do', head:'WHERE DOES IT GO?', text:'All of the solid must end up in exactly <b>100.0 mL of solution</b>. Drag the <span class="kw">weigh boat</span> to where it should go.', hint:'Two choices: the 100-mL volumetric flask, or the beaker with 100.0 mL of water.',
+   drag:['boat'], glow:['boat'], hot:['flask', 'decoy'], take:'Solid in the volumetric flask.'},
+  {id:'rinse', kind:'do', head:'RINSE', text:'Some crystals are stuck in the boat. Rinse them into the flask: drag the <span class="kw">wash bottle</span> to the weigh boat.', hint:'Every crystal counts.', drag:['wash'], glow:['wash'], hot:['boat'], take:'Every crystal rinsed in.'},
+  {id:'half', kind:'do', head:'ADD SOME WATER', text:'Fill the flask <span class="kw">about half full</span>: drag the wash bottle over the flask and <b>hold it there</b>.', hint:'Water flows while the bottle is over the flask.', drag:['wash'], glow:['wash'], hot:['flask'], take:'About half full.'},
+  {id:'swirl', kind:'do', head:'DISSOLVE', text:'Swirl to dissolve: drag the <span class="kw">flask</span> side to side.', hint:function(d){ return 'Keep going until the crystals are gone. Dissolved: <b>' + Math.round(d.diss * 100) + '%</b>'; }, drag:['flask'], glow:['flask'], hot:[], take:'All of the solid dissolved.'},
+  fillStep(1, 'The bottom of the meniscus is on the line: exactly 100.0 mL of solution.'),
+  invertStep('Even color everywhere: 0.500 M CuSO₄, ready to use.'),
+  {id:'whatif', kind:'q', head:'WHAT IF?', text:'A student weighed 7.98 g but filled <span class="kw">past the line</span>. Their solution is…', hint:'Same solute. More or less volume?',
+   opts:[{lbl:'more concentrated than 0.500 M', t:'Mistake: backwards', why:'The same solute in MORE volume is spread out more, so it’s weaker.', mis:'predict'},
+         {lbl:'less concentrated than 0.500 M', ok:1, why:'Same moles of solute, more liters of solution → lower molarity.'},
+         {lbl:'exactly 0.500 M', t:'Not quite', why:'The extra water spreads the same solute through more volume.', mis:'predict'}], take:'Past the line → too dilute.'}
+ ],
+ drop:function(k, z){
+   var d = cur().d, id = sid();
+   if (k === 'boat'){
+     if (id === 'boat'){ if (z === 'pan'){ d.boatAt = 'bal'; good('The balance reads 2.15 g. That’s the boat, not your chemical.', 'Boat on!'); } return; }
+     if (id === 'transfer'){
+       if (z === 'decoy'){ d.decoy = 1; bad('water', 'Mistake: 100 mL of water ≠ 100 mL of solution', 'Look at the beaker: the solid dissolved and the level rose to about 103 mL. That’s more than 100.0 mL of solution, so it would be less than 0.500 M. Molarity uses liters of SOLUTION. Use the volumetric flask: solid first, then water up to the line.'); return; }
+       if (z === 'flask'){ d.boatAt = 'funnel'; d.inFlask = 1; d.stuck = 1; d.decoy = 0; good('Most of the solid slid down the funnel into the flask… but some crystals are stuck in the boat.', 'Into the flask!'); }
+       return;
+     }
+     notNow(); return;
+   }
+   if ((k === 'scoop' || k === 'spat') && z === 'boat'){ if (d.boatAt !== 'bal'){ notNow(); return; } return l2Weigh(k === 'scoop' ? R(0.95, 1.05) : 0.025); }
+   if (k === 'pile' && z === 'jar'){ return l2Weigh(-0.10); }
+   if (k === 'wash'){
+     if (id === 'rinse' && z === 'boat'){ d.stuck = 0; d.boatAt = 'gone'; d.V = 4; good('Every crystal made it into the flask. Solid left behind would make the solution weaker than 0.500 M. The funnel comes out now.', 'Rinsed!'); }
+     return;
+   }
+   if (k === 'stop' && z === 'flask'){ if (id === 'invert'){ d.stopper = 1; cur().fb = null; } else notNow(); return; }
+   if (k === 'drop' && z === 'flask') return dropAdd();
+   if (k === 'flask' && id === 'invert') return flaskInvert();
+ },
+ tap:function(k){
+   var d = cur().d, id = sid();
+   if (k === 'boat') return id === 'boat' ? this.drop('boat', 'pan') : id === 'transfer' ? toast('Drag the boat to where it should go — you choose.') : notNow();
+   if (k === 'scoop' || k === 'spat') return this.drop(k, 'boat');
+   if (k === 'pile') return toast('Drag the extra solid back to the jar.');
+   if (k === 'wash') return id === 'rinse' ? this.drop('wash', 'boat') : (id === 'half' || id === 'fill') ? toast('Drag the bottle over the flask and hold it there.') : notNow();
+   if (k === 'stop') return this.drop('stop', 'flask');
+   if (k === 'drop') return dropAdd();
+   if (k === 'flask') return id === 'invert' ? flaskInvert() : id === 'swirl' ? toast('Drag the flask side to side.') : null;
+ },
+ pour:function(){
+   var d = cur().d, id = sid();
+   if (DR && DR.k === 'spat'){ if (id === 'weigh') d.m = Math.round((d.m + 0.025) * 1000) / 1000; return; }
+   if (id === 'half'){ d.V = Math.min(60, d.V + 2); d.diss = Math.max(d.diss, .12); if (d.V >= 52){ stopPour(); good('About half full. Stop here and dissolve the solid before you add the rest.', 'Half full!'); render(); } return; }
+   return fillPour();
+ },
+ holdZone:function(k){ var id = sid(), d = cur().d; if (k === 'spat' && id === 'weigh' && d.boatAt === 'bal') return 'boat'; if (k === 'wash' && (id === 'half' || id === 'fill')) return 'flask'; return null; },
+ pourStart:function(k){ var d = cur().d; if (k === 'spat'){ d.hist = d.hist || []; d.hist.push(d.m); cur().fb = null; } },
+ swirl:function(){ var d = cur().d; if (sid() !== 'swirl' || cur().ready) return; d.diss = Math.min(1, d.diss + .17); if (d.diss >= 1){ good('All dissolved. Swirling is easy now. Once the flask is full to the line, it’s hard to mix.', 'Dissolved!'); render(); } else renderBench(); }},
+
+{name:'Dilute It', short:'Dilution', draw:l3Draw, notebook:l3Note, pourIds:['fill'],
+ intro:function(){ return '<div class="recipe"><div class="t">📋 Recipe</div>Make <b>100.0 mL</b> of a weaker solution from <b>1.00 M CuSO₄ stock</b>: <b>10.00 mL</b> of stock + water up to 100.0 mL.</div>'; },
+ wrap:'Diluting adds water. The moles of solute stay the same, the volume goes up, and the concentration goes down.',
+ steps:[
+  {id:'pour', kind:'do', head:'POUR SOME STOCK', text:'Never put a pipet into the stock bottle. Pour some <span class="kw">stock</span> into the small beaker: drag the stock bottle to the beaker.', hint:'A dirty pipet could ruin the whole bottle.', drag:['bottle', 'pip'], glow:['bottle'], hot:['sbeaker'], take:'Stock poured into a small beaker.'},
+  {id:'draw', kind:'do', head:'FILL THE PIPET', text:'Drag the <span class="kw">10.00 mL pipet</span> into the small beaker. It fills to the line.', hint:'Look at the counter on the right after it fills.', drag:['pip'], glow:['pip'], hot:['sbeaker'], take:'Pipet holds 10.00 mL of 1.00 M stock.'},
+  {id:'pred', kind:'q', head:'PREDICT', text:'You’ll empty the pipet into the flask, then add water up to 100.0 mL. The <span class="kw">total amount</span> (moles) of CuSO₄ in the flask will…', hint:'Does water have any CuSO₄ in it?',
+   opts:[{lbl:'go up', t:'Mistake: water has no CuSO₄', why:'Adding water can’t add solute.', mis:'predict'},
+         {lbl:'go down', t:'Not quite', why:'Nothing gets taken out. The particles just spread out.', mis:'predict'},
+         {lbl:'stay the same', ok:1, why:'Only water is added. All 10 particles (0.0100 mol) are still there. Let’s test it.'}], take:'Prediction made: moles of solute → ?'},
+  {id:'deliver', kind:'do', head:'DELIVER', text:'Drag the pipet to the <span class="kw">volumetric flask</span> and let it drain.', hint:'Watch the flask counter.', drag:['pip'], glow:['pip'], hot:['flask'], take:'10.00 mL of stock in the flask.'},
+  fillStep(2, 'Exactly 100.0 mL of solution. Look at the particle counter: still 10.'),
+  invertStep('Even color everywhere. Compare the two particle views.'),
+  {id:'cmp1', kind:'q', head:'COMPARE', text:'Look at the counters. Compared with the 10.00 mL you pipetted, the flask has…', hint:'Count the dark dots.',
+   opts:[{lbl:'10× more CuSO₄ particles', t:'Mistake: water added no solute', why:'The counter still shows 10 particles. Only water was added.', mis:'predict'},
+         {lbl:'the same CuSO₄ particles, spread through 10× the volume', ok:1, why:'10 particles before, 10 particles after. 10.00 mL became 100.0 mL.'},
+         {lbl:'fewer CuSO₄ particles', t:'Not quite', why:'Nothing was taken out. The counter still shows 10.', mis:'predict'}], take:'Same particles, 10× the volume.'},
+  {id:'cmp2', kind:'q', head:'COMPARE ONE DROP', text:'Compare <b>one drop</b> of stock with one drop of your flask (the two particle views). Your new solution is…', hint:'Same particles in 10× the volume.',
+   opts:[{lbl:'10× more concentrated', t:'Mistake: backwards', why:'Each drop of the flask has FEWER particles than a drop of stock.', mis:'predict'},
+         {lbl:'1/10 as concentrated: 0.100 M', ok:1, why:'The same particles in 10× the volume means each drop has 1/10 as many. 1.00 M → 0.100 M.'},
+         {lbl:'the same: 1.00 M', t:'Not quite', why:'Look at the particle views: a drop of the flask has far fewer particles.', mis:'predict'}], take:'Diluted 10× → 1/10 the concentration.'},
+  {id:'rule', kind:'q', head:'THE BIG IDEA', text:'So when you <span class="kw">dilute</span> a solution (add water)…', hint:'Think back to all three labs.',
+   opts:[{lbl:'moles of solute stay the same, volume goes up, concentration goes down', ok:1, why:'That’s dilution. It’s also why M₁V₁ = M₂V₂ works: moles before = moles after.'},
+         {lbl:'moles of solute go down, so concentration goes down', t:'Mistake: water removes nothing', why:'Adding water can’t take solute away. The moles stay the same.', mis:'predict'},
+         {lbl:'concentration goes up because there’s more liquid', t:'Mistake: backwards', why:'More liquid with the same solute means each drop has fewer particles.', mis:'predict'}], take:'Dilution: same moles, more volume, lower M.'}
+ ],
+ drop:function(k, z){
+   var d = cur().d, id = sid();
+   if (k === 'bottle'){ if (id === 'pour' && z === 'sbeaker'){ d.beaker = 40; good('Now you pipet from the beaker, never from the bottle.', 'Poured!'); } else if (id !== 'pour') notNow(); return; }
+   if (k === 'pip'){
+     if (z === 'bottle'){ if (id === 'deliver') bad('stock', 'Mistake: back into the stock bottle', 'Never put anything back in the stock bottle. It could contaminate all of it. Deliver it into the flask.'); else bad('stock', 'Mistake: pipet in the stock bottle', 'Anything on the pipet would get into the whole bottle. Pour some stock into the small beaker first, and pipet from there.'); return; }
+     if (z === 'sbeaker'){
+       if (id === 'pour'){ toast('The beaker is empty. Pour some stock into it first.'); return; }
+       if (id === 'draw'){ d.pip = 10; d.beaker = 30; good('The pipet holds exactly 10.00 mL of 1.00 M stock. The counter shows it’s carrying 10 particles of CuSO₄ (0.0100 mol).', 'Filled to the line!'); return; }
+       if (id === 'deliver'){ toast('That’s where it came from. Drag it to the flask.'); return; }
+     }
+     if (z === 'flask'){ if (id === 'deliver'){ d.pip = 0; d.fpart = 10; d.V = 10; good('All 10 particles are in the flask. Right now it’s still 1.00 M, but only 10.00 mL.', 'Delivered!'); } else notNow(); return; }
+     return;
+   }
+   if (k === 'stop' && z === 'flask'){ if (id === 'invert'){ d.stopper = 1; cur().fb = null; } else notNow(); return; }
+   if (k === 'drop' && z === 'flask') return dropAdd();
+   if (k === 'flask' && id === 'invert') return flaskInvert();
+ },
+ tap:function(k){
+   var id = sid();
+   if (k === 'bottle') return id === 'pour' ? this.drop('bottle', 'sbeaker') : notNow();
+   if (k === 'pip') return id === 'draw' ? this.drop('pip', 'sbeaker') : id === 'deliver' ? this.drop('pip', 'flask') : id === 'pour' ? toast('Pour some stock into the beaker first.') : notNow();
+   if (k === 'wash') return id === 'fill' ? toast('Drag the bottle over the flask and hold it there.') : notNow();
+   if (k === 'stop') return this.drop('stop', 'flask');
+   if (k === 'drop') return dropAdd();
+   if (k === 'flask') return id === 'invert' ? flaskInvert() : null;
+ },
+ holdZone:function(k){ return k === 'wash' && sid() === 'fill' ? 'flask' : null; },
+ pour:function(){ return fillPour(); }},
+
+{name:'Serial Dilution & Unknowns', short:'Serial Dilution', draw:l4Draw, notebook:l4Note,
+ intro:function(L){ return L.step <= 1 ? '<div class="gray"><div class="t">Serial dilution</div>A chain of dilutions: each tube is made from the tube right before it. <b>Tube 1</b> has 10.0 mL of <b>1.00 M</b> CuSO₄ stock. The tubes become <b>standards</b> you can compare unknowns to.</div>' : ''; },
+ wrap:'Each 1 + 1 dilution halves the concentration. Known standards let you estimate an unknown’s concentration by color.',
+ steps:[
+  {id:'w', kind:'do', head:'ADD WATER', text:'Add <b>5.0 mL of water</b> to tubes 2, 3 and 4: drag the <span class="kw">wash bottle</span> to each tube.', hint:function(d){ return 'Tube 1 already has the stock. Done: <b>' + [1, 2, 3].filter(function(i){ return d.tubes[i].V >= 5; }).length + '</b> of 3.'; }, drag:['wash'], glow:['wash'], hot:[], take:'5.0 mL of water in tubes 2–4.'},
+  {id:'t12', kind:'do', head:'TUBE 1 → TUBE 2', text:'Move 5.0 mL from <span class="kw">tube 1 → tube 2</span>: drag the pipet to tube 1 (fill), then to tube 2 (empty). Then <b>tap tube 2</b> to mix it.', hint:function(d){ return d.pip.V ? 'Pipet is full. Now drag it to tube 2.' : d.got[1] && !d.tubes[1].mixed ? 'Now tap tube 2 to mix it.' : 'Drag the pipet to tube 1.'; }, drag:['pip'], glow:['pip'], hot:[], take:'Tube 2 = tube 1 diluted 1 + 1.'},
+  {id:'p3', kind:'q', head:'PREDICT', text:'Next you’ll move 5.0 mL from tube 2 into tube 3 (5.0 mL of water). Tube 3 will be…', hint:'Same kind of dilution as tube 1 → tube 2.',
+   opts:[{lbl:'darker than tube 2', t:'Mistake: backwards', why:'Adding water spreads the particles out, so it gets lighter.', mis:'predict'},
+         {lbl:'lighter than tube 2: half as concentrated', ok:1, why:'Half solution, half water: half the particles per drop. Let’s test it.'},
+         {lbl:'the same as tube 2', t:'Not quite', why:'Tube 3 starts with only water, so the solution gets spread out.', mis:'predict'}], take:'Prediction made.'},
+  {id:'t23', kind:'do', head:'TUBE 2 → TUBE 3', text:'Move 5.0 mL from <span class="kw">tube 2 → tube 3</span>.', hint:function(d){ return d.pip.V ? 'Pipet is full. Drag it to tube 3.' : 'Drag the pipet to tube 2.'; }, drag:['pip'], glow:['pip'], hot:[], take:'Transferred tube 2 → tube 3.'},
+  {id:'t34', kind:'do', head:'TUBE 3 → TUBE 4', text:'Move 5.0 mL from <span class="kw">tube 3 → tube 4</span>, then tap tube 4 to mix it.', hint:function(d){ return d.pip.V ? 'Pipet is full. Drag it to tube 4.' : d.got[3] && !d.tubes[3].mixed ? 'Now tap tube 4 to mix it.' : 'Drag the pipet to tube 3.'; }, drag:['pip'], glow:['pip'], hot:[], take:'All four standards made.'},
+  {id:'half', kind:'q', head:'THE PATTERN', text:'Look at the particle views under the tubes. Each tube is ___ as concentrated as the tube before it.', hint:'Count the dots in each particle view.',
+   opts:[{lbl:'twice', t:'Mistake: backwards', why:'Each tube has fewer particles per drop than the one before.', mis:'predict'},
+         {lbl:'the same', t:'Not quite', why:'The colors and particle views get lighter down the rack.', mis:'predict'},
+         {lbl:'half', ok:1, why:'1 part solution + 1 part water = half. 1.00 → 0.500 → 0.250 → 0.125 M. The tubes are labeled now.'}],
+   onOk:function(d){ d.reveal = 1; }, take:'Each tube is half the one before.'},
+  {id:'uA', kind:'do', head:'MYSTERY SAMPLE A', text:'Drag mystery tube <span class="kw">A</span> next to a tube to compare. When the colors match, tap ✓.', hint:'Compare colors. Try more than one tube if you’re not sure.', drag:['uA'], glow:['uA'], hot:[],
+   extra:function(d){ return d.atA >= 0 ? '<div class="nextrow"><button class="big" data-act="unkyes">✓ A matches tube ' + (d.atA + 1) + '</button></div>' : ''; }, take:'Identified unknown A.'},
+  {id:'uB', kind:'do', head:'MYSTERY SAMPLE B', text:'Drag mystery tube <span class="kw">B</span> next to the tubes to compare. Where does it fit?', hint:'It might not match any tube exactly.', drag:['uB', 'uA'], glow:['uB'], hot:[],
+   extra:function(d){ var L = cur(); return '<div class="ans"><div class="anslbl">✎ YOUR ANSWER</div><div class="row col1">' + UBOPT.map(function(o, i){ return '<button class="opt' + (L.wrong === i ? ' wrong' : '') + (L.ready && i === ubRight(d) ? ' right' : '') + '" data-act="ub" data-arg="' + i + '"' + (L.ready ? ' disabled' : '') + '>' + o + '</button>'; }).join('') + '</div></div>'; }, take:'Estimated unknown B.'}
+ ],
+ drop:function(k, z){
+   var d = cur().d, id = sid(), ti = z && z.charAt(0) === 't' ? +z.slice(1) : -1;
+   if (k === 'wash'){
+     if (id !== 'w'){ notNow(); return; }
+     if (ti < 0) return;
+     if (ti === 0){ toast('Tube 1 is the stock. Leave it alone.'); return; }
+     if (d.tubes[ti].V >= 5){ toast('Tube ' + (ti + 1) + ' already has 5.0 mL.'); return; }
+     d.tubes[ti].V = 5;
+     if ([1, 2, 3].every(function(i){ return d.tubes[i].V >= 5; })) good('Tubes 2, 3 and 4 each have 5.0 mL of water.', 'Ready!');
+     return;
+   }
+   if (k === 'pip'){ if (ti >= 0) l4Pip(ti); return; }
+   if (k === 'uA' || k === 'uB'){ var key = k === 'uA' ? 'atA' : 'atB'; d[key] = ti; if (k === 'uA' && id === 'uA') cur().fb = null; return; }
+ },
+ tap:function(k){
+   var id = sid();
+   if (k === 'pip') return toast('Drag the pipet to a tube.');
+   if (k === 'wash') return id === 'w' ? toast('Drag the wash bottle onto tube 2, 3 or 4.') : notNow();
+   if (k === 'uA' || k === 'uB') return toast('Drag it next to a tube to compare.');
+ }}
+];
+var UBOPT = ['Between tube 1 and tube 2 (0.500–1.00 M)', 'Between tube 2 and tube 3 (0.250–0.500 M)', 'Between tube 3 and tube 4 (0.125–0.250 M)', 'It matches one tube exactly'];
+function ubRight(d){ return d.uB > 0.5 ? 0 : d.uB > 0.25 ? 1 : 2; }
+
+/* ----- shared flask actions (labs 2 & 3) ----- */
+function fillPour(){
+  var d = cur().d;
+  if (sid() !== 'fill' || d.over || cur().ready) return;
+  d.V += d.V < 85 ? 2 : 0.5;
+  if (d.V > 100.15) overLine(d);
+}
+function overLine(d){
+  d.over = 1; stopPour();
+  bad('over', 'Past the line! Too much water', 'Now there’s MORE than 100.0 mL of solution, so it’s less concentrated than it should be. You can’t pour the extra out: solute would leave with it. In a real lab you’d dump it and make it again from the start. Here, tap ↻ Do-over to try filling again. Next time, stop the wash bottle early and finish with the dropper.');
+  render();
+}
+function dropAdd(){
+  var d = cur().d;
+  if (sid() !== 'fill'){ notNow(); return; }
+  if (cur().ready) { toast('It’s on the line. Tap Next ▶'); return; }
+  if (d.over){ toast('Past the line. Tap ↻ Do-over.'); return; }
+  if (d.V < 60){ toast('That would take forever! Use the wash bottle first.'); return; }
+  d.V = Math.round((d.V + 0.2) * 100) / 100; cur().fb = null;
+  if (d.V > 100.15) overLine(d);
+}
+function flaskInvert(){
+  var d = cur().d;
+  if (sid() !== 'invert') return;
+  if (!d.stopper){ toast('Put the stopper in first, or it will spill!'); return; }
+  if (cur().ready) return;
+  if (Date.now() < d.busy) return;
+  d.inv++; d.busy = Date.now() + 1000; ANIM = 'flip';
+  if (d.inv >= 3) good(stp().ok, 'Mixed!');
+}
+
+/* ===================================================================
+   RENDER
+   =================================================================== */
+var TABDEF = LABS.map(function(l, i){ return (i + 1) + ' ' + l.short; });
+function renderTabs(){
+  TABS.innerHTML = LABS.map(function(l, i){
+    if (topicOf(i) !== S.topic) return '';
+    var on = S.tab === i, lk = !unlocked(i), p = pct(i);
+    var cls = 'tab' + (on ? ' on' : '') + (p === 100 ? ' full' : '') + (lk ? ' lock' : '');
+    var sub = lk ? '🔒 Finish Lab ' + i + ' first' : (p === 100 ? '✓ 100%' : p + '%');
+    return '<button class="' + cls + '" data-act="tab" data-arg="' + i + '"' + (on ? ' aria-current="page"' : '') + '>' + esc(TABDEF[i]) + '<small>' + sub + '</small></button>';
+  }).join('');
+}
+function val(x, d){ return typeof x === 'function' ? x(d) : (x || ''); }
+function renderLeft(){
+  var L = cur(), lab = LABS[S.tab], st = stp(), d = L.d, h = '';
+  h += '<div class="pills"><span class="lbl">Lab ' + (S.tab + 1) + '</span>' + lab.steps.map(function(s, k){
+    var dn = L.done || k < L.step;
+    return '<button class="pill' + (!L.done && k === L.step ? ' cur' : '') + (dn ? ' done' : '') + '" disabled>' + (dn ? '✓' : k + 1) + '</button>';
+  }).join('') + '<span class="streak">' + (L.done ? 'Done!' : 'Step ' + (L.step + 1) + ' of ' + lab.steps.length) + '</span></div>';
+  h += lab.intro(L);
+  if (L.done){
+    var nxt = S.tab === 0 || S.tab === 2 ? '<button class="big green glow" data-act="tab" data-arg="' + (S.tab + 1) + '">Go to Lab ' + (S.tab + 2) + ' ▶</button>' : '<button class="big green glow" data-act="card">🏆 ' + (S.topic === 'mol' ? 'Molarity' : 'Dilution') + ' Completion Card</button>';
+    h += qbox('LAB ' + (S.tab + 1) + ' COMPLETE', '<span class="kw">' + esc(lab.name) + '</span> ✓', esc(lab.wrap), '', null,
+      '<div class="nextrow">' + nxt + '<button class="big ghost" data-act="redo">↻ Redo this lab</button>' + (topicDone() && (S.tab === 0 || S.tab === 2) ? '<button class="big ghost" data-act="card">🏆 Card</button>' : '') + '</div>');
+  } else {
+    if (L.step > 0){ var pv = lab.steps[L.step - 1]; if (pv.take) h += '<div class="doneline">✓ ' + esc(pv.take) + '</div>'; }
+    var head = 'STEP ' + (L.step + 1) + ' OF ' + lab.steps.length + ' · ' + st.head, ans = '', extra = '';
+    if (st.kind === 'q'){
+      ans = '<div class="row col1">' + st.opts.map(function(o, k){
+        var cls = 'opt' + ((L.ready && o.ok) ? ' right' : '') + (L.wrong === k ? ' wrong' : '');
+        var mark = cls.indexOf('right') >= 0 ? '✓ ' : cls.indexOf('wrong') >= 0 ? '✗ ' : '';
+        return '<button class="' + cls + '" data-act="q" data-arg="' + k + '"' + (L.ready ? ' disabled' : '') + '>' + mark + esc(o.lbl) + '</button>';
+      }).join('') + '</div>';
+    } else if (st.extra && !L.ready) extra = st.extra(d);
+    else if (st.extra && st.id === 'uB') extra = st.extra(d);
+    var nextBtn = L.ready ? '<div class="nextrow"><button class="big green glow" data-act="next">' + (L.step === lab.steps.length - 1 ? 'Finish Lab ' + (S.tab + 1) + ' ▶' : 'Next ▶') + '</button></div>' : '';
+    h += qbox(head, val(st.text, d), val(st.hint, d), ans, L.fb, extra + nextBtn);
+  }
+  h += lab.notebook(d);
+  LEFT.innerHTML = h;
+}
+function benchSVG(){
+  ZONES = []; ST = stp();
+  var inner = LABS[S.tab].draw(cur().d, ST);
+  ANIM = null;
+  return '<svg id="bench" class="bench" viewBox="0 0 660 420" role="img" aria-label="lab bench">' + DEFS + benchBG(COUNTERY[S.tab]) + inner + '</svg>';
+}
+function renderBench(){ var w = document.getElementById('bw'); if (w) w.innerHTML = benchSVG(); }
+function renderRight(){
+  var lab = LABS[S.tab];
+  RIGHT.innerHTML = '<div class="panel"><div class="boardt"><h2>🧪 Lab ' + (S.tab + 1) + ': ' + esc(lab.name) + '</h2><span class="sub">CuSO₄ · copper(II) sulfate</span></div><div id="bw">' + benchSVG() + '</div>' +
+    '<div class="qhint" style="text-align:center">Drag with a finger or the mouse. Tapping works too. The glowing ring shows what to use next.</div></div>';
+}
+function render(){ if (typeof syncTopic === 'function' && SW) syncTopic(); renderTabs(); renderLeft(); renderRight(); }
+
+/* ===================================================================
+   COMPLETION CARD
+   =================================================================== */
+var MISNAMES = [['solvent','Mixed up solute / solvent / solution'],['predict','Missed a prediction or concept'],['match','Color match was off'],['tare','Forgot to tare the balance'],['mass','Stopped weighing at the wrong mass'],['water','Put the solid in 100 mL of water'],['over','Filled past the line'],['under','Stopped below the line'],['stock','Pipet in / back into the stock bottle'],['tube','Used the wrong tube'],['mix','Pipetted from an unmixed tube'],['unknown','Mismatched an unknown']];
+var MIST = {mol:['solvent','predict','match','tare','mass','water','over','under'], dil:['predict','over','under','stock','tube','mix','unknown']};
+function cardData(){
+  var dt = new Date();
+  var t = S.topic;
+  return {when:dt.toLocaleDateString() + ' ' + dt.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}), topic:t === 'mol' ? 'MOLARITY' : 'DILUTION',
+    labs:TOPIC[t].map(function(i){ return [LABS[i].short, pct(i), i + 1]; }), mis:S.mis[t], names:MISNAMES.filter(function(m){ return has(MIST[t], m[0]); }),
+    a:t === 'dil' ? S.labs[3].d.aRes : '', b:t === 'dil' ? S.labs[3].d.bRes : ''};
+}
+function cardText(){
+  var c = cardData();
+  return 'Molarity & Dilution Lab (' + c.topic + '): Completion Card\n' + c.when + '\n' + c.labs.map(function(r){ return 'Lab ' + r[2] + ' ' + r[0] + ': ' + (r[1] === 100 ? '✓ 100%' : r[1] + '%'); }).join('\n') +
+    (c.a ? '\nUnknown A: ' + c.a : '') + (c.b ? '\nUnknown B: ' + c.b : '') +
+    '\nMistakes by type:\n' + c.names.map(function(m){ return '  ' + m[1] + ': ' + (c.mis[m[0]] || 0); }).join('\n') + '\n' + PAGE;
+}
+function cardCanvas(){
+  var c = cardData(), cv = document.createElement('canvas'); cv.width = 900; cv.height = 760;
+  var x = cv.getContext('2d'), F2 = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 760);
+  x.fillStyle = c.topic === 'MOLARITY' ? '#1f3a5f' : '#0f5157'; x.fillRect(0, 0, 900, 90);
+  x.fillStyle = '#fff'; x.font = 'bold 34px ' + F2; x.fillText('Molarity & Dilution Lab: ' + c.topic, 30, 52);
+  x.font = '20px ' + F2; x.fillText('Completion Card · ' + c.when, 30, 80);
+  c.labs.forEach(function(r, i){
+    var bx = 30 + i * 424; x.fillStyle = r[1] === 100 ? '#1d7a35' : '#6a7682'; x.fillRect(bx, 110, 412, 74);
+    x.fillStyle = '#fff'; x.font = 'bold 19px ' + F2; x.fillText('Lab ' + r[2] + ': ' + r[0], bx + 12, 140); x.font = 'bold 22px ' + F2; x.fillText(r[1] === 100 ? '✓ 100%' : r[1] + '%', bx + 12, 170);
+  });
+  x.fillStyle = '#15191e'; x.font = '20px ' + F2;
+  if (c.topic === 'DILUTION') x.fillText('Unknown A: ' + (c.a || '—') + '     Unknown B: ' + (c.b || '—'), 30, 220);
+  var y = 262; x.fillStyle = '#1f3a5f'; x.font = 'bold 24px ' + F2; x.fillText('Mistakes by type', 30, y);
+  c.names.forEach(function(m, i){
+    var yy = y + 36 + i * 36; x.fillStyle = '#15191e'; x.font = '20px ' + F2; x.fillText(m[1], 50, yy);
+    x.font = 'bold 20px ' + F2; x.fillText(String(c.mis[m[0]] || 0), 830, yy);
+    x.strokeStyle = '#e1e6ec'; x.lineWidth = 1; x.beginPath(); x.moveTo(40, yy + 12); x.lineTo(860, yy + 12); x.stroke();
+  });
+  x.fillStyle = '#5a6672'; x.font = '18px ' + F2; x.fillText(PAGE, 30, 740);
+  x.strokeStyle = '#1f3a5f'; x.lineWidth = 6; x.strokeRect(3, 3, 894, 754);
+  return cv;
+}
+function openCard(){
+  var c = cardData();
+  var rows = c.names.map(function(m){ return '<tr><td>' + esc(m[1]) + '</td><td>' + (c.mis[m[0]] || 0) + '</td></tr>'; }).join('');
+  modal('<div class="card"><h3>🏆 Molarity &amp; Dilution Lab: ' + c.topic + '</h3><div>Completion Card · ' + esc(c.when) + '</div>' +
+    '<div class="row" style="margin:10px 0">' + c.labs.map(function(r){ return '<span class="opt ' + (r[1] === 100 ? 'right' : '') + '">Lab ' + r[2] + ' ' + esc(r[0]) + ': ' + (r[1] === 100 ? '✓ 100%' : r[1] + '%') + '</span>'; }).join('') + '</div>' +
+    (c.a ? '<div><b>Unknown A:</b> ' + esc(c.a) + (c.b ? ' · <b>Unknown B:</b> ' + esc(c.b) : '') + '</div>' : '') +
+    '<b>Mistakes by type</b><table>' + rows + '</table></div><div id="cardmsg" class="qhint" style="min-height:1.3em;margin-top:6px"></div>' +
+    '<div class="mbtns"><button class="big" data-act="cardcopy">📋 Copy</button><button class="big" data-act="cardpng">⬇ Save PNG</button><button class="big" data-act="cardmail">✉ Email using Google</button><button class="big ghost" data-act="close">Close</button></div>');
+}
+function cardMsg(t){ var el = document.getElementById('cardmsg'); if (el) el.textContent = t; }
+function copyText(text, done){
+  function fallback(){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(true); } catch(e){ done(false); } ta.remove(); }
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); else fallback(); } catch(e){ fallback(); }
+}
+
+/* ===================================================================
+   ACTIONS
+   =================================================================== */
+var ACT = {
+  tab:function(a){ var i = +a; if (!unlocked(i)){ toast('🔒 Finish Lab ' + i + ' first.'); return; } stopPour(); S.tab = i; S.topic = topicOf(i); S.last[S.topic] = i; save(); render(); LEFT.scrollTop = 0; },
+  next:function(){
+    var L = cur(), lab = LABS[S.tab]; if (!L.ready) return;
+    L.step++; L.ready = false; L.fb = null; L.pick = null; L.wrong = null;
+    if (L.step >= lab.steps.length){ L.done = 1; L.ever = 1; toast(S.tab === 0 || S.tab === 2 ? 'Lab ' + (S.tab + 1) + ' complete! Lab ' + (S.tab + 2) + ' is unlocked.' : (S.topic === 'mol' ? 'MOLARITY complete! 🎉' : 'DILUTION complete! 🎉')); }
+    else { var st = lab.steps[L.step]; if (st.enter) st.enter(L.d); }
+    save(); render(); LEFT.scrollTop = 0;
+  },
+  q:function(a){
+    var L = cur(), st = stp(); if (L.ready || st.kind !== 'q') return;
+    var o = st.opts[+a];
+    if (o.ok){ L.ready = true; L.wrong = null; L.fb = {ok:true, title:'Right!', why:o.why}; if (st.onOk) st.onOk(L.d); }
+    else { L.wrong = +a; bad(o.mis || 'predict', o.t || 'Not quite', o.why); }
+    save(); render();
+  },
+  match:function(){ if (cur().ready) return; l1Check(); save(); render(); },
+  wdone:function(){
+    var d = cur().d, m = reading2(d);
+    if (Math.abs(m - TARGM) <= 0.03) good(f2(m) + ' g is close enough to 7.98 g. That’s 0.0500 mol of CuSO₄.', 'Weighed!');
+    else if (m < TARGM) bad('mass', 'Not 7.98 g yet', 'The balance reads ' + f2(m) + ' g. Add a little more.' + (m > 7 ? ' Use the small spatula so you don’t overshoot.' : ''));
+    else bad('mass', 'Too much', 'The balance reads ' + f2(m) + ' g. Drag some solid from the boat back to the jar.');
+    render();
+  },
+  wundo:function(){ var d = cur().d; if (!d.hist || !d.hist.length) return; d.m = d.hist.pop(); cur().fb = null; save(); render(); },
+  wempty:function(){ var d = cur().d; d.hist = d.hist || []; d.hist.push(d.m); d.m = 0; cur().fb = null; toast('Boat emptied back into the jar.'); save(); render(); },
+  atline:function(){
+    var d = cur().d; if (d.over || cur().ready) return;
+    if (Math.abs(d.V - 100) <= 0.15) good(stp().ok, 'On the line!');
+    else bad('under', 'Not to the line yet', 'The bottom of the meniscus is below the line, so there’s less than 100.0 mL of solution. That would make it MORE concentrated than it should be. Add drops with the dropper.');
+    render();
+  },
+  redofill:function(){ var d = cur().d; d.V = 94; d.over = 0; cur().fb = {note:true, title:'Do-over', why:'The flask is back to about 94 mL, just below the line. Use the dropper now: one drop at a time, and watch the zoom window.'}; save(); render(); },
+  unkyes:function(){
+    var d = cur().d, i = d.atA; if (i < 0 || cur().ready) return;
+    var t = d.tubes[i];
+    if (Math.abs(t.M - d.uA) < 1e-6){ d.aRes = fM(d.uA) + ' M (matches tube ' + (i + 1) + ')'; good('A matches tube ' + (i + 1) + ', so unknown A is ' + fM(d.uA) + ' M.', 'Match!'); }
+    else bad('unknown', 'Not a match', 'A is ' + (d.uA > t.M ? 'darker' : 'lighter') + ' than tube ' + (i + 1) + '. Try a ' + (d.uA > t.M ? 'darker' : 'lighter') + ' tube.');
+    render();
+  },
+  ub:function(a){
+    var d = cur().d, L = cur(), k = +a; if (L.ready) return;
+    if (k === ubRight(d)){ L.wrong = null; var lo = [0.5, 0.25, 0.125][k], hi = [1, 0.5, 0.25][k]; d.bRes = 'between ' + fM(lo) + ' and ' + fM(hi) + ' M'; good('B is lighter than tube ' + (k + 1) + ' but darker than tube ' + (k + 2) + ', so it’s between ' + fM(lo) + ' M and ' + fM(hi) + ' M. That’s how standards let you estimate an unknown.', 'Nice estimate!'); }
+    else { L.wrong = k; bad('unknown', 'Not quite', k === 3 ? 'Look closely: B is between two tubes, not an exact match. Drag it next to each tube to compare.' : 'Compare again: drag B next to tube ' + (k + 1) + ' and tube ' + (k + 2) + '. It’s ' + (d.uB > [1, 0.5, 0.25][k] ? 'darker than both.' : 'lighter than both.')); }
+    render();
+  },
+  redo:function(){ var L = freshLab(S.tab); L.ever = 1; S.labs[S.tab] = L; save(); render(); toast('Lab ' + (S.tab + 1) + ' reset. Your progress still counts.'); },
+  tare:function(){
+    var d = cur().d, id = sid();
+    if (d.boatAt !== 'bal'){ toast('Put the weigh boat on the balance first.'); return; }
+    d.tare = BOAT + d.m;
+    if (id === 'tare') good('0.00 g. Now the balance shows only what you add to the boat.', 'Tared!');
+    else if (id === 'weigh' && d.m > 0){ d.m = 0; d.tare = BOAT; toast('Oops: taring now hides the solid. Start the weighing over.'); }
+    render();
+  },
+  tube:function(a){ if (S.tab !== 3) return; l4Tube(+a); save(); render(); },
+  card:openCard,
+  cardcopy:function(){ copyText(cardText(), function(ok){ cardMsg(ok ? 'Copied! Paste it into Google Classroom.' : 'Copy didn’t work. Try Save PNG.'); }); },
+  cardpng:function(){ try { var a = document.createElement('a'); a.download = 'molarity-dilution-lab-card.png'; a.href = cardCanvas().toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); cardMsg('Saved. Upload the PNG to Google Classroom.'); } catch(e){ cardMsg('Couldn’t save. Try Copy.'); } },
+  cardmail:function(){ window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent('Molarity & Dilution Lab: Completion Card') + '&body=' + encodeURIComponent(cardText()), '_blank', 'noopener'); },
+  close:closeModal
+};
+/* bigger hit boxes: if a tap/drag starts just outside an object, grab the nearest one within HITPX screen pixels */
+var HITPX = 22;
+function nearestIn(sel, e){
+  var bench = document.getElementById('bench'); if (!bench || !e.target.closest || !e.target.closest('#bw')) return null;
+  var best = null, bd = 1e9;
+  bench.querySelectorAll(sel).forEach(function(g){
+    var r = g.getBoundingClientRect();
+    var dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom), dd = Math.sqrt(dx * dx + dy * dy);
+    if (dd <= HITPX && dd < bd){ bd = dd; best = g; }
+  });
+  return best;
+}
+var suppressClick = false;
+function noClick(){ suppressClick = true; setTimeout(function(){ suppressClick = false; }, 80); }
+document.addEventListener('click', function(e){
+  if (suppressClick){ e.preventDefault(); return; }
+  var el = e.target.closest && e.target.closest('[data-act]'); if (!el) el = nearestIn('[data-act]', e); if (!el || el.disabled) return;
+  var fn = ACT[el.getAttribute('data-act')]; if (fn) fn(el.getAttribute('data-arg'), el);
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+/* ===================================================================
+   DRAGGING (one handler for every bench item)
+   =================================================================== */
+var DR = null, POUR = null;
+function svgPt(e){ var svg = document.getElementById('bench'); var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+function inZ(p, z){ return p.x >= z.x && p.x <= z.x + z.w && p.y >= z.y && p.y <= z.y + z.h; }
+var ZPAD = 26;
+function hitZone(p, k){
+  for (var i = ZONES.length - 1; i >= 0; i--){ var z = ZONES[i]; if (z.k !== k && inZ(p, z)) return z.k; }
+  var best = null, bd = 1e9;
+  ZONES.forEach(function(z){ if (z.k === k) return; var dx = Math.max(z.x - p.x, 0, p.x - z.x - z.w), dy = Math.max(z.y - p.y, 0, p.y - z.y - z.h), dd = Math.sqrt(dx * dx + dy * dy); if (dd <= ZPAD && dd < bd){ bd = dd; best = z.k; } });
+  return best;
+}
+function snapPos(k){ if (k === 'spat' && S.tab === 1){ var b = boatPos(cur().d); return [b[0] + 8, b[1] - 30]; } if (k !== 'wash') return null; var fx = S.tab === 1 ? FX2 : S.tab === 2 ? FX3 : null; return fx === null ? null : [fx + 38, 132]; }
+function startPour(){ if (POUR) return; var lb = LABS[S.tab]; if (DR) DR.poured = true; if (lb.pourStart && DR) lb.pourStart(DR.k); POUR = setInterval(function(){ var lab = LABS[S.tab]; if (!DR || !lab.pour){ stopPour(); return; } lab.pour(); renderBench(); var ws = document.getElementById('wstat'); if (ws && S.tab === 1) ws.innerHTML = weighStatus(cur().d); }, 100); renderBench(); }
+function stopPour(){ if (POUR){ clearInterval(POUR); POUR = null; } }
+document.addEventListener('pointerdown', function(e){
+  var el = e.target.closest && e.target.closest('#bench .ldrag'); if (!el) el = nearestIn('.ldrag', e); if (!el) return;
+  DR = {k:el.getAttribute('data-k'), p0:svgPt(e), dx:0, dy:0, moved:false, bx:+el.getAttribute('data-bx'), by:+el.getAttribute('data-by'), lx:0, dir:0, ext:0};
+  e.preventDefault();
+});
+document.addEventListener('pointermove', function(e){
+  if (!DR) return;
+  var p = svgPt(e), dx = p.x - DR.p0.x, dy = p.y - DR.p0.y;
+  if (!DR.moved && Math.abs(dx) + Math.abs(dy) < 7) return;
+  DR.moved = true;
+  var lab = LABS[S.tab];
+  if (DR.k === 'flask' && sid() === 'swirl'){
+    dy = 0; dx = clamp(dx, -70, 70);
+    var step = dx - DR.lx;
+    if (Math.abs(step) > 2){
+      var dir = step > 0 ? 1 : -1;
+      if (dir !== DR.dir){ if (DR.dir !== 0 && DR.ext > 22 && lab.swirl) lab.swirl(); DR.dir = dir; DR.ext = 0; }
+      DR.ext += Math.abs(step); DR.lx = dx;
+    }
+  }
+  DR.dx = dx; DR.dy = dy;
+  var hz = lab.holdZone ? lab.holdZone(DR.k) : null;
+  if (hz && !cur().ready){
+    var z = null; ZONES.forEach(function(zz){ if (zz.k === hz) z = zz; });
+    if (z && inZ(p, {x:z.x - 16, y:z.y - 16, w:z.w + 32, h:z.h + 32})) startPour(); else if (POUR){ stopPour(); renderBench(); }
+  }
+  var el = document.querySelector('#bench [data-k="' + DR.k + '"]'), sn = POUR ? snapPos(DR.k) : null;
+  if (el) el.setAttribute('transform', sn ? 'translate(' + sn[0] + ',' + sn[1] + ')' : 'translate(' + (DR.bx + dx).toFixed(1) + ',' + (DR.by + dy).toFixed(1) + ')');
+  e.preventDefault();
+});
+function endDrag(e, cancel){
+  if (!DR) return;
+  var d = DR, lab = LABS[S.tab]; stopPour(); noClick();
+  if (cancel){ DR = null; render(); return; }
+  if (!d.moved){ DR = null; if (!busyStep()) lab.tap(d.k); save(); render(); return; }
+  var p = svgPt(e), z = hitZone(p, d.k); DR = null;
+  if (z && !d.poured && !busyStep()) lab.drop(d.k, z);
+  else if (!z && (d.k === 'uA' || d.k === 'uB') && !cur().done){ cur().d[d.k === 'uA' ? 'atA' : 'atB'] = -1; }
+  save(); render();
+}
+document.addEventListener('pointerup', function(e){ endDrag(e, false); });
+document.addEventListener('pointercancel', function(e){ endDrag(e, true); });
+
+/* ---------- topic switch ---------- */
+var SW = document.getElementById('topicSw');
+function syncTopic(){ document.body.classList.toggle('tp-mol', S.topic === 'mol'); document.body.classList.toggle('tp-dil', S.topic === 'dil'); SW.setAttribute('aria-checked', S.topic === 'dil' ? 'true' : 'false'); }
+function setTopic(t){
+  if ((t !== 'mol' && t !== 'dil') || S.topic === t) return;
+  stopPour(); closeModal(); DR = null;
+  S.last[S.topic] = S.tab; S.topic = t;
+  var i = S.last[t]; if (topicOf(i) !== t || !unlocked(i)) i = TOPIC[t][0];
+  S.tab = i; save(); render(); LEFT.scrollTop = 0;
+  toast(t === 'dil' ? 'DILUTION: Labs 3 & 4. Your Molarity progress is saved.' : 'MOLARITY: Labs 1 & 2. Your Dilution progress is saved.');
+}
+SW.addEventListener('click', function(e){ var seg = e.target.closest('.seg'); if (seg) setTopic(seg.getAttribute('data-topic')); else setTopic(S.topic === 'mol' ? 'dil' : 'mol'); });
+SW.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft'){ e.preventDefault(); setTopic('mol'); } if (e.key === 'ArrowRight'){ e.preventDefault(); setTopic('dil'); } });
+
+/* ---------- start ---------- */
+var TQ = (Q.get('topic') || '').toLowerCase();
+if (/^dil/.test(TQ) && S.topic !== 'dil'){ S.topic = 'dil'; S.tab = unlocked(S.last.dil) && S.last.dil >= 2 ? S.last.dil : 2; }
+else if (/^mol/.test(TQ) && S.topic !== 'mol'){ S.topic = 'mol'; S.tab = S.last.mol < 2 && unlocked(S.last.mol) ? S.last.mol : 0; }
+var LQ = parseInt(Q.get('lab'), 10);
+if (LQ >= 1 && LQ <= 4 && unlocked(LQ - 1)){ S.tab = LQ - 1; S.topic = topicOf(S.tab); }
+if (!unlocked(S.tab)) S.tab = TOPIC[S.topic][0];
+S.last[S.topic] = S.tab;
+render();
+var anyProgress = S.labs.some(function(L){ return L.step > 0 || L.done || L.ever; });
+if (hadSave && anyProgress) setTimeout(function(){ toast('Welcome back — you’re right where you left off'); }, 300);
+window.__T = {S:function(){ return S; }, LABS:LABS, ACT:ACT, render:render, drop:function(k, z){ if (!busyStep()) LABS[S.tab].drop(k, z); save(); render(); }, tap:function(k){ if (!busyStep()) LABS[S.tab].tap(k); save(); render(); },
+  pour:function(n){ for (var i = 0; i < n; i++){ var lab = LABS[S.tab]; if (lab.pour) lab.pour(); } render(); }, swirl:function(n){ for (var i = 0; i < n; i++) LABS[S.tab].swirl(); render(); }, sid:sid, cur:cur, unbusy:function(){ cur().d.busy = 0; }};
+})();
+</script>
+</body>
+</html>
