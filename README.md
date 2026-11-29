@@ -6,7 +6,7 @@ Free for classroom use. Please link to ChemistryTeacher.net rather than re-hosti
 
 <!-- ACTIVITIES:START (made by make_readme.py from site.json; edit site.json, not this list) -->
 
-## All activities (30)
+## All activities (31)
 
 Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones) and needs no login. Open them at [chemistryteacher.net](https://chemistryteacher.net).
 
@@ -61,6 +61,7 @@ Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones
 
 | Activity | What students do | Topics |
 |---|---|---|
+| **[Molarity & Dilution Lab](https://chemistryteacher.net/molarity-dilution-lab)** | Hands-on virtual lab with no calculations: see concentration change, make a solution in a volumetric flask, dilute stock with a pipet, then build a serial dilution and identify unknowns by color. A big switch at the top picks Molarity or Dilution. | solute, solvent and solution, concentration and molarity (mol per L of solution), more solute vs more water, same concentration, different amounts, weighing with a balance and tare, volumetric flask: fill to the line, reading the bottom of the meniscus, why 100 mL of water ≠ 100 mL of solution |
 | **[Molarity & Dilution Calculations](https://chemistryteacher.net/molarity-dilution)** | Step-by-step molarity (M = n/V) and dilution (M₁V₁ = M₂V₂) problems: grams → moles and mL → L with dimensional analysis, plug in, get the unknown alone. A big switch at the top picks Molarity or Dilution. | molarity calculations, M = n / V (moles ÷ liters), dilution calculations, M₁V₁ = M₂V₂, grams to moles with dimensional analysis, moles to grams (grams needed to make a solution), mL to L conversion, conversion factors and canceling units |
 
 ### Acids & Bases

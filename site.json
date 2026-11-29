@@ -269,7 +269,25 @@
     "/kinetics": "/reaction-rates",
     "/chemical-kinetics": "/reaction-rates",
     "/collision-lab": "/reaction-rates",
-    "/surface-area": "/reaction-rates"
+    "/surface-area": "/reaction-rates",
+    "/molarity-lab": "/molarity-dilution-lab",
+    "/dilution-lab": "/molarity-dilution-lab",
+    "/molarity-dilution-virtual-lab": "/molarity-dilution-lab",
+    "/molarity-and-dilution-lab": "/molarity-dilution-lab",
+    "/serial-dilution": "/molarity-dilution-lab",
+    "/serial-dilutions": "/molarity-dilution-lab",
+    "/serial-dilution-lab": "/molarity-dilution-lab",
+    "/making-solutions": "/molarity-dilution-lab",
+    "/making-a-solution": "/molarity-dilution-lab",
+    "/how-to-make-a-solution": "/molarity-dilution-lab",
+    "/preparing-solutions": "/molarity-dilution-lab",
+    "/solution-preparation": "/molarity-dilution-lab",
+    "/volumetric-flask": "/molarity-dilution-lab",
+    "/concentration-lab": "/molarity-dilution-lab",
+    "/solute-solvent-solution": "/molarity-dilution-lab",
+    "/dilution-virtual-lab": "/molarity-dilution-lab",
+    "/molarity-virtual-lab": "/molarity-dilution-lab",
+    "/making-a-dilution": "/molarity-dilution-lab"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1069,6 +1087,41 @@
         "Teachers: ?unlock=all opens every part for a demo, ?mode=free opens Free Form directly, and ?email=you@school.org fills in your address on the email buttons."
       ],
       "classroom": "Use after the Gas Law Lab: do Learn and Guided together on the projector, then let students work through Practice on their own. Leave the combined gas law off the first day and turn it on later. Walk around and check the WITH/WITHOUT switch and the green ✓ 100% tabs. Students can use Free Form for lab and homework gas law calculations.",
+      "bar": "tl"
+    },
+    "molarity-dilution-lab": {
+      "name": "Molarity & Dilution Lab",
+      "title": "Molarity & Dilution Virtual Lab: Make a Solution, Dilute Stock & Serial Dilution (Drag-and-Drop)",
+      "description": "Free drag-and-drop molarity and dilution lab: dissolve CuSO₄, weigh solute, fill a volumetric flask to the line, pipet stock, make a serial dilution and match unknowns by color. No calculations, mistakes explained.",
+      "unit": "Solutions",
+      "order": 0,
+      "card": "Hands-on virtual lab with no calculations: see concentration change, make a solution in a volumetric flask, dilute stock with a pipet, then build a serial dilution and identify unknowns by color. A big switch at the top picks Molarity or Dilution.",
+      "topics": [
+        "solute, solvent and solution",
+        "concentration and molarity (mol per L of solution)",
+        "more solute vs more water",
+        "same concentration, different amounts",
+        "weighing with a balance and tare",
+        "volumetric flask: fill to the line",
+        "reading the bottom of the meniscus",
+        "why 100 mL of water ≠ 100 mL of solution",
+        "dissolve, fill, stopper and invert",
+        "stock solutions and volumetric pipets",
+        "dilution: moles stay the same, volume goes up",
+        "serial dilution (1 + 1 halves the concentration)",
+        "standards and identifying unknowns by color",
+        "copper(II) sulfate (CuSO₄) solutions"
+      ],
+      "about": "A drag-and-drop lab bench for molarity and dilution with no math: students do the lab and watch what happens. A big MOLARITY / DILUTION switch at the top (orange on navy, aqua on teal) picks the part and can be read from across the room; each part keeps its own progress. Lab 1, What Is Concentration? (10 steps): scoop copper(II) sulfate (1 scoop = 15.96 g = 0.10 mol) into a beaker and pour in water while a concentration meter, the blue color and a particle-view \"one drop\" magnifier change; students predict before each test, then match a target color with the meter off, two different ways. Lab 2, Make a Solution (10 steps): put the weigh boat on the balance, tare, weigh 7.98 g (big scoop, then hold the small spatula to tap in the last bit, with Undo), choose the volumetric flask over a beaker of 100 mL of water (the wrong choice shows the level rising to about 103 mL), rinse, dissolve, fill to the line with the wash bottle and dropper while watching a zoom of the neck and meniscus, then stopper and invert. Lab 3, Dilute It (9 steps): pour stock into a beaker, fill a 10.00 mL pipet, deliver it to a flask, fill to the line and mix while a particle counter shows the moles stay the same and the drop view gets 10× lighter. Lab 4, Serial Dilution & Unknowns (8 steps): add water to tubes, transfer 5.0 mL tube to tube and mix, see each tube halve (1.00 → 0.500 → 0.250 → 0.125 M), then match mystery A to a standard and place mystery B between two standards. Named mistakes are explained as they happen: mixing up solute and solvent, forgetting to tare, putting the solid in 100 mL of water, filling past or stopping below the line, putting a pipet in or back into the stock bottle, using the wrong tube, and pipetting from a tube that isn't mixed. Glowing rings show what to use next, and everything can also be tapped. Progress saves on the device, tabs show % complete, and a completion card for each part (copy, PNG or email) lists mistakes by type. No student names are collected.",
+      "how": [
+        "Teachers: set the MOLARITY / DILUTION switch at the top before students start (or link with ?topic=molarity or ?topic=dilution).",
+        "Follow the orange box on the left. The glowing ring on the bench shows what to drag next, and the dashed box shows where to drop it.",
+        "Drag with a finger or the mouse. Tapping a tool usually works too. To pour, drag the wash bottle over the flask and hold it there.",
+        "Prediction steps come before each test: pick an answer, then do the step and watch the color, the meter and the particle view.",
+        "Molarity: Lab 1 (Concentration) then Lab 2 (Make a Solution). Dilution: Lab 3 (Dilution) then Lab 4 (Serial Dilution). Finish each part to get its completion card.",
+        "Teachers: ?unlock=all opens every lab for a demo, ?lab=3 opens a lab directly, and ?email=you@school.org fills in your address on the email button."
+      ],
+      "classroom": "Use it before Molarity & Dilution Calculations so students see what molarity and dilution mean first. Do Molarity (Labs 1–2) one day and Dilution (Labs 3–4) another day. Walk around and check the color of the switch at the top (orange = Molarity, aqua = Dilution) and the green ✓ 100% tabs. Lab 2 is a good pre-lab before students make a solution in a real volumetric flask.",
       "bar": "tl"
     },
     "molarity-dilution": {
