@@ -319,7 +319,19 @@
     "/neutralization": "/acids-bases-titration-lab",
     "/neutralization-lab": "/acids-bases-titration-lab",
     "/endpoint": "/acids-bases-titration-lab",
-    "/10": "/"
+    "/10": "/",
+    "/balancing": "/balancing-equations",
+    "/balance-equations": "/balancing-equations",
+    "/balancing-equation": "/balancing-equations",
+    "/balancing-chemical-equations": "/balancing-equations",
+    "/balance-chemical-equations": "/balancing-equations",
+    "/balancing-equations-practice": "/balancing-equations",
+    "/balancing-equations-game": "/balancing-equations",
+    "/chemical-equations": "/balancing-equations",
+    "/coefficients": "/balancing-equations",
+    "/conservation-of-mass": "/balancing-equations",
+    "/law-of-conservation-of-mass": "/balancing-equations",
+    "/equation-balancer": "/balancing-equations"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1451,6 +1463,39 @@
         "Teachers: the ⚙ button resets Lab 1, 2, 3 or everything; ?unlock=all opens every lab for a demo, ?lab=3 opens a lab directly, and ?email=you@school.org fills in your address on the email button."
       ],
       "classroom": "Use Lab 1 and Lab 2 before pH Calculations so students see what acids, bases and pH mean first, and Lab 3 as a pre-lab before a real titration. Do Acids & Bases (Labs 1–2) one day and Titration (Lab 3) another day. Walk around and check the color of the switch at the top (orange = Acids & Bases, pink = Titration) and the green ✓ 100% tabs.",
+      "bar": "tl"
+    },
+    "balancing-equations": {
+      "name": "Balancing Chemical Equations",
+      "title": "Balancing Chemical Equations Practice: Interactive Trainer with Atom Tally, Molecule Models & Quiz",
+      "description": "Free interactive practice for balancing chemical equations: tap + and − on the coefficients, watch molecule models multiply and an atom tally turn green, with named mistakes, 92 equations and a 10-question quiz.",
+      "unit": "Matter & Change",
+      "order": 2,
+      "card": "Balance equations by tapping + and − on the coefficients. Molecule models multiply on screen, an atom tally turns green when each element matches, and a 10-question quiz checks it all.",
+      "topics": [
+        "balancing chemical equations",
+        "law of conservation of mass",
+        "coefficients vs subscripts",
+        "counting atoms",
+        "coefficient × subscript",
+        "lowest whole-number ratio",
+        "synthesis",
+        "decomposition",
+        "single replacement",
+        "double replacement",
+        "combustion of hydrocarbons",
+        "atom tally",
+        "molecule models"
+      ],
+      "about": "A balancing trainer for students who are new to chemical equations. Learn has 6 short stops, each with a yellow question box: atoms are rearranged and never created or destroyed (an animation of 2 H₂ + O₂ → 2 H₂O), counting atoms with coefficient × subscript, adding up an atom that shows up in more than one formula, why you may never change a subscript (H₂O vs H₂O₂), lowest whole numbers with the 1 left blank, and the Count → Pick → Adjust → Recount loop. On the balancing board every formula has big + and − buttons. Colored ball models multiply as coefficients change, and an atom tally (left → right) turns green when an element matches. Tapping a subscript only shows a \"can't change subscripts\" warning. Guided works 3 problems together: students count the atoms by tapping numbers, pick an element that doesn't match, adjust a coefficient, recount what changed, and check for the lowest ratio, with a hint at every step. Practice has 5 levels (two elements, synthesis & decomposition, single & double replacement, hydrocarbon combustion, mixed) drawn from a bank of 92 equations with no polyatomic ions. The tally counts automatically, and 3 correct in a row with no mistakes moves the student to the next level. Mistakes are named: changed a subscript, not the lowest ratio, checked before it was balanced, forgot the coefficient, and missed a formula when counting. Show me plays the answer after 2 misses. The Quiz has 10 problems (2 per level) with no tally until each answer is submitted, then shows the score, every correct equation and a retake with new problems. Progress saves on the device, a big % complete sits at the top, and the completion card (copy, PNG or email) shows the quiz score and mistakes by type. No student names are collected.",
+      "how": [
+        "Learn: go through the 6 stops and answer each yellow question box.",
+        "Guided: count the atoms by tapping numbers, pick an element that doesn't match, tap + or − to fix it, recount what changed, then decide if the numbers are the lowest. The 👉 hint shows what to do next.",
+        "Practice: tap + and − on the coefficients until every row of the atom tally is green, then tap ✓ Check. Get 3 in a row with no mistakes to move up a level (5 levels).",
+        "Quiz: 10 problems, one try each, with no tally until you submit. See your score, the correct equations, and retake with new problems.",
+        "Teachers: ?unlock=all opens every part for a demo, ?email=you@school.org fills in your address on the email button, and ↺ Reset clears progress on that device."
+      ],
+      "classroom": "Do Learn and Guided together on the projector, then let students work through Practice and take the Quiz on their own. The % complete badge at the top and the Quiz tab score can be read from across the room. Students can copy or email the completion card (with their quiz score) to turn in on Google Classroom.",
       "bar": "tl"
     }
   }
