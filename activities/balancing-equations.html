@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balancing Chemical Equations: Conservation of Mass Trainer</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#eef1f5;color:#15191e;-webkit-tap-highlight-color:transparent;font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+/* header */
+header{display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 10px 5px 64px;background:#1f3a5f;color:#fff}
+header h1{font-size:1.05rem;margin:0;font-weight:700;line-height:1.15}
+header h1 small{display:block;font-weight:500;font-size:.75rem;opacity:.85}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab{min-height:46px;min-width:96px;padding:3px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#2d4f7c;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.tab small{font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px}
+.tab.on{background:#fff;color:#1f3a5f;border-color:#fff}
+.tab.full{background:#1d7a35;border-color:#9fe0b0;color:#fff}
+.tab.full.on{box-shadow:0 0 0 3px #fff inset}
+.tab.lock{opacity:.62}
+/* layout */
+main{height:calc(100% - 56px);display:grid;grid-template-columns:minmax(380px,44%) 1fr;gap:12px;padding:10px 12px}
+.col{overflow:auto;min-height:0;padding-bottom:6px}
+.panel{background:#fff;border:1px solid #d5dbe2;border-radius:14px;padding:12px}
+#right .panel{min-height:100%;display:flex;flex-direction:column;gap:10px}
+/* step pills */
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pills .lbl{font-weight:700;color:#3b4652;margin-right:2px;font-size:.9rem}
+.pill{min-width:44px;min-height:40px;padding:2px 10px;border-radius:20px;border:2px solid #b9c3ce;background:#fff;font-weight:700;color:#3b4652}
+.pill.cur{border-color:#1f3a5f;background:#1f3a5f;color:#fff}
+.pill.done{border-color:#1d7a35;color:#1d7a35;background:#e6f4ea}
+.pill.cur.done{background:#1d7a35;color:#fff}
+.pill:disabled{opacity:.45}
+.pill.cur:disabled,.pill.done:disabled{opacity:1}
+.streak{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:.85rem;font-weight:700;color:#3b4652}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid #1d7a35;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff}
+.dot.on{background:#1d7a35}
+/* gray reference boxes */
+.gray{background:#eceff3;border:1px solid #cfd6de;border-radius:10px;padding:8px 12px;color:#26303a}
+.gray .t{font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#5a6672;text-transform:uppercase;margin-bottom:2px}
+.teach{font-size:1.02rem;line-height:1.4;margin:0 0 8px}
+.story{margin-bottom:8px;font-size:1rem;line-height:1.38}
+/* question box */
+.qbox{border:5px solid #f29d12;border-radius:14px;background:#fffdf7;overflow:hidden;margin-bottom:8px}
+.qhead{background:#f29d12;color:#2b1a00;font-weight:800;font-size:.85rem;letter-spacing:.04em;padding:4px 10px}
+.qbody{padding:8px 12px 10px}
+.qtext{font-size:1.22rem;font-weight:800;line-height:1.3}
+.kw{color:#b3141a;text-decoration:underline;text-decoration-color:#d4202a;text-decoration-thickness:3px;text-underline-offset:3px}
+.qhint{font-size:.92rem;color:#4a5560;margin-top:3px}
+.ans{border:2px dashed #9aa6b2;border-radius:10px;padding:5px 8px 7px;margin-top:6px;background:#fff}
+.anslbl{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#6a7682;margin-bottom:5px}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.row+.row{margin-top:7px}
+.opt{min-height:48px;padding:6px 14px;border-radius:10px;border:2px solid #9aa6b2;background:#f7f9fb;font-weight:700;font-size:1.05rem;display:inline-flex;align-items:center;gap:6px}
+.opt:hover:not(:disabled){border-color:#1f3a5f}
+.opt.right{background:#e6f4ea;border-color:#1d7a35;color:#145a27}
+.opt.wrong{background:#fdecea;border-color:#b3261e;color:#8c1d18}
+.opbtn{min-width:52px;min-height:46px;border-radius:10px;border:2px solid #1f3a5f;background:#fff;font-size:1.45rem;font-weight:800;color:#1f3a5f}
+.opbtn.sel{background:#1f3a5f;color:#fff}
+.opbtn.p10{font-size:1.05rem;min-width:64px}
+.undo{min-height:46px;padding:4px 12px;border-radius:10px;border:2px solid #6a7682;background:#fff;font-weight:700;margin-left:auto}
+.chip{min-height:46px;padding:4px 12px;border-radius:12px;border:2px solid #2b6cb0;background:#eef5fd;font-weight:800;font-size:1.12rem;color:#123;display:inline-flex;align-items:baseline;gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+.chip small,.tk small{font-size:.62em;color:#66727e;font-weight:600}
+.chip.sel{background:#2b6cb0;color:#fff;border-color:#174a80}
+.chip.sel small{color:#dbe8f7}
+.chip.used{display:none}
+.chip.grp{border-style:double;border-width:4px}
+.big{min-height:52px;padding:6px 22px;border-radius:12px;border:none;background:#1f3a5f;color:#fff;font-weight:800;font-size:1.15rem}
+.big.green{background:#1d7a35}
+.big.ghost{background:#fff;color:#1f3a5f;border:2px solid #1f3a5f}
+.nextrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.fb{margin-top:8px;border-radius:10px;padding:7px 10px;font-size:.98rem;line-height:1.35}
+.fb.bad{background:#fdecea;border:2px solid #b3261e;color:#6f1510}
+.fb.good{background:#e6f4ea;border:2px solid #1d7a35;color:#0f4720}
+.fb b{display:block}
+.doneline{background:#e6f4ea;border:1px solid #8fcca0;border-left:6px solid #1d7a35;color:#0f4720;border-radius:8px;padding:4px 10px;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.measuring *,.measuring *::after{animation:none!important;transition:none!important}
+.dl2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.glow{animation:glow 1.1s ease-in-out infinite;position:relative;z-index:1}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(242,157,18,.9)}50%{box-shadow:0 0 0 7px rgba(242,157,18,.35)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* equation board */
+.boardt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.boardt h2{margin:0;font-size:1rem;color:#1f3a5f}
+.fcard{display:inline-flex;align-items:center;gap:8px;font-size:1.05rem}
+.fcard.moved{background:#fff7e6;border-color:#f29d12}
+.fcard .t{line-height:1.15}
+.fcard .eq{font-size:1.8rem;gap:.25em}
+.ann{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05}
+.ann .ar{color:#c8102e;font-size:.7em;font-weight:900;line-height:.9}
+.ann .al{color:#c8102e;font-size:.5em;font-weight:800;white-space:nowrap;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.ann .al em{font-style:normal;text-transform:uppercase;font-size:.85em;letter-spacing:.03em}
+.chip .role{font-style:normal;font-size:.62em;font-weight:800;color:#fff;background:#c8102e;border-radius:6px;padding:1px 5px;margin-left:3px;text-transform:uppercase;letter-spacing:.03em;align-self:center}
+.chip.sel .role{background:#fff;color:#c8102e}
+.eqwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:170px;border:2px solid #e1e6ec;border-radius:14px;background:#fbfcfe;padding:10px 6px;overflow:hidden}
+.eq{display:flex;align-items:center;justify-content:center;gap:.3em;font-size:2.3rem;font-weight:700;white-space:nowrap;max-width:100%}
+.eqs{padding:0 .15em;color:#1f3a5f}
+.side{display:inline-flex;align-items:center;gap:.18em}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle}
+.fn,.fd{display:flex;align-items:center;gap:.18em;padding:0 .2em}
+.fn{border-bottom:.08em solid currentColor;padding-bottom:.08em}
+.fd{padding-top:.08em}
+.times{color:#5d6975;font-weight:600;font-size:.8em}
+.tk{display:inline-flex;align-items:baseline;gap:.12em;transition:opacity .5s}
+.tk small{font-size:.42em}
+.tile{display:inline-flex;align-items:center;justify-content:center;min-width:1.25em;padding:0 .22em;height:1.3em;border-radius:.22em;background:#6a2fb0;color:#fff;font-weight:800;font-size:.92em}
+.symtk{font-style:italic;font-weight:700;color:#26303a}
+.cst{color:#1f3a5f}
+.x{position:relative;opacity:.35}
+.x::after{content:"";position:absolute;left:-4%;right:-4%;top:50%;border-top:.09em solid #b3261e;transform:rotate(-18deg)}
+.nw{animation:pop .5s}
+@keyframes pop{0%{transform:scale(1.5);color:#c56a00}100%{transform:scale(1)}}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:2.1em;min-height:1.45em;padding:0 .2em;border:.07em dashed #6a7682;border-radius:.2em;background:#fff;cursor:pointer;color:#7a8692;font-style:italic;font-size:.95em}
+.slot.filled{border-style:solid;border-color:#2b6cb0;background:#eef5fd;color:#123;font-style:normal}
+.slot.unk{border-color:#6a2fb0;background:#f5effc}
+.slot.tgt{outline:.1em solid #f29d12}
+.paren{color:#5d6975;font-weight:500}
+.pw{display:inline-flex;align-items:flex-start}
+.pw sup{font-size:.55em;display:inline-flex;align-items:center;gap:.1em;margin-top:-.2em}
+.status.bad{color:#b3261e}
+.status{font-size:1.15rem;font-weight:800;color:#1d7a35;text-align:center;min-height:1.6em}
+.answer{font-size:1.9rem;font-weight:800;text-align:center;color:#0f4720;background:#e6f4ea;border:2px solid #1d7a35;border-radius:12px;padding:6px}
+.answer small{font-size:.55em;color:#2d5d3a}
+.flipnote{font-size:.85rem;color:#5a6672;font-weight:600;margin-top:4px}
+.rearr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.rearr .eq{font-size:1.6rem}
+/* learn visuals */
+.vis{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.vcard{border:2px solid #d5dbe2;border-radius:12px;padding:10px 16px;background:#fbfcfe;min-width:260px}
+.vcard.ok{border-color:#1d7a35;background:#f1faf3}
+.vcard.no{border-color:#b3261e;background:#fdf3f2}
+.vcard .h{font-weight:800;margin-bottom:6px}
+.vcard .eq{font-size:1.8rem}
+.pairs{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.pair{font-size:2.4rem;font-weight:800;border:2px solid #d5dbe2;border-radius:14px;padding:6px 22px;background:#fbfcfe;color:#1f3a5f}
+.mtab{border-collapse:collapse;font-size:1rem;width:100%;max-width:560px}
+.mtab td,.mtab th{border:1px solid #d5dbe2;padding:6px 8px;text-align:left;vertical-align:middle}
+.mtab th{background:#eceff3;font-size:.85rem}
+.mtab .w{color:#8c1d18;background:#fdf3f2}
+.mtab .r{color:#145a27;background:#f1faf3}
+.mtab .eq{font-size:1.15rem;justify-content:flex-start;display:inline-flex;vertical-align:middle}
+.mini{display:inline-flex;vertical-align:middle}
+.mini .eq{font-size:1rem;gap:.2em}
+.mini .tk small{font-size:.6em}
+.opt.sm{min-height:44px;padding:4px 10px;font-size:.95rem}
+.opt .eq{font-size:1.25rem}
+.qtext .eq{font-size:1em;display:inline-flex}
+.frame{font-size:.95rem;font-weight:800;color:#c56a00;min-height:1.4em}
+/* balance */
+.bal{position:relative;width:420px;max-width:100%;height:230px}
+.post{position:absolute;left:50%;bottom:20px;width:14px;margin-left:-7px;height:150px;background:#6a7682;border-radius:4px}
+.base{position:absolute;left:50%;bottom:6px;width:160px;margin-left:-80px;height:18px;background:#6a7682;border-radius:9px}
+.beam{position:absolute;left:75px;right:75px;top:64px;height:12px;background:#1f3a5f;border-radius:6px;transition:transform .8s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 50%}
+.pan{position:absolute;top:70px;width:150px;margin-left:-75px;text-align:center}
+.pan .str{height:30px;border-left:2px solid #6a7682;width:0;margin:0 auto}
+.pan .dish{border:3px solid #1f3a5f;border-top:none;border-radius:0 0 60px 60px;background:#fff;min-height:58px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:800;padding:4px}
+.pan .dish .eq{font-size:1.35rem}
+.panL{left:0}.panR{left:100%}
+/* modal + toast + keypad */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px}
+.mbox{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:96vh;overflow:auto;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.mbox h3{margin:0 0 8px;color:#1f3a5f}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f3a5f;color:#fff;padding:10px 18px;border-radius:24px;font-weight:700;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .6s}
+.kp{max-width:360px}
+.kpd{font-size:1.9rem;font-weight:800;border:2px solid #9aa6b2;border-radius:10px;padding:6px 10px;min-height:56px;text-align:right;background:#fbfcfe;overflow:auto;white-space:nowrap}
+.kpd small{font-size:.5em;color:#66727e}
+.kpg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.kpg button{min-height:56px;border-radius:10px;border:2px solid #b9c3ce;background:#f7f9fb;font-size:1.35rem;font-weight:800}
+.kpg .ok{background:#1d7a35;color:#fff;border-color:#1d7a35}
+.kperr{color:#8c1d18;font-weight:700;min-height:1.3em;margin-top:6px}
+.card{border:3px solid #1f3a5f;border-radius:14px;padding:12px 16px}
+.card table{border-collapse:collapse;width:100%}
+.card td{padding:4px 6px;border-bottom:1px solid #e1e6ec}
+.card td:last-child{text-align:right;font-weight:800}
+.grpl{font-size:.74rem;font-weight:800;color:#5a6672;letter-spacing:.05em;text-transform:uppercase;margin:4px 0 3px;width:100%}
+.fgrid .row{gap:5px;margin-top:5px}
+.fgrid .grpl{width:96px;margin:0;line-height:1.15}
+.units{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;font-weight:700}
+.units .opt{min-height:44px;padding:4px 12px;font-size:.95rem}
+.units .opt.sel{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+#print{display:none}
+@media (max-width:900px){
+  main{display:block;height:auto}
+  .col{overflow:visible}
+  #right{margin-top:10px}
+  .eq{font-size:1.8rem}
+}
+@media print{
+  header,main,.modal,.toast{display:none!important}
+  #print{display:block;padding:20px;font-size:14pt}
+  #print .eq{font-size:20pt;justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== balancing-equations additions ===== */
+header{flex-wrap:wrap}
+body{display:flex;flex-direction:column}
+main{flex:1;min-height:0;height:auto}
+/* % complete badge (big so the teacher can read it from across the room) + reset */
+.prog{display:flex;align-items:center;gap:9px;min-height:48px;padding:3px 12px;border-radius:12px;border:3px solid #9aa6b2;background:#e9edf2;color:#1f3a5f;line-height:1.05}
+.prog b{font-size:1.4rem;font-weight:900;letter-spacing:.01em}
+.prog small{display:block;font-size:.74rem;font-weight:800;color:#3b4652}
+.prog .bar{width:74px;height:12px;border-radius:6px;background:#c9d1da;overflow:hidden;border:1px solid #9aa6b2}
+.prog .bar i{display:block;height:100%;background:#1d7a35}
+.prog.full{background:#1d7a35;border-color:#9fe0b0;color:#fff}
+.prog.full small{color:#e6f4ea}
+.prog.full .bar{background:#9fe0b0;border-color:#9fe0b0}
+.prog.full .bar i{background:#fff}
+.rst{min-height:46px;min-width:46px;padding:3px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#2d4f7c;color:#fff;font-weight:700;font-size:.85rem;line-height:1.1}
+.rst span{display:block;font-size:1.15rem}
+/* 44 px tap targets */
+.pill{min-height:44px}
+.pill.miss{border-color:#b3261e;color:#b3261e;background:#fdecea}
+.pill.cur.miss{background:#b3261e;color:#fff}
+/* balancing board */
+.tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#1f3a5f;background:#e3eaf3;border:1px solid #b9c8da;border-radius:20px;padding:3px 10px}
+.eqfit{overflow:hidden;width:100%}
+.eqrow{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:2px;width:max-content;margin:0 auto}
+.eqrow.tight .spc{min-width:0;padding:4px 3px}
+.eqrow.tight .pm,.eqrow.tight .cv{width:44px}
+.eqrow.tight .spt{gap:3px}
+.eqrow.tight .opsym{font-size:1.4rem;padding:0;margin-left:-1px;margin-right:-1px}
+@media (min-width:901px) and (max-width:1180px){main{grid-template-columns:minmax(340px,36%) 1fr}.np{grid-template-columns:repeat(6,minmax(44px,1fr))}}
+.spc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 5px 4px;border:2px solid #e1e6ec;border-radius:12px;background:#fbfcfe;min-width:120px}
+.spc.hit{border-color:#f29d12;background:#fff7e6}
+.spt{display:flex;align-items:center;gap:6px}
+.cc{display:flex;flex-direction:column;align-items:center;gap:3px}
+.pm{width:54px;height:44px;border-radius:10px;border:2px solid #1f3a5f;background:#fff;color:#1f3a5f;font-size:1.7rem;font-weight:900;line-height:1;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.pm:active:not(:disabled){background:#1f3a5f;color:#fff}
+.pm:disabled{opacity:.28}
+.cv{width:54px;height:48px;border:2px dashed #9aa6b2;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:900;color:#1f3a5f;background:#fff}
+.cv.set{border-style:solid;border-color:#1f3a5f;background:#eef5fd}
+.cv.nw{animation:pop .5s}
+.fm{font-size:1.75rem;font-weight:700;white-space:nowrap;padding:2px 4px;border-radius:8px;cursor:pointer;touch-action:manipulation;color:#15191e}
+.fm sub,.ftx sub{font-size:.62em;vertical-align:-.3em;line-height:1}
+.sb{position:relative;display:inline-block;cursor:pointer;color:#1f3a5f}
+.sb::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:44px;transform:translate(-50%,-50%)}
+.sb.bad{color:#b3261e;animation:shake .4s}
+.pr{color:#5d6975;font-weight:500}
+.opsym{font-size:2rem;font-weight:800;color:#5d6975;align-self:flex-start;margin-top:58px;padding:0 1px}
+.opsym.arrow{color:#1f3a5f;font-size:2.2rem}
+.mol{display:block;max-width:100%;overflow:visible}
+.cp.pop{animation:molpop .55s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:center}
+@keyframes molpop{0%{transform:scale(.1);opacity:0}100%{transform:scale(1);opacity:1}}
+.molcap{font-size:.72rem;font-weight:700;color:#66727e;min-height:1em}
+/* atom tally table */
+.tally{border-collapse:separate;border-spacing:0 4px;width:100%;max-width:560px;margin:0 auto}
+.tally th{font-size:.74rem;color:#5a6672;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:0 8px;text-align:center}
+.tally th:first-child{text-align:left}
+.tally td{padding:3px 10px;height:44px;background:#f3f5f8;border-top:2px solid #e1e6ec;border-bottom:2px solid #e1e6ec;text-align:center;font-weight:900;font-size:1.45rem;color:#26303a}
+.tally td:first-child{text-align:left;border-left:2px solid #e1e6ec;border-radius:10px 0 0 10px;font-size:1.08rem;font-weight:800;white-space:nowrap}
+.tally td:last-child{border-right:2px solid #e1e6ec;border-radius:0 10px 10px 0;width:46px;font-size:1.25rem}
+.tally tr.ok td{background:#e6f4ea;border-color:#8fcca0;color:#0f4720}
+.tally tr.no td{background:#fdecea;border-color:#f2b8b3;color:#6f1510}
+.tally tr.tgt td{border-color:#f29d12}
+.tally td.arr{width:44px;padding:3px 0;font-size:1.6rem;font-weight:800;color:#1f3a5f}
+.tally tr.ok td.arr{color:#1d7a35}.tally tr.no td.arr{color:#b3261e}
+.tally td.q{color:#c56a00}
+.tally td.dim{color:#a3adb8;font-weight:700}
+.tally td.cur{background:#fff7e6;box-shadow:inset 0 0 0 3px #f29d12}
+.tally td.live{color:#1f3a5f}
+.tally .nm{font-size:.72rem;font-weight:700;color:#66727e;margin-left:4px}
+.ball{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:6px;border:1.5px solid}
+.ring{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-4px;margin-right:6px;border:2px dashed #6a2fb0;background:rgba(106,47,176,.08)}
+.bstat{text-align:center;font-weight:800;font-size:1.08rem;min-height:1.5em;color:#3b4652}
+.bstat.good{color:#1d7a35}.bstat.bad{color:#b3261e}
+.checkrow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+/* number pad */
+.np{display:grid;grid-template-columns:repeat(6,minmax(46px,1fr));gap:6px;max-width:420px}
+.np button{min-height:50px;border-radius:10px;border:2px solid #9aa6b2;background:#f7f9fb;font-size:1.35rem;font-weight:800}
+.np button.wrong{background:#fdecea;border-color:#b3261e;color:#8c1d18}
+.sideline{font-size:1.25rem;font-weight:700;margin:2px 0 6px;color:#26303a}
+.sideline .hl{background:#fff1d6;border-radius:6px;padding:0 4px;box-shadow:0 0 0 2px #f29d12}
+.ftx{white-space:nowrap}
+.pickb{min-height:52px;min-width:64px;font-size:1.15rem}
+/* learn visuals */
+.bd{font-size:1.15rem;line-height:1.6;text-align:left}
+.bd b{color:#1f3a5f}
+.bigeq{font-size:1.7rem;font-weight:700;white-space:nowrap}
+.bigeq .c{color:#c56a00;font-weight:900}
+.atomg{transition:transform 1s cubic-bezier(.4,.1,.3,1)}
+.loopsvg{width:100%;max-width:420px;height:auto}
+.mini2{font-size:1.05rem}
+@media (max-width:900px){
+  body{display:block;height:auto}
+  html{height:auto}
+  .opsym{margin-top:52px}
+}
+@media (max-width:520px){
+  .fm{font-size:1.5rem}
+  .spc{min-width:104px;padding:4px}
+  .np{grid-template-columns:repeat(4,minmax(46px,1fr))}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Balancing Chemical Equations<small>Conservation of Mass Trainer</small></h1>
+  <div class="prog" id="prog" role="status"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <button class="rst" data-act="reset" title="Start over: erase progress on this device"><span>↺</span>Reset</button>
+</header>
+<main>
+  <section class="col" id="left"></section>
+  <section class="col" id="right"></section>
+</main>
+<script>
+/* ===== BALANCING ENGINE (no DOM) ===== */
+var MAXC = 15;
+/* element colors (CPK-style) + ball radius */
+var EL = {
+  H:{c:'#e4e9ef',k:'#5d6975',r:6.5,t:'#2b3540',n:'hydrogen'},
+  O:{c:'#e0403a',k:'#9e1f1a',r:9.5,t:'#fff',n:'oxygen'},
+  C:{c:'#3a3f45',k:'#15191e',r:10,t:'#fff',n:'carbon'},
+  N:{c:'#3b6fd8',k:'#1d4290',r:9.5,t:'#fff',n:'nitrogen'},
+  Cl:{c:'#5cc24a',k:'#2e7d22',r:10.5,t:'#10300a',n:'chlorine'},
+  Br:{c:'#9c2b1c',k:'#5c160d',r:11,t:'#fff',n:'bromine'},
+  I:{c:'#6a2c91',k:'#3d1656',r:11.5,t:'#fff',n:'iodine'},
+  Na:{c:'#a874d8',k:'#6a3f99',r:11,t:'#fff',n:'sodium'},
+  K:{c:'#7e4bc4',k:'#4b2580',r:11.5,t:'#fff',n:'potassium'},
+  Li:{c:'#c9a6f0',k:'#7d5aa8',r:10,t:'#2b1840',n:'lithium'},
+  Mg:{c:'#2f9e8f',k:'#18645a',r:11,t:'#fff',n:'magnesium'},
+  Ca:{c:'#e8b33a',k:'#9a7212',r:11.5,t:'#3a2a00',n:'calcium'},
+  Ba:{c:'#16a3b8',k:'#0b6573',r:12,t:'#fff',n:'barium'},
+  Al:{c:'#e79bbd',k:'#a85a7e',r:11,t:'#3a1426',n:'aluminum'},
+  Fe:{c:'#d0762f',k:'#8a4612',r:11,t:'#fff',n:'iron'},
+  Cu:{c:'#b5652b',k:'#6e3a14',r:11,t:'#fff',n:'copper'},
+  Zn:{c:'#8a9bb0',k:'#55657a',r:11,t:'#fff',n:'zinc'},
+  Ag:{c:'#cfd5dc',k:'#7f8995',r:11.5,t:'#2b3540',n:'silver'},
+  Pb:{c:'#55597a',k:'#2e3150',r:12,t:'#fff',n:'lead'},
+  Hg:{c:'#a8b0b8',k:'#5f6870',r:11.5,t:'#1a2026',n:'mercury'},
+  S:{c:'#f2d024',k:'#a88c00',r:10.5,t:'#3a3000',n:'sulfur'},
+  P:{c:'#f28c28',k:'#a85500',r:10.5,t:'#3a1d00',n:'phosphorus'},
+  Si:{c:'#b9a27a',k:'#7a6542',r:11,t:'#2a2010',n:'silicon'},
+  F:{c:'#e6ef7a',k:'#9aa320',r:9,t:'#3a3d00',n:'fluorine'}
+};
+var TYPES = {two:'Two elements', syn:'Synthesis', dec:'Decomposition', sr:'Single replacement', dr:'Double replacement', comb:'Combustion', photo:'Photosynthesis'};
+
+/* EQUATION BANK  [level, type, equation, lowest coefficients, description]
+   No polyatomic ions (and so no parentheses) in this trainer. */
+var BANK = [
+  [1,'two','H2 + O2 = H2O',[2,1,2],'Hydrogen burns in oxygen to make water.'],
+  [1,'two','N2 + H2 = NH3',[1,3,2],'Nitrogen and hydrogen make ammonia.'],
+  [1,'two','Na + Cl2 = NaCl',[2,1,2],'Sodium metal and chlorine gas make table salt.'],
+  [1,'two','Mg + O2 = MgO',[2,1,2],'Magnesium burns with a bright white flame.'],
+  [1,'two','H2 + Cl2 = HCl',[1,1,2],'Hydrogen and chlorine make hydrogen chloride.'],
+  [1,'two','K + Br2 = KBr',[2,1,2],'Potassium reacts with bromine.'],
+  [1,'two','Ca + O2 = CaO',[2,1,2],'Calcium reacts with oxygen.'],
+  [1,'two','Li + O2 = Li2O',[4,1,2],'Lithium reacts with oxygen.'],
+  [1,'two','Al + O2 = Al2O3',[4,3,2],'Aluminum forms a thin oxide coating.'],
+  [1,'two','Fe + O2 = Fe2O3',[4,3,2],'Iron rusts.'],
+  [1,'two','P + O2 = P2O5',[4,5,2],'Phosphorus burns in air.'],
+  [1,'two','N2 + O2 = NO2',[1,2,2],'Nitrogen and oxygen make nitrogen dioxide (smog).'],
+  [1,'two','S + O2 = SO3',[2,3,2],'Sulfur burns to make sulfur trioxide.'],
+  [1,'two','Al + Cl2 = AlCl3',[2,3,2],'Aluminum reacts with chlorine.'],
+  [1,'two','Fe + Cl2 = FeCl3',[2,3,2],'Iron reacts with chlorine.'],
+  [1,'two','Na + O2 = Na2O',[4,1,2],'Sodium reacts with oxygen.'],
+  [1,'two','Mg + N2 = Mg3N2',[3,1,1],'Magnesium burning in air also reacts with nitrogen.'],
+  [1,'two','Al + Br2 = AlBr3',[2,3,2],'Aluminum reacts with bromine.'],
+  [1,'two','H2 + Br2 = HBr',[1,1,2],'Hydrogen and bromine make hydrogen bromide.'],
+  [1,'two','Zn + O2 = ZnO',[2,1,2],'Zinc reacts with oxygen.'],
+  [1,'two','N2 + O2 = NO',[1,1,2],'Lightning makes nitrogen monoxide.'],
+
+  [2,'dec','H2O = H2 + O2',[2,2,1],'Electricity splits water.'],
+  [2,'dec','H2O2 = H2O + O2',[2,2,1],'Hydrogen peroxide breaks down (elephant toothpaste).'],
+  [2,'dec','NaCl = Na + Cl2',[2,2,1],'Melted salt is split by electricity.'],
+  [2,'dec','KCl = K + Cl2',[2,2,1],'Melted potassium chloride is split by electricity.'],
+  [2,'dec','KBr = K + Br2',[2,2,1],'Potassium bromide breaks down.'],
+  [2,'dec','NH3 = N2 + H2',[2,1,3],'Ammonia breaks down.'],
+  [2,'dec','HgO = Hg + O2',[2,2,1],'Heating mercury(II) oxide releases oxygen.'],
+  [2,'dec','Al2O3 = Al + O2',[2,4,3],'Aluminum metal is made from aluminum oxide.'],
+  [2,'dec','Fe2O3 = Fe + O2',[2,4,3],'Iron oxide breaks down.'],
+  [2,'dec','AlCl3 = Al + Cl2',[2,2,3],'Aluminum chloride breaks down.'],
+  [2,'dec','Ag2O = Ag + O2',[2,4,1],'Silver oxide breaks down.'],
+  [2,'dec','N2O5 = NO2 + O2',[2,4,1],'Dinitrogen pentoxide breaks down.'],
+  [2,'dec','NI3 = N2 + I2',[2,1,3],'Nitrogen triiodide explodes at a touch.'],
+  [2,'dec','PbO2 = PbO + O2',[2,2,1],'Lead(IV) oxide breaks down.'],
+  [2,'dec','SO3 = SO2 + O2',[2,2,1],'Sulfur trioxide breaks down.'],
+  [2,'dec','N2O4 = NO2',[1,2],'Colorless N₂O₄ breaks into brown NO₂.'],
+  [2,'syn','NO2 = N2O4',[2,1],'Brown NO₂ pairs up into N₂O₄.'],
+  [2,'syn','SO2 + O2 = SO3',[2,1,2],'Sulfur dioxide reacts with oxygen (acid rain).'],
+  [2,'syn','CO + O2 = CO2',[2,1,2],'Carbon monoxide burns.'],
+  [2,'syn','NO + O2 = NO2',[2,1,2],'Nitrogen monoxide turns into brown NO₂.'],
+  [2,'syn','CO2 + C = CO',[1,1,2],'Carbon dioxide reacts with hot carbon.'],
+
+  [3,'sr','Zn + HCl = ZnCl2 + H2',[1,2,1,1],'Zinc fizzes in hydrochloric acid.'],
+  [3,'sr','Mg + HCl = MgCl2 + H2',[1,2,1,1],'Magnesium fizzes in hydrochloric acid.'],
+  [3,'sr','Al + HCl = AlCl3 + H2',[2,6,2,3],'Aluminum reacts with hydrochloric acid.'],
+  [3,'sr','Fe + HCl = FeCl2 + H2',[1,2,1,1],'Iron reacts with hydrochloric acid.'],
+  [3,'sr','Na + HCl = NaCl + H2',[2,2,2,1],'Sodium reacts with hydrochloric acid.'],
+  [3,'sr','Cl2 + NaBr = NaCl + Br2',[1,2,2,1],'Chlorine replaces bromine.'],
+  [3,'sr','Cl2 + KI = KCl + I2',[1,2,2,1],'Chlorine replaces iodine.'],
+  [3,'sr','Br2 + KI = KBr + I2',[1,2,2,1],'Bromine replaces iodine.'],
+  [3,'sr','F2 + NaCl = NaF + Cl2',[1,2,2,1],'Fluorine replaces chlorine.'],
+  [3,'sr','Al + Fe2O3 = Al2O3 + Fe',[2,1,1,2],'The thermite reaction makes melted iron.'],
+  [3,'sr','Al + CuCl2 = AlCl3 + Cu',[2,3,2,3],'Aluminum foil turns copper chloride brown.'],
+  [3,'sr','Mg + FeCl3 = MgCl2 + Fe',[3,2,3,2],'Magnesium replaces iron.'],
+  [3,'sr','Fe2O3 + H2 = Fe + H2O',[1,3,2,3],'Hydrogen pulls the oxygen out of iron oxide.'],
+  [3,'sr','ZnO + C = Zn + CO2',[2,1,2,1],'Carbon pulls the oxygen out of zinc oxide.'],
+  [3,'dr','FeS + HCl = FeCl2 + H2S',[1,2,1,1],'Rotten-egg-smelling H₂S gas forms.'],
+  [3,'dr','ZnS + HCl = ZnCl2 + H2S',[1,2,1,1],'Hydrogen sulfide gas forms.'],
+  [3,'dr','Na2S + HCl = NaCl + H2S',[1,2,2,1],'Hydrogen sulfide gas forms.'],
+  [3,'dr','CuCl2 + Na2S = CuS + NaCl',[1,1,1,2],'Black copper sulfide forms.'],
+  [3,'dr','Na2O + HCl = NaCl + H2O',[1,2,2,1],'A metal oxide reacts with acid.'],
+  [3,'dr','MgO + HCl = MgCl2 + H2O',[1,2,1,1],'A metal oxide reacts with acid.'],
+  [3,'dr','CuO + HCl = CuCl2 + H2O',[1,2,1,1],'Black copper oxide dissolves in acid.'],
+  [3,'dr','Fe2O3 + HCl = FeCl3 + H2O',[1,6,2,3],'Acid dissolves rust.'],
+  [3,'dr','Al2O3 + HCl = AlCl3 + H2O',[1,6,2,3],'Acid dissolves aluminum oxide.'],
+
+  [4,'comb','CH4 + O2 = CO2 + H2O',[1,2,1,2],'Methane (natural gas) burns in a Bunsen burner.'],
+  [4,'comb','C2H6 + O2 = CO2 + H2O',[2,7,4,6],'Ethane burns.'],
+  [4,'comb','C3H8 + O2 = CO2 + H2O',[1,5,3,4],'Propane burns in a gas grill.'],
+  [4,'comb','C2H4 + O2 = CO2 + H2O',[1,3,2,2],'Ethene burns.'],
+  [4,'comb','C4H10 + O2 = CO2 + H2O',[2,13,8,10],'Butane burns in a lighter.'],
+  [4,'comb','C2H2 + O2 = CO2 + H2O',[2,5,4,2],'Acetylene burns in a welding torch.'],
+  [4,'comb','C3H6 + O2 = CO2 + H2O',[2,9,6,6],'Propene burns.'],
+  [4,'comb','C5H12 + O2 = CO2 + H2O',[1,8,5,6],'Pentane burns.'],
+  [4,'comb','C3H4 + O2 = CO2 + H2O',[1,4,3,2],'Propyne burns.'],
+  [4,'comb','C4H8 + O2 = CO2 + H2O',[1,6,4,4],'Butene burns.'],
+  [4,'comb','C6H12 + O2 = CO2 + H2O',[1,9,6,6],'Cyclohexane burns.'],
+  [4,'comb','C7H16 + O2 = CO2 + H2O',[1,11,7,8],'Heptane (in gasoline) burns.'],
+
+  [5,'comb','C2H6O + O2 = CO2 + H2O',[1,3,2,3],'Ethanol (alcohol) burns.'],
+  [5,'comb','CH4O + O2 = CO2 + H2O',[2,3,2,4],'Methanol burns.'],
+  [5,'comb','C3H8O + O2 = CO2 + H2O',[2,9,6,8],'Rubbing alcohol burns.'],
+  [5,'comb','C6H12O6 + O2 = CO2 + H2O',[1,6,6,6],'Your cells burn glucose (cellular respiration).'],
+  [5,'photo','CO2 + H2O = C6H12O6 + O2',[6,6,1,6],'Plants make glucose (photosynthesis).'],
+  [5,'sr','Fe + H2O = Fe3O4 + H2',[3,4,1,4],'Hot iron reacts with steam.'],
+  [5,'comb','NH3 + O2 = NO + H2O',[4,5,4,6],'Ammonia burns (used to make fertilizer).'],
+  [5,'comb','NH3 + O2 = N2 + H2O',[4,3,2,6],'Ammonia burns to make nitrogen gas.'],
+  [5,'comb','N2H4 + O2 = N2 + H2O',[1,1,1,2],'Hydrazine rocket fuel burns.'],
+  [5,'comb','H2S + O2 = SO2 + H2O',[2,3,2,2],'Hydrogen sulfide burns.'],
+  [5,'comb','CS2 + O2 = CO2 + SO2',[1,3,1,2],'Carbon disulfide burns.'],
+  [5,'comb','SiH4 + O2 = SiO2 + H2O',[1,2,1,2],'Silane burns.'],
+  [5,'sr','Fe2O3 + CO = Fe + CO2',[1,3,2,3],'A blast furnace makes iron.'],
+  [5,'sr','Fe3O4 + H2 = Fe + H2O',[1,4,3,4],'Hydrogen turns iron oxide back into iron.'],
+  [5,'dr','SiCl4 + H2O = SiO2 + HCl',[1,2,1,4],'Silicon tetrachloride reacts with water.']
+];
+
+/* ---------- formulas ---------- */
+function parseF(f){
+  var i = 0;
+  function num(){ var m = /^\d+/.exec(f.slice(i)); if (m){ i += m[0].length; return +m[0]; } return 1; }
+  function seq(end){
+    var out = [];
+    while (i < f.length && f[i] !== end){
+      var ch = f[i];
+      if (ch === '(' || ch === '{'){
+        i++; var st = i, inner = seq(ch === '(' ? ')' : '}'), g = f.slice(st, i); i++;
+        out.push({grp:g, items:inner, n: ch === '(' ? num() : 1, paren: ch === '('});
+      } else {
+        var m = /^[A-Z][a-z]?/.exec(f.slice(i));
+        if (!m) throw new Error('bad formula ' + f);
+        i += m[0].length; out.push({el:m[0], n:num()});
+      }
+    }
+    return out;
+  }
+  return seq(null);
+}
+var SUBD = '₀₁₂₃₄₅₆₇₈₉';
+function fTxt(f){ return f.replace(/[{}]/g, '').replace(/\d/g, function(d){ return SUBD[+d]; }); }
+function rowTxt(r){ return fTxt(r); }
+
+function groupsIn(items, out){ items.forEach(function(it){ if (it.grp){ out[it.grp] = 1; groupsIn(it.items, out); } }); return out; }
+/* an ion is counted as ONE unit when it shows up on BOTH sides */
+function mkEq(row, id){
+  var sides = row[2].split(' = ').map(function(s){ return s.split(' + '); });
+  var sp = [];
+  sides[0].forEach(function(f){ sp.push({f:f, side:'L', it:parseF(f)}); });
+  sides[1].forEach(function(f){ sp.push({f:f, side:'R', it:parseF(f)}); });
+  var gl = {}, gr = {}, units = {};
+  sp.forEach(function(s){ groupsIn(s.it, s.side === 'L' ? gl : gr); });
+  Object.keys(gl).forEach(function(g){ if (gr[g]) units[g] = 1; });
+  var e = {id:id, lvl:row[0], type:row[1], str:row[2], ans:row[3], desc:row[4], sp:sp, units:units, nL:sides[0].length};
+  /* rows in order of first appearance */
+  var rows = [], t = tally(e, sp.map(function(){ return 1; }));
+  function walk(items){ items.forEach(function(it){ if (it.el){ if (rows.indexOf(it.el) < 0) rows.push(it.el); } else if (units[it.grp]){ if (rows.indexOf(it.grp) < 0) rows.push(it.grp); } else walk(it.items); }); }
+  sp.forEach(function(s){ walk(s.it); });
+  e.rows = rows.filter(function(r){ return t.L[r] || t.R[r]; });
+  return e;
+}
+function addItems(items, mult, units, out, o){
+  items.forEach(function(it){
+    if (it.el){ out[it.el] = (out[it.el] || 0) + it.n * mult; return; }
+    var m = mult * (o.noParen && it.paren ? 1 : it.n);
+    if (units[it.grp] && !o.expand) out[it.grp] = (out[it.grp] || 0) + m;
+    else addItems(it.items, m, units, out, o);
+  });
+}
+function tally(e, co, o){
+  o = o || {};
+  var t = {L:{}, R:{}};
+  e.sp.forEach(function(s, k){ addItems(s.it, o.noCoef ? 1 : co[k], e.units, t[s.side], o); });
+  return t;
+}
+function rowOK(t, r){ return (t.L[r] || 0) === (t.R[r] || 0); }
+function isBal(e, co){ var t = tally(e, co); return e.rows.every(function(r){ return rowOK(t, r); }); }
+function gcd(a, b){ while (b){ var x = a % b; a = b; b = x; } return a; }
+function gcdAll(co){ return co.reduce(function(g, c){ return gcd(g, c); }, 0); }
+function hasRow(e, k, r){ var t = {}; addItems(e.sp[k].it, 1, e.units, t, {}); return !!t[r]; }
+/* a "free" atom is one that is alone in an element (O2, H2, Cu): save it for last */
+function isFree(e, r){ return e.sp.some(function(s){ return s.it.length === 1 && s.it[0].el === r; }); }
+
+/* which unbalanced row to fix next (strategy) */
+function recommend(e, co){
+  var t = tally(e, co), bad = e.rows.filter(function(r){ return !rowOK(t, r); });
+  if (!bad.length) return null;
+  var notFree = bad.filter(function(r){ return !isFree(e, r); });
+  return (notFree.length ? notFree : bad)[0];
+}
+/* targeted adjust hint for row r */
+function adjustHint(e, co, r){
+  var t = tally(e, co), a = t.L[r] || 0, b = t.R[r] || 0;
+  if (a === b) return null;
+  var side = a < b ? 'L' : 'R', k = -1;
+  e.sp.forEach(function(s, j){ if (k < 0 && s.side === side && hasRow(e, j, r)) k = j; });
+  return {side:side, k:k, a:a, b:b};
+}
+
+/* count breakdown: "2 H₂O → 2 × 2 = 4" for each formula on that side containing row r */
+function breakdown(e, co, side, r){
+  var out = [];
+  e.sp.forEach(function(s, k){
+    if (s.side !== side) return;
+    var parts = [];
+    (function walk(items, f){
+      items.forEach(function(it){
+        if (it.el){ if (it.el === r) parts.push(f.concat([it.n])); }
+        else if (e.units[it.grp] && it.grp === r) parts.push(f.concat([it.n]));
+        else if (!e.units[it.grp]) walk(it.items, f.concat([it.n]));
+      });
+    })(s.it, []);
+    if (!parts.length) return;
+    var tot = 0, segs = parts.map(function(p){ var v = co[k]; p.forEach(function(x){ v *= x; }); tot += v; return [co[k]].concat(p); });
+    var expr = segs.map(function(sg){ return sg.length > 1 ? sg.join(' × ') : String(sg[0]); }).join(' + ');
+    out.push({k:k, txt:(co[k] > 1 ? co[k] + ' ' : '') + fTxt(s.f), expr:expr, val:tot});
+  });
+  return out;
+}
+/* name the counting mistake */
+function diagCount(e, co, side, r, v){
+  var t = tally(e, co), real = t[side][r] || 0;
+  if (v === real) return null;
+  var sideW = side === 'L' ? 'left' : 'right', bdl = breakdown(e, co, side, r);
+  var bd = bdl.map(function(x){ return x.txt + ': ' + x.expr + (x.expr.indexOf('×') >= 0 ? ' = ' + x.val : ''); }).join(';  ');
+  var tail = ' Count: ' + bd + (bdl.length > 1 ? '. Add them: ' + bdl.map(function(x){ return x.val; }).join(' + ') + ' = ' + real + '.' : '.');
+  var nc = tally(e, co, {noCoef:true})[side][r] || 0;
+  if (nc !== real && v === nc) return {type:'coef', title:'Mistake: forgot the coefficient', why:'The big number in front multiplies every atom in that formula.' + tail};
+  if (bdl.length > 1 && bdl.some(function(x){ return x.val === v; })) return {type:'missed', title:'Mistake: missed a formula', why:r + ' is in more than one formula on the ' + sideW + '. Count it in each one, then add.' + tail};
+  return {type:'count', title:'Not quite: recount the ' + r + ' on the ' + sideW, why:'Multiply coefficient × subscript for each formula, then add.' + tail};
+}
+
+/* ---------- molecule ball layouts ---------- */
+var LIG = {1:[0], 2:[180,0], 3:[270,30,150], 4:[0,90,180,270], 5:[270,342,54,126,198], 6:[0,60,120,180,240,300]};
+var LIGH = {1:[0], 2:[135,45], 3:[90,210,330], 4:[45,135,225,315]};
+function rad(el){ return EL[el] ? EL[el].r : 10; }
+function expand(list){ var a = []; list.forEach(function(p){ for (var i = 0; i < p[1]; i++) a.push(p[0]); }); return a; }
+function central(c, others, hOnly){
+  var at = [{el:c, x:0, y:0}], n = others.length, A = (hOnly ? LIGH[n] : LIG[n]) || null;
+  others.forEach(function(e2, j){
+    var d = rad(c) + rad(e2) - 2.5, deg = A ? A[j] : j * 360 / n, a = deg * Math.PI / 180;
+    at.push({el:e2, x:d * Math.cos(a), y:d * Math.sin(a)});
+  });
+  return at;
+}
+/* atoms in rows, each one touching its neighbor (spacing from the real ball sizes) */
+function rowsOf(els, per){
+  var at = [], nr = Math.ceil(els.length / per), rows = [];
+  for (var r = 0; r < nr; r++) rows.push(els.slice(r * per, r * per + per));
+  var rowH = rows.map(function(rw){ return Math.max.apply(null, rw.map(rad)); });
+  var y = 0, ys = rows.map(function(rw, r){ if (r > 0) y += rowH[r - 1] + rowH[r] - 4; return y; });
+  var yMid = ys[ys.length - 1] / 2;
+  rows.forEach(function(rw, r){
+    var xs = [0];
+    for (var i = 1; i < rw.length; i++) xs.push(xs[i - 1] + rad(rw[i - 1]) + rad(rw[i]) - 2.5);
+    var mid = xs[xs.length - 1] / 2, shift = r % 2 ? rad(rw[0]) * 0.5 : 0;
+    rw.forEach(function(el, i){ at.push({el:el, x:xs[i] - mid + shift, y:ys[r] - yMid, row:r}); });
+  });
+  return at;
+}
+function coreLayout(list){
+  if (!list.length) return [];
+  var total = list.reduce(function(s, p){ return s + p[1]; }, 0);
+  if (list.length === 1){
+    var e1 = list[0][0], k1 = list[0][1];
+    if (k1 === 4){ var q = rad(e1) - 1.2; return [{el:e1, x:-q, y:-q}, {el:e1, x:q, y:-q}, {el:e1, x:-q, y:q}, {el:e1, x:q, y:q}]; }
+    return rowsOf(expand(list), 4);
+  }
+  var hasH = list.some(function(p){ return p[0] === 'H'; });
+  if (hasH){
+    var heavy = expand(list.filter(function(p){ return p[0] !== 'H'; })), nH = list.filter(function(p){ return p[0] === 'H'; })[0][1];
+    if (heavy.length === 1) return central(heavy[0], expand([['H', nH]]), true);
+    var per = heavy.length > 8 ? Math.ceil(heavy.length / 2) : 8, at = rowsOf(heavy, per), nr = Math.ceil(heavy.length / per);
+    var slots = [], dH = 14.5;
+    for (var r = 0; r < nr; r++){
+      var rowA = at.filter(function(a){ return a.row === r; });
+      var L = rowA[0], Rr = rowA[rowA.length - 1];
+      var ups = r === 0 ? rowA.map(function(a){ return {x:a.x, y:a.y - dH}; }) : [];
+      var downs = r === nr - 1 ? rowA.map(function(a){ return {x:a.x, y:a.y + dH}; }).reverse() : [];
+      slots.push({x:L.x - dH, y:L.y, o:r * 10});
+      ups.forEach(function(s){ s.o = r * 10 + 1; slots.push(s); });
+      slots.push({x:Rr.x + dH, y:Rr.y, o:r * 10 + 2});
+      downs.forEach(function(s){ s.o = r * 10 + 3; slots.push(s); });
+    }
+    var S2 = slots.length, hs = [];
+    for (var i = 0; i < nH; i++){
+      if (i < S2){ var s = slots[Math.floor(i * S2 / Math.min(nH, S2))]; hs.push({el:'H', x:s.x, y:s.y}); }
+      else hs.push({el:'H', x:(i - S2) * 13, y:at[at.length - 1].y + 2 * dH});
+    }
+    return hs.concat(at);
+  }
+  var one = list.filter(function(p){ return p[1] === 1; });
+  if (one.length && total - 1 <= 6){
+    var c = one[0][0], rest = [];
+    list.forEach(function(p){ if (p[0] === c) { for (var j = 1; j < p[1]; j++) rest.push(p[0]); } else for (var q = 0; q < p[1]; q++) rest.push(p[0]); });
+    return central(c, rest, false);
+  }
+  /* interleave: O Fe O Fe O */
+  var srt = list.slice().sort(function(a, b){ return b[1] - a[1]; }), seq = [], left = srt.map(function(p){ return p[1]; });
+  while (left.some(function(x){ return x > 0; })) srt.forEach(function(p, j){ if (left[j] > 0){ seq.push(p[0]); left[j]--; } });
+  return rowsOf(seq, seq.length > 5 ? Math.ceil(seq.length / 2) : 5);
+}
+function bbox(at, rings){
+  var b = {x0:1e9, y0:1e9, x1:-1e9, y1:-1e9};
+  at.forEach(function(a){ var r = rad(a.el); b.x0 = Math.min(b.x0, a.x - r); b.y0 = Math.min(b.y0, a.y - r); b.x1 = Math.max(b.x1, a.x + r); b.y1 = Math.max(b.y1, a.y + r); });
+  (rings || []).forEach(function(g){ b.x0 = Math.min(b.x0, g.x - g.r); b.y0 = Math.min(b.y0, g.y - g.r); b.x1 = Math.max(b.x1, g.x + g.r); b.y1 = Math.max(b.y1, g.y + g.r); });
+  return b;
+}
+var LAYC = {};
+function layoutF(f, units){
+  var key = f + '|' + Object.keys(units || {}).sort().join(',');
+  if (LAYC[key]) return LAYC[key];
+  var items = parseF(f), core = [], groups = [];
+  items.forEach(function(it){
+    if (it.el){ var ex = core.filter(function(p){ return p[0] === it.el; })[0]; if (ex) ex[1] += it.n; else core.push([it.el, it.n]); }
+    else for (var i = 0; i < it.n; i++) groups.push(it);
+  });
+  var at = coreLayout(core), rings = [];
+  var cb = at.length ? bbox(at) : {x0:0, y0:0, x1:0, y1:0};
+  var placed = 0;
+  groups.forEach(function(g){
+    var list = g.items.map(function(x){ return [x.el, x.n]; });
+    var ga = list.length === 1 ? rowsOf(expand(list), 4) : central(list[0][0], expand(list.slice(1)).concat(expand([[list[0][0], list[0][1] - 1]])), list.slice(1).every(function(p){ return p[0] === 'H'; }));
+    var gb = bbox(ga), R = Math.max(gb.x1, -gb.x0, gb.y1, -gb.y0) + 2.5, dx = 0, dy = 0;
+    if (!at.length && placed === 0){ dx = 0; }
+    else if (!at.length){ dx = placed * (2 * R + 2); }
+    else {
+      var pos = placed % 4;
+      if (pos === 0) dx = cb.x1 + R - 1; else if (pos === 1) dx = cb.x0 - R + 1; else if (pos === 2) dy = cb.y1 + R - 1; else dy = cb.y0 - R + 1;
+    }
+    ga.forEach(function(a){ at.push({el:a.el, x:a.x + dx, y:a.y + dy}); });
+    if (units && units[g.grp]) rings.push({x:dx, y:dy, r:R});
+    placed++;
+  });
+  var b = bbox(at, rings);
+  var res = {at:at, rings:rings, x0:b.x0, y0:b.y0, w:b.x1 - b.x0, h:b.y1 - b.y0};
+  LAYC[key] = res;
+  return res;
+}
+
+if (typeof module !== 'undefined' && module.exports) module.exports = {BANK:BANK, mkEq:mkEq, tally:tally, isBal:isBal, gcdAll:gcdAll, recommend:recommend, adjustHint:adjustHint, diagCount:diagCount, breakdown:breakdown, layoutF:layoutF, parseF:parseF, fTxt:fTxt, EL:EL, MAXC:MAXC};
+
+</script>
+<script>
+/* ===== APP ===== */
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var UNLOCK = Q.get('unlock') === 'all';
+var EMAIL = Q.get('email') || '';
+var KEY = 'ctn-balancing-equations-v2';
+var LEFT = document.getElementById('left'), RIGHT = document.getElementById('right'), TABS = document.getElementById('tabs'), PROG = document.getElementById('prog');
+var PAGE = 'chemistryteacher.net/balancing-equations';
+var EQS = BANK.map(function(r, i){ return mkEq(r, i); });
+function findEq(s){ for (var i = 0; i < BANK.length; i++) if (BANK[i][2] === s) return i; return 0; }
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function f1(x){ return Math.round(x * 10) / 10; }
+
+/* ---------- state ---------- */
+var NL = 6, NG = 3, NP = 5;
+var NQ = 10;
+function fq(){ return {ids:[], cur:0, res:[], b:null, view:'q', best:null, last:null, tries:0}; }
+function fresh(){
+  return {tab:'learn',
+    learn:{cur:0, done:[0,0,0,0,0,0]},
+    guided:{cur:0, done:[0,0,0], b:null},
+    prac:{lvl:0, streak:[0,0,0,0,0], done:[0,0,0,0,0], count:[0,0,0,0,0], q:[[],[],[],[],[]], last:[-1,-1,-1,-1,-1], b:null, cardShown:0},
+    quiz:fq(),
+    mis:{sub:0, coef:0, missed:0, count:0, early:0, ratio:0, showme:0}};
+}
+var S, hadSave = false;
+try { var raw = localStorage.getItem(KEY); if (raw){ S = JSON.parse(raw); hadSave = true; } } catch(e){}
+if (!S || !S.learn || !S.prac || S.learn.done.length !== NL) { S = fresh(); hadSave = false; }
+[S.guided.b, S.prac.b, S.quiz && S.quiz.b].forEach(function(b){ if (b && b.auto){ b.auto = false; b.dead = true; } });
+if (!S.quiz) S.quiz = fq();
+if (S.prac.b && S.prac.b.phase === 'qcount') S.prac.b.phase = 'bal'; /* Practice no longer has a quick count */
+var saveT = null;
+function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); });
+
+/* ---------- formula + equation HTML ---------- */
+/* k = species index: makes every subscript tappable (it only shows a warning) */
+function fHTML(f, k){
+  var h = '', i = 0, si = 0;
+  while (i < f.length){
+    var c = f[i];
+    if (c === '{' || c === '}'){ i++; continue; }
+    if (/\d/.test(c)){
+      var m = /^\d+/.exec(f.slice(i))[0]; i += m.length;
+      h += k === undefined ? '<sub>' + m + '</sub>' : '<sub class="sb" data-act="sub" data-arg="' + k + ':' + (si++) + '">' + m + '</sub>';
+      continue;
+    }
+    h += (c === '(' || c === ')') ? '<span class="pr">' + c + '</span>' : c;
+    i++;
+  }
+  return h;
+}
+function F(f){ return '<span class="ftx">' + fHTML(f) + '</span>'; }
+function coefH(c){ return c > 1 ? '<b>' + c + '</b>&nbsp;' : ''; }
+/* one side (or both) of an equation as text; hl = highlight formulas containing that row */
+function eqLine(e, co, side, hl){
+  var out = '';
+  e.sp.forEach(function(s, k){
+    if (side && s.side !== side) return;
+    if (out) out += k === e.nL && !side ? ' → ' : ' + ';
+    var t = coefH(co[k]) + F(s.f);
+    out += hl && hasRow(e, k, hl) ? '<span class="hl">' + t + '</span>' : t;
+  });
+  return out;
+}
+function eqPlain(e, co){
+  return e.sp.map(function(s, k){ return (co[k] > 1 ? co[k] + ' ' : '') + fTxt(s.f); }).reduce(function(a, x, k){ return k === 0 ? x : a + (k === e.nL ? ' → ' : ' + ') + x; }, '');
+}
+function rowLbl(e, r, short){
+  if (e.units[r]) return '<span class="ring"></span>' + F(r) + (short ? '' : '<span class="nm">unit</span>');
+  var x = EL[r];
+  return '<span class="ball" style="background:' + x.c + ';border-color:' + x.k + '"></span>' + r;
+}
+function rowName(e, r){ return e.units[r] ? F(r) + ' units' : r + ' atoms'; }
+
+/* ---------- molecule models (colored balls) ---------- */
+var PREV = {};
+function atomSVG(a, ox, oy){
+  var x = EL[a.el] || {c:'#999', k:'#555', r:10, t:'#fff'}, r = x.r, cx = f1(a.x + ox), cy = f1(a.y + oy);
+  var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + x.c + '" stroke="' + x.k + '" stroke-width="1.3"/>' +
+    '<circle cx="' + f1(cx - r * .32) + '" cy="' + f1(cy - r * .36) + '" r="' + f1(r * .3) + '" fill="#fff" opacity=".5"/>';
+  if (r >= 9) s += '<text x="' + cx + '" y="' + f1(cy + 3.2) + '" font-size="' + (a.el.length > 1 ? 7.5 : 9) + '" font-weight="800" text-anchor="middle" fill="' + x.t + '">' + a.el + '</text>';
+  return s;
+}
+function molInner(L, ox, oy){
+  var s = '';
+  L.rings.forEach(function(g){ s += '<circle cx="' + f1(g.x + ox) + '" cy="' + f1(g.y + oy) + '" r="' + f1(g.r) + '" fill="rgba(106,47,176,.08)" stroke="#6a2fb0" stroke-width="1.4" stroke-dasharray="3 2.5"/>'; });
+  L.at.forEach(function(a){ if (a.el === 'H') s += atomSVG(a, ox, oy); });
+  L.at.forEach(function(a){ if (a.el !== 'H') s += atomSVG(a, ox, oy); });
+  return s;
+}
+function gridCols(L, n, aspect){
+  var best = 1, score = 1e9;
+  for (var c = 1; c <= n; c++){
+    var r = Math.ceil(n / c), sc = Math.abs(Math.log((c * (L.w + 6)) / (r * (L.h + 6)) / aspect)) + (r * c - n) * 0.05;
+    if (sc < score){ score = sc; best = c; }
+  }
+  return best;
+}
+function molDims(f, n, units, aspect){
+  var L = layoutF(f, units), cols = gridCols(L, n, aspect || 1.7);
+  return {L:L, cols:cols, W:cols * (L.w + 6), H:Math.ceil(n / cols) * (L.h + 6)};
+}
+function molSVG(f, n, units, sc, popFrom, aspect){
+  var d = molDims(f, n, units, aspect), L = d.L, cw = L.w + 6, ch = L.h + 6, s = '';
+  for (var i = 0; i < n; i++){
+    var c = i % d.cols, r = Math.floor(i / d.cols), inRow = Math.min(d.cols, n - r * d.cols), off = (d.cols - inRow) * cw / 2;
+    s += '<g class="cp' + (i >= popFrom ? ' pop' : '') + '">' + molInner(L, off + c * cw + 3 - L.x0, r * ch + 3 - L.y0) + '</g>';
+  }
+  return '<svg class="mol" viewBox="0 0 ' + f1(d.W) + ' ' + f1(d.H) + '" width="' + f1(d.W * sc) + '" height="' + f1(d.H * sc) + '" aria-hidden="true">' + s + '</svg>';
+}
+/* one scale for the whole board so every molecule is drawn the same size */
+function boardScale(e, co, maxW, maxH){
+  var sc = 2.6;
+  e.sp.forEach(function(s, k){ var d = molDims(s.f, co[k], e.units); sc = Math.min(sc, maxW / d.W, maxH / d.H); });
+  return sc;
+}
+
+/* ---------- UI helpers (from the template) ---------- */
+function qbox(head, qtext, hint, ansHTML, fbH, extra){
+  return '<div class="qbox"><div class="qhead">❓ ' + head + '</div><div class="qbody"><div class="qtext">' + qtext + '</div>' +
+    (hint ? '<div class="qhint">' + hint + '</div>' : '') +
+    (ansHTML ? '<div class="ans"><div class="anslbl">✎ YOUR ANSWER</div>' + ansHTML + '</div>' : '') +
+    (fbH || '') + (extra || '') + '</div></div>';
+}
+function fbHTML(fb){
+  if (!fb) return '';
+  return '<div class="fb ' + (fb.ok ? 'good' : 'bad') + '" role="status">' + (fb.title ? '<b>' + (fb.ok ? '✓ ' : '✗ ') + esc(fb.title) + '</b>' : '') + (fb.why ? esc(fb.why) : '') + (fb.html || '') + '</div>';
+}
+function toast(msg){
+  var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(function(){ t.style.opacity = '0'; }, 3200); setTimeout(function(){ t.remove(); }, 4000);
+}
+var modalEl = null;
+function modal(html){
+  closeModal();
+  modalEl = document.createElement('div'); modalEl.className = 'modal';
+  modalEl.innerHTML = '<div class="mbox" role="dialog" aria-modal="true">' + html + '</div>';
+  modalEl.addEventListener('click', function(e){ if (e.target === modalEl) closeModal(); });
+  document.body.appendChild(modalEl);
+}
+function closeModal(){ if (modalEl){ modalEl.remove(); modalEl = null; } }
+function copyText(text, done){
+  function fallback(){
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(true); } catch(e){ done(false); } ta.remove();
+  }
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); else fallback(); } catch(e){ fallback(); }
+}
+function gmail(subject, body){
+  var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  window.open(url, '_blank', 'noopener');
+}
+
+/* ---------- progress ---------- */
+function cnt(a){ return a.reduce(function(s, x){ return s + (x ? 1 : 0); }, 0); }
+function pct(which){
+  if (which === 'learn') return Math.round(cnt(S.learn.done) / NL * 100);
+  if (which === 'guided') return Math.round(cnt(S.guided.done) / NG * 100);
+  if (which === 'prac') return Math.round(cnt(S.prac.done) / NP * 100);
+  if (which === 'quiz') return S.quiz.tries ? 100 : Math.round(S.quiz.res.length / NQ * 100);
+  return 0;
+}
+function pctAll(){ return Math.round((pct('learn') + pct('guided') + pct('prac') + pct('quiz')) / 4); }
+function unlocked(t){
+  if (UNLOCK || t === 'learn') return true;
+  if (t === 'guided') return pct('learn') === 100;
+  if (t === 'prac') return pct('guided') === 100;
+  if (t === 'quiz') return pct('prac') === 100;
+}
+var TABDEF = [['learn','1 Learn'],['guided','2 Guided'],['prac','3 Practice'],['quiz','4 Quiz']];
+var LOCKMSG = {guided:'Finish Learn first', prac:'Finish Guided first', quiz:'Finish Practice first'};
+function renderTabs(){
+  TABS.innerHTML = TABDEF.map(function(d){
+    var t = d[0], on = S.tab === t, lk = !unlocked(t), p = pct(t);
+    var cls = 'tab' + (on ? ' on' : '') + (p === 100 ? ' full' : '') + (lk ? ' lock' : '');
+    var sub = lk ? '🔒 ' + LOCKMSG[t] : (t === 'quiz' && S.quiz.last !== null ? 'Score ' + S.quiz.last + '/' + NQ : t === 'quiz' && S.quiz.res.length ? S.quiz.res.length + ' of ' + NQ + ' done' : (p === 100 ? '✓ 100%' : p + '%'));
+    return '<button class="' + cls + '" data-act="tab" data-arg="' + t + '"' + (on ? ' aria-current="page"' : '') + '>' + d[1] + '<small>' + sub + '</small></button>';
+  }).join('');
+  var a = pctAll();
+  PROG.className = 'prog' + (a === 100 ? ' full' : '');
+  PROG.innerHTML = '<span><b>' + (a === 100 ? '✓ ' : '') + a + '%</b><small>complete</small></span><span class="bar" aria-hidden="true"><i style="width:' + a + '%"></i></span>';
+  PROG.setAttribute('aria-label', a + '% complete');
+}
+
+/* ===================================================================
+   PART 1: LEARN
+   =================================================================== */
+var LV = {pick:null, wrong:null, frame:0, hold:0, timer:null};
+function vcard(cls, head, body){ return '<div class="vcard ' + (cls || '') + '"><div class="h">' + head + '</div>' + body + '</div>'; }
+function eqStr(parts){ return '<div class="bigeq">' + parts + '</div>'; }
+
+var CK = 2.2; /* atom size in the conservation animation */
+var CONS = {
+  ids:['h1','h2','h3','h4','o1','o2'],
+  frames:[
+    {cap:'Before: 2 H₂ + O₂ (4 H atoms, 2 O atoms)', p:{h1:[62,90],h2:[88,90],h3:[62,205],h4:[88,205],o1:[168,148],o2:[206,148]}},
+    {cap:'The bonds break. The atoms come apart.', p:{h1:[44,66],h2:[110,108],h3:[44,232],h4:[112,186],o1:[160,112],o2:[232,184]}},
+    {cap:'The SAME atoms rearrange into new partners…', p:{h1:[300,92],h2:[352,118],h3:[300,232],h4:[352,206],o1:[326,80],o2:[326,196]}},
+    {cap:'After: 2 H₂O. Still 4 H atoms and 2 O atoms!', p:{h1:[478,112],h2:[522,112],h3:[478,228],h4:[522,228],o1:[500,90],o2:[500,206]}}]
+};
+function consSVG(){
+  var f = CONS.frames[0].p, s = '<svg viewBox="0 40 620 270" style="width:100%;max-width:640px;height:auto" aria-hidden="true">';
+  s += '<text x="300" y="166" font-size="56" font-weight="800" fill="#1f3a5f" text-anchor="middle">→</text>';
+  s += '<text x="135" y="296" font-size="28" font-weight="800" fill="#3b4652" text-anchor="middle">2 H₂ + O₂</text><text x="500" y="296" font-size="28" font-weight="800" fill="#3b4652" text-anchor="middle">2 H₂O</text>';
+  CONS.ids.forEach(function(id){
+    var el = id[0] === 'h' ? 'H' : 'O';
+    s += '<g class="atomg" id="ca-' + id + '" style="transform:translate(' + f[id][0] + 'px,' + f[id][1] + 'px)"><g transform="scale(' + CK + ')">' + atomSVG({el:el, x:0, y:0}, 0, 0) + '</g></g>';
+  });
+  return s + '</svg>';
+}
+function consFrame(i, instant){
+  var fr = CONS.frames[i];
+  CONS.ids.forEach(function(id){
+    var g = document.getElementById('ca-' + id); if (!g) return;
+    if (instant){ g.style.transition = 'none'; }
+    g.style.transform = 'translate(' + fr.p[id][0] + 'px,' + fr.p[id][1] + 'px)';
+    if (instant){ g.getBoundingClientRect(); g.style.transition = ''; }
+  });
+  var c = document.getElementById('conscap'); if (c) c.textContent = fr.cap;
+  var d = document.getElementById('consdots'); if (d) d.innerHTML = CONS.frames.map(function(x, k){ return '<span class="dot' + (k <= i ? ' on' : '') + '"></span>'; }).join('');
+}
+function loopSVG(){
+  var box = function(x, y, t, s){ return '<rect x="' + (x - 78) + '" y="' + (y - 26) + '" width="156" height="52" rx="12" fill="#fff" stroke="#1f3a5f" stroke-width="2.5"/><text x="' + x + '" y="' + (y - 3) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#1f3a5f">' + t + '</text><text x="' + x + '" y="' + (y + 15) + '" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5a6672">' + s + '</text>'; };
+  var ar = function(d){ return '<path d="' + d + '" fill="none" stroke="#f29d12" stroke-width="4" marker-end="url(#ah)"/>'; };
+  return '<svg class="loopsvg" viewBox="0 0 420 250" aria-hidden="true"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f29d12"/></marker></defs>' +
+    ar('M168,44 L246,44') + ar('M330,74 L330,168') + ar('M246,200 L168,200') + ar('M90,170 L90,76') +
+    box(90, 44, '1 Count', 'atoms on each side') + box(330, 44, '2 Pick', 'one that doesn’t match') + box(330, 200, '3 Adjust', 'a coefficient (+ or −)') + box(90, 200, '4 Recount', 'what changed') +
+    '<text x="210" y="118" text-anchor="middle" font-size="14" font-weight="800" fill="#3b4652">Repeat until</text><text x="210" y="137" text-anchor="middle" font-size="14" font-weight="800" fill="#1d7a35">every row is ✓</text></svg>';
+}
+function miniBoard(f, c){ return '<div style="display:inline-flex;align-items:center;gap:6px"><div class="cv' + (c > 1 ? ' set' : '') + '">' + (c > 1 ? c : '') + '</div><span class="fm" style="cursor:default">' + fHTML(f) + '</span></div>'; }
+
+var STOPS = [
+  {title:'Atoms are rearranged, not created',
+   teach:'In a chemical reaction, bonds break and the atoms <b>rearrange</b> into new substances. No atoms are created and none are destroyed, so the mass stays the same. This is the <b>Law of Conservation of Mass</b>.',
+   q:'During a chemical reaction, what happens to the <span class="kw">atoms</span>?', hint:'Watch the animation: count the balls before and after.',
+   opts:[
+     {lbl:'New atoms are created', t:'Mistake: atoms are never created', why:'Count the balls: 4 H and 2 O before, 4 H and 2 O after. Nothing new appeared.'},
+     {lbl:'They are rearranged', ok:1, why:'Same atoms, new partners. That’s why both sides of an equation must have the same number of each atom.'},
+     {lbl:'Some atoms are destroyed', t:'Mistake: atoms are never destroyed', why:'Count the balls: every atom from the start is still there at the end.'}],
+   take:'Atoms rearrange; none are created or destroyed.',
+   vis:function(){ return '<div class="vis"><div class="frame" id="conscap">' + CONS.frames[0].cap + '</div>' + consSVG() +
+     '<div class="row" id="consdots" style="justify-content:center;gap:6px" aria-hidden="true"></div>' +
+     '<div class="gray" style="max-width:460px"><div class="t">Atom count</div><b>H:</b> 4 before → 4 after &nbsp;·&nbsp; <b>O:</b> 2 before → 2 after</div>' +
+     '<div class="qhint">The animation repeats. Watch it as many times as you need.</div></div>'; }},
+  {title:'Counting atoms: coefficient × subscript',
+   teach:'The <b>subscript</b> (small number) is how many of that atom are in ONE molecule. No subscript means 1. The <b>coefficient</b> (big number in front) is how many molecules. <b>Atoms = coefficient × subscript.</b>',
+   q:'How many <span class="kw">H atoms</span> are in 3 H₂O?', hint:'Look at the picture: 3 water molecules.',
+   opts:[
+     {lbl:'2', t:'Mistake: forgot the coefficient', why:'2 is the H in ONE water molecule. There are 3 of them: 3 × 2 = 6.'},
+     {lbl:'5', t:'Mistake: added instead of multiplying', why:'3 + 2 = 5, but the 3 multiplies: 3 molecules × 2 H each = 6.'},
+     {lbl:'6', ok:1, why:'3 molecules × 2 H each = 6 H.'}],
+   take:'Atoms = coefficient × subscript.',
+   vis:function(){ return '<div class="vis">' + molSVG('H2O', 3, {}, 2.1, 99, 3) + eqStr('<span class="c">3</span> ' + F('H2O')) +
+     '<div class="gray bd"><div class="t">Count it</div><b>H:</b> 3 × 2 = <b>6</b><br><b>O:</b> 3 × 1 = <b>3</b> &nbsp;<span class="qhint">(no subscript = 1)</span></div>' +
+     '<div class="pairs"><div class="vcard"><div class="h">Coefficient</div>big number in front<br>= how many molecules</div><div class="vcard"><div class="h">Subscript</div>small number after an atom<br>= atoms in ONE molecule</div></div></div>'; }},
+  {title:'Add up every formula on a side',
+   teach:'An atom can show up in <b>more than one formula</b> on the same side. Count it in each formula (coefficient × subscript), then <b>add them up</b>. In CO₂ + 2 H₂O, the O is in both formulas.',
+   q:'How many <span class="kw">O atoms</span> are on the right side of CH₄ + 2 O₂ → CO₂ + 2 H₂O?', hint:'O is in CO₂ AND in H₂O. Count both.',
+   opts:[
+     {lbl:'2', t:'Mistake: missed a formula', why:'2 is only the O in CO₂. H₂O has O too: 2 H₂O = 2 O. Add them: 2 + 2 = 4.'},
+     {lbl:'3', t:'Mistake: forgot the coefficient', why:'2 H₂O means 2 water molecules: 2 × 1 = 2 O, not 1. Then 2 + 2 = 4.'},
+     {lbl:'4', ok:1, why:'CO₂ has 2 O and 2 H₂O has 2 × 1 = 2 O. 2 + 2 = 4 O.'}],
+   take:'Count an atom in every formula on that side, then add.',
+   vis:function(){
+     var e = EQS[findEq('CH4 + O2 = CO2 + H2O')], co = [1,2,1,2], sc = boardScale(e, co, 120, 84), done = S.learn.done[2];
+     var cards = e.sp.map(function(s, k){
+       var right = s.side === 'R';
+       return (k ? '<span class="opsym' + (k === e.nL ? ' arrow' : '') + '" style="margin-top:20px' + (k < e.nL ? ';opacity:.35' : '') + '">' + (k === e.nL ? '→' : '+') + '</span>' : '') +
+         '<div class="spc' + (right ? ' hit' : '') + '" style="min-width:0' + (right ? '' : ';opacity:.35') + '"><span class="fm" style="cursor:default;font-size:1.5rem">' + coefH(co[k]) + fHTML(s.f) + '</span>' + molSVG(s.f, co[k], {}, sc, 99) + '</div>';
+     }).join('');
+     var labels = '<div class="row" style="justify-content:space-around;width:100%;max-width:620px;font-weight:800"><span style="color:#8a96a2">Left side (reactants)</span><span style="color:#c56a00">Right side (products): count O here ↑</span></div>';
+     var count = done ? '<div class="gray bd"><div class="t">Count the O on the right</div><b>CO₂:</b> 1 × 2 = 2<br><b>2 H₂O:</b> 2 × 1 = 2<br><b>Total O:</b> 2 + 2 = <b>4</b></div>'
+       : '<div class="gray bd"><div class="t">Count the O on the right</div><b>CO₂:</b> ? &nbsp;&nbsp; <b>2 H₂O:</b> ? &nbsp;&nbsp; <b>Total O:</b> ?</div>';
+     return '<div class="vis"><div class="eqfit"><div class="eqrow">' + cards + '</div></div>' + labels + count +
+       '<div class="qhint">The red balls are O atoms. Count them in BOTH orange boxes.</div></div>'; }},
+  {title:'Change coefficients, NEVER subscripts',
+   teach:'Subscripts are part of a substance’s identity. Change one and you make a <b>different substance</b>. To balance, change only the <b>coefficients</b> (how many molecules).',
+   q:'H₂ + O₂ → H₂O has 2 O on the left but 1 O on the right. Which fix is <span class="kw">allowed</span>?', hint:'Which one still makes water?',
+   opts:[
+     {h:'H₂ + O₂ → H₂O<b style="color:#b3261e">₂</b>', t:'Mistake: changed a subscript', why:'H₂O₂ is hydrogen peroxide, not water! Changing a subscript changes the substance.'},
+     {h:'H₂ + O₂ → <b style="color:#1d7a35">2</b> H₂O', ok:1, why:'A coefficient just means more water molecules. Now there are 2 O on the right.'},
+     {h:'H₂ + O → H₂O', t:'Mistake: changed a subscript', why:'Oxygen gas is O₂. You can’t erase its subscript.'}],
+   take:'Never change a subscript; change coefficients.',
+   vis:function(){ return '<div class="vis"><div class="pairs">' +
+     vcard('ok', '✓ ' + F('H2O') + ' water', molSVG('H2O', 1, {}, 2.4, 99) + '<div>You drink it 💧</div>') +
+     vcard('no', '✗ ' + F('H2O2') + ' hydrogen peroxide', molSVG('H2O2', 1, {}, 2.4, 99) + '<div>Bleaches hair. Don’t drink it! ⚠</div>') + '</div>' +
+     vcard('ok', '✓ 2 ' + F('H2O') + ' still water', molSVG('H2O', 2, {}, 2.4, 99, 3) + '<div>A coefficient = more of the SAME molecule.</div>') +
+     '<div class="gray" style="max-width:480px"><div class="t">On the board</div>Tapping a subscript only shows a warning. Use the <b>+</b> and <b>−</b> buttons.</div></div>'; }},
+  {title:'Lowest whole numbers · the “1” is left blank',
+   teach:'Use the <b>smallest whole numbers</b> that balance. If every coefficient can be divided by the same number, divide them all. A coefficient of <b>1 is not written</b>: leave it blank.',
+   q:'Which one is written <span class="kw">correctly</span>?', hint:'Check two things: lowest numbers, and no 1s written.',
+   opts:[
+     {h:'4 H₂ + 2 O₂ → 4 H₂O', t:'Mistake: not the lowest ratio', why:'It’s balanced, but 4, 2 and 4 can all be divided by 2.'},
+     {h:'2 H₂ + 1 O₂ → 2 H₂O', t:'Mistake: wrote the 1', why:'A coefficient of 1 is left blank: write O₂, not 1 O₂.'},
+     {h:'2 H₂ + O₂ → 2 H₂O', ok:1, why:'Lowest whole numbers (2, 1, 2) and the 1 is left blank.'}],
+   take:'Lowest whole numbers; leave 1 blank.',
+   vis:function(){ return '<div class="vis">' +
+     vcard('no', '✗ Balanced, but not lowest', eqStr('<span class="c">4</span> ' + F('H2') + ' + <span class="c">2</span> ' + F('O2') + ' → <span class="c">4</span> ' + F('H2O')) + '<div>4, 2, 4 can all be ÷ 2</div>') +
+     '<div class="pair" style="font-size:1.6rem">÷ 2 ↓</div>' +
+     vcard('ok', '✓ Lowest whole numbers', eqStr('<span class="c">2</span> ' + F('H2') + ' + ' + F('O2') + ' → <span class="c">2</span> ' + F('H2O')) + '<div>The 1 in front of O₂ is left blank.</div>') +
+     '<div class="gray" style="max-width:480px"><div class="t">On the board, a blank box means 1</div><div class="row" style="justify-content:center;gap:14px;margin-top:4px">' + miniBoard('H2', 2) + miniBoard('O2', 1) + miniBoard('H2O', 2) + '</div></div></div>'; }},
+  {title:'The balancing loop',
+   teach:'<b>1 Count</b> the atoms on each side. <b>2 Pick</b> one that doesn’t match. <b>3 Adjust</b> a coefficient. <b>4 Recount</b>. Repeat until everything matches. Tip: save atoms that are <b>alone</b> (like O₂, H₂ or Cu) for last, because changing them doesn’t mess up anything else.',
+   q:'For CH₄ + O₂ → CO₂ + H₂O, which atom should you <span class="kw">save for last</span>?', hint:'Which atom is alone in its own formula?',
+   opts:[
+     {lbl:'C', t:'Not the best choice', why:'C is in CH₄ and CO₂ with other atoms. Balance it first. O is alone in O₂, so save O for last.'},
+     {lbl:'H', t:'Not the best choice', why:'H is in CH₄ and H₂O with other atoms. Balance it early. O is alone in O₂, so save O for last.'},
+     {lbl:'O', ok:1, why:'O is alone in O₂, so changing O₂ fixes ONLY oxygen. Do C and H first, then O last.'}],
+   take:'Learn complete!',
+   vis:function(){
+     var e = EQS[findEq('CH4 + O2 = CO2 + H2O')], co = [1,1,1,1], sc = boardScale(e, co, 100, 64), done = S.learn.done[5];
+     var cards = e.sp.map(function(s, k){
+       return (k ? '<span class="opsym' + (k === e.nL ? ' arrow' : '') + '" style="margin-top:14px">' + (k === e.nL ? '→' : '+') + '</span>' : '') +
+         '<div class="spc' + (done && s.f === 'O2' ? ' hit' : '') + '" style="min-width:0"><span class="fm" style="cursor:default;font-size:1.4rem">' + fHTML(s.f) + '</span>' + molSVG(s.f, 1, {}, sc, 99) + '</div>';
+     }).join('');
+     return '<div class="vis">' + loopSVG() + '<div class="eqfit"><div class="eqrow">' + cards + '</div></div>' +
+       '<div class="gray bd" style="max-width:480px"><div class="t">' + (done ? 'Order for this one' : 'Which atom is ALONE in its own formula?') + '</div>' +
+       (done ? '1. C (in CH₄ and CO₂)<br>2. H (in CH₄ and H₂O)<br>3. O last: it’s alone in O₂, so changing O₂ fixes only O.' : 'Look at each formula: which one has just ONE kind of atom?') + '</div></div>'; }}
+];
+
+function playFrames(){
+  clearInterval(LV.timer); LV.frame = 0; LV.hold = 0;
+  if (S.tab !== 'learn' || S.learn.cur !== 0) return;
+  consFrame(0, true);
+  LV.timer = setInterval(function(){
+    if (S.tab !== 'learn' || S.learn.cur !== 0 || !document.getElementById('ca-h1')){ clearInterval(LV.timer); return; }
+    if (LV.frame >= CONS.frames.length - 1){ if (++LV.hold < 2) return; LV.hold = 0; LV.frame = 0; consFrame(0, true); return; }
+    LV.frame++; consFrame(LV.frame, false);
+  }, 1700);
+}
+function renderLearnRight(){
+  var st = STOPS[S.learn.cur];
+  RIGHT.innerHTML = '<div class="panel"><div class="boardt"><h2>' + esc(st.title) + '</h2></div>' + st.vis() + '</div>';
+  if (S.learn.cur === 0) consFrame(LV.frame, true);
+}
+function renderLearn(){
+  var i = S.learn.cur, st = STOPS[i], done = S.learn.done[i];
+  var pills = '<div class="pills"><span class="lbl">Learn</span>' + STOPS.map(function(s, k){
+    var en = UNLOCK || k === 0 || S.learn.done[k - 1] || S.learn.done[k];
+    return '<button class="pill' + (k === i ? ' cur' : '') + (S.learn.done[k] ? ' done' : '') + '" data-act="lstop" data-arg="' + k + '"' + (en ? '' : ' disabled') + '>' + (S.learn.done[k] ? '✓' : k + 1) + '</button>';
+  }).join('') + '</div>';
+  var prev = i > 0 && S.learn.done[i - 1] ? '<div class="doneline">✓ ' + esc(STOPS[i - 1].take) + '</div>' : '';
+  var opts = '<div class="row">' + st.opts.map(function(o, k){
+    var cls = 'opt' + ((done && o.ok) || LV.pick === k ? ' right' : '') + (LV.wrong === k ? ' wrong' : '');
+    var mark = cls.indexOf('right') >= 0 ? '✓ ' : cls.indexOf('wrong') >= 0 ? '✗ ' : '';
+    return '<button class="' + cls + '" data-act="lopt" data-arg="' + k + '"' + (done ? ' disabled' : '') + '>' + mark + (o.h || esc(o.lbl)) + '</button>';
+  }).join('') + '</div>';
+  var fb = null;
+  if (LV.wrong !== null && !done){ var w = st.opts[LV.wrong]; fb = {ok:false, title:w.t, why:w.why}; }
+  if (done){ var r = st.opts.filter(function(o){ return o.ok; })[0]; fb = {ok:true, title:'Right!', why:r.why}; }
+  var next = done ? '<div class="nextrow"><button class="big" data-act="lnext">' + (i < NL - 1 ? 'Next ▶' : 'Go to Guided ▶') + '</button></div>' : '';
+  LEFT.innerHTML = pills + prev + '<p class="teach">' + st.teach + '</p>' + qbox('QUESTION ' + (i + 1) + ' OF ' + NL, st.q, st.hint, opts, fbHTML(fb)) + next;
+  renderLearnRight();
+}
+
+/* ===================================================================
+   SHARED BALANCING BOARD (Guided + Practice)
+   =================================================================== */
+function newBoard(mode, eid){
+  var e = EQS[eid];
+  var b = {mode:mode, eid:eid, key:Math.random().toString(36).slice(2), co:e.sp.map(function(){ return 1; }), phase:mode === 'guided' ? 'count' : 'bal',
+    known:{L:{}, R:{}}, tgt:null, fb:null, miss:0, subHit:0, shown:false, auto:false, wrongNum:null, round:1, warn:null};
+  return b;
+}
+function curBoard(){ return S.tab === 'guided' ? S.guided.b : S.tab === 'prac' ? S.prac.b : S.tab === 'quiz' ? S.quiz.b : null; }
+function EQ(b){ return EQS[b.eid]; }
+function mistake(b, type){
+  b.miss++;
+  S.mis[type] = (S.mis[type] || 0) + 1;
+  if (b.mode === 'prac') S.prac.streak[S.prac.lvl] = 0;
+}
+/* practice quick count: pick the trickiest cell (atom in 2+ formulas, big subscript) */
+function chooseQC(e){
+  var best = [], bs = -1, ones = e.sp.map(function(){ return 1; }), t = tally(e, ones);
+  e.rows.forEach(function(r){
+    ['L','R'].forEach(function(sd){
+      var v = t[sd][r] || 0; if (!v) return;
+      var sc = (v > 1 ? 1 : 0) + (breakdown(e, ones, sd, r).length > 1 ? 2 : 0);
+      if (sc > bs){ bs = sc; best = []; }
+      if (sc === bs) best.push({side:sd, row:r});
+    });
+  });
+  return best[Math.floor(Math.random() * best.length)];
+}
+function nextCell(b){
+  var e = EQ(b);
+  for (var i = 0; i < e.rows.length; i++) for (var j = 0; j < 2; j++){ var sd = j ? 'R' : 'L'; if (b.known[sd][e.rows[i]] == null) return {side:sd, row:e.rows[i]}; }
+  return null;
+}
+function curCell(b){ return b.phase === 'qcount' ? b.qc : (b.phase === 'count' || b.phase === 'recount') ? nextCell(b) : null; }
+function canAdj(b){ return !b.auto && !b.busy && ((b.mode === 'guided' && b.phase === 'adjust') || ((b.mode === 'prac' || b.mode === 'quiz') && b.phase === 'bal')); }
+
+/* what each tally cell shows */
+function cellVal(b, t, sd, r){
+  var cur = curCell(b), isCur = cur && cur.side === sd && cur.row === r, real = t[sd][r] || 0;
+  if (b.phase === 'qcount') return isCur ? {txt:'?', cls:'q cur', known:false} : {txt:'?', cls:'dim', known:false};
+  if (b.mode === 'prac' || b.phase === 'done') return {txt:String(real), cls:'', known:true, v:real};
+  if (b.phase === 'adjust'){
+    if (r === b.tgt) return {txt:String(real), cls:'live', known:true, v:real};
+    var kv = b.known[sd][r];
+    return kv === real ? {txt:String(kv), cls:'', known:true, v:kv} : {txt:'?', cls:'dim', known:false};
+  }
+  var k2 = b.known[sd][r];
+  if (k2 == null) return isCur ? {txt:'?', cls:'q cur', known:false} : {txt:'?', cls:'dim', known:false};
+  return {txt:String(k2), cls:'', known:true, v:k2};
+}
+function boardRight(b){
+  var e = EQ(b), co = b.co, t = tally(e, co), adj = canAdj(b), prev = PREV[b.key] || co;
+  var narrow = window.innerWidth < 520, sc = boardScale(e, co, narrow ? 110 : 170, narrow ? 80 : 110);
+  var hitRow = b.mode === 'guided' && b.phase === 'adjust' ? b.tgt : null;
+  var cards = '';
+  e.sp.forEach(function(s, k){
+    if (k > 0) cards += '<span class="opsym' + (k === e.nL ? ' arrow' : '') + '" aria-hidden="true">' + (k === e.nL ? '→' : '+') + '</span>';
+    var c = co[k], hit = hitRow && hasRow(e, k, hitRow);
+    cards += '<div class="spc' + (hit ? ' hit' : '') + '"><div class="spt"><div class="cc">' +
+      '<button class="pm" data-act="inc" data-arg="' + k + '"' + (adj && c < MAXC ? '' : ' disabled') + ' aria-label="more ' + esc(fTxt(s.f)) + '">+</button>' +
+      '<div class="cv' + (c > 1 ? ' set' : '') + (c !== prev[k] ? ' nw' : '') + '" aria-label="coefficient ' + c + '">' + (c > 1 ? c : '') + '</div>' +
+      '<button class="pm" data-act="dec" data-arg="' + k + '"' + (adj && c > 1 ? '' : ' disabled') + ' aria-label="fewer ' + esc(fTxt(s.f)) + '">−</button></div>' +
+      '<div class="fm" data-act="form" data-arg="' + k + '">' + fHTML(s.f, k) + '</div></div>' +
+      molSVG(s.f, c, e.units, sc, prev[k] < c ? prev[k] : 99) + '</div>';
+  });
+  PREV[b.key] = co.slice();
+  var nOK = 0;
+  var rows = e.rows.map(function(r){
+    var a = cellVal(b, t, 'L', r), c2 = cellVal(b, t, 'R', r), both = a.known && c2.known, ok = both && a.v === c2.v;
+    if (both && ok) nOK++;
+    var cls = both ? (ok ? 'ok' : 'no') : '';
+    if (hitRow === r) cls += ' tgt';
+    return '<tr class="' + cls + '"><td>' + rowLbl(e, r) + '</td><td class="' + a.cls + '">' + a.txt + '</td><td class="arr" aria-hidden="true">→</td><td class="' + c2.cls + '">' + c2.txt + '</td><td>' + (both ? (ok ? '✓' : '✗') : '') + '</td></tr>';
+  }).join('');
+  var tb = b.mode === 'quiz' && b.phase !== 'done' ? '<div class="gray" style="text-align:center;font-size:1.1rem;padding:12px"><b>No atom tally on the quiz.</b><br>Count the atoms yourself (use the balls if it helps). The tally shows up after you submit.</div>' : '<table class="tally" aria-label="atom tally"><tr><th>Atom</th><th>Left<br>reactants</th><th></th><th>Right<br>products</th><th></th></tr>' + rows + '</table>';
+  var st = '', stc = '';
+  if (b.warn){ st = '🚫 ' + b.warn; stc = 'bad'; }
+  else if (b.mode === 'quiz' && b.phase === 'done'){ st = b.qok ? '✓ Correct' : '✗ Not quite'; stc = b.qok ? 'good' : 'bad'; }
+  else if (b.mode === 'quiz') st = 'Count the atoms yourself, then tap ✓ Submit.';
+  else if (b.phase === 'done'){ st = 'Balanced ✓'; stc = 'good'; }
+  else if (b.phase === 'qcount') st = 'Quick count first: answer the question box.';
+  else if (b.mode === 'prac') { st = nOK === e.rows.length ? 'Every row matches ✓ Tap Check.' : nOK + ' of ' + e.rows.length + ' rows match'; stc = nOK === e.rows.length ? 'good' : ''; if (b.sfb){ st = b.sfb; stc = 'bad'; } }
+  else if (b.phase === 'adjust') st = 'Fix ' + (e.units[b.tgt] ? fTxt(b.tgt) : b.tgt) + ': use + and −';
+  else if (b.phase === 'count' || b.phase === 'recount') st = '? = count it in the question box';
+  var check = '';
+  if (b.mode === 'prac' && b.phase === 'bal') check = '<div class="checkrow"><button class="big green" data-act="check"' + (b.auto || b.busy ? ' disabled' : '') + '>✓ Check</button><button class="big ghost" data-act="ones"' + (b.auto || co.every(function(x){ return x === 1; }) ? ' disabled' : '') + '>↺ All back to 1</button></div>';
+  if (b.mode === 'quiz' && b.phase === 'bal') check = '<div class="checkrow"><button class="big green" data-act="check">✓ Submit</button><button class="big ghost" data-act="ones"' + (co.every(function(x){ return x === 1; }) ? ' disabled' : '') + '>↺ All back to 1</button></div>';
+  var ans = b.phase === 'done' ? (b.mode === 'quiz' && !b.qok ? '<div class="answer" style="background:#fdecea;border-color:#b3261e;color:#6f1510"><small>Your answer:</small> ' + eqLine(e, co) + '</div><div class="answer"><small>Correct:</small> ' + eqLine(e, e.ans) + '</div>' : '<div class="answer">' + eqLine(e, co) + '</div>') : '';
+  return '<div class="panel"><div class="boardt"><h2>Balancing board</h2><span class="tag">' + esc(TYPES[e.type]) + '</span></div>' +
+    '<div class="eqfit"><div class="eqrow">' + cards + '</div></div>' + tb + '<div class="bstat ' + stc + '" role="status">' + st + '</div>' + check + ans + '</div>';
+}
+function numPad(b, real){
+  var n = real > 12 ? 24 : 12, h = '<div class="np">';
+  for (var i = 1; i <= n; i++) h += '<button data-act="num" data-arg="' + i + '"' + (b.wrongNum === i ? ' class="wrong"' : '') + (b.auto ? ' disabled' : '') + '>' + i + '</button>';
+  return h + '</div>';
+}
+function countHint(e, co, sd, r){
+  if (e.units[r]) return 'Count whole ' + fTxt(r) + ' groups. Don’t split them into atoms. The small number after ( ) tells how many groups.';
+  var bd = breakdown(e, co, sd, r), paren = tally(e, co, {noParen:true})[sd][r] !== tally(e, co)[sd][r];
+  return 'Find every formula on the ' + (sd === 'L' ? 'left' : 'right') + ' with ' + r + (bd.length > 1 ? ' (there are ' + bd.length + ', add them)' : '') + '. Multiply coefficient × subscript' + (paren ? ' × the number after ( )' : '') + '. No subscript means 1; a blank coefficient means 1.';
+}
+function countBox(b, head, isRecount){
+  var e = EQ(b), c = curCell(b), t = tally(e, b.co), real = t[c.side][c.row] || 0;
+  var sw = c.side === 'L' ? 'LEFT' : 'RIGHT';
+  var qt = (isRecount ? 'Recount (it changed): how' : 'How') + ' many <span class="kw">' + rowName(e, c.row) + '</span> are on the <span class="kw">' + sw + '</span> side?';
+  var line = '<div class="sideline">' + (c.side === 'L' ? 'Left' : 'Right') + ' side: ' + eqLine(e, b.co, c.side, c.row) + '</div>';
+  var hint = b.mode === 'guided' ? '👉 ' + esc(countHint(e, b.co, c.side, c.row)) : 'Tap the number.';
+  return qbox(head, qt, hint, line + numPad(b, real), fbHTML(b.fb));
+}
+function showMeBtn(b){
+  if (b.mode !== 'prac' || b.miss < 2 || b.phase !== 'bal' || b.auto) return '';
+  return '<div class="row" style="margin-top:8px"><button class="big ghost" data-act="showme">👀 Show me</button><span class="qhint">Two misses: watch it get balanced.</span></div>';
+}
+var GSTEPS = [['count','1 Count'],['pick','2 Pick'],['adjust','3 Adjust'],['recount','4 Recount'],['check','5 Lowest?']];
+function boardLeft(b){
+  var e = EQ(b), h = '';
+  if (b.mode === 'guided'){
+    var ph = b.phase === 'done' ? 'check' : b.phase, idx = GSTEPS.map(function(x){ return x[0]; }).indexOf(ph);
+    h += '<div class="pills"><span class="lbl">Step</span>' + GSTEPS.map(function(s, k){
+      var cls = 'pill' + (k === idx ? ' cur' : '') + (k < idx || b.phase === 'done' ? ' done' : '');
+      return '<span class="' + cls + '" style="display:inline-flex;align-items:center">' + (k < idx || b.phase === 'done' ? '✓ ' : '') + s[1] + '</span>';
+    }).join('') + (b.round > 1 ? '<span class="streak">Round ' + b.round + '</span>' : '') + '</div>';
+  }
+  if (b.phase === 'count') return h + countBox(b, 'STEP 1 — COUNT', false);
+  if (b.phase === 'recount') return h + countBox(b, 'STEP 4 — RECOUNT', true);
+  if (b.phase === 'qcount') return h + countBox(b, 'QUICK COUNT', false);
+  if (b.phase === 'pick'){
+    var t = tally(e, b.co);
+    var ans = '<div class="row">' + e.rows.map(function(r){ var ok = rowOK(t, r); return '<button class="opt pickb" data-act="pick" data-arg="' + esc(r) + '">' + rowLbl(e, r, true) + ' ' + (ok ? '<span style="color:#1d7a35">✓</span>' : '<span style="color:#b3261e">✗</span>') + '</button>'; }).join('') + '</div>';
+    var rec = recommend(e, b.co);
+    var hint = '👉 Pick a row with a red ✗. ' + (isFree(e, rec) ? '' : 'Save atoms that are alone (like O₂ or H₂) for last.');
+    return h + qbox('STEP 2 — PICK', 'Which one does <span class="kw">NOT match</span> yet? Pick one to fix.', esc(hint), ans, fbHTML(b.fb));
+  }
+  if (b.phase === 'adjust'){
+    var t2 = tally(e, b.co), a = t2.L[b.tgt] || 0, c = t2.R[b.tgt] || 0, ah = adjustHint(e, b.co, b.tgt), nm = e.units[b.tgt] ? fTxt(b.tgt) : b.tgt;
+    var hint2 = '';
+    if (ah){
+      var per = tally(e, e.sp.map(function(x, j){ return j === ah.k ? 1 : 0; }))[ah.side][b.tgt] || 0;
+      hint2 = '👉 The ' + (ah.side === 'L' ? 'left' : 'right') + ' side has fewer ' + nm + '. Tap + on ' + fTxt(e.sp[ah.k].f) + ' (the orange box on the board). Each one adds ' + per + ' ' + nm + '.';
+    }
+    var live = '<div class="sideline">' + rowLbl(e, b.tgt, true) + ': left <b>' + a + '</b> · right <b>' + c + '</b> ' + (a === c ? '✓' : '') + '</div>';
+    return h + qbox('STEP 3 — ADJUST', 'Make <span class="kw">' + (e.units[b.tgt] ? F(b.tgt) : b.tgt) + '</span> match: tap <b>+</b> on the board.', esc(hint2), live, fbHTML(b.fb));
+  }
+  if (b.phase === 'check'){
+    var ans3 = '<div class="sideline">' + eqLine(e, b.co) + '</div><div class="row"><button class="opt" data-act="lowest" data-arg="yes">Yes, they’re the lowest</button><button class="opt" data-act="lowest" data-arg="no">No, they can all be divided</button></div>';
+    return h + qbox('STEP 5 — LOWEST NUMBERS?', 'Every row matches ✓ Are these the <span class="kw">lowest whole numbers</span>?', '👉 Can EVERY coefficient be divided by the same number (2, 3…)? Blank = 1.', ans3, fbHTML(b.fb));
+  }
+  if (b.mode === 'quiz'){
+    if (b.phase === 'bal') return h + qbox('QUESTION ' + (S.quiz.cur + 1) + ' OF ' + NQ, 'Balance it with the <span class="kw">coefficients</span>. Count the atoms yourself, then tap ✓ Submit.', 'One try per question. There is no tally on the quiz.', '', fbHTML(b.fb));
+    return h + qbox('QUESTION ' + (S.quiz.cur + 1) + ' OF ' + NQ, '<span class="ftx">' + eqLine(e, e.ans) + '</span>', 'The correct balanced equation.', '', fbHTML(b.fb));
+  }
+  if (b.phase === 'bal'){
+    return h + qbox('BALANCE IT', 'Balance it with the <span class="kw">coefficients</span>. When every row is green, tap ✓ Check.', 'Use + and − on the board. Subscripts can’t change.', '', fbHTML(b.fb), showMeBtn(b));
+  }
+  /* done */
+  var fb = b.mode === 'prac' ? {ok:true, title:'Balanced!', why:b.pmsg || ''} : {ok:true, title:'Balanced!', why:GP[S.guided.cur].done};
+  return h + qbox('BALANCED', '<span class="ftx">' + eqLine(e, b.co) + '</span>', 'Same number of each atom on both sides: mass is conserved.', '', fbHTML(fb));
+}
+
+/* ----- board actions ----- */
+function enterNum(b, v){
+  var e = EQ(b), c = curCell(b); if (!c || b.auto) return;
+  var d = diagCount(e, b.co, c.side, c.row, v);
+  if (d){ b.fb = {ok:false, title:d.title, why:d.why}; b.wrongNum = v; mistake(b, d.type); save(); render(); return; }
+  b.wrongNum = null;
+  if (b.phase === 'qcount'){ b.phase = 'bal'; b.fb = {ok:true, title:'Right: ' + v + '.', why:'Now the tally keeps count for you. Balance it!'}; save(); render(); return; }
+  b.known[c.side][c.row] = v; b.fb = {ok:true, title:'Right: ' + v + '.', why:''};
+  if (!nextCell(b)){
+    var t = tally(e, b.co), allOK = e.rows.every(function(r){ return rowOK(t, r); });
+    if (b.phase === 'recount' && !allOK) b.round++;
+    b.phase = allOK ? 'check' : 'pick';
+    b.fb = {ok:true, title:'Counted!', why:allOK ? 'Every row matches.' : 'Now look for rows that don’t match.'};
+  }
+  save(); render();
+}
+function pickRow(b, r){
+  var e = EQ(b), t = tally(e, b.co), rec = recommend(e, b.co), nm = e.units[r] ? fTxt(r) : r, rn = e.units[rec] ? fTxt(rec) : rec;
+  if (rowOK(t, r)){ b.fb = {ok:false, title:nm + ' already matches', why:'Left ' + t.L[r] + ', right ' + t.R[r] + '. Pick a row with a red ✗.'}; render(); return; }
+  if (r !== rec){
+    var freeS = e.sp.filter(function(s){ return s.it.length === 1 && s.it[0].el === r; })[0];
+    b.fb = {ok:false, title:'Good eye, but fix ' + rn + ' first', why:freeS ? nm + ' is alone in ' + fTxt(freeS.f) + ', so save it for last: changing it won’t mess up anything else.' : 'Go in order: fix ' + rn + ' first.'};
+    render(); return;
+  }
+  b.tgt = r; b.phase = 'adjust'; b.fb = null; save(); render();
+}
+function changeCo(b, k, d){
+  var e = EQ(b), n = b.co[k] + d;
+  if (n < 1 || n > MAXC || !canAdj(b)) return;
+  b.co[k] = n; b.warn = null; b.sfb = null;
+  if (b.mode === 'prac' || b.mode === 'quiz'){ b.fb = null; save(); render(); return; }
+  /* guided adjust */
+  var t = tally(e, b.co), r = b.tgt, nm = e.units[r] ? fTxt(r) : r;
+  if (!hasRow(e, k, r)) b.fb = {ok:false, title:'No ' + nm + ' in ' + fTxt(e.sp[k].f), why:'That didn’t change ' + nm + '. Tap − to put it back, then use a formula with ' + nm + ' in it (orange box).'};
+  else b.fb = null;
+  if (rowOK(t, r)){
+    b.known.L[r] = t.L[r]; b.known.R[r] = t.R[r];
+    var changed = 0;
+    e.rows.forEach(function(x){ ['L','R'].forEach(function(sd){ if (x !== r && b.known[sd][x] !== (t[sd][x] || 0)){ b.known[sd][x] = null; changed++; } }); });
+    b.busy = true;
+    b.fb = {ok:true, title:nm + ' matches now: ' + t.L[r] + ' = ' + t.R[r], why:changed ? 'But other counts changed too. Recount the ? boxes.' : ''};
+    save(); render();
+    setTimeout(function(){
+      b.busy = false;
+      if (changed){ b.phase = 'recount'; }
+      else { var allOK = e.rows.every(function(x){ return rowOK(t, x); }); b.phase = allOK ? 'check' : 'pick'; b.round++; }
+      b.tgt = r; save(); if (curBoard() === b) render();
+    }, 900);
+    return;
+  }
+  save(); render();
+}
+function subTap(b, arg){
+  var e = EQ(b), k = +arg.split(':')[0], s = e.sp[k];
+  b.warn = 'You can’t change subscripts. Use + and −.';
+  var why = 'Changing a subscript in ' + fTxt(s.f) + ' makes a DIFFERENT substance (like changing water, H₂O, into hydrogen peroxide, H₂O₂). To change how many ' + fTxt(s.f) + ', use the + and − buttons next to it.';
+  b.fb = {ok:false, title:'Mistake: changed a subscript', why:why};
+  if (!b.subHit && b.phase !== 'done'){ b.subHit = 1; mistake(b, 'sub'); }
+  save(); render();
+  var el = document.querySelector('[data-act="sub"][data-arg="' + arg + '"]'); if (el) el.classList.add('bad');
+}
+
+/* ===================================================================
+   PART 2: GUIDED
+   =================================================================== */
+var GP = [
+  {eq:'H2 + O2 = H2O', name:'Water', story:'Hydrogen gas burns in oxygen to make water. Balance it step by step.', tip:'Count every atom first. Then fix one row at a time.',
+   done:'2 H₂ + O₂ → 2 H₂O: 4 H and 2 O on each side. The 1 in front of O₂ is left blank.'},
+  {eq:'Mg + HCl = MgCl2 + H2', name:'Magnesium + acid', story:'Magnesium ribbon fizzes in hydrochloric acid, giving off hydrogen gas. Balance it step by step.', tip:'Save atoms that are alone (Mg, H₂) for last. Fix Cl first.',
+   done:'Mg + 2 HCl → MgCl₂ + H₂: one change fixed both Cl and H.'},
+  {eq:'CH4 + O2 = CO2 + H2O', name:'Methane burns', story:'Methane (natural gas) burns in a Bunsen burner. Balance the combustion reaction.', tip:'Combustion: C first, then H, then O last (O is alone in O₂).',
+   done:'CH₄ + 2 O₂ → CO₂ + 2 H₂O: C, then H, then O last.'}
+];
+function guidedBoard(){
+  var g = S.guided;
+  if (!g.b || g.b.gi !== g.cur || g.b.dead){ g.b = newBoard('guided', findEq(GP[g.cur].eq)); g.b.gi = g.cur; }
+  return g.b;
+}
+function tipBtn(){ return ''; }
+function renderGuided(){
+  var g = S.guided, b = guidedBoard(), gp = GP[g.cur], e = EQ(b);
+  var pills = '<div class="pills"><span class="lbl">Problem</span>' + GP.map(function(p, k){
+    var en = UNLOCK || k === 0 || g.done[k - 1] || g.done[k];
+    return '<button class="pill' + (k === g.cur ? ' cur' : '') + (g.done[k] ? ' done' : '') + '" data-act="gprob" data-arg="' + k + '"' + (en ? '' : ' disabled') + '>' + (g.done[k] ? '✓ ' : '') + (k + 1) + ' ' + esc(p.name) + '</button>';
+  }).join('') + '</div>';
+  var story = '<div class="gray story"><div class="t">Problem ' + (g.cur + 1) + ' of ' + NG + ' · We do it together</div><div class="sideline" style="margin:2px 0">' + eqLine(e, e.sp.map(function(){ return 1; })) + '</div>' + esc(gp.story) + '<div class="qhint" style="margin-top:4px">💡 ' + esc(gp.tip) + '</div>' + tipBtn(e) + '</div>';
+  var next = b.phase === 'done' ? '<div class="nextrow"><button class="big" data-act="gnext">' + (g.cur < NG - 1 ? 'Next problem ▶' : 'Go to Practice ▶') + '</button></div>' : '';
+  LEFT.innerHTML = pills + story + boardLeft(b) + next;
+  RIGHT.innerHTML = boardRight(b);
+}
+function lowest(b, a){
+  var g = gcdAll(b.co), e = EQ(b);
+  if (g === 1){
+    if (a === 'yes'){ b.phase = 'done'; b.fb = null; S.guided.done[S.guided.cur] = 1; }
+    else b.fb = {ok:false, title:'Look again', why:'They can’t ALL be divided by the same whole number (a blank counts as 1). These are already the lowest.'};
+  } else {
+    if (a === 'yes'){ b.fb = {ok:false, title:'Mistake: not the lowest ratio', why:'Every coefficient can be divided by ' + g + '. Tap “No” to divide them all.'}; mistake(b, 'ratio'); }
+    else { b.co = b.co.map(function(c){ return c / g; }); b.phase = 'done'; b.fb = null; S.guided.done[S.guided.cur] = 1; toast('Divided every coefficient by ' + g); }
+  }
+  save(); render();
+}
+
+/* ===================================================================
+   PART 3: PRACTICE
+   =================================================================== */
+var LEVELS = ['Two elements', 'Synthesis & decomposition', 'Single & double replacement', 'Combustion', 'Mixed review'];
+function poolFor(l){ return EQS.filter(function(e){ return l === 4 ? e.lvl >= 2 : e.lvl === l + 1; }).map(function(e){ return e.id; }); }
+function nextId(l){
+  var pr = S.prac, q = pr.q[l];
+  if (!q || !q.length){ q = shuffle(poolFor(l)); if (q.length > 1 && q[0] === pr.last[l]) q.push(q.shift()); pr.q[l] = q; }
+  var id = q.shift(); pr.last[l] = id; return id;
+}
+function newPracProblem(){
+  var pr = S.prac; pr.count[pr.lvl]++;
+  pr.b = newBoard('prac', nextId(pr.lvl)); pr.b.lvl = pr.lvl;
+}
+var ADV = null;
+function pracScore(b){
+  var pr = S.prac, l = pr.lvl;
+  if (b.shown){ b.pmsg = 'That one was a demo, so it doesn’t count. Try a new one.'; return; }
+  if (b.miss === 0){
+    pr.streak[l] = Math.min(3, pr.streak[l] + 1);
+    if (pr.streak[l] >= 3 && !pr.done[l]){
+      pr.done[l] = 1; b.lvlDone = 1;
+      if (l < NP - 1){
+        b.pmsg = 'No mistakes! Level ' + (l + 1) + ' complete ✓ Moving on to Level ' + (l + 2) + '…';
+        clearTimeout(ADV); ADV = setTimeout(function(){ if (S.tab === 'prac' && S.prac.b === b && S.prac.lvl === l){ ACT.pnext('lvl'); } }, 3000);
+      } else {
+        b.pmsg = 'No mistakes! Level 5 complete ✓ You finished every level! The Quiz is unlocked.';
+      }
+    }
+    else b.pmsg = pr.done[l] ? 'No mistakes! (This level is already complete.)' : 'No mistakes! Streak: ' + pr.streak[l] + ' of 3.';
+  } else b.pmsg = 'Balanced, but there was a mistake, so the streak starts over. You need 3 in a row with no mistakes.';
+}
+function check(b){
+  if (b.mode === 'quiz') return quizSubmit(b);
+  if (b.phase !== 'bal' || b.auto) return;
+  var e = EQ(b), t = tally(e, b.co), bad = e.rows.filter(function(r){ return !rowOK(t, r); });
+  if (bad.length){
+    var r = bad[0], nm = e.units[r] ? fTxt(r) : r;
+    b.fb = {ok:false, title:'Mistake: not balanced yet', why:nm + ' doesn’t match: left ' + (t.L[r] || 0) + ', right ' + (t.R[r] || 0) + '. Keep adjusting until EVERY row is green, then check.'};
+    b.sfb = '✗ Not balanced yet'; mistake(b, 'early'); save(); render(); return;
+  }
+  var g = gcdAll(b.co);
+  if (g > 1){
+    b.fb = {ok:false, title:'Mistake: not the lowest ratio', why:'It’s balanced, but every coefficient (' + b.co.join(', ') + ') can be divided by ' + g + '. Divide them all by ' + g + ': ' + b.co.map(function(c){ return c / g; }).join(', ') + '.'};
+    b.sfb = '✗ Not the lowest ratio'; mistake(b, 'ratio'); save(); render(); return;
+  }
+  b.phase = 'done'; b.fb = null; b.sfb = null; pracScore(b); save(); render();
+}
+function renderPractice(){
+  var pr = S.prac;
+  if (!pr.b || pr.b.lvl !== pr.lvl || pr.b.dead) newPracProblem();
+  var b = pr.b, l = pr.lvl, e = EQ(b);
+  var pills = '<div class="pills"><span class="lbl">Level</span>' + LEVELS.map(function(n, k){
+    var en = UNLOCK || k === 0 || pr.done[k - 1] || pr.done[k];
+    return '<button class="pill' + (k === l ? ' cur' : '') + (pr.done[k] ? ' done' : '') + '" data-act="plvl" data-arg="' + k + '"' + (en ? '' : ' disabled') + ' title="' + esc(n) + '">' + (pr.done[k] ? '✓' : 'L' + (k + 1)) + '</button>';
+  }).join('') + '<span class="streak" aria-label="streak ' + pr.streak[l] + ' of 3">' + (pr.done[l] ? '✓ done' : 'Streak') + [0,1,2].map(function(i){ return '<span class="dot' + (i < pr.streak[l] ? ' on' : '') + '">' + (i < pr.streak[l] ? '✓' : '') + '</span>'; }).join('') + '</span></div>';
+  var story = '<div class="gray story"><div class="t">Level ' + (l + 1) + ' of ' + NP + ' · ' + esc(LEVELS[l]) + ' · problem ' + pr.count[l] + '</div><div class="sideline" style="margin:2px 0">' + eqLine(e, e.sp.map(function(){ return 1; })) + '</div>' + esc(e.desc) + ' <span class="tag">' + esc(TYPES[e.type]) + '</span>' + (b.phase !== 'done' ? tipBtn(e) : '') + '</div>';
+  var next = '';
+  if (b.phase === 'done'){
+    var allDone = cnt(pr.done) === NP;
+    if (b.lvlDone && l < NP - 1) next = '<button class="big green" data-act="pnext" data-arg="lvl">Go to Level ' + (l + 2) + ' now ▶</button>';
+    else if (b.lvlDone && allDone) next = '<button class="big green" data-act="tab" data-arg="quiz">Go to the Quiz ▶</button>';
+    else next = '<button class="big" data-act="pnext">Next problem ▶</button>';
+    next = '<div class="nextrow">' + next + (allDone && !(b.lvlDone && allDone) ? '<button class="big ghost" data-act="tab" data-arg="quiz">Go to the Quiz ▶</button>' : '') + '</div>';
+  } else if (cnt(pr.done) === NP) next = '<div class="nextrow"><button class="big ghost" data-act="tab" data-arg="quiz">Go to the Quiz ▶</button></div>';
+  LEFT.innerHTML = pills + story + boardLeft(b) + next;
+  RIGHT.innerHTML = boardRight(b);
+}
+async function showMe(b){
+  S.mis.showme++; b.shown = true; b.auto = true; b.fb = {ok:true, title:'Watch', why:'Here it is, one coefficient at a time.'};
+  var e = EQ(b);
+  b.co = b.co.map(function(){ return 1; }); render();
+  for (var k = 0; k < e.sp.length; k++){
+    while (b.co[k] < e.ans[k]){
+      await wait(650); if (S.prac.b !== b) return;
+      b.co[k]++; b.fb = {ok:true, title:'Watch', why:'+ on ' + fTxt(e.sp[k].f) + ' → ' + b.co[k]}; render();
+    }
+  }
+  await wait(1000); if (S.prac.b !== b) return;
+  b.auto = false; b.phase = 'done'; b.fb = null; pracScore(b); save(); render();
+}
+
+
+/* ===================================================================
+   PART 4: QUIZ (10 problems, board like Guided but no counting and no tally)
+   =================================================================== */
+function newQuiz(){
+  var q = S.quiz, ids = [];
+  [1,2,3,4,5].forEach(function(l){ shuffle(EQS.filter(function(e){ return e.lvl === l; })).slice(0, 2).forEach(function(e){ ids.push(e.id); }); });
+  q.ids = ids; q.cur = 0; q.res = []; q.b = null; q.view = 'q';
+}
+function quizBoard(){
+  var q = S.quiz;
+  if (!q.ids.length) newQuiz();
+  if (!q.b || q.b.qi !== q.cur || q.b.dead){ q.b = newBoard('quiz', q.ids[q.cur]); q.b.qi = q.cur; }
+  return q.b;
+}
+function quizSubmit(b){
+  if (b.phase !== 'bal') return;
+  var e = EQ(b), t = tally(e, b.co), bad = e.rows.filter(function(r){ return !rowOK(t, r); }), g = gcdAll(b.co), right = eqPlain(e, e.ans);
+  if (bad.length){
+    var r = bad[0];
+    b.fb = {ok:false, title:'Not balanced', why:r + ' doesn’t match: left ' + (t.L[r] || 0) + ', right ' + (t.R[r] || 0) + '. Correct answer: ' + right};
+  } else if (g > 1){
+    b.fb = {ok:false, title:'Not the lowest ratio', why:'It’s balanced, but every coefficient can be divided by ' + g + '. Correct answer: ' + right};
+  } else b.fb = {ok:true, title:'Correct!', why:'Every atom matches, with the lowest whole numbers.'};
+  b.qok = !bad.length && g === 1; b.phase = 'done';
+  var q = S.quiz;
+  q.res[q.cur] = {ok:b.qok ? 1 : 0, co:b.co.slice(), why:b.qok ? '' : b.fb.title};
+  if (q.res.length === NQ && q.res.every(function(x){ return x; })){
+    var sc = q.res.filter(function(x){ return x.ok; }).length;
+    q.last = sc; q.best = q.best === null ? sc : Math.max(q.best, sc); q.tries++;
+  }
+  save(); render();
+}
+function quizScore(){ return S.quiz.res.filter(function(x){ return x && x.ok; }).length; }
+function renderQuiz(){
+  var q = S.quiz;
+  if (!q.ids.length) newQuiz();
+  var pills = '<div class="pills"><span class="lbl">Quiz</span>' + q.ids.map(function(id, k){
+    var r = q.res[k], cls = 'pill' + (k === q.cur && q.view !== 'results' ? ' cur' : '') + (r ? (r.ok ? ' done' : ' miss') : '');
+    return '<span class="' + cls + '" style="display:inline-flex;align-items:center;justify-content:center">' + (r ? (r.ok ? '✓' : '✗') : k + 1) + '</span>';
+  }).join('') + '<span class="streak">Score ' + quizScore() + '/' + q.res.length + '</span></div>';
+  if (q.view === 'results'){
+    var sc = quizScore(), list = q.ids.map(function(id, k){
+      var e = EQS[id], r = q.res[k];
+      return '<tr><td>' + (r.ok ? '✅' : '❌') + ' ' + (k + 1) + '</td><td><span class="ftx">' + eqLine(e, e.ans) + '</span>' + (r.ok ? '' : '<div class="qhint">You: ' + eqLine(e, r.co) + ' · ' + esc(r.why) + '</div>') + '</td></tr>';
+    }).join('');
+    LEFT.innerHTML = pills + '<div class="qbox"><div class="qhead">🏆 QUIZ RESULTS</div><div class="qbody"><table class="mtab" style="max-width:none">' + list + '</table></div></div>' +
+      '<div class="nextrow"><button class="big green" data-act="card">🏆 Completion card</button><button class="big ghost" data-act="qretake">↻ Retake (10 new problems)</button></div>';
+    RIGHT.innerHTML = '<div class="panel"><div class="boardt"><h2>Quiz score</h2></div><div class="vis"><div class="answer" style="font-size:4rem;padding:18px 40px;' + (sc >= 7 ? '' : 'background:#fff7e6;border-color:#f29d12;color:#7a4a00') + '">' + sc + ' / ' + NQ + '</div>' +
+      '<div class="frame" style="font-size:1.2rem">' + Math.round(sc / NQ * 100) + '%</div>' + (q.tries > 1 ? '<div class="qhint">Best score: ' + q.best + ' / ' + NQ + ' · attempts: ' + q.tries + '</div>' : '') + '</div></div>';
+    return;
+  }
+  var b = quizBoard(), e = EQ(b);
+  var story = '<div class="gray story"><div class="t">Question ' + (q.cur + 1) + ' of ' + NQ + ' · On your own</div><div class="sideline" style="margin:2px 0">' + eqLine(e, e.sp.map(function(){ return 1; })) + '</div>' + esc(e.desc) + ' <span class="tag">' + esc(TYPES[e.type]) + '</span></div>';
+  var next = b.phase === 'done' ? '<div class="nextrow"><button class="big" data-act="qnext">' + (q.cur < NQ - 1 ? 'Next question ▶' : '🏆 See my score') + '</button></div>' : '';
+  LEFT.innerHTML = pills + story + boardLeft(b) + next;
+  RIGHT.innerHTML = boardRight(b);
+}
+
+/* ----- completion card ----- */
+function cardData(){
+  var d = new Date();
+  return {when:d.toLocaleDateString(undefined, {weekday:'short', year:'numeric', month:'short', day:'numeric'}) + ' ' + d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'}),
+    learn:pct('learn'), guided:pct('guided'), prac:pct('prac'), quiz:S.quiz.last, best:S.quiz.best, mis:S.mis};
+}
+var MISNAMES = [['sub','Changed a subscript'],['ratio','Not the lowest ratio'],['coef','Forgot the coefficient'],['missed','Missed a formula when counting'],['count','Other counting mistake'],['early','Checked before it was balanced'],['showme','“Show me” used']];
+function cardText(c){
+  return 'Balancing Chemical Equations — Completion Card\n' + c.when + '\nLearn: ' + c.learn + '%   Guided: ' + c.guided + '%   Practice: ' + c.prac + '%   Quiz: ' + (c.quiz === null ? 'not taken' : c.quiz + '/' + NQ + (c.best !== c.quiz ? ' (best ' + c.best + '/' + NQ + ')' : '')) + '\n\nMistakes by type:\n' +
+    MISNAMES.map(function(m){ return '  • ' + m[1] + ': ' + (c.mis[m[0]] || 0); }).join('\n') + '\n\n' + PAGE;
+}
+function cardCanvas(c){
+  var cv = document.createElement('canvas'); cv.width = 900; cv.height = 680;
+  var x = cv.getContext('2d'), F2 = 'system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif';
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 680);
+  x.fillStyle = '#1f3a5f'; x.fillRect(0, 0, 900, 90);
+  x.fillStyle = '#fff'; x.font = 'bold 34px ' + F2; x.fillText('Balancing Chemical Equations', 30, 52);
+  x.font = '20px ' + F2; x.fillText('Completion Card · ' + c.when, 30, 80);
+  var y = 140;
+  [['Learn', c.learn], ['Guided', c.guided], ['Practice', c.prac]].forEach(function(r, i){
+    var bx = 30 + i * 212; x.fillStyle = r[1] === 100 ? '#1d7a35' : '#6a7682'; x.fillRect(bx, y - 34, 200, 70);
+    x.fillStyle = '#fff'; x.font = 'bold 23px ' + F2; x.fillText(r[0] + ': ' + (r[1] === 100 ? '✓ 100%' : r[1] + '%'), bx + 14, y + 9);
+  });
+  x.fillStyle = c.quiz === null ? '#6a7682' : '#f29d12'; x.fillRect(666, y - 34, 204, 70);
+  x.fillStyle = c.quiz === null ? '#fff' : '#2b1a00'; x.font = 'bold 23px ' + F2; x.fillText('Quiz: ' + (c.quiz === null ? '—' : c.quiz + ' / ' + NQ), 680, y + 9);
+  y = 230; x.fillStyle = '#1f3a5f'; x.font = 'bold 24px ' + F2; x.fillText('Mistakes by type', 30, y);
+  x.font = '22px ' + F2;
+  MISNAMES.forEach(function(m, i){
+    var yy = y + 42 + i * 44; x.fillStyle = '#15191e'; x.fillText(m[1], 50, yy);
+    x.font = 'bold 22px ' + F2; x.fillText(String(c.mis[m[0]] || 0), 820, yy); x.font = '22px ' + F2;
+    x.strokeStyle = '#e1e6ec'; x.beginPath(); x.moveTo(40, yy + 14); x.lineTo(860, yy + 14); x.stroke();
+  });
+  x.fillStyle = '#5a6672'; x.font = '18px ' + F2; x.fillText(PAGE, 30, 660);
+  x.strokeStyle = '#1f3a5f'; x.lineWidth = 6; x.strokeRect(3, 3, 894, 674);
+  return cv;
+}
+function openCard(){
+  var c = cardData();
+  var rows = MISNAMES.map(function(m){ return '<tr><td>' + esc(m[1]) + '</td><td>' + (c.mis[m[0]] || 0) + '</td></tr>'; }).join('');
+  modal('<div class="card"><h3>🏆 Balancing Chemical Equations: Completion Card</h3><div>' + esc(c.when) + '</div>' +
+    '<div class="row" style="margin:10px 0">' + [['Learn', c.learn], ['Guided', c.guided], ['Practice', c.prac]].map(function(r){ return '<span class="opt ' + (r[1] === 100 ? 'right' : '') + '">' + r[0] + ': ' + (r[1] === 100 ? '✓ 100%' : r[1] + '%') + '</span>'; }).join('') + '<span class="opt" style="background:#fff7e6;border-color:#f29d12">Quiz: ' + (c.quiz === null ? 'not taken' : '<b>' + c.quiz + ' / ' + NQ + '</b>' + (c.best !== c.quiz ? ' (best ' + c.best + ')' : '')) + '</span></div>' +
+    '<b>Mistakes by type</b><table>' + rows + '</table></div><div id="cardmsg" class="qhint" style="min-height:1.3em;margin-top:6px"></div>' +
+    '<div class="mbtns"><button class="big" data-act="cardcopy">📋 Copy</button><button class="big" data-act="cardpng">⬇ Save PNG</button><button class="big" data-act="cardmail">✉ Email using Google</button><button class="big ghost" data-act="close">Close</button></div>');
+}
+function cardMsg(t){ var el = document.getElementById('cardmsg'); if (el) el.textContent = t; }
+/* ===================================================================
+   RENDER + ACTIONS
+   =================================================================== */
+function render(){
+  if (!unlocked(S.tab)) S.tab = 'learn';
+  renderTabs();
+  if (S.tab === 'learn') renderLearn();
+  else if (S.tab === 'guided') renderGuided();
+  else if (S.tab === 'prac') renderPractice();
+  else renderQuiz();
+  fitBoard();
+}
+/* keep the whole reaction on ONE line: tighten the cards, shrink the molecule pictures,
+   then the formulas, and as a last resort scale the whole row to fit the panel */
+function fitBoard(){
+  var fit = RIGHT.querySelector('.eqfit'), row = fit && fit.querySelector('.eqrow');
+  if (!row) return;
+  function over(){ return row.offsetWidth > fit.clientWidth + 1; }
+  if (!over()) return;
+  document.body.classList.add('measuring');
+  row.classList.add('tight');
+  var svgs = row.querySelectorAll('svg.mol'), k = 1;
+  while (over() && k > 0.5){ k -= 0.08; svgs.forEach(function(sv){ sv.style.width = (parseFloat(sv.getAttribute('width')) * k) + 'px'; sv.style.height = (parseFloat(sv.getAttribute('height')) * k) + 'px'; }); }
+  var fms = row.querySelectorAll('.fm'), fs = parseFloat(getComputedStyle(fms[0]).fontSize), n = 0;
+  while (over() && fs > 16 && n++ < 30){ fs -= 1.5; fms.forEach(function(el){ el.style.fontSize = fs + 'px'; }); }
+  if (over()){
+    var sc = fit.clientWidth / row.offsetWidth;
+    row.style.transformOrigin = '0 0'; row.style.transform = 'scale(' + sc + ')';
+    fit.style.height = (row.offsetHeight * sc) + 'px';
+  }
+  document.body.classList.remove('measuring');
+}
+function goTab(t){
+  if (!unlocked(t)){ modal('<h3>🔒 ' + esc(LOCKMSG[t]) + '</h3><p>The parts unlock in order: Learn → Guided → Practice → Quiz.</p><div class="mbtns"><button class="big" data-act="close">OK</button></div>'); return; }
+  S.tab = t; LV.pick = null; LV.wrong = null; save(); render();
+  if (t === 'learn') startStop();
+  LEFT.scrollTop = 0; window.scrollTo(0, 0);
+}
+function startStop(){ LV.pick = null; LV.wrong = null; LV.frame = 0; render(); playFrames(); }
+
+var ACT = {
+  tab:function(a){ goTab(a); },
+  close:function(){ closeModal(); },
+  reset:function(){ modal('<h3>↺ Start over?</h3><p>This erases all progress for this activity on this device.</p><div class="mbtns"><button class="big" style="background:#b3261e" data-act="resetyes">Yes, start over</button><button class="big ghost" data-act="close">Cancel</button></div>'); },
+  resetyes:function(){ try { localStorage.removeItem(KEY); } catch(e){} clearTimeout(ADV); S = fresh(); closeModal(); render(); startStop(); toast('Progress reset'); },
+  /* learn */
+  lstop:function(a){ S.learn.cur = +a; save(); startStop(); },
+  lopt:function(a){
+    var st = STOPS[S.learn.cur], o = st.opts[+a];
+    if (o.ok){ LV.pick = +a; LV.wrong = null; S.learn.done[S.learn.cur] = 1; save(); }
+    else { LV.wrong = +a; }
+    renderTabs(); renderLearn();
+  },
+  lnext:function(){ if (S.learn.cur < NL - 1){ S.learn.cur++; save(); startStop(); LEFT.scrollTop = 0; } else goTab('guided'); },
+  /* board */
+  inc:function(a){ var b = curBoard(); if (b) changeCo(b, +a, 1); },
+  dec:function(a){ var b = curBoard(); if (b) changeCo(b, +a, -1); },
+  sub:function(a){ var b = curBoard(); if (b && !b.auto) subTap(b, a); },
+  form:function(a){ var b = curBoard(); if (!b || b.auto || b.phase === 'done') return; var s = EQ(b).sp[+a]; b.fb = {ok:true, title:'', why:'To change how many ' + fTxt(s.f) + ', use the + and − buttons next to it.'}; render(); },
+  num:function(a){ var b = curBoard(); if (b) enterNum(b, +a); },
+  pick:function(a){ var b = curBoard(); if (b && b.phase === 'pick') pickRow(b, a); },
+  lowest:function(a){ var b = curBoard(); if (b && b.phase === 'check') lowest(b, a); },
+  check:function(){ var b = curBoard(); if (b) check(b); },
+  ones:function(){ var b = curBoard(); if (!b || !canAdj(b)) return; b.co = b.co.map(function(){ return 1; }); b.fb = null; b.sfb = null; b.warn = null; save(); render(); },
+  showme:function(){ var b = curBoard(); if (b) showMe(b); },
+  /* guided */
+  gprob:function(a){ S.guided.cur = +a; S.guided.b = null; save(); render(); },
+  gnext:function(){ if (S.guided.cur < NG - 1){ S.guided.cur++; S.guided.b = null; save(); render(); LEFT.scrollTop = 0; } else goTab('prac'); },
+  /* practice */
+  plvl:function(a){ clearTimeout(ADV); S.prac.lvl = +a; S.prac.b = null; save(); render(); },
+  pnext:function(a){
+    clearTimeout(ADV);
+    var pr = S.prac;
+    if (a === 'lvl' && pr.lvl < NP - 1){ pr.lvl++; toast('Level ' + (pr.lvl + 1) + ': ' + LEVELS[pr.lvl]); }
+    newPracProblem(); save(); render(); LEFT.scrollTop = 0;
+  },
+  card:function(){ S.prac.cardShown = 1; save(); openCard(); },
+  qnext:function(){ var q = S.quiz; if (q.cur < NQ - 1){ q.cur++; q.b = null; save(); render(); LEFT.scrollTop = 0; } else { q.view = 'results'; save(); render(); setTimeout(openCard, 600); } },
+  qretake:function(){ newQuiz(); save(); render(); },
+  cardcopy:function(){
+    var c = cardData(), text = cardText(c), cv = cardCanvas(c);
+    try {
+      if (navigator.clipboard && window.ClipboardItem){
+        cv.toBlob(function(blob){
+          navigator.clipboard.write([new ClipboardItem({'image/png':blob, 'text/plain':new Blob([text], {type:'text/plain'})})]).then(function(){ cardMsg('✓ Copied (picture + text). Paste it into Google Classroom or an email.'); },
+            function(){ copyText(text, function(ok){ cardMsg(ok ? '✓ Copied the text (this browser blocked the picture; use ⬇ Save PNG for it).' : 'Copy was blocked. Use ⬇ Save PNG instead.'); }); });
+        });
+        return;
+      }
+    } catch(e){}
+    copyText(text, function(ok){ cardMsg(ok ? '✓ Copied the text. Use ⬇ Save PNG for the picture.' : 'Copy was blocked. Use ⬇ Save PNG instead.'); });
+  },
+  cardpng:function(){
+    var cv = cardCanvas(cardData());
+    cv.toBlob(function(blob){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'balancing-equations-card.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000); cardMsg('✓ Saved the PNG to your Downloads.'); });
+  },
+  cardmail:function(){ gmail('Balancing Chemical Equations: Completion Card', cardText(cardData())); }
+};
+
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  var fn = ACT[el.dataset.act]; if (fn) fn(el.dataset.arg, el);
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') ACT.close(); });
+var rsT = null;
+window.addEventListener('resize', function(){ clearTimeout(rsT); rsT = setTimeout(function(){ if (S.tab !== 'learn') render(); }, 200); });
+
+/* ---------- start ---------- */
+render();
+if (S.tab === 'learn') playFrames();
+var anyProgress = cnt(S.learn.done) || cnt(S.guided.done) || cnt(S.prac.done) || S.prac.count.some(function(x){ return x; });
+if (hadSave && anyProgress) setTimeout(function(){ toast('Welcome back — you’re right where you left off'); }, 300);
+window.__S = function(){ return S; };
+window.__T = {EQS:EQS, ACT:ACT, render:render};
+})();
+
+</script>
+</body>
+</html>
