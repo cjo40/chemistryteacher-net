@@ -6,7 +6,7 @@ Free for classroom use. Please link to ChemistryTeacher.net rather than re-hosti
 
 <!-- ACTIVITIES:START (made by make_readme.py from site.json; edit site.json, not this list) -->
 
-## All activities (31)
+## All activities (32)
 
 Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones) and needs no login. Open them at [chemistryteacher.net](https://chemistryteacher.net).
 
@@ -68,6 +68,7 @@ Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones
 
 | Activity | What students do | Topics |
 |---|---|---|
+| **[Acids, Bases & Titration Lab](https://chemistryteacher.net/acids-bases-titration-lab)** | Hands-on virtual lab with no calculations: test the properties of acids and bases, identify mystery samples, make red cabbage indicator to find the pH of household items, then titrate an unknown HCl with NaOH using a buret. A big switch at the top picks Acids & Bases or Titration. | properties of acids and bases, litmus paper (blue turns red in acid), acids + metals make hydrogen gas, conductivity and electrolytes, H⁺ and OH⁻ ions, phenolphthalein indicator, lab safety: never taste or touch, red cabbage (anthocyanin) indicator |
 | **[pH Calculations](https://chemistryteacher.net/ph-calculations)** | Step-by-step pH, pOH, [H⁺] and [OH⁻] conversions: pick the formula, plug in, undo −log with 10⁻ˣ or subtract from 14, then decide acidic or basic. Shows the TI-30XIIS keys for every answer. | pH calculations, pH = −log[H⁺], pOH = −log[OH⁻], pH + pOH = 14, [H⁺] to pH, pH to [H⁺] (10⁻ᵖᴴ), pH to pOH, pOH to [OH⁻] |
 
 ### Energy & Thermochemistry

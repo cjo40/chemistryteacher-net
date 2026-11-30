@@ -287,7 +287,38 @@
     "/solute-solvent-solution": "/molarity-dilution-lab",
     "/dilution-virtual-lab": "/molarity-dilution-lab",
     "/molarity-virtual-lab": "/molarity-dilution-lab",
-    "/making-a-dilution": "/molarity-dilution-lab"
+    "/making-a-dilution": "/molarity-dilution-lab",
+    "/titration": "/acids-bases-titration-lab",
+    "/titration-lab": "/acids-bases-titration-lab",
+    "/titrations": "/acids-bases-titration-lab",
+    "/acid-base-titration": "/acids-bases-titration-lab",
+    "/titration-simulation": "/acids-bases-titration-lab",
+    "/virtual-titration": "/acids-bases-titration-lab",
+    "/titration-virtual-lab": "/acids-bases-titration-lab",
+    "/acids-and-bases": "/acids-bases-titration-lab",
+    "/acids-bases": "/acids-bases-titration-lab",
+    "/acid-base": "/acids-bases-titration-lab",
+    "/acid-base-lab": "/acids-bases-titration-lab",
+    "/acids-and-bases-lab": "/acids-bases-titration-lab",
+    "/properties-of-acids-and-bases": "/acids-bases-titration-lab",
+    "/acid-base-properties": "/acids-bases-titration-lab",
+    "/red-cabbage": "/acids-bases-titration-lab",
+    "/red-cabbage-indicator": "/acids-bases-titration-lab",
+    "/cabbage-indicator": "/acids-bases-titration-lab",
+    "/cabbage-juice-indicator": "/acids-bases-titration-lab",
+    "/red-cabbage-lab": "/acids-bases-titration-lab",
+    "/cabbage-lab": "/acids-bases-titration-lab",
+    "/litmus": "/acids-bases-titration-lab",
+    "/litmus-test": "/acids-bases-titration-lab",
+    "/litmus-paper": "/acids-bases-titration-lab",
+    "/indicators": "/acids-bases-titration-lab",
+    "/acid-base-indicators": "/acids-bases-titration-lab",
+    "/phenolphthalein": "/acids-bases-titration-lab",
+    "/buret": "/acids-bases-titration-lab",
+    "/burette": "/acids-bases-titration-lab",
+    "/neutralization": "/acids-bases-titration-lab",
+    "/neutralization-lab": "/acids-bases-titration-lab",
+    "/endpoint": "/acids-bases-titration-lab"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1164,7 +1195,7 @@
       "title": "pH Calculations Practice: pH, pOH, [H⁺] and [OH⁻] Conversions Step by Step",
       "description": "Free step-by-step pH practice: convert [H⁺] to pH, pH to [H⁺], pH to pOH, pOH to pH, pOH to [OH⁻] and [OH⁻] to pOH. Pick the formula, plug in, use 10⁻ˣ to undo −log, and decide acidic or basic. Mistakes are explained.",
       "unit": "Acids & Bases",
-      "order": 0,
+      "order": 1,
       "card": "Step-by-step pH, pOH, [H⁺] and [OH⁻] conversions: pick the formula, plug in, undo −log with 10⁻ˣ or subtract from 14, then decide acidic or basic. Shows the TI-30XIIS keys for every answer.",
       "topics": [
         "pH calculations",
@@ -1326,6 +1357,41 @@
         "Teachers: ?unlock=all opens every part for a demo, ?mode=explore opens the free-explore lab, and ?email=you@school.org fills in your address on the email button."
       ],
       "classroom": "Project the Notes particle boxes and have students count the flashes (reactions) in each box before answering. Practice works well as independent work. Use the Lab as a virtual pre-lab for a marble chips and acid or antacid tablet lab: students write predictions before each trial and copy the data table into their notebooks. Walk around and check for the green ✓ 100% tabs, and collect the score card in Google Classroom.",
+      "bar": "tl"
+    },
+    "acids-bases-titration-lab": {
+      "name": "Acids, Bases & Titration Lab",
+      "title": "Acids & Bases Virtual Lab: Litmus, Red Cabbage Indicator, pH & Acid-Base Titration (Drag-and-Drop)",
+      "description": "Free drag-and-drop acids and bases lab: test HCl and NaOH with litmus, Mg and phenolphthalein, make red cabbage indicator, find the pH of household items, then titrate unknown HCl with NaOH using a buret. No calculations.",
+      "unit": "Acids & Bases",
+      "order": 0,
+      "card": "Hands-on virtual lab with no calculations: test the properties of acids and bases, identify mystery samples, make red cabbage indicator to find the pH of household items, then titrate an unknown HCl with NaOH using a buret. A big switch at the top picks Acids & Bases or Titration.",
+      "topics": [
+        "properties of acids and bases",
+        "litmus paper (blue turns red in acid)",
+        "acids + metals make hydrogen gas",
+        "conductivity and electrolytes",
+        "H⁺ and OH⁻ ions",
+        "phenolphthalein indicator",
+        "lab safety: never taste or touch",
+        "red cabbage (anthocyanin) indicator",
+        "pH scale: acid, neutral, base",
+        "pH of household items",
+        "neutralization",
+        "acid-base titration with a buret",
+        "reading a buret and the meniscus",
+        "endpoint: faint pink that stays"
+      ],
+      "about": "A drag-and-drop lab bench for acids and bases with no math: students do the lab and watch what happens. A big ACIDS & BASES / TITRATION switch at the top (orange on navy, pink on maroon) picks the part and can be read from across the room; each part keeps its own progress. Lab 1, Properties of Acids & Bases (11 steps): dip blue and red litmus into HCl and NaOH, drop in Mg ribbon (the acid fizzes), test conductivity with a bulb tester (HCl and NaOH light it, distilled water doesn't), add phenolphthalein (NaOH turns pink), compare particle views that show H⁺ in the acid and OH⁻ in the base, answer a safety question (never taste or touch), then use any tests to identify two mystery samples (vinegar, clear soda, household ammonia or washing soda). Lab 2, Red Cabbage Indicator (13 steps): steep chopped red cabbage in hot water, stir, strain it into a bottle, add it to seven pH standards to build a color chart (pH 1–13), put seven household items in a spot plate (lemon juice, vinegar, club soda, distilled water, baking soda, ammonia, drain cleaner), add cabbage juice, read each pH from the chart, sort them into acid, neutral and base, then add ammonia to vinegar until it is neutral. Lab 3, Titration (13 steps): rinse and fill a 50 mL buret with 0.100 M NaOH, read it in a zoom window, pipet 25.00 mL of unknown HCl, add phenolphthalein, set the flask on white paper, then tap the stopcock for one drop or hold it for a stream and swirl the flask until a faint pink stays; read the final volume and reason about what it means. Pink flashes fade fast far from the endpoint and slowly near it; overshooting gives a do-over that tells students where they went too far. Named mistakes are explained as they happen, including litmus mix-ups, misreading the buret (reading upward, wrong whole number, top of the meniscus), stopping early and overshooting. Orange arrows, glowing rings and dashed boxes show what to use next and where it goes. Progress saves on the device, a ⚙ button resets one lab or all of them, tabs show % complete, and a completion card for each part (copy, PNG or email) lists mistakes by type. No student names are collected.",
+      "how": [
+        "Teachers: set the ACIDS & BASES / TITRATION switch at the top before students start (or link with ?topic=ab or ?topic=titration).",
+        "Follow the orange box on the left. Orange arrows, glowing rings and dashed boxes on the bench show what to drag next and where to drop it.",
+        "Drag with a finger or the mouse. Tapping a tool usually works too.",
+        "Titration: tap the stopcock for one drop, or press and hold it for a stream. Drag the flask side to side to swirl, and stop at the first faint pink that stays.",
+        "Acids & Bases: Lab 1 (Properties) then Lab 2 (Cabbage Lab). Titration: Lab 3. Finish each part to get its completion card.",
+        "Teachers: the ⚙ button resets Lab 1, 2, 3 or everything; ?unlock=all opens every lab for a demo, ?lab=3 opens a lab directly, and ?email=you@school.org fills in your address on the email button."
+      ],
+      "classroom": "Use Lab 1 and Lab 2 before pH Calculations so students see what acids, bases and pH mean first, and Lab 3 as a pre-lab before a real titration. Do Acids & Bases (Labs 1–2) one day and Titration (Lab 3) another day. Walk around and check the color of the switch at the top (orange = Acids & Bases, pink = Titration) and the green ✓ 100% tabs.",
       "bar": "tl"
     }
   }
