@@ -374,6 +374,10 @@
         {
           "label": "Worksheet",
           "file": "atomic-theory-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "atomic-theory-worksheet.docx"
         }
       ]
     },
@@ -771,6 +775,10 @@
         {
           "label": "Worksheet",
           "file": "physical-chemical-changes-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "physical-chemical-changes-worksheet.docx"
         }
       ]
     },
