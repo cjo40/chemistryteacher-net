@@ -406,7 +406,17 @@
         "Tap an answer box and use the keypad to enter numbers and charges."
       ],
       "classroom": "Great for the first day of isotopes and ions, as a projector demo, or as practice before a quiz on subatomic particles.",
-      "bar": "tc"
+      "bar": "tc",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "atom-builder-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "atom-builder-worksheet.docx"
+        }
+      ]
     },
     "types-of-radiation": {
       "name": "Types of Radiation: Alpha, Beta & Gamma",
@@ -436,7 +446,17 @@
         "When the Lab Checklist is done, take the 10-question quiz and download or email your score card."
       ],
       "classroom": "Use it as notes and a virtual lab when you can't use real sources, as a pre-lab before a Geiger counter demo, or as review before a nuclear chemistry quiz. The score card can be turned in through Google Classroom or Gmail.",
-      "bar": "bl"
+      "bar": "bl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "types-of-radiation-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "types-of-radiation-worksheet.docx"
+        }
+      ]
     },
     "cloud-chamber": {
       "name": "Cloud Chamber Simulator",
@@ -467,7 +487,17 @@
         "Then take the 10-question quiz and download or email your score card."
       ],
       "classroom": "Use it before or alongside a real cloud chamber demo, when you don't have dry ice or sources, or as review for nuclear chemistry. The score card can be turned in through Google Classroom or Gmail.",
-      "bar": "th"
+      "bar": "th",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "cloud-chamber-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "cloud-chamber-worksheet.docx"
+        }
+      ]
     },
     "nuclear-equations": {
       "name": "Nuclear Equation Builder",
@@ -490,9 +520,19 @@
         "Choose Guided (Levels 1 to 3) or Free Form.",
         "Tap a species to edit it, and tap its symbol to change the element.",
         "Add particles from the palette to the left or right side.",
-        "Press Check to test your equation, or Hint if you are stuck."
+        "Press Check to test your equation, or Hint if you are stuck. Finish a set of 12 to save your best score for that level at the top of the page."
       ],
-      "classroom": "Use it after introducing types of radioactive decay, as guided practice before a nuclear chemistry quiz, or for students to check their paper work."
+      "classroom": "Use it after introducing types of radioactive decay, as guided practice before a nuclear chemistry quiz, or for students to check their paper work.",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "nuclear-equations-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "nuclear-equations-worksheet.docx"
+        }
+      ]
     },
     "lewis-dot-structures": {
       "name": "Lewis Dot Builder",
@@ -863,7 +903,17 @@
         "Identify Unknowns A–C, Mixture M (use the cobalt blue glass) and Tubes 1–3. When all 7 are correct the lab is complete — download, copy or email the score card."
       ],
       "classroom": "Use it alongside a real flame test or spectrum tube demo, as a make-up lab, or as practice reading line spectra before a test on the Bohr model and electron transitions. The score card can be turned in through Google Classroom or Gmail.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "flame-test-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "flame-test-worksheet.docx"
+        }
+      ]
     },
     "scientific-notation": {
       "name": "Scientific Notation & Orders of Magnitude",
