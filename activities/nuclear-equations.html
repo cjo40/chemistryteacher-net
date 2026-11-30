@@ -117,6 +117,14 @@ h1{font-size:1.15rem;margin:0 6px 0 0;color:var(--accent);letter-spacing:.4px;wh
 .modal .big{font-size:3.4rem;font-weight:900;margin:4px 0}
 .modal .muted{color:var(--muted);font-size:.85rem}
 .mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.scorebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.scorebar .lbl{font-weight:800;color:var(--muted);font-size:.85rem;letter-spacing:.3px}
+.sc{display:flex;align-items:baseline;gap:8px;padding:6px 12px;border-radius:10px;border:1px solid var(--border);background:var(--panel);font-weight:700;color:var(--muted)}
+.sc b{color:var(--text)}
+.sc.done{border:2px solid var(--green);background:rgba(61,220,132,.1);color:var(--text)}
+.sc.done .big2{color:var(--green);font-size:1.15rem;font-weight:900}
+.sc .when{font-size:.75rem;color:var(--muted);font-weight:600}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.8rem;padding:4px 6px;min-height:0;margin-left:auto}
 .rgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:12px}
 .rc{border-radius:8px;padding:5px 2px;font-size:.78rem;font-weight:700;background:var(--panel2);border:1px solid var(--border)}
 .rc.r0{border-color:var(--green);color:var(--green)}.rc.r1{border-color:#b6e36b;color:#b6e36b}.rc.r2{border-color:var(--amber);color:var(--amber)}.rc.rx{border-color:var(--red);color:var(--red)}
@@ -148,6 +156,7 @@ h1{font-size:1.15rem;margin:0 6px 0 0;color:var(--accent);letter-spacing:.4px;wh
     <div class="seg" id="levelSeg"><button data-level="1">Level 1</button><button data-level="2">Level 2</button><button data-level="3">Level 3</button></div>
     <div class="progress" id="progress"><span id="qnum"></span><span class="badge" id="tier"></span><span class="tries" id="tries" title="Tries left"></span></div>
   </header>
+  <div class="scorebar" id="scorebar" aria-live="polite"></div>
 
   <div class="top">
     <section class="card eqcard">
@@ -824,6 +833,35 @@ function onNext() {
   S.guided.qi++; loadQuestion();
 }
 
+/* ================= SAVED LEVEL SCORES ================= */
+const SCORE_KEY = 'nuclear-equations-scores-v1';
+function loadScores() { try { return JSON.parse(localStorage.getItem(SCORE_KEY)) || {}; } catch (e) { return {}; } }
+function saveScores(o) { try { localStorage.setItem(SCORE_KEY, JSON.stringify(o)); } catch (e) {} }
+let SCORES = loadScores();
+function recordSet(level, first, pct) {
+  const prev = SCORES[level];
+  const sets = (prev ? prev.sets || 1 : 0) + 1;
+  const better = !prev || first > prev.first || (first === prev.first && pct >= prev.pct);
+  SCORES[level] = better ? { first, pct, when: Date.now(), sets } : Object.assign({}, prev, { sets });
+  saveScores(SCORES);
+  return better;
+}
+function whenText(t) {
+  const d = new Date(t), now = new Date();
+  const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  return d.toDateString() === now.toDateString() ? `today ${time}` : `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${time}`;
+}
+function renderScores() {
+  const chips = [1, 2, 3].map(l => {
+    const x = SCORES[l];
+    if (!x) return `<div class="sc"><b>Level ${l}</b> not finished yet</div>`;
+    return `<div class="sc done" title="Best completed set at Level ${l} (${x.sets} set${x.sets > 1 ? 's' : ''} finished)"><b>Level ${l}</b> <span class="big2">✔ ${x.first}/${SET_SIZE}</span> first try · ${x.pct}% <span class="when">${whenText(x.when)}</span></div>`;
+  }).join('');
+  const any = [1, 2, 3].some(l => SCORES[l]);
+  $('scorebar').innerHTML = `<span class="lbl">Best completed sets:</span>${chips}${any ? '<button class="linkbtn" id="resetScores" type="button">Reset scores</button>' : ''}`;
+  $('levelSeg').querySelectorAll('button').forEach(b => { const l = +b.dataset.level; b.textContent = `Level ${l}${SCORES[l] ? ' ✔' : ''}`; });
+}
+
 /* ================= MODALS ================= */
 function openModal(html) { $('modal').innerHTML = html; $('overlay').hidden = false; }
 function closeModal() { $('overlay').hidden = true; }
@@ -831,6 +869,8 @@ function showResults() {
   const r = S.guided.results;
   const pct = Math.round(r.reduce((a, x) => a + x.pts, 0) / SET_SIZE);
   const first = r.filter(x => x.correct && x.misses === 0).length;
+  const best = recordSet(S.level, first, pct);
+  renderScores();
   const cells = r.map((x, i) => {
     const cls = !x.correct ? 'rx' : ['r0', 'r1', 'r2'][x.misses];
     const mark = !x.correct ? '✘' : '✔';
@@ -842,6 +882,7 @@ function showResults() {
     <div class="muted">${new Date().toLocaleString()}</div>
     <div class="rgrid">${cells}</div>
     <div class="muted" style="margin-top:8px">Q1–4 Easy · Q5–8 Medium · Q9–12 Hard</div>
+    <div style="margin-top:8px;font-weight:700;color:var(--green)">${best ? '✔ Saved. Your best score for this level now shows at the top of the page.' : `Saved. Your best for Level ${S.level} is still ${SCORES[S.level].first}/${SET_SIZE}.`}</div>
     <div class="mrow"><button class="btn primary" data-act="newset">New Set (Level ${S.level})</button></div>
     <div class="muted" style="margin-top:10px">Or change level:</div>
     <div class="mrow">${[1,2,3].map(l => `<button class="btn" data-act="lvl" data-l="${l}">Level ${l}</button>`).join('')}</div>`);
@@ -861,6 +902,12 @@ $('overlay').addEventListener('click', e => {
   if (a === 'newset') { closeModal(); newSet(); }
   else if (a === 'lvl') setLevel(+b.dataset.l);
   else if (a === 'cancel') closeModal();
+  else if (a === 'resetScoresYes') { SCORES = {}; saveScores(SCORES); renderScores(); closeModal(); }
+});
+$('scorebar').addEventListener('click', e => {
+  if (!e.target.closest('#resetScores')) return;
+  openModal(`<h2>Reset scores?</h2><p>This clears the saved Level 1, 2 and 3 scores on this device.</p>
+    <div class="mrow"><button class="btn primary" data-act="resetScoresYes">Yes, reset</button><button class="btn" data-act="cancel">Cancel</button></div>`);
 });
 
 /* ================= ANIMATION ================= */
@@ -1157,8 +1204,8 @@ function selfTest() {
 }
 
 /* ================= INIT ================= */
-buildPeriodicTable(); buildNumpad(); selfTest(); newSet(); resizeCanvas();
-window.__NEB = { S, BANK, selfTest, play, l3Hint }; // for testing
+buildPeriodicTable(); buildNumpad(); selfTest(); newSet(); renderScores(); resizeCanvas();
+window.__NEB = { S, BANK, selfTest, play, l3Hint, showResults }; // for testing
 })();
 </script>
 </body>
