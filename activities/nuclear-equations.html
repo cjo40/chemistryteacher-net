@@ -153,7 +153,7 @@ h1{font-size:1.15rem;margin:0 6px 0 0;color:var(--accent);letter-spacing:.4px;wh
   <header>
     <h1>☢ Nuclear Equation Builder</h1>
     <div class="seg" id="modeSeg"><button data-mode="guided">Guided</button><button data-mode="free">Free Form</button></div>
-    <div class="seg" id="levelSeg"><button data-level="1">Level 1</button><button data-level="2">Level 2</button><button data-level="3">Level 3</button></div>
+    <div class="seg" id="levelSeg"><button data-level="1">Level 1</button><button data-level="2">Level 2</button></div>
     <div class="progress" id="progress"><span id="qnum"></span><span class="badge" id="tier"></span><span class="tries" id="tries" title="Tries left"></span></div>
   </header>
   <div class="scorebar" id="scorebar" aria-live="polite"></div>
@@ -852,12 +852,12 @@ function whenText(t) {
   return d.toDateString() === now.toDateString() ? `today ${time}` : `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${time}`;
 }
 function renderScores() {
-  const chips = [1, 2, 3].map(l => {
+  const chips = [1, 2].map(l => {
     const x = SCORES[l];
     if (!x) return `<div class="sc"><b>Level ${l}</b> not finished yet</div>`;
     return `<div class="sc done" title="Best completed set at Level ${l} (${x.sets} set${x.sets > 1 ? 's' : ''} finished)"><b>Level ${l}</b> <span class="big2">✔ ${x.first}/${SET_SIZE}</span> first try · ${x.pct}% <span class="when">${whenText(x.when)}</span></div>`;
   }).join('');
-  const any = [1, 2, 3].some(l => SCORES[l]);
+  const any = [1, 2].some(l => SCORES[l]);
   $('scorebar').innerHTML = `<span class="lbl">Best completed sets:</span>${chips}${any ? '<button class="linkbtn" id="resetScores" type="button">Reset scores</button>' : ''}`;
   $('levelSeg').querySelectorAll('button').forEach(b => { const l = +b.dataset.level; b.textContent = `Level ${l}${SCORES[l] ? ' ✔' : ''}`; });
 }
@@ -885,7 +885,7 @@ function showResults() {
     <div style="margin-top:8px;font-weight:700;color:var(--green)">${best ? '✔ Saved. Your best score for this level now shows at the top of the page.' : `Saved. Your best for Level ${S.level} is still ${SCORES[S.level].first}/${SET_SIZE}.`}</div>
     <div class="mrow"><button class="btn primary" data-act="newset">New Set (Level ${S.level})</button></div>
     <div class="muted" style="margin-top:10px">Or change level:</div>
-    <div class="mrow">${[1,2,3].map(l => `<button class="btn" data-act="lvl" data-l="${l}">Level ${l}</button>`).join('')}</div>`);
+    <div class="mrow">${[1,2].map(l => `<button class="btn" data-act="lvl" data-l="${l}">Level ${l}</button>`).join('')}</div>`);
 }
 function inProgress() { const g = S.guided; return g.qi > 0 || (g.q && (g.q.misses > 0 || g.q.done)); }
 function requestLevel(l) {
@@ -906,7 +906,7 @@ $('overlay').addEventListener('click', e => {
 });
 $('scorebar').addEventListener('click', e => {
   if (!e.target.closest('#resetScores')) return;
-  openModal(`<h2>Reset scores?</h2><p>This clears the saved Level 1, 2 and 3 scores on this device.</p>
+  openModal(`<h2>Reset scores?</h2><p>This clears the saved Level 1 and 2 scores on this device.</p>
     <div class="mrow"><button class="btn primary" data-act="resetScoresYes">Yes, reset</button><button class="btn" data-act="cancel">Cancel</button></div>`);
 });
 
