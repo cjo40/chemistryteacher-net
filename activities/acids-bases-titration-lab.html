@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acids, Bases &amp; Titration Lab: Properties, Cabbage Indicator &amp; Titration</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#eef1f5;color:#15191e;-webkit-tap-highlight-color:transparent;font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+/* header */
+header{display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 10px 5px 64px;background:#1f3a5f;color:#fff;flex-wrap:wrap}
+.tp-ti header{background:#6b1f4f}
+/* topic switch (big + color-coded so the teacher can read it from across the room) */
+.tsw{display:flex;gap:4px;padding:4px;border-radius:14px;border:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.28);min-height:56px;cursor:pointer;color:#fff}
+.tsw:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tsw .seg{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:128px;padding:2px 14px;border-radius:10px;color:rgba(255,255,255,.62);line-height:1.05;transition:background .2s,color .2s}
+.tsw .seg b{font-size:1.2rem;font-weight:900;letter-spacing:.05em;white-space:nowrap}
+.tsw .seg small{font-size:.78rem;font-weight:800;margin-top:2px}
+.tp-ab .tsw .s-ab{background:#f29d12;color:#2b1a00;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.tp-ti .tsw .s-ti{background:#ff8fc8;color:#3a0a24;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.tp-ti .tab{background:#8a2f68}
+.tp-ti .tab.on{background:#fff;color:#6b1f4f}
+.tp-ti .tab.full{background:#1d7a35;color:#fff}
+header h1{font-size:1.05rem;margin:0;font-weight:700;line-height:1.15}
+header h1 small{display:block;font-weight:500;font-size:.75rem;opacity:.85}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab{min-height:46px;min-width:110px;padding:3px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#2d4f7c;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.tab small{font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px}
+.tab.on{background:#fff;color:#1f3a5f;border-color:#fff}
+.tab.full{background:#1d7a35;border-color:#9fe0b0;color:#fff}
+.tab.full.on{box-shadow:0 0 0 3px #fff inset}
+.tab.lock{opacity:.62}
+.gear{min-width:48px;min-height:48px;border-radius:12px;border:2px solid rgba(255,255,255,.45);background:rgba(0,0,0,.22);color:#fff;font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center}
+.gear:hover{background:rgba(0,0,0,.35)}
+.rsbtn{width:100%;justify-content:flex-start}
+.rsbtn.arm{background:#fdecea;border-color:#b3261e;color:#8c1d18}
+.rsbtn.all{border-color:#b3261e;color:#8c1d18}
+/* layout */
+main{height:calc(100% - 70px);display:grid;grid-template-columns:minmax(370px,40%) 1fr;gap:12px;padding:10px 12px}
+.col{overflow:auto;min-height:0;padding-bottom:6px}
+.panel{background:#fff;border:1px solid #d5dbe2;border-radius:14px;padding:12px}
+#right .panel{min-height:100%;display:flex;flex-direction:column;gap:8px}
+/* step pills */
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pills .lbl{font-weight:700;color:#3b4652;margin-right:2px;font-size:.9rem}
+.pill{min-width:40px;min-height:38px;padding:2px 9px;border-radius:20px;border:2px solid #b9c3ce;background:#fff;font-weight:700;color:#3b4652}
+.pill.cur{border-color:#1f3a5f;background:#1f3a5f;color:#fff}
+.pill.done{border-color:#1d7a35;color:#1d7a35;background:#e6f4ea}
+.pill:disabled{opacity:.45}
+.pill.cur:disabled,.pill.done:disabled{opacity:1}
+.streak{margin-left:auto;font-size:.85rem;font-weight:700;color:#3b4652}
+/* gray reference boxes */
+.gray{background:#eceff3;border:1px solid #cfd6de;border-radius:10px;padding:8px 12px;color:#26303a;margin-bottom:8px;line-height:1.38}
+.gray .t{font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#5a6672;text-transform:uppercase;margin-bottom:2px}
+.recipe{background:#fff7e6;border:2px solid #f29d12;border-radius:10px;padding:6px 12px;margin-bottom:8px;line-height:1.35}
+.recipe .t{font-size:.75rem;font-weight:900;letter-spacing:.05em;color:#8a5200;text-transform:uppercase}
+/* question box */
+.qbox{border:5px solid #f29d12;border-radius:14px;background:#fffdf7;overflow:hidden;margin-bottom:8px}
+.qhead{background:#f29d12;color:#2b1a00;font-weight:800;font-size:.85rem;letter-spacing:.04em;padding:4px 10px}
+.qbody{padding:8px 12px 10px}
+.qtext{font-size:1.18rem;font-weight:800;line-height:1.32}
+.kw{color:#b3141a;text-decoration:underline;text-decoration-color:#d4202a;text-decoration-thickness:3px;text-underline-offset:3px}
+.qhint{font-size:.92rem;color:#4a5560;margin-top:4px;line-height:1.35}
+.ans{border:2px dashed #9aa6b2;border-radius:10px;padding:5px 8px 7px;margin-top:6px;background:#fff}
+.anslbl{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#6a7682;margin-bottom:5px}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.row+.row{margin-top:7px}
+.opt{min-height:48px;padding:6px 14px;border-radius:10px;border:2px solid #9aa6b2;background:#f7f9fb;font-weight:700;font-size:1.02rem;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.opt:hover:not(:disabled){border-color:#1f3a5f}
+.opt.right{background:#e6f4ea;border-color:#1d7a35;color:#145a27}
+.opt.wrong{background:#fdecea;border-color:#b3261e;color:#8c1d18}
+.opt.sel{background:#e3ecf7;border-color:#1f3a5f;color:#1f3a5f}
+.opt.sm{min-height:40px;padding:3px 10px;font-size:.92rem}
+.col1 .opt{width:100%}
+.rlbl{font-weight:900;min-width:30px;font-size:1.1rem}
+.big{min-height:52px;padding:6px 22px;border-radius:12px;border:none;background:#1f3a5f;color:#fff;font-weight:800;font-size:1.12rem}
+.big.green{background:#1d7a35}
+.big.ghost{background:#fff;color:#1f3a5f;border:2px solid #1f3a5f}
+.big.orange{background:#f29d12;color:#2b1a00}
+.big.pink{background:#d81b78}
+.nextrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.qbody .nextrow{margin:8px 0 0}
+.fb{margin-top:8px;border-radius:10px;padding:7px 10px;font-size:.98rem;line-height:1.35}
+.fb.bad{background:#fdecea;border:2px solid #b3261e;color:#6f1510}
+.fb.good{background:#e6f4ea;border:2px solid #1d7a35;color:#0f4720}
+.fb.note{background:#eef5fd;border:2px solid #2b6cb0;color:#123a66}
+.fb .fbt{display:block}
+.doneline{background:#e6f4ea;border:1px solid #8fcca0;border-left:6px solid #1d7a35;color:#0f4720;border-radius:8px;padding:4px 10px;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.glow{animation:glow 1.1s ease-in-out infinite;position:relative;z-index:1}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(242,157,18,.9)}50%{box-shadow:0 0 0 7px rgba(242,157,18,.35)}}
+.boardt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.boardt h2{margin:0;font-size:1rem;color:#1f3a5f}
+.tp-ti .boardt h2{color:#6b1f4f}
+.boardt .sub{margin-left:auto;font-size:.82rem;font-weight:700;color:#5a6672}
+/* notebook */
+.ntab{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:6px}
+.ntab th,.ntab td{border:1px solid #d5dbe2;padding:4px 6px;text-align:left;vertical-align:middle}
+.ntab th{background:#e2e7ed;font-size:.7rem;text-transform:uppercase;letter-spacing:.03em}
+.ntab tr.cur td{background:#fff7e6}
+.ntab td.ok{color:#145a27;font-weight:800}
+.ntab td.no{color:#8c1d18;font-weight:800}
+.sw{display:inline-block;width:20px;height:15px;border-radius:4px;border:1px solid #6a7682;vertical-align:middle;margin-right:3px}
+.chk{list-style:none;margin:4px 0 0;padding:0}
+.chk li{padding:3px 0;font-weight:600;color:#5a6672}
+.chk li.y{color:#145a27}
+.chk li.n2{color:#1f3a5f;font-weight:800}
+/* lab bench */
+.bench{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid #e1e6ec;border-radius:14px;background:#fbfcfe}
+.bench .ldrag{cursor:grab}
+.bench .ldrag:active{cursor:grabbing}
+.bench [data-act]{cursor:pointer}
+.bench text{pointer-events:none}
+.hotz{pointer-events:none;animation:hot 1.1s ease-in-out infinite}
+.halo{pointer-events:none;animation:hot 1.1s ease-in-out infinite}
+@keyframes hot{0%,100%{opacity:1}50%{opacity:.3}}
+.bub{animation:rise 1.5s linear infinite;pointer-events:none}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(-46px);opacity:0}}
+.steam{animation:steam 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.7}100%{transform:translateY(-34px);opacity:0}}
+.fall{animation:fall .45s ease-in;pointer-events:none}
+@keyframes fall{from{transform:translateY(0);opacity:1}to{transform:translateY(30px);opacity:0}}
+.flow{stroke-dasharray:6 6;animation:flow .4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.pop{animation:popin .5s ease-out}
+@keyframes popin{from{opacity:0}to{opacity:1}}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px}
+.mbox{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:96vh;overflow:auto;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.mbox h3{margin:0 0 8px;color:#1f3a5f}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f3a5f;color:#fff;padding:10px 18px;border-radius:24px;font-weight:700;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .6s;max-width:92vw;text-align:center}
+.card{border:3px solid #1f3a5f;border-radius:14px;padding:12px 16px}
+.card table{border-collapse:collapse;width:100%}
+.card td{padding:2px 6px;border-bottom:1px solid #e1e6ec;font-size:.9rem}
+.card .opt{min-height:36px;padding:3px 10px;font-size:.92rem}
+.card td:last-child{text-align:right;font-weight:800}
+@media (max-width:900px){
+  main{display:block;height:auto}
+  .col{overflow:visible}
+  #right{margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="tp-ab">
+<header>
+  <h1>Acids, Bases &amp; Titration Lab<small>Test properties · Cabbage indicator · Titrate an unknown</small></h1>
+  <button class="tsw" id="topicSw" role="switch" aria-checked="false" aria-label="Topic: Acids and Bases, or Titration" title="Switch topic: Acids &amp; Bases or Titration">
+    <span class="seg s-ab" data-topic="ab"><b>ACIDS &amp; BASES</b><small>Labs 1 &amp; 2</small></span>
+    <span class="seg s-ti" data-topic="ti"><b>TITRATION</b><small>Lab 3</small></span>
+  </button>
+  <nav class="tabs" id="tabs"></nav>
+  <button class="gear" data-act="gear" aria-label="Settings: reset labs" title="Settings: reset labs">⚙</button>
+</header>
+<main>
+  <section class="col" id="left"></section>
+  <section class="col" id="right"></section>
+</main>
+<script>
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var UNLOCK = Q.get('unlock') === 'all';
+var EMAIL = Q.get('email') || '';
+var KEY = 'ctn-acids-bases-titration-lab-v1';
+var PAGE = 'chemistryteacher.net/acids-bases-titration-lab';
+var LEFT = document.getElementById('left'), RIGHT = document.getElementById('right'), TABS = document.getElementById('tabs');
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+function R(a, b){ return a + Math.random() * (b - a); }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function has(a, x){ return !!a && a.indexOf(x) >= 0; }
+function f2(x){ return (Math.round(x * 100) / 100).toFixed(2); }
+function r2(x){ return Math.round(x * 100) / 100; }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* ===== colors ===== */
+var WATERC = '#dcecf8', NAOHC = '#d6eaf8', PINK = 'rgb(232,56,154)', LBLUE = '#3b7fd4', LRED = '#d94b4b';
+function parseCol(c){
+  var m = /rgb\((\d+),\s*(\d+),\s*(\d+)\)/.exec(c); if (m) return [+m[1], +m[2], +m[3]];
+  if (c && c.charAt(0) === '#'){ var h = c.slice(1); if (h.length === 3) h = h.replace(/./g, '$&$&'); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+  return null;
+}
+function mixC(a, b, t){ var A = parseCol(a), B = parseCol(b); t = clamp(t, 0, 1); return 'rgb(' + A.map(function(v, i){ return Math.round(v + (B[i] - v) * t); }).join(',') + ')'; }
+function shade(c, f){ var a = parseCol(c); if (!a) return c; return 'rgb(' + a.map(function(v){ return Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f); }).join(',') + ')'; }
+/* red cabbage (anthocyanin) colors by pH */
+var CABS = [[1, [204,16,58]], [3, [234,72,156]], [5, [196,58,150]], [7, [104,64,162]], [9, [42,108,206]], [11, [28,156,108]], [13, [214,204,40]]];
+function cabCol(ph){
+  ph = clamp(ph, 1, 13);
+  for (var i = 0; i < CABS.length - 1; i++){ var a = CABS[i], b = CABS[i + 1]; if (ph <= b[0]){ var t = (ph - a[0]) / (b[0] - a[0]); return 'rgb(' + a[1].map(function(v, j){ return Math.round(v + (b[1][j] - v) * t); }).join(',') + ')'; } }
+  return 'rgb(' + CABS[CABS.length - 1][1].join(',') + ')';
+}
+var JUICE = cabCol(6.6);
+
+/* ===== particle positions (fixed, so dots don't jump around) ===== */
+var PTS = (function(){
+  var s = 20261129;
+  function r(){ s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  var out = [], tries = 0;
+  while (out.length < 48 && tries < 8000){
+    tries++;
+    var a = r() * 2 * Math.PI, rr = Math.sqrt(r()) * 0.82, x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+    if (out.every(function(p){ return (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y) > 0.035; })) out.push([x, y]);
+  }
+  return out;
+})();
+var UID = 0;
+
+/* ===== state ===== */
+var UNK_A = [{n:'vinegar', sub:'acetic acid in water', type:'acid'}, {n:'clear soda', sub:'citric + carbonic acid', type:'acid'}];
+var UNK_B = [{n:'household ammonia', sub:'NH₃ in water', type:'base'}, {n:'washing soda', sub:'Na₂CO₃ in water', type:'base'}];
+var HCLM = [0.0618, 0.0694, 0.0742, 0.0786, 0.0832];
+function freshD(i){
+  if (i === 0) return {r:[{}, {}, {}, {}, {}], mg:[0,0,0,0,0], ph:[0,0,0,0,0], coAt:-1, last:null, ua:Math.floor(Math.random() * 2), ub:Math.floor(Math.random() * 2), aFirst:Math.random() < .5, cls:['', ''], ok:[0, 0]};
+  if (i === 1) return {cab:0, stir:0, juice:0, std:[0,0,0,0,0,0,0], wells:[-1,-1,-1,-1,-1,-1,-1], ind:[0,0,0,0,0,0,0], est:[null,null,null,null,null,null,null], sel:-1,
+    cls:['','','','','','',''], mark:['','','','','','',''], order:shuffle([0, 1, 2, 3, 4, 5, 6]), nph:-1, nAdds:0, qi:0, qo:{}};
+  var M = pick(HCLM);
+  return {rinsed:0, filled:0, init:r2(Math.floor(R(2, 18)) * 0.05), add:0, hcl:0, pip:0, drops:0, placed:0, flash:0, over:0, M:M, Vend:r2(M * 250),
+    o1:null, o2:null, rd1:null, rd2:null, tries:0, lastOver:0, busy:0};
+}
+function freshLab(i){ return {step:0, ready:false, fb:null, pick:null, wrong:null, done:0, ever:0, d:freshD(i)}; }
+function fresh(){ return {topic:'ab', tab:0, last:{ab:0, ti:2}, labs:[0, 1, 2].map(freshLab), mis:{ab:{}, ti:{}}}; }
+var S, hadSave = false;
+try { var raw = localStorage.getItem(KEY); if (raw){ S = JSON.parse(raw); hadSave = true; } } catch(e){}
+if (!S || !S.labs || S.labs.length !== 3 || !S.mis || !S.mis.ab){ S = fresh(); hadSave = false; }
+if (!S.last) S.last = {ab:0, ti:2};
+S.topic = S.tab >= 2 ? 'ti' : 'ab';
+var TOPIC = {ab:[0, 1], ti:[2]};
+function topicOf(i){ return i >= 2 ? 'ti' : 'ab'; }
+S.labs.forEach(function(L){ if (L.d) L.d.busy = 0; });
+var saveT = null;
+function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); });
+
+/* ===== UI helpers ===== */
+function qbox(head, qtext, hint, ansHTML, fb, extra){
+  return '<div class="qbox"><div class="qhead">' + head + '</div><div class="qbody"><div class="qtext">' + qtext + '</div>' +
+    (hint ? '<div class="qhint">' + hint + '</div>' : '') +
+    (ansHTML ? '<div class="ans"><div class="anslbl">✎ YOUR ANSWER</div>' + ansHTML + '</div>' : '') +
+    fbHTML(fb) + (extra || '') + '</div></div>';
+}
+function fbHTML(fb){
+  if (!fb) return '';
+  var cls = fb.ok ? 'good' : fb.note ? 'note' : 'bad', mark = fb.ok ? '✓ ' : fb.note ? '💡 ' : '✗ ';
+  return '<div class="fb ' + cls + '" role="status">' + (fb.title ? '<b class="fbt">' + mark + esc(fb.title) + '</b>' : '') + (fb.why || '') + '</div>';
+}
+function toast(msg){
+  document.querySelectorAll('.toast').forEach(function(t){ t.remove(); });
+  var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(function(){ t.style.opacity = '0'; }, 3000); setTimeout(function(){ t.remove(); }, 3800);
+}
+var modalEl = null;
+function modal(html){
+  closeModal();
+  modalEl = document.createElement('div'); modalEl.className = 'modal';
+  modalEl.innerHTML = '<div class="mbox" role="dialog" aria-modal="true">' + html + '</div>';
+  modalEl.addEventListener('click', function(e){ if (e.target === modalEl) closeModal(); });
+  document.body.appendChild(modalEl);
+}
+function closeModal(){ if (modalEl){ modalEl.remove(); modalEl = null; } }
+
+/* ===== step engine ===== */
+var END = {id:'end', kind:'end', drag:[], glow:[], hot:[]};
+function cur(){ return S.labs[S.tab]; }
+function stp(){ var L = cur(); return L.done ? END : (LABS[S.tab].steps[L.step] || END); }
+function sid(){ return stp().id; }
+function idx(lab, id){ var s = LABS[lab].steps; for (var i = 0; i < s.length; i++) if (s[i].id === id) return i; return -1; }
+function past(lab, id){ var L = S.labs[lab]; return L.done || L.step > idx(lab, id); }
+function atOrPast(lab, id){ var L = S.labs[lab]; return L.done || L.step >= idx(lab, id); }
+function good(why, title){ var L = cur(); if (L.ready) return; L.ready = true; L.fb = {ok:true, title:title || 'Nice work!', why:why}; save(); }
+function bad(mis, title, why){ var M = S.mis[topicOf(S.tab)]; M[mis] = (M[mis] || 0) + 1; cur().fb = {ok:false, title:title, why:why}; save(); }
+function note(title, why){ cur().fb = {note:true, title:title, why:why}; }
+function busyStep(){ var L = cur(); if (L.done) { toast('This lab is done. Tap ↻ Redo to do it again.'); return true; } if (L.ready && stp().kind === 'do'){ toast('Step done! Tap Next ▶ to keep going.'); return true; } return false; }
+function notNow(){ toast('Not that one yet. Follow the orange box on the left.'); }
+function pct(i){ var L = S.labs[i]; if (L.done || L.ever) return 100; return Math.round(L.step / LABS[i].steps.length * 100); }
+function unlocked(i){ var L = S.labs[i]; return UNLOCK || i === 0 || i === 2 || L.done || L.ever || L.step > 0 || S.labs[i - 1].done || S.labs[i - 1].ever; }
+function topicDone(t){ return TOPIC[t || S.topic].every(function(i){ var L = S.labs[i]; return L.done || L.ever; }); }
+
+/* ===================================================================
+   SVG PARTS (bench viewBox 660 × 420)
+   =================================================================== */
+var ZONES = [], ST = END, HOT = [], GLOWA = [], ANIM = null;
+function zone(k, x, y, w, h, label, show){
+  ZONES.push({k:k, x:x, y:y, w:w, h:h});
+  if (show === false || (show !== true && !has(HOT, k)) || cur().ready || cur().d.over) return '';
+  return '<rect class="hotz" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="rgba(242,157,18,.08)" stroke="#f29d12" stroke-width="3" stroke-dasharray="8 5"/>' +
+    (label ? '<text class="hotz" x="' + (x + w / 2) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="12.5" font-weight="900" fill="#c56a00" stroke="#fff" stroke-width="3" paint-order="stroke">' + label + '</text>' : '');
+}
+function zoneOf(k){ for (var i = 0; i < ZONES.length; i++) if (ZONES[i].k === k) return ZONES[i]; return null; }
+/* a draggable/tappable thing. halo = [cx, cy, r] relative to its own origin */
+function item(k, inner, x, y, halo){
+  var on = has(ST.drag, k), gl = has(GLOWA, k) && !cur().ready && !cur().d.over, bx = x, by = y;
+  if (DR && DR.k === k && DR.moved){ x += DR.dx; y += DR.dy; }
+  return '<g data-k="' + k + '" data-bx="' + bx + '" data-by="' + by + '"' + (on ? ' class="ldrag"' : '') + ' transform="translate(' + x + ',' + y + ')">' +
+    (gl && halo ? '<circle class="halo" cx="' + halo[0] + '" cy="' + halo[1] + '" r="' + halo[2] + '" fill="rgba(242,157,18,.18)" stroke="#f29d12" stroke-width="3" stroke-dasharray="7 5"/>' : '') + inner + '</g>';
+}
+function T(x, y, s, o){
+  o = o || {};
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o.a || 'middle') + '" font-size="' + (o.fs || 12) + '" font-weight="' + (o.fw || 800) + '" fill="' + (o.c || '#3b4652') + '"' + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.halo ? ' stroke="#fff" stroke-width="3.5" paint-order="stroke"' : '') + '>' + s + '</text>';
+}
+function grad(top, bot){ var id = 'g' + (UID++); return {id:id, def:'<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + top + '"/><stop offset="1" stop-color="' + bot + '"/></linearGradient>', fill:'url(#' + id + ')'}; }
+function liq(fill){ if (!fill || fill.indexOf('url(') === 0) return {def:'', fill:fill}; return grad(shade(fill, .14), shade(fill, -.14)); }
+function surf(x1, x2, y, clip){
+  var c = clip ? ' clip-path="url(#' + clip + ')"' : '', m = ((x1 + x2) / 2).toFixed(1);
+  return '<path d="M' + x1 + ' ' + (y - 1.5).toFixed(1) + ' Q' + m + ' ' + (y + 3.5).toFixed(1) + ' ' + x2 + ' ' + (y - 1.5).toFixed(1) + '" fill="none" stroke="rgba(13,42,85,.28)" stroke-width="1.4"' + c + '/>' +
+    '<path d="M' + (x1 + 2) + ' ' + (y - .6).toFixed(1) + ' Q' + m + ' ' + (y + 2.2).toFixed(1) + ' ' + (x2 - 2) + ' ' + (y - .6).toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.5"' + c + '/>';
+}
+function liqRect(x, y, w, h, fill, clip){
+  var lq = liq(fill), c = clip ? ' clip-path="url(#' + clip + ')"' : '';
+  return lq.def + '<rect x="' + x + '" y="' + (+y).toFixed(1) + '" width="' + w + '" height="' + (+h).toFixed(1) + '" fill="' + lq.fill + '"' + c + '/><rect x="' + x + '" y="' + (+y).toFixed(1) + '" width="' + w + '" height="' + (+h).toFixed(1) + '" fill="url(#gEdge)"' + c + '/>';
+}
+function ghs(x, y, sc){
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + (sc || 1) + ')" pointer-events="none"><rect x="-9" y="-9" width="18" height="18" transform="rotate(45)" fill="#fff" stroke="#d32f2f" stroke-width="2.6"/>' +
+    '<path d="M-6 -3 l3 -4 M2 -3 l3 -4" stroke="#1f2832" stroke-width="1.8" stroke-linecap="round"/><path d="M-7 3 h14 v3 h-14 Z" fill="#1f2832"/><circle cx="-4.5" cy="0" r="1.3" fill="#1f2832"/><circle cx="3.5" cy="0" r="1.3" fill="#1f2832"/></g>';
+}
+function shine(x, y, w, h){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (w / 2) + '" fill="url(#gShine)" pointer-events="none"/>'; }
+function shadowE(cx, cy, rx, ry){ return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + (ry || 6) + '" fill="url(#gShadow)" pointer-events="none"/>'; }
+function radial(id, a, b, c){ return '<radialGradient id="' + id + '" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="' + a + '"/><stop offset=".45" stop-color="' + b + '"/><stop offset="1" stop-color="' + c + '"/></radialGradient>'; }
+var DEFS = '<defs>' +
+  '<linearGradient id="gShine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+  '<linearGradient id="gGlass" x1="0" x2="1"><stop offset="0" stop-color="#dcebf7" stop-opacity=".75"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".25"/><stop offset="1" stop-color="#c9dcee" stop-opacity=".7"/></linearGradient>' +
+  '<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fa"/><stop offset="1" stop-color="#dde4eb"/></linearGradient>' +
+  '<linearGradient id="gCounter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a545e"/><stop offset=".12" stop-color="#353d46"/><stop offset="1" stop-color="#1f252c"/></linearGradient>' +
+  '<radialGradient id="gLight" cx=".22" cy="0" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+  '<linearGradient id="gEdge" x1="0" x2="1"><stop offset="0" stop-color="#0d2a55" stop-opacity=".24"/><stop offset=".2" stop-color="#0d2a55" stop-opacity="0"/><stop offset=".8" stop-color="#0d2a55" stop-opacity="0"/><stop offset="1" stop-color="#0d2a55" stop-opacity=".24"/></linearGradient>' +
+  '<radialGradient id="gWellIn" cx=".5" cy=".35" r=".65"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#eef2f6"/><stop offset="1" stop-color="#b3bfcb"/></radialGradient>' +
+  '<radialGradient id="gWellSh" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>' +
+  '<linearGradient id="gPorc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ec"/></linearGradient>' +
+  '<linearGradient id="gAmber" x1="0" x2="1"><stop offset="0" stop-color="#6b3409"/><stop offset=".35" stop-color="#c8802f"/><stop offset=".6" stop-color="#9a5418"/><stop offset="1" stop-color="#5e2d07"/></linearGradient>' +
+  '<linearGradient id="gGreenG" x1="0" x2="1"><stop offset="0" stop-color="#6fae7f" stop-opacity=".85"/><stop offset=".45" stop-color="#d4f0dc" stop-opacity=".55"/><stop offset="1" stop-color="#5f9d70" stop-opacity=".85"/></linearGradient>' +
+  '<linearGradient id="gEnamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f8fa"/><stop offset="1" stop-color="#c5ced7"/></linearGradient>' +
+  '<linearGradient id="gHotTop" x1="0" x2="1"><stop offset="0" stop-color="#e3e8ed"/><stop offset=".5" stop-color="#ffb7a1"/><stop offset="1" stop-color="#e3e8ed"/></linearGradient>' +
+  '<linearGradient id="gHDPE" x1="0" x2="1"><stop offset="0" stop-color="#cfd6dd"/><stop offset=".4" stop-color="#f7f9fb"/><stop offset="1" stop-color="#bcc5ce"/></linearGradient>' +
+  '<linearGradient id="gLemon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff27a"/><stop offset=".55" stop-color="#ffd52e"/><stop offset="1" stop-color="#e0a800"/></linearGradient>' +
+  '<linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#a77d12"/><stop offset=".45" stop-color="#f3d26b"/><stop offset="1" stop-color="#8a6508"/></linearGradient>' +
+  '<linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f6f9"/><stop offset=".45" stop-color="#c3ccd6"/><stop offset="1" stop-color="#8794a2"/></linearGradient>' +
+  '<linearGradient id="gMetalH" x1="0" x2="1"><stop offset="0" stop-color="#8794a2"/><stop offset=".35" stop-color="#eef2f6"/><stop offset="1" stop-color="#9aa6b2"/></linearGradient>' +
+  '<linearGradient id="gBal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55667a"/><stop offset=".15" stop-color="#3a4857"/><stop offset="1" stop-color="#1f2832"/></linearGradient>' +
+  '<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c194"/><stop offset=".5" stop-color="#c99c69"/><stop offset="1" stop-color="#9c6e40"/></linearGradient>' +
+  '<linearGradient id="gPlastic" x1="0" x2="1"><stop offset="0" stop-color="#dfe9f2"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#c8d6e3"/></linearGradient>' +
+  '<linearGradient id="gRubber" x1="0" x2="1"><stop offset="0" stop-color="#e46a5f"/><stop offset=".5" stop-color="#c62828"/><stop offset="1" stop-color="#8e1a14"/></linearGradient>' +
+  '<linearGradient id="gCap" x1="0" x2="1"><stop offset="0" stop-color="#5b9ae0"/><stop offset="1" stop-color="#1e4f8f"/></linearGradient>' +
+  '<linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c47ad0"/><stop offset=".55" stop-color="#7b2a8c"/><stop offset="1" stop-color="#4a1258"/></linearGradient>' +
+  '<linearGradient id="gHot" x1="0" x2="1"><stop offset="0" stop-color="#b8c2cc"/><stop offset=".5" stop-color="#e7ecf1"/><stop offset="1" stop-color="#b8c2cc"/></linearGradient>' +
+  radial('gH', '#ff9a8f', '#d93025', '#7f1010') + radial('gOH', '#d9b3ff', '#7b3fc4', '#3b136e') + radial('gCl', '#b4ecae', '#2e9a3a', '#145a1e') + radial('gNa', '#eef2f5', '#8f9ba7', '#4a5866') +
+  '<radialGradient id="gBulb"><stop offset="0" stop-color="#fff9c4" stop-opacity="1"/><stop offset=".4" stop-color="#ffe066" stop-opacity=".75"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>' +
+  '<radialGradient id="gLens" cx=".38" cy=".32" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfeaf6"/></radialGradient>' +
+  '<radialGradient id="gShadow"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".6" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
+  '<radialGradient id="gFlash"><stop offset="0" stop-color="' + PINK + '" stop-opacity="1"/><stop offset=".6" stop-color="' + PINK + '" stop-opacity=".55"/><stop offset="1" stop-color="' + PINK + '" stop-opacity="0"/></radialGradient>' +
+  '<clipPath id="bclip"><rect x="0" y="0" width="660" height="420" rx="12"/></clipPath>' +
+  '<marker id="arO" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5 Z" fill="#f29d12"/></marker>' +
+  '<marker id="arR" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b3261e"/></marker>' +
+  '</defs>';
+var COUNTERY = [370, 394, 400];
+function benchBG(cy){
+  var s = '<g clip-path="url(#bclip)" pointer-events="none"><rect x="0" y="0" width="660" height="420" fill="url(#gWall)"/>';
+  var top = cy - 12;
+  for (var y0 = 0, r = 0; y0 < top; y0 += 30, r++){
+    var y1 = Math.min(y0 + 30, top);
+    if (y1 < top) s += '<line x1="0" x2="660" y1="' + y1 + '" y2="' + y1 + '" stroke="#d9e0e7" stroke-width="1.4"/>';
+    for (var x = (r % 2 ? 33 : 0); x <= 660; x += 66) s += '<line x1="' + x + '" x2="' + x + '" y1="' + y0 + '" y2="' + y1 + '" stroke="#d9e0e7" stroke-width="1.4"/>';
+  }
+  s += '<rect x="0" y="0" width="660" height="' + top + '" fill="url(#gLight)"/>';
+  s += '<rect x="0" y="' + top + '" width="660" height="12" fill="#c6d0da"/><rect x="0" y="' + top + '" width="660" height="2" fill="#eef2f6"/>';
+  s += '<rect x="0" y="' + cy + '" width="660" height="' + (420 - cy) + '" fill="url(#gCounter)"/>';
+  s += '<rect x="0" y="' + cy + '" width="660" height="2.5" fill="#7f8c99"/><rect x="0" y="' + (cy + 2.5) + '" width="660" height="7" fill="rgba(255,255,255,.05)"/>';
+  for (var i = 0; i < 80; i++){ var sx = (i * 97 + 13) % 660, sy = cy + 6 + (i * 37) % Math.max(4, 420 - cy - 8); s += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (i % 3 ? .7 : 1.1) + '" fill="rgba(255,255,255,' + (i % 2 ? .08 : .16) + ')"/>'; }
+  return s + '</g>';
+}
+function shelf(x, y, w){
+  var s = '<g pointer-events="none">';
+  [x + 20, x + w - 20].forEach(function(bx){ s += '<path d="M' + (bx - 6) + ' ' + (y + 14) + ' L' + (bx + 4) + ' ' + (y + 14) + ' L' + (bx + 4) + ' ' + (y + 34) + ' Z" fill="url(#gMetalH)" stroke="#5a6672" stroke-width="1"/>'; });
+  s += '<rect x="' + (x + 4) + '" y="' + (y + 14) + '" width="' + (w - 8) + '" height="5" fill="rgba(0,0,0,.14)"/>';
+  s += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="14" rx="3" fill="url(#gWood)" stroke="#7d5632" stroke-width="1.5"/>';
+  for (var g = 0; g < 2; g++){ var gy = y + 5 + g * 4; s += '<path d="M' + (x + 6) + ' ' + gy + ' Q' + (x + w * .3) + ' ' + (gy - 2) + ' ' + (x + w * .55) + ' ' + gy + ' T' + (x + w - 6) + ' ' + gy + '" fill="none" stroke="rgba(90,55,20,.22)" stroke-width=".9"/>'; }
+  return s + '<rect x="' + (x + 2) + '" y="' + (y + 1) + '" width="' + (w - 4) + '" height="2" rx="1" fill="rgba(255,255,255,.4)"/></g>';
+}
+/* particle view. groups: [count, fill, sign] — mixed together, not in clumps */
+function lensMix(cx, cy, r, groups, title, sub){
+  var id = 'cl' + (UID++), h = '';
+  if (title) h += T(cx, cy - r - 9, title, {fs:10.5, fw:900, c:'#4a5866', ls:'.4', halo:1});
+  h += '<circle cx="' + cx + '" cy="' + (cy + 3) + '" r="' + (r + 4) + '" fill="rgba(0,0,0,.12)"/>';
+  h += '<clipPath id="' + id + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '"/></clipPath><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#gLens)"/><g clip-path="url(#' + id + ')">';
+  for (var j = 0; j < 20; j++){ var q = PTS[PTS.length - 1 - j]; h += '<circle cx="' + (cx + q[1] * r).toFixed(1) + '" cy="' + (cy + q[0] * r).toFixed(1) + '" r="' + (r * .04).toFixed(1) + '" fill="#b6cde3"/>'; }
+  var tok = [], mx = 0;
+  groups.forEach(function(g){ mx = Math.max(mx, g[0]); });
+  for (var i = 0; i < mx; i++) groups.forEach(function(g){ if (i < g[0]) tok.push(g); });
+  var dr = Math.max(4.5, r * .11);
+  tok.slice(0, PTS.length - 20).forEach(function(g, k){
+    var p = PTS[k], px = cx + p[0] * r, py = cy + p[1] * r;
+    h += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + dr.toFixed(1) + '" fill="' + g[1] + '" stroke="#fff" stroke-width="1"/>';
+    if (g[2]) h += '<text x="' + px.toFixed(1) + '" y="' + (py + dr * .55).toFixed(1) + '" text-anchor="middle" font-size="' + (dr * 1.6).toFixed(1) + '" font-weight="900" fill="#fff">' + g[2] + '</text>';
+  });
+  h += '</g><circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 1.5) + '" fill="none" stroke="#2d3b4c" stroke-width="5"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 1.5) + '" fill="none" stroke="#8a97a5" stroke-width="1.2"/>';
+  h += '<path d="M' + (cx - r * .62).toFixed(1) + ' ' + (cy - r * .3).toFixed(1) + ' A' + (r * .72).toFixed(1) + ' ' + (r * .72).toFixed(1) + ' 0 0 1 ' + (cx - r * .18).toFixed(1) + ' ' + (cy - r * .7).toFixed(1) + '" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="' + Math.max(2, r * .07).toFixed(1) + '" stroke-linecap="round"/>';
+  if (sub) h += T(cx, cy + 4, sub, {fs:11, c:'#7a8692'});
+  return h;
+}
+function ionKey(x, y, list){ var h = '', xx = x; list.forEach(function(it){ h += '<circle cx="' + xx + '" cy="' + y + '" r="6" fill="' + it[0] + '" stroke="#fff"/>' + T(xx + 9, y + 4, it[1], {a:'start', fs:11, fw:900, c:'#26303a', halo:1}); xx += 18 + it[1].length * 7; }); return h; }
+function beakerSVG(x, y, w, h, frac, fill, o){
+  o = o || {};
+  var id = 'cb' + (UID++), lh = clamp(frac, 0, 1.05) * h * .85, ly = y + h - lh;
+  var path = 'M' + x + ' ' + y + ' L' + x + ' ' + (y + h - 10) + ' Q' + x + ' ' + (y + h) + ' ' + (x + 10) + ' ' + (y + h) + ' L' + (x + w - 10) + ' ' + (y + h) + ' Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w) + ' ' + (y + h - 10) + ' L' + (x + w) + ' ' + y;
+  var s = '<clipPath id="' + id + '"><path d="' + path + ' Z"/></clipPath>';
+  s += '<path d="' + path + ' Z" fill="url(#gGlass)"/>';
+  if (lh > 0) s += liqRect(x, ly, w, lh + 2, fill, id) + surf(x, x + w, ly, id);
+  if (o.inner) s += '<g clip-path="url(#' + id + ')">' + o.inner(ly) + '</g>';
+  for (var g = 1; g <= 3; g++){ var gy = y + h - g * .25 * h * .85; s += '<line x1="' + (x + 5) + '" x2="' + (x + (g === 2 ? 17 : 11)) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="rgba(38,48,58,.5)" stroke-width="1.3"/>'; }
+  s += '<path d="M' + (x + 2.5) + ' ' + (y + 2) + ' L' + (x + 2.5) + ' ' + (y + h - 11) + ' Q' + (x + 2.5) + ' ' + (y + h - 2.5) + ' ' + (x + 11) + ' ' + (y + h - 2.5) + ' L' + (x + w - 11) + ' ' + (y + h - 2.5) + ' Q' + (x + w - 2.5) + ' ' + (y + h - 2.5) + ' ' + (x + w - 2.5) + ' ' + (y + h - 11) + ' L' + (x + w - 2.5) + ' ' + (y + 2) + '" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.4"/>';
+  s += shine(x + 6, y + 10, Math.max(5, w * .05), h - 26) + shine(x + w - 10, y + 16, 3, h - 40);
+  s += '<path d="M' + (x - 8) + ' ' + (y - 3) + ' L' + x + ' ' + y + path.slice(path.indexOf(' L')) + ' L' + (x + w + 6) + ' ' + (y - 3) + '" fill="none" stroke="#4a5866" stroke-width="2.5" stroke-linejoin="round"/>';
+  s += '<line x1="' + (x - 6) + '" x2="' + (x + w + 4) + '" y1="' + (y - 1.5) + '" y2="' + (y - 1.5) + '" stroke="rgba(255,255,255,.8)" stroke-width="1.1"/>';
+  s += '<line x1="' + (x + 8) + '" x2="' + (x + w - 8) + '" y1="' + (y + h - 1.5) + '" y2="' + (y + h - 1.5) + '" stroke="#6f7f8f" stroke-width="3" stroke-linecap="round"/>';
+  return s;
+}
+function tubeSVG(cx, top, h, w, frac, fill){
+  var bot = top + h, id = 'ct' + (UID++), r = w / 2;
+  var p = 'M' + (cx - r) + ' ' + top + ' L' + (cx - r) + ' ' + (bot - r) + ' A' + r + ' ' + r + ' 0 0 0 ' + (cx + r) + ' ' + (bot - r) + ' L' + (cx + r) + ' ' + top;
+  var s = '<clipPath id="' + id + '"><path d="' + p + ' Z"/></clipPath><path d="' + p + ' Z" fill="url(#gGlass)"/>';
+  if (frac > 0){ var ly = bot - frac * (h - 6); s += liqRect(cx - r, ly, w, bot - ly + 2, fill, id) + surf(cx - r, cx + r, ly, id); }
+  s += '<path d="M' + (cx - r + 2.2) + ' ' + (top + 3) + ' L' + (cx - r + 2.2) + ' ' + (bot - r) + '" stroke="rgba(255,255,255,.6)" stroke-width="1.3"/>';
+  s += shine(cx - r + 4, top + 8, Math.max(3, w * .13), h - r - 10) + '<ellipse cx="' + (cx + r * .3) + '" cy="' + (bot - r * .55) + '" rx="' + (r * .35) + '" ry="' + (r * .2) + '" fill="#fff" fill-opacity=".45"/>';
+  s += '<path d="' + p + '" fill="none" stroke="#4a5866" stroke-width="2.5"/><rect x="' + (cx - r - 4) + '" y="' + (top - 4) + '" width="' + (w + 8) + '" height="6" rx="3" fill="#5d6b79"/><rect x="' + (cx - r - 3) + '" y="' + (top - 3.5) + '" width="' + (w + 6) + '" height="1.6" rx=".8" fill="rgba(255,255,255,.55)"/>';
+  return s;
+}
+/* dropper bottle (indicator). origin = top center */
+function dbottle(fill, l1, l2){
+  var amber = !fill, id = 'cdb' + (UID++);
+  var body = 'M-12 34 L12 34 Q22 36 22 46 L22 102 Q22 110 14 110 L-14 110 Q-22 110 -22 102 L-22 46 Q-22 36 -12 34 Z';
+  var s = '<rect x="-30" y="-6" width="60" height="124" fill="transparent"/>' + shadowE(0, 112, 26, 4);
+  s += '<path d="M-9 20 Q-11 2 0 -1 Q11 2 9 20 Z" fill="url(#gRubber)" stroke="#7f1414" stroke-width="1.5"/><path d="M-8 9 h16 M-8.5 14 h17" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/><ellipse cx="-3.5" cy="6" rx="2.5" ry="3.5" fill="#fff" fill-opacity=".45"/>';
+  s += '<rect x="-9" y="19" width="18" height="16" rx="2" fill="#2d3b4c"/><path d="M-9 23 h18 M-9 27 h18 M-9 31 h18" stroke="rgba(255,255,255,.15)" stroke-width="1"/>';
+  s += '<clipPath id="' + id + '"><path d="' + body + '"/></clipPath><path d="' + body + '" fill="' + (amber ? 'url(#gAmber)' : 'url(#gGlass)') + '"/>';
+  if (fill) s += liqRect(-22, 50, 44, 60, fill, id);
+  s += '<line x1="0" y1="35" x2="0" y2="96" stroke="rgba(255,255,255,' + (amber ? '.35' : '.6') + ')" stroke-width="3" stroke-linecap="round" clip-path="url(#' + id + ')"/>';
+  s += '<path d="' + body + '" fill="none" stroke="' + (amber ? '#4a2406' : '#4a5866') + '" stroke-width="2.2"/>' + shine(-18, 40, 4, 62);
+  s += '<rect x="-18" y="58" width="36" height="34" rx="4" fill="#fff" stroke="#9aa6b2"/><rect x="-18" y="58" width="36" height="7" rx="3" fill="' + (fill || '#d81b78') + '"/>' + T(0, 76, l1, {fs:l1.length > 7 ? 7.6 : 9, fw:900, c:'#1f3a5f'}) + T(0, 87, l2, {fs:l2.length > 7 ? 7.6 : 9, fw:900, c:'#1f3a5f'});
+  return s;
+}
+function bannerSVG(x, y, w, t1, t2){
+  return '<g class="pop"><rect x="' + (x - w / 2) + '" y="' + y + '" width="' + w + '" height="50" rx="10" fill="#fdecea" stroke="#b3261e" stroke-width="3"/>' + T(x, y + 22, t1, {fs:15, fw:900, c:'#8c1d18'}) + T(x, y + 40, t2, {fs:11.5, fw:800, c:'#8c1d18'}) + '</g>';
+}
+
+/* animated orange arrow: from the tool to where it goes */
+function guideArrow(x1, y1, x2, y2){
+  var mx = (x1 + x2) / 2 + (x2 >= x1 ? 30 : -30), my = Math.min(y1, y2) + Math.abs(y2 - y1) * .35;
+  var d = 'M' + x1 + ' ' + y1 + ' Q' + mx + ' ' + my + ' ' + x2 + ' ' + y2;
+  return '<g class="hotz"><path d="' + d + '" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/><path class="flow" d="' + d + '" fill="none" stroke="#f29d12" stroke-width="5" stroke-linecap="round" marker-end="url(#arO)"/></g>';
+}
+function arrow(x1, y1, x2, y2){ return cur().ready || DR || cur().d.over ? '' : guideArrow(x1, y1, x2, y2); }
+function hotBox(x, y, w, h, label){ return cur().ready || DR ? '' : '<rect class="hotz" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="rgba(242,157,18,.08)" stroke="#f29d12" stroke-width="3" stroke-dasharray="8 5"/>' + (label ? '<text class="hotz" x="' + (x + w / 2) + '" y="' + (y + h + 15) + '" text-anchor="middle" font-size="12.5" font-weight="900" fill="#c56a00" stroke="#fff" stroke-width="3" paint-order="stroke">' + label + '</text>' : ''); }
+/* ===================================================================
+   LAB 1: PROPERTIES OF ACIDS & BASES
+   =================================================================== */
+var BX1 = [78, 196, 314, 452, 572], BT1 = 268, BH1 = 100, BW1 = 84, LEV1 = .62;
+var B1 = [{n:'HCl(aq)', sub:'hydrochloric acid', type:'acid', st:1}, {n:'NaOH(aq)', sub:'sodium hydroxide', type:'base', st:1}, {n:'H₂O', sub:'distilled water', type:'neutral', st:0}];
+var TOOLS1 = ['blit', 'rlit', 'mg', 'cond', 'phth'];
+function bdef(i, d){
+  if (i < 3) return B1[i];
+  var acidHere = (i === 3) === d.aFirst, u = acidHere ? UNK_A[d.ua] : UNK_B[d.ub];
+  return {n:i === 3 ? 'X' : 'Y', sub:'mystery', type:u.type, st:0, real:u};
+}
+function vis1(i){ if (i < 2) return true; if (i === 2) return atOrPast(0, 'cond'); return atOrPast(0, 'mys'); }
+function res1(tool, b){
+  if (tool === 'blit') return b.type === 'acid' ? 'red' : 'blue';
+  if (tool === 'rlit') return b.type === 'base' ? 'blue' : 'red';
+  if (tool === 'mg') return b.type === 'acid' ? (b.st ? 'fast' : 'slow') : 'none';
+  if (tool === 'cond') return b.type === 'neutral' ? 'none' : b.st ? 'bright' : 'dim';
+  return b.type === 'base' ? 'pink' : 'clear';
+}
+function rword(tool, r){
+  if (!r) return '—';
+  if (tool === 'blit' || tool === 'rlit') return '<span class="sw" style="background:' + (r === 'red' ? LRED : LBLUE) + '"></span>' + r;
+  if (tool === 'mg') return {fast:'fizzes a lot', slow:'fizzes a little', none:'nothing'}[r];
+  if (tool === 'cond') return {bright:'💡 bright', dim:'dim', none:'off'}[r];
+  return r === 'pink' ? '<span class="sw" style="background:' + PINK + '"></span>pink' : 'colorless';
+}
+function rlong(tool, r){
+  return {blit:'blue litmus → ' + (r === 'red' ? 'turned red' : 'stayed blue'), rlit:'red litmus → ' + (r === 'blue' ? 'turned blue' : 'stayed red'),
+    mg:'Mg → ' + {fast:'lots of bubbles', slow:'some bubbles', none:'no bubbles'}[r], cond:'bulb → ' + {bright:'bright', dim:'dim', none:'off'}[r], phth:'phenolphthalein → ' + (r === 'pink' ? 'pink' : 'colorless')}[tool];
+}
+var STEPTOOL = {blue:['blit'], red:['rlit'], mg:['mg'], cond:['cond'], phth:['phth'], mys:TOOLS1};
+var G1 = {
+  blue:['Blue litmus turned <b>red</b> in the HCl, but stayed blue in the NaOH.', 'Blue litmus done!'],
+  red:['Red litmus turned <b>blue</b> in the NaOH, but stayed red in the HCl.', 'Red litmus done!'],
+  mg:['The HCl fizzes: the acid reacts with the magnesium metal and makes a gas. The NaOH does nothing.', 'Fizz!'],
+  cond:['The bulb lights up brightly in HCl and in NaOH. In distilled water it stays off.', 'Tested all three!'],
+  phth:['Phenolphthalein turned the NaOH <b>pink</b>. The HCl stayed colorless. Remember this indicator: you’ll use it in the titration lab.', 'Pink!']
+};
+function l1Test(tool, i){
+  var d = cur().d, id = sid(), allowed = STEPTOOL[id];
+  if (!allowed || !has(allowed, tool)){ notNow(); return; }
+  if (!vis1(i)) return;
+  var b = bdef(i, d), r = res1(tool, b);
+  d.r[i][tool] = r; d.last = {t:tool, i:i};
+  if (tool === 'mg') d.mg[i] = 1;
+  if (tool === 'phth') d.ph[i] = 1;
+  if (tool === 'cond') d.coAt = i;
+  cur().fb = null;
+  if (id === 'mys') return;
+  var need = id === 'cond' ? [0, 1, 2] : [0, 1];
+  if (need.every(function(j){ return d.r[j][tool]; })) good(G1[id][0], G1[id][1]);
+}
+function nTests(d, i){ return Object.keys(d.r[i]).length; }
+function stripShape(col){ return '<rect x="-14" y="-6" width="28" height="72" fill="transparent"/><rect x="-5" y="0" width="10" height="58" rx="1.5" fill="' + col + '" stroke="rgba(0,0,0,.45)" stroke-width="1"/><rect x="-3" y="2" width="2" height="54" fill="rgba(255,255,255,.35)"/><path d="M-5 50 h10 M-5 53 h10" stroke="rgba(255,255,255,.18)" stroke-width="1"/>'; }
+function vial(x, col){
+  var s = shadowE(x, 132, 22, 3);
+  for (var k = 0; k < 4; k++) s += '<rect x="' + (x - 12 + k * 6.5) + '" y="' + (66 + (k % 2) * 4) + '" width="5" height="52" rx="1" fill="' + col + '" stroke="rgba(0,0,0,.35)" stroke-width=".7"/>';
+  s += '<rect x="' + (x - 18) + '" y="82" width="36" height="50" rx="5" fill="url(#gGlass)" stroke="#4a5866" stroke-width="2"/><rect x="' + (x - 20) + '" y="79" width="40" height="5" rx="2" fill="#5d6b79"/>';
+  s += '<rect x="' + (x - 15) + '" y="98" width="30" height="22" rx="2" fill="#fff" stroke="#c9d3dd"/><rect x="' + (x - 15) + '" y="98" width="30" height="6" fill="' + col + '"/>' + T(x, 115, 'LITMUS', {fs:7.5, fw:900, c:'#26303a'});
+  return s + shine(x - 16, 86, 4, 40);
+}
+function mgShape(){ var p = 'M-24 6 L-14 -4 L-4 6 L6 -4 L16 6 L24 -2'; return '<rect x="-30" y="-12" width="60" height="34" fill="transparent"/><path d="' + p + '" fill="none" stroke="#5d6975" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="' + p + '" fill="none" stroke="#b9c3cd" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="' + p + '" fill="none" stroke="#f4f7fa" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -1)"/>'; }
+function testerShape(glow){
+  var on = glow === 'bright' || glow === 'dim', br = glow === 'bright', s = '<rect x="-32" y="-14" width="64" height="130" fill="transparent"/>';
+  if (on){
+    s += '<circle cx="0" cy="10" r="' + (br ? 36 : 22) + '" fill="url(#gBulb)" opacity="' + (br ? 1 : .75) + '"/>';
+    if (br) for (var a = 0; a < 8; a++){ var an = a * Math.PI / 4 - Math.PI / 8, c = Math.cos(an), sn = Math.sin(an); s += '<line x1="' + (c * 17).toFixed(1) + '" y1="' + (10 + sn * 17).toFixed(1) + '" x2="' + (c * 26).toFixed(1) + '" y2="' + (10 + sn * 26).toFixed(1) + '" stroke="#ffc928" stroke-width="2.6" stroke-linecap="round"/>'; }
+  }
+  s += '<path d="M-7 19 A11.5 11.5 0 1 1 7 19 L5 23 L-5 23 Z" fill="' + (br ? '#fff8c4' : glow === 'dim' ? '#ffefb0' : 'url(#gGlass)') + '" stroke="#4a5866" stroke-width="1.8"/>';
+  s += '<path d="M-3 22 L-3 12 L-1.5 7 L0 11 L1.5 7 L3 12 L3 22" fill="none" stroke="' + (on ? '#ff8f00' : '#7a6a48') + '" stroke-width="' + (br ? 2 : 1.2) + '"/><ellipse cx="-4" cy="4" rx="2.5" ry="4" fill="#fff" fill-opacity=".6"/>';
+  s += '<rect x="-7" y="22" width="14" height="11" fill="url(#gMetalH)" stroke="#5a6672"/><path d="M-7 25 h14 M-7 28 h14 M-7 31 h14" stroke="rgba(0,0,0,.25)" stroke-width="1"/>';
+  s += '<rect x="-26" y="33" width="52" height="30" rx="6" fill="#2d3b4c"/><rect x="-24" y="34" width="48" height="3" rx="1.5" fill="rgba(255,255,255,.18)"/><rect x="-22" y="39" width="44" height="10" rx="2" fill="#f29d12"/>' + T(0, 47.5, 'BATTERY', {fs:7.5, fw:900, c:'#2b1a00'});
+  s += '<circle cx="-10" cy="57" r="3.5" fill="#d32f2f" stroke="#1f2832"/><circle cx="10" cy="57" r="3.5" fill="#1f2832" stroke="#8794a2"/>' + T(-10, 59.5, '+', {fs:7, fw:900, c:'#fff'}) + T(10, 59.5, '−', {fs:7, fw:900, c:'#fff'});
+  s += '<rect x="-12" y="63" width="4" height="50" fill="url(#gMetalH)" stroke="#5a6672" stroke-width=".8"/><rect x="8" y="63" width="4" height="50" fill="url(#gMetalH)" stroke="#5a6672" stroke-width=".8"/>';
+  return s;
+}
+function bubbles(cx, y0, n, spread){
+  var s = '';
+  for (var i = 0; i < n; i++){ var x = cx + ((i * 37) % 23 - 11) / 11 * spread; s += '<circle class="bub" style="animation-delay:-' + ((i * .37) % 1.5).toFixed(2) + 's" cx="' + x.toFixed(1) + '" cy="' + (y0 - (i % 3) * 3) + '" r="' + (1.8 + (i % 3) * .7) + '" fill="#fff" stroke="#7a9bbd" stroke-width="1"/>'; }
+  return s;
+}
+function card1(i, d){
+  var bx = BX1[i], b = bdef(i, d), r = d.r[i], s = '<rect x="' + (bx - 56) + '" y="376" width="112" height="40" rx="6" fill="#fff" stroke="#9aa6b2" stroke-width="1.5"/>';
+  s += T(bx, 390, b.n, {fs:11.5, fw:900, c:'#1f3a5f'});
+  var slot = [-40, -20, 0, 20, 40];
+  TOOLS1.forEach(function(t, k){
+    var x = bx + slot[k], y = 402, v = r[t];
+    if (t === 'blit' || t === 'rlit'){ var base = t === 'blit' ? LBLUE : LRED; s += '<rect x="' + (x - 3) + '" y="' + (y - 6) + '" width="6" height="12" rx="1" fill="' + (v ? (v === 'red' ? LRED : LBLUE) : '#eef1f4') + '" stroke="' + (v ? '#4a5866' : base) + '" stroke-width="1"/>'; }
+    else if (t === 'mg') s += v ? (v === 'none' ? T(x, y + 4, '–', {fs:12, c:'#6a7682'}) : '<circle cx="' + (x - 3) + '" cy="' + (y + 2) + '" r="2.5" fill="#fff" stroke="#2b6cb0"/><circle cx="' + (x + 2) + '" cy="' + (y - 3) + '" r="3" fill="#fff" stroke="#2b6cb0"/>' + (v === 'fast' ? '<circle cx="' + (x + 3) + '" cy="' + (y + 4) + '" r="2" fill="#fff" stroke="#2b6cb0"/>' : '')) : '<circle cx="' + x + '" cy="' + y + '" r="5" fill="none" stroke="#c9d3dd" stroke-dasharray="2 2"/>';
+    else if (t === 'cond') s += '<circle cx="' + x + '" cy="' + y + '" r="5" fill="' + (v === 'bright' ? '#ffd23f' : v === 'dim' ? '#fff0b3' : v ? '#c9d3dd' : 'none') + '" stroke="' + (v ? '#8a6d1f' : '#c9d3dd') + '"' + (v ? '' : ' stroke-dasharray="2 2"') + '/>';
+    else s += '<circle cx="' + x + '" cy="' + y + '" r="5" fill="' + (v === 'pink' ? PINK : v ? '#f7f9fb' : 'none') + '" stroke="' + (v ? '#6a7682' : '#c9d3dd') + '"' + (v ? '' : ' stroke-dasharray="2 2"') + '/>';
+  });
+  return s;
+}
+var ZLBL1 = {blue:'dip the strip here', red:'dip the strip here', mg:'drop the Mg here', cond:'test here', phth:'add drops here', mys:'test me'};
+var HOME1 = {blit:[48, 92], rlit:[118, 92], mg:[200, 116], cond:[300, 132], phth:[420, 132]};
+function l1Draw(d){
+  var h = '', id = ST.id, need = STEPTOOL[id], firstHot = -1;
+  /* tool shelf */
+  h += vial(48, LBLUE) + vial(118, LRED) + '<ellipse cx="200" cy="124" rx="34" ry="7" fill="url(#gGlass)" stroke="#4a5866" stroke-width="1.5"/>';
+  h += shelf(10, 132, 470);
+  h += T(48, 143, 'blue litmus', {fs:9.5, fw:900, c:'#4a2e12'}) + T(118, 143, 'red litmus', {fs:9.5, fw:900, c:'#4a2e12'}) + T(200, 143, 'Mg ribbon', {fs:9.5, fw:900, c:'#4a2e12'}) + T(300, 143, 'conductivity', {fs:9.5, fw:900, c:'#4a2e12'}) + T(420, 143, 'phenolphthalein', {fs:9.5, fw:900, c:'#4a2e12'});
+  /* safety poster */
+  h += '<rect x="494" y="17" width="156" height="118" rx="10" fill="rgba(0,0,0,.12)"/><rect x="492" y="14" width="156" height="118" rx="10" fill="#fff8e1" stroke="#f29d12" stroke-width="2.5"/><clipPath id="psc"><rect x="492" y="14" width="156" height="118" rx="10"/></clipPath><g clip-path="url(#psc)"><rect x="492" y="14" width="156" height="11" fill="#2d3b4c"/>';
+  for (var st = 0; st < 13; st++) h += '<path d="M' + (488 + st * 14) + ' 25 l11 -11 h6 l-11 11 Z" fill="#f2c200"/>';
+  h += '</g>' + T(570, 42, '⚠ LAB SAFETY', {fs:13, fw:900, c:'#8a5200'}) +
+    T(570, 63, '🥽 Goggles on', {fs:12, fw:800, c:'#26303a'}) + T(570, 84, '👅 Never taste', {fs:12, fw:800, c:'#26303a'}) + T(570, 105, '✋ Never touch', {fs:12, fw:800, c:'#26303a'}) + T(570, 124, 'Test with indicators!', {fs:10.5, fw:800, c:'#8a5200'});
+  /* beakers */
+  for (var i = 0; i < 5; i++){
+    if (!vis1(i)) continue;
+    var b = bdef(i, d), bx = BX1[i], x0 = bx - BW1 / 2, col = WATERC;
+    if (d.ph[i] && b.type === 'base') col = b.st ? PINK : mixC(WATERC, PINK, .7);
+    h += shadowE(bx, 369, 50, 5);
+    (function(i, b, bx){
+      h += beakerSVG(x0, BT1, BW1, BH1, LEV1, col, {inner:function(ly){
+        var s = '';
+        if (d.mg[i]) s += '<path d="M' + (bx - 22) + ' 362 l8 -5 l8 5 l8 -5 l8 5 l8 -5" fill="none" stroke="#7d8996" stroke-width="4" stroke-linejoin="round"/>' + (b.type === 'acid' ? bubbles(bx - 4, 356, b.st ? 12 : 4, 18) : '');
+        return s;
+      }});
+    })(i, b, bx);
+    h += '<rect x="' + (bx - 27) + '" y="' + (BT1 + 14) + '" width="54" height="24" rx="2" fill="#fffbea" stroke="#d6cb98" transform="rotate(-2 ' + bx + ' ' + (BT1 + 26) + ')"/>' + T(bx, BT1 + 31, b.n, {fs:i >= 3 ? 16 : 11.5, fw:900, c:i >= 3 ? '#6a2fb0' : '#1f3a5f'});
+    if (d.last && d.last.i === i && (d.last.t === 'blit' || d.last.t === 'rlit')){
+      var res = d.r[i][d.last.t], base = d.last.t === 'blit' ? LBLUE : LRED, rc = res === 'red' ? LRED : LBLUE;
+      h += '<g transform="rotate(10 ' + (bx + 30) + ' 300)"><rect x="' + (bx + 25) + '" y="262" width="10" height="34" rx="2" fill="' + base + '" stroke="#4a5866" stroke-width="1.2"/><rect x="' + (bx + 25) + '" y="296" width="10" height="44" rx="2" fill="' + rc + '" stroke="#4a5866" stroke-width="1.2"/></g>';
+    }
+    h += card1(i, d);
+    var hotNow = need && !(id !== 'mys' && d.r[i][need[0]]) && (id === 'mys' ? i >= 3 : id === 'cond' ? i <= 2 : i <= 1);
+    h += zone('b' + i, bx - 52, 206, 104, 166, hotNow ? (ZLBL1[id] || 'drop here') : '', hotNow ? true : false);
+    if (hotNow && firstHot < 0) firstHot = i;
+  }
+  if (id === 'ions' || id === 'safe'){
+    h += lensMix(BX1[0], 206, 40, [[7, 'url(#gH)', '+'], [7, 'url(#gCl)', '−']], 'HCl · 1 drop');
+    h += lensMix(BX1[1], 206, 40, [[7, 'url(#gNa)', '+'], [7, 'url(#gOH)', '−']], 'NaOH · 1 drop');
+    h += '<rect x="250" y="168" width="200" height="66" rx="10" fill="#fff" stroke="#9aa6b2" stroke-width="1.5"/>' + T(350, 184, 'PARTICLE VIEW KEY', {fs:10, fw:900, c:'#5a6672', ls:'1'});
+    h += ionKey(262, 200, [['url(#gH)', 'H⁺'], ['url(#gCl)', 'Cl⁻']]) + ionKey(262, 222, [['url(#gNa)', 'Na⁺'], ['url(#gOH)', 'OH⁻']]);
+  }
+  if (firstHot >= 0 && id !== 'mys' && !cur().ready && !DR){ var hm = HOME1[need[0]]; h += guideArrow(hm[0], hm[1], BX1[firstHot] - 8, 240); }
+  /* tools (drawn last so they're on top) */
+  h += item('blit', stripShape(LBLUE), 48, 30, [0, 30, 30]);
+  h += item('rlit', stripShape(LRED), 118, 30, [0, 30, 30]);
+  h += item('mg', mgShape(), 200, 104, [0, 2, 32]);
+  var ca = d.coAt >= 0 && vis1(d.coAt) ? d.coAt : -1;
+  h += item('cond', testerShape(ca >= 0 ? d.r[ca].cond : null), ca >= 0 ? BX1[ca] : 300, ca >= 0 ? 216 : 16, [0, 50, 48]);
+  h += item('phth', dbottle(null, 'phenol-', 'phthalein'), 420, 14, [0, 60, 44]);
+  return h;
+}
+function l1Note(d){
+  var cols = [['blit', 'Blue litmus'], ['rlit', 'Red litmus'], ['mg', 'Mg'], ['cond', 'Bulb'], ['phth', 'Phenol­phthalein']];
+  var my = atOrPast(0, 'mys'), rows = '';
+  for (var i = 0; i < 5; i++){
+    if (!vis1(i)) continue;
+    var b = bdef(i, d), nm = i < 2 ? b.n + ' <small>(' + b.type + ')</small>' : i === 2 ? 'H₂O <small>(neutral)</small>' : '<b style="color:#6a2fb0">' + b.n + '</b>';
+    rows += '<tr><td>' + nm + '</td>' + cols.map(function(c){ return '<td>' + rword(c[0], d.r[i][c[0]]) + '</td>'; }).join('') +
+      (my ? '<td class="' + (i >= 3 && d.ok[i - 3] ? 'ok' : '') + '">' + (i < 3 ? b.type : d.ok[i - 3] ? b.type.toUpperCase() : '?') + '</td>' : '') + '</tr>';
+  }
+  return '<div class="gray"><div class="t">Lab notebook</div><table class="ntab"><tr><th>Sample</th>' + cols.map(function(c){ return '<th>' + c[1] + '</th>'; }).join('') + (my ? '<th>Acid or base?</th>' : '') + '</tr>' + rows + '</table></div>';
+}
+function mysExtra(d){
+  var L = cur(), h = '<div class="ans"><div class="anslbl">✎ YOUR ANSWER</div>';
+  ['X', 'Y'].forEach(function(n, k){
+    var b = bdef(3 + k, d);
+    h += '<div class="row"><span class="rlbl" style="color:#6a2fb0">' + n + '</span>' + ['acid', 'base'].map(function(t){
+      var c = d.cls[k] === t ? (d.ok[k] ? ' right' : ' wrong') : '';
+      return '<button class="opt sm' + c + '" data-act="u1" data-arg="' + k + ':' + t + '"' + (d.ok[k] ? ' disabled' : '') + '>' + (t === 'acid' ? 'Acid' : 'Base') + '</button>';
+    }).join('') + '<span class="qhint" style="margin:0">' + (d.ok[k] ? '✓ ' + esc(b.real.n) + ' (' + esc(b.real.sub) + ')' : nTests(d, 3 + k) + ' test' + (nTests(d, 3 + k) === 1 ? '' : 's') + ' done') + '</span></div>';
+  });
+  return h + '</div>';
+}
+
+/* ===================================================================
+   LAB 2: RED CABBAGE INDICATOR
+   =================================================================== */
+var STD = [1, 3, 5, 7, 9, 11, 13], TX2 = [34, 76, 118, 160, 202, 244, 286], SX2 = [70, 154, 238, 322, 406, 490, 574];
+var IT2 = [{n:'lemon', n2:'juice', ph:2, tint:'#f6efb4'}, {n:'vinegar', n2:'', ph:3, tint:'#eef5fb'}, {n:'club', n2:'soda', ph:5, tint:'#eef5fb', fizz:1}, {n:'distilled', n2:'water', ph:7, tint:'#e3f0fa'},
+  {n:'baking', n2:'soda', ph:9, tint:'#f2f4f6'}, {n:'ammonia', n2:'', ph:11, tint:'#eef5fb'}, {n:'drain', n2:'cleaner', ph:13, tint:'#eef3f8', warn:1}];
+function itName(k){ var it = IT2[k]; return it.n + (it.n2 ? ' ' + it.n2 : ''); }
+function kindOf(ph){ return ph < 7 ? 'acid' : ph > 7 ? 'base' : 'neutral'; }
+function wellOf(d, k){ return d.wells.indexOf(k); }
+function wellPH(d, j){ var k = d.wells[j]; if (k < 0) return null; if (k === 1 && d.nph >= 0) return d.nph; return IT2[k].ph; }
+function wellCol(d, j){ var k = d.wells[j]; if (k < 0) return null; if (!d.ind[j]) return IT2[k].tint; return cabCol(wellPH(d, j)); }
+/* what to do next in the household-items step: put a sample in, add juice, or match a tube */
+function l2Stage(d){
+  function needInd(j){ return j >= 0 && d.wells[j] >= 0 && !d.ind[j]; }
+  function needMatch(j){ return j >= 0 && d.wells[j] >= 0 && d.ind[j] && d.est[d.wells[j]] === null; }
+  if (needInd(d.sel)) return {s:'ind', j:d.sel};
+  if (needMatch(d.sel)) return {s:'match', j:d.sel};
+  for (var j = 0; j < 7; j++) if (needInd(j)) return {s:'ind', j:j};
+  for (j = 0; j < 7; j++) if (needMatch(j)) return {s:'match', j:j};
+  return {s:'put', j:d.wells.indexOf(-1)};
+}
+function nMatched(d){ return d.est.filter(function(e){ return e !== null; }).length; }
+function l2Status(d){
+  var n;
+  if (sid() === 'samples'){ n = d.wells.filter(function(k){ return k >= 0; }).length; return n === 7 ? '<b>✓ All 7 samples are in.</b>' : '<b>Samples in: ' + n + ' of 7.</b>'; }
+  if (sid() === 'juice'){ n = d.ind.filter(function(x){ return x; }).length; return n === 7 ? '<b>✓ All 7 wells have cabbage juice.</b>' : '<b>Wells with cabbage juice: ' + n + ' of 7.</b>'; }
+  return '';
+}
+function phqItem(d){ return d.qi < 7 ? d.order[d.qi] : -1; }
+function phqOpts(d, k){
+  d.qo = d.qo || {};
+  if (!d.qo[k]){ var p = IT2[k].ph, c = [p - 2, p + 2, p - 4, p + 4, p + 6, p - 6].filter(function(v){ return v >= 1 && v <= 13; }).slice(0, 3); d.qo[k] = shuffle([p].concat(c)); }
+  return d.qo[k];
+}
+function phqExtra(d){
+  var k = phqItem(d), L = cur(); if (k < 0) return '';
+  return '<div class="ans"><div class="anslbl">✎ YOUR ANSWER</div><div class="row">' + phqOpts(d, k).map(function(v){
+    return '<button class="opt' + (L.wrong === v ? ' wrong' : '') + '" data-act="phq" data-arg="' + v + '">' + (L.wrong === v ? '✗ ' : '') + 'pH ' + v + '</button>';
+  }).join('') + '</div></div>';
+}
+function cabShape(){
+  var s = '<rect x="-46" y="-26" width="92" height="44" fill="transparent"/>';
+  [[-24, 4, -20], [26, 5, 25], [-6, 7, 60], [-14, -7, 40], [14, -8, -12], [2, -2, 10], [-30, -4, 70]].forEach(function(q){
+    s += '<g transform="translate(' + q[0] + ' ' + q[1] + ') rotate(' + q[2] + ')"><path d="M-14 4 Q-12 -10 2 -9 Q14 -8 14 2 Q4 9 -14 4 Z" fill="url(#gLeaf)" stroke="#3d0d4a" stroke-width="1.2"/><path d="M-10 2 Q0 -4 10 0" fill="none" stroke="#f0d6f5" stroke-width="1.7" stroke-linecap="round"/><path d="M-4 0 l-3 -4 M3 -1 l2 -4" stroke="#e8c3ef" stroke-width="1"/></g>';
+  });
+  return s + T(0, 34, 'chopped red cabbage', {fs:11, fw:800, halo:1});
+}
+function rodShape(){ return '<rect x="-14" y="-6" width="28" height="172" fill="transparent"/><rect x="-3.5" y="0" width="7" height="160" rx="3.5" fill="url(#gGlass)" stroke="#4a5866" stroke-width="1.6"/>' + shine(-2.5, 6, 2, 146); }
+function itemBottle(k, used){
+  var it = IT2[k], id = 'cib' + (UID++), s = '<rect x="-34" y="-6" width="68" height="100" fill="transparent"/>' + shadowE(0, 91, 30, 4);
+  function body(path, fillG, tint, stroke){ return '<clipPath id="' + id + '"><path d="' + path + '"/></clipPath><path d="' + path + '" fill="' + fillG + '"/>' + (tint ? liqRect(-30, 36, 60, 60, tint, id) : '') + '<path d="' + path + '" fill="none" stroke="' + (stroke || '#4a5866') + '" stroke-width="2"/>'; }
+  function label(y, h, band, t1, t2, c){ return '<rect x="-17" y="' + y + '" width="34" height="' + h + '" rx="3" fill="#fff" stroke="#b9c3ce"/><rect x="-17" y="' + y + '" width="34" height="6" rx="2" fill="' + band + '"/>' + T(0, y + (t2 ? 15 : 19), t1, {fs:8.5, fw:900, c:c || '#1f3a5f'}) + (t2 ? T(0, y + 25, t2, {fs:8.5, fw:900, c:c || '#1f3a5f'}) : ''); }
+  if (k === 0){ /* lemon-shaped squeeze bottle */
+    s += '<path d="M-2 0 L2 0 L3 10 L-3 10 Z" fill="#2e7d32"/><rect x="-9" y="9" width="18" height="12" rx="3" fill="#43a047" stroke="#1b5e20"/>';
+    s += '<path d="M0 20 Q26 22 28 54 Q30 74 16 84 Q8 91 0 91 Q-8 91 -16 84 Q-30 74 -28 54 Q-26 22 0 20 Z" fill="url(#gLemon)" stroke="#c49300" stroke-width="2"/>';
+    for (var q = 0; q < 10; q++) s += '<circle cx="' + (-18 + (q * 13) % 36) + '" cy="' + (34 + (q * 17) % 46) + '" r=".9" fill="rgba(160,110,0,.35)"/>';
+    s += '<ellipse cx="-12" cy="44" rx="5" ry="12" fill="#fff" fill-opacity=".45" transform="rotate(14 -12 44)"/>' + T(0, 58, 'LEMON', {fs:9, fw:900, c:'#6b4b00'}) + T(0, 69, 'JUICE', {fs:9, fw:900, c:'#6b4b00'});
+  } else if (k === 1){ /* vinegar: tall glass bottle */
+    s += '<rect x="-7" y="2" width="14" height="12" rx="3" fill="#c62828" stroke="#7f1414"/>';
+    s += body('M-6 14 L6 14 L6 26 Q19 32 19 44 L19 86 Q19 92 13 92 L-13 92 Q-19 92 -19 86 L-19 44 Q-19 32 -6 26 Z', 'url(#gGlass)', it.tint) + shine(-16, 40, 4, 44) + label(50, 30, '#c62828', 'VINEGAR', '5% acid');
+  } else if (k === 2){ /* club soda: green glass bottle */
+    s += '<rect x="-7" y="4" width="14" height="7" rx="2" fill="url(#gGold)" stroke="#6b4e06"/>';
+    s += body('M-5 10 L5 10 L5 28 Q18 34 18 46 L18 86 Q18 92 12 92 L-12 92 Q-18 92 -18 86 L-18 46 Q-18 34 -5 28 Z', 'url(#gGreenG)', '#e3f2e7', '#2f6b3f') + bubbles(-4, 84, 7, 10) + shine(-15, 42, 4, 42) + label(52, 28, '#2e7d32', 'CLUB', 'SODA', '#1b4d2a');
+  } else if (k === 3){ /* distilled water: plastic jug with handle */
+    s += '<rect x="-14" y="6" width="14" height="10" rx="2" fill="url(#gCap)"/>';
+    s += body('M-14 16 L0 16 L0 22 L24 28 Q29 30 29 36 L29 86 Q29 92 23 92 L-23 92 Q-29 92 -29 86 L-29 34 Q-29 26 -20 22 Z', 'url(#gPlastic)', it.tint) + '<path d="M6 24 Q26 18 26 40 L18 40 Q18 30 8 31 Z" fill="none" stroke="#7d8b99" stroke-width="2.5"/>' + shine(-26, 36, 4, 46) + label(48, 30, '#1e88e5', 'DISTILLED', 'WATER');
+  } else if (k === 4){ /* baking soda solution: wide jar */
+    s += '<rect x="-25" y="10" width="50" height="13" rx="3" fill="#f57c00" stroke="#a84f00"/><path d="M-23 14 h46 M-23 18 h46" stroke="rgba(255,255,255,.25)" stroke-width="1"/>';
+    s += body('M-23 23 L23 23 L26 31 L26 86 Q26 92 20 92 L-20 92 Q-26 92 -26 86 L-26 31 Z', 'url(#gGlass)', it.tint) + shine(-23, 34, 4, 50) + label(44, 32, '#f57c00', 'BAKING', 'SODA') + T(0, 85, 'in water', {fs:8, fw:800, c:'#5a6672'});
+  } else if (k === 5){ /* ammonia: plastic bottle with handle */
+    s += '<rect x="-6" y="2" width="12" height="13" rx="3" fill="#fbc02d" stroke="#9a7400"/>';
+    s += body('M-5 15 L5 15 L5 22 Q24 26 24 40 L24 86 Q24 92 18 92 L-18 92 Q-24 92 -24 86 L-24 40 Q-24 26 -5 22 Z', 'url(#gPlastic)', it.tint) + '<path d="M8 26 Q26 26 22 46 L16 44 Q18 34 9 32 Z" fill="none" stroke="#7d8b99" stroke-width="2.5"/>' + shine(-21, 40, 4, 44) + label(48, 30, '#43a047', 'AMMONIA', 'cleaner');
+  } else { /* drain cleaner: heavy opaque bottle, child-safe cap, corrosive symbol */
+    s += '<rect x="-10" y="2" width="20" height="16" rx="3" fill="#c62828" stroke="#7f1414"/><path d="M-10 6 h20 M-10 10 h20 M-10 14 h20" stroke="rgba(0,0,0,.25)" stroke-width="1"/>';
+    s += body('M-8 18 L8 18 L10 24 Q26 28 26 42 L26 86 Q26 92 20 92 L-20 92 Q-26 92 -26 86 L-26 42 Q-26 28 -10 24 Z', 'url(#gHDPE)', null, '#6a7682');
+    s += '<rect x="-19" y="40" width="38" height="44" rx="3" fill="#1f2832"/><rect x="-19" y="40" width="38" height="7" fill="#f2c200"/>' + T(0, 57, 'DRAIN', {fs:8.5, fw:900, c:'#fff'}) + T(0, 67, 'CLEANER', {fs:8, fw:900, c:'#fff'}) + ghs(0, 77, .42);
+  }
+  if (it.warn) s += T(0, 102, '⚠ teacher only', {fs:9, fw:900, c:'#b3261e', halo:1});
+  if (used) s += '<circle cx="22" cy="22" r="9" fill="#1d7a35" stroke="#fff" stroke-width="2"/>' + T(22, 26, '✓', {fs:11, fw:900, c:'#fff'});
+  return s;
+}
+function l2Draw(d){
+  var h = '', id = ST.id, phaseB = atOrPast(1, 'std');
+  if (!phaseB){
+    /* PART A: make the indicator */
+    h += shadowE(100, 394, 72, 5) + '<path d="M28 354 L172 354 Q166 394 100 394 Q34 394 28 354 Z" fill="url(#gGlass)" stroke="#4a5866" stroke-width="2"/><ellipse cx="100" cy="354" rx="72" ry="6" fill="rgba(255,255,255,.35)" stroke="#4a5866" stroke-width="2"/>' + shine(44, 360, 5, 20) + T(100, 384, 'bowl', {fs:10.5, c:'#5a6672'});
+    h += shadowE(330, 395, 92, 5) + '<rect x="244" y="356" width="172" height="38" rx="7" fill="url(#gEnamel)" stroke="#8a96a3" stroke-width="1.5"/><rect x="250" y="349" width="160" height="9" rx="3" fill="#d9dfe5" stroke="#8a96a3"/><rect x="254" y="350" width="152" height="6" rx="2" fill="url(#gHotTop)"/>' +
+      '<rect x="256" y="364" width="148" height="23" rx="4" fill="#2d3b4c"/><circle cx="271" cy="375.5" r="8" fill="#ff5a3c" opacity=".3"/><circle cx="271" cy="375.5" r="4.5" fill="#ff5a3c"/>' + T(324, 379.5, 'HOT PLATE', {fs:9.5, fw:900, c:'#c9d3dd', ls:'1'}) +
+      '<circle cx="388" cy="375.5" r="9" fill="url(#gMetal)" stroke="#1f2832" stroke-width="1.5"/><line x1="388" y1="375.5" x2="393" y2="369" stroke="#b3261e" stroke-width="2.5" stroke-linecap="round"/>';
+    var bcol = d.cab ? mixC('#e6f2fb', JUICE, .18 + .82 * d.stir) : '#e6f2fb';
+    var bInner = beakerSVG(0, 0, 130, 150, d.juice ? 0 : .72, bcol, {inner:function(ly){
+      var s = '';
+      if (d.cab && !d.juice) for (var q = 0; q < 9; q++){ var lx = 18 + (q * 41) % 96, lyy = ly + 10 + (q * 23) % 70; s += '<path d="M' + lx + ' ' + lyy + ' q6 -7 13 0 q-6 6 -13 0 Z" fill="url(#gLeaf)" opacity=".9" transform="rotate(' + (q * 40) + ' ' + (lx + 6) + ' ' + lyy + ')"/>'; }
+      return s;
+    }});
+    if (d.cab && d.juice) bInner += '<path d="M30 140 q8 -6 16 0 M70 142 q8 -6 16 0" stroke="#7b2a8c" stroke-width="3" fill="none"/>';
+    if (!d.juice) bInner += '<path class="steam" d="M40 -6 q-8 -12 0 -22 q8 -10 0 -20" fill="none" stroke="#c9d6e3" stroke-width="3" stroke-linecap="round"/><path class="steam" style="animation-delay:-1.2s" d="M88 -6 q-8 -12 0 -22 q8 -10 0 -20" fill="none" stroke="#c9d6e3" stroke-width="3" stroke-linecap="round"/>';
+    bInner += T(65, -46, d.juice ? 'empty beaker' : d.cab ? 'hot water + cabbage' : 'hot water', {fs:11, halo:1});
+    h += item('hb', '<rect x="-10" y="-30" width="150" height="190" fill="transparent"/>' + bInner, 265, 200, [65, 80, 82]);
+    h += zone('hb', 255, 190, 150, 166, id === 'cab' ? 'drop the cabbage here' : id === 'steep' ? 'stir here' : '');
+    if (!d.cab) h += item('cab', cabShape(), 100, 346, [0, -4, 44]);
+    else h += '<path d="M60 362 q10 -8 20 0 q-10 6 -20 0 Z" fill="url(#gLeaf)" opacity=".6"/>';
+    /* indicator bottle + filter funnel */
+    var bodyX = 520, bodyY = 270;
+    h += shadowE(560, 393, 50, 5) + '<rect x="' + bodyX + '" y="' + bodyY + '" width="80" height="122" rx="14" fill="url(#gGlass)" stroke="#4a5866" stroke-width="2.5"/>';
+    if (d.juice){ var lq = liq(JUICE); h += lq.def + '<rect x="' + (bodyX + 4) + '" y="' + (bodyY + 34) + '" width="72" height="84" rx="10" fill="' + lq.fill + '"/>'; }
+    h += shine(bodyX + 5, bodyY + 8, 6, 104) + '<rect x="' + (bodyX + 10) + '" y="' + (bodyY + 46) + '" width="60" height="34" rx="5" fill="#fff" stroke="#9aa6b2"/>' + T(560, bodyY + 60, 'CABBAGE', {fs:10.5, fw:900, c:'#6a1f78'}) + T(560, bodyY + 73, 'indicator', {fs:10, fw:800, c:'#5a6672'});
+    if (!d.juice || id === 'strain' || id === 'whyind'){
+      h += '<path d="M522 214 L598 214 L566 256 L566 278 L554 278 L554 256 Z" fill="url(#gPlastic)" fill-opacity=".9" stroke="#4a5866" stroke-width="2"/><path d="M530 218 L590 218 L560 250 Z" fill="#fff" stroke="#c9d3dd"/><path d="M540 218 L560 250 M550 218 L560 250 M570 218 L560 250 M580 218 L560 250" stroke="#dde3ea" stroke-width="1.2"/>' + T(560, 206, 'filter funnel', {fs:10.5, halo:1});
+      if (d.juice) h += '<path d="M546 230 q6 -6 12 0 M558 236 q6 -6 12 0" stroke="#7b2a8c" stroke-width="3" fill="none"/>';
+    }
+    h += zone('bottle', 508, 196, 104, 198, id === 'strain' ? 'pour into the filter' : '');
+    h += item('rod', rodShape(), 470, 180, [0, 80, 40]);
+    h += T(470, 352, 'glass rod', {fs:11, halo:1});
+    return h;
+  }
+  /* PART B: standards rack, items, spot plate */
+  h += T(160, 14, 'pH STANDARDS · your color chart', {fs:11, fw:900, c:'#4a5866', ls:'.4'});
+  h += '<rect x="10" y="100" width="300" height="12" rx="3" fill="url(#gWood)" stroke="#7d5632" stroke-width="1.5"/>';
+  for (var j = 0; j < 7; j++){
+    var cx = TX2[j], tc = d.std[j] ? cabCol(STD[j]) : WATERC;
+    var canTap = id === 'std';
+    h += '<g' + (canTap ? ' data-act="std" data-arg="' + j + '"' : '') + '><rect x="' + (cx - 20) + '" y="18" width="40" height="150" fill="transparent"/>' + tubeSVG(cx, 26, 118, 26, .7, tc) + '</g>';
+    h += zone('s' + j, cx - 20, 18, 40, 150, '', id === 'std' && !d.std[j] ? undefined : id === 'neut' && j === 3 ? true : false);
+    if (id === 'neut' && j === 3 && !cur().ready) h += '<text class="hotz" x="' + cx + '" y="200" text-anchor="middle" font-size="12.5" font-weight="900" fill="#c56a00" stroke="#fff" stroke-width="3.5" paint-order="stroke">▲ goal: pH 7</text>';
+    h += T(cx, 164, 'pH ' + STD[j], {fs:11, fw:900, c:'#26303a', halo:1});
+  }
+  h += '<g pointer-events="none"><rect x="10" y="144" width="300" height="11" rx="3" fill="url(#gWood)" stroke="#7d5632" stroke-width="1.5"/><rect x="6" y="96" width="8" height="58" rx="2" fill="url(#gWood)" stroke="#7d5632"/><rect x="306" y="96" width="8" height="58" rx="2" fill="url(#gWood)" stroke="#7d5632"/>' +
+    '<rect x="10" y="126" width="300" height="9" rx="2" fill="url(#gWood)" stroke="#7d5632" stroke-width="1.2" opacity=".96"/><rect x="12" y="127" width="296" height="1.5" fill="rgba(255,255,255,.35)"/></g>';
+  if (past(1, 'std')){
+    h += '<rect x="14" y="172" width="126" height="16" rx="4" fill="#fdecea"/>' + T(77, 184, '◀ ACID', {fs:11, fw:900, c:'#8c1d18'});
+    h += '<rect x="144" y="172" width="32" height="16" rx="4" fill="#efe7f7"/>' + T(160, 184, '7', {fs:11, fw:900, c:'#4a2a7a'});
+    h += '<rect x="180" y="172" width="126" height="16" rx="4" fill="#e3f0fa"/>' + T(243, 184, 'BASE ▶', {fs:11, fw:900, c:'#123a66'});
+  }
+  /* selected well swatch */
+  if (id === 'samples' || id === 'juice' || id === 'phq' || id === 'sort' || id === 'strong' || id === 'neut' || id === 'neutq' || id === 'end'){
+    var sj = id === 'neut' || id === 'neutq' ? wellOf(d, 1) : d.sel, sk = sj >= 0 ? d.wells[sj] : -1;
+    h += '<rect x="436" y="12" width="212" height="88" rx="10" fill="#fff" stroke="#9aa6b2" stroke-width="1.5"/>' + T(542, 28, '🔍 SELECTED WELL', {fs:10.5, fw:900, c:'#5a6672', ls:'.4'});
+    if (sk >= 0){
+      h += '<rect x="448" y="38" width="70" height="52" rx="8" fill="' + wellCol(d, sj) + '" stroke="#4a5866" stroke-width="2"/>' + T(584, 56, esc(itName(sk)), {fs:12, fw:900, c:'#1f3a5f'});
+      var est = d.est[sk];
+      h += T(584, 76, !d.ind[sj] ? 'needs indicator' : (sk === 1 && d.nph >= 0) ? 'about pH ' + d.nph : est !== null ? 'pH ≈ ' + est : id === 'phq' ? 'what pH? ←' : 'cabbage juice added', {fs:11, fw:800, c:'#5a6672'});
+    } else h += T(542, 62, 'tap a well to look closer', {fs:11, fw:700, c:'#7a8692'});
+  }
+  var WLBL = [];
+  /* spot plate */
+  h += shadowE(330, 395, 304, 6) + '<rect x="28" y="333" width="604" height="60" rx="14" fill="#b9c4cf"/><rect x="28" y="330" width="604" height="60" rx="14" fill="url(#gPorc)" stroke="#9aa6b2" stroke-width="2"/><rect x="40" y="332" width="580" height="2" rx="1" fill="#fff"/>' + T(330, 406, 'SPOT PLATE', {fs:10, fw:900, c:'#aeb9c5', ls:'1'});
+  for (var w = 0; w < 7; w++){
+    var wx = SX2[w], wc = wellCol(d, w), selw = d.sel === w && (id === 'samples' || id === 'juice' || id === 'phq');
+    h += '<g data-act="well" data-arg="' + w + '"><rect x="' + (wx - 38) + '" y="330" width="76" height="60" fill="transparent"/><ellipse cx="' + wx + '" cy="357" rx="31" ry="18" fill="#fff"/><ellipse cx="' + wx + '" cy="356" rx="30" ry="17" fill="url(#gWellIn)" stroke="' + (selw ? '#1f3a5f' : '#a7b3bf') + '" stroke-width="' + (selw ? 4 : 1.6) + '"/>' +
+      (wc ? '<ellipse cx="' + wx + '" cy="358" rx="25" ry="12" fill="' + wc + '"/><ellipse cx="' + wx + '" cy="358" rx="25" ry="12" fill="url(#gWellSh)"/><ellipse cx="' + (wx - 8) + '" cy="353" rx="8" ry="3" fill="#fff" fill-opacity=".55"/>' : '') + '</g>';
+    if (d.wells[w] >= 0) h += T(wx, 384, esc(itName(d.wells[w])), {fs:9.5, fw:800, c:'#3b4652'});
+    var wHot = id === 'samples' || id === 'juice' ? has(HOT, 'w' + w) : (id === 'neut' && d.wells[w] === 1);
+    var wl = id === 'neut' ? 'vinegar: add here' : '';
+    h += zone('w' + w, wx - 38, 328, 76, 64, '', wHot ? true : false);
+    if (wHot && wl && !cur().ready) WLBL.push([wx, wl]);
+    if (id === 'neut' && wHot && !cur().ready && !DR){ var ak = d.order.indexOf(5); h += guideArrow(SX2[ak], 300, wx, 328); }
+  }
+  /* items on shelf */
+  h += shelf(16, 300, 628);
+  for (var k = 0; k < 7; k++){ var ik = d.order[k]; h += item('it' + ik, itemBottle(ik, d.est[ik] !== null), SX2[k], 206, [0, 50, 42]); }
+  WLBL.forEach(function(q){ h += '<text class="hotz" x="' + clamp(q[0], 70, 590) + '" y="324" text-anchor="middle" font-size="12.5" font-weight="900" fill="#c56a00" stroke="#fff" stroke-width="3.5" paint-order="stroke">' + q[1] + '</text>'; });
+  h += item('ind', dbottle(JUICE, 'CABBAGE', 'juice'), 372, 22, [0, 60, 44]);
+  return h;
+}
+function l2Note(d){
+  if (!atOrPast(1, 'std')){
+    var items = [['cab', 'Cabbage into hot water'], ['steep', 'Stirred until deep purple'], ['strain', 'Strained into the bottle']];
+    return '<div class="gray"><div class="t">Procedure checklist</div><ul class="chk">' + items.map(function(it){
+      var y = past(1, it[0]), c = !y && sid() === it[0];
+      return '<li class="' + (y ? 'y' : c ? 'n2' : '') + '">' + (y ? '✅ ' : c ? '▶ ' : '⬜ ') + esc(it[1]) + '</li>';
+    }).join('') + '</ul></div>';
+  }
+  var sorted = past(1, 'sort');
+  var rows = d.order.map(function(k){
+    var j = wellOf(d, k), e = d.est[k];
+    return '<tr><td><b>' + esc(itName(k)) + '</b></td><td>' + (j >= 0 && d.ind[j] ? '<span class="sw" style="background:' + cabCol(e !== null ? e : IT2[k].ph) + '"></span>' : '—') + '</td><td>' + (e !== null ? 'pH ≈ ' + e : '?') + '</td><td class="ok">' + (sorted ? kindOf(IT2[k].ph) : d.cls[k] && d.mark[k] === 'ok' ? d.cls[k] : '') + '</td></tr>';
+  }).join('');
+  var chart = '<div style="display:flex;gap:2px;margin-top:4px">' + STD.map(function(p, j){ return '<div style="flex:1;text-align:center;font-size:.72rem;font-weight:800"><div style="height:16px;border-radius:3px;border:1px solid #6a7682;background:' + (d.std[j] ? cabCol(p) : '#fff') + '"></div>' + p + '</div>'; }).join('') + '</div>';
+  return '<div class="gray"><div class="t">Lab notebook</div><b style="font-size:.85rem">Color chart (pH)</b>' + chart + '<table class="ntab"><tr><th>Item</th><th>Color</th><th>pH</th><th>Acid / neutral / base</th></tr>' + rows + '</table></div>';
+}
+function sortExtra(d){
+  var rows = d.order.map(function(k){
+    var m = d.mark[k];
+    return '<tr><td><b>' + esc(itName(k)) + '</b><br><span class="sw" style="background:' + cabCol(d.est[k]) + '"></span>pH ≈ ' + d.est[k] + '</td><td>' + ['acid', 'neutral', 'base'].map(function(t){
+      var c = d.cls[k] === t ? (m === 'ok' ? ' right' : m === 'bad' ? ' wrong' : ' sel') : '';
+      return '<button class="opt sm' + c + '" data-act="cls" data-arg="' + k + ':' + t + '"' + (m === 'ok' ? ' disabled' : '') + '>' + t + '</button>';
+    }).join(' ') + '</td></tr>';
+  }).join('');
+  return '<div class="ans"><div class="anslbl">✎ YOUR ANSWER</div><table class="ntab" style="margin:0">' + rows + '</table></div><div class="nextrow"><button class="big" data-act="sortchk">✓ Check</button></div>';
+}
+
+/* ===================================================================
+   LAB 3: TITRATION
+   =================================================================== */
+var BX = 250, BY0 = 30, BSC = 4, BBOT = 240, BTIP = 282, FXP = 480, FBP = 398, FBU = 380;
+function reading(d){ return r2(d.init + d.add); }
+function eOver(d){ return r2(d.add - d.Vend); }
+function pinkA(d){ if (!d.hcl || !d.drops) return 0; var e = eOver(d); return e < -1e-9 ? 0 : clamp(.2 + e * 2.4, 0, 1); }
+function buretSVG(d){
+  var id = 'cbu' + (UID++), x1 = BX - 7, s = '';
+  s += '<clipPath id="' + id + '"><rect x="' + x1 + '" y="14" width="14" height="' + (BBOT - 14) + '"/></clipPath>';
+  s += '<rect x="' + x1 + '" y="14" width="14" height="' + (BBOT - 14) + '" fill="url(#gGlass)"/>';
+  if (d.filled){
+    var ly = BY0 + reading(d) * BSC;
+    s += liqRect(x1, ly, 14, BBOT - ly + 2, '#c9e2f5', id) + surf(x1, x1 + 14, ly, id);
+    s += '<path d="M' + (BX - 2) + ' 254 L' + (BX - 2) + ' ' + (BTIP - 4) + ' L' + BX + ' ' + BTIP + ' L' + (BX + 2) + ' ' + (BTIP - 4) + ' L' + (BX + 2) + ' 254 Z" fill="' + NAOHC + '"/>';
+  }
+  for (var v = 0; v <= 50; v++){
+    var y = BY0 + v * BSC, len = v % 10 === 0 ? 10 : v % 5 === 0 ? 7 : 4;
+    s += '<line x1="' + x1 + '" x2="' + (x1 + len) + '" y1="' + y + '" y2="' + y + '" stroke="#4a5866" stroke-width="' + (v % 5 === 0 ? 1.3 : .8) + '"/>';
+    if (v % 10 === 0) s += T(x1 - 4, y + 3.5, v, {a:'end', fs:10, fw:900, c:'#26303a', halo:1});
+  }
+  s += shine(x1 + 9, 18, 3, BBOT - 24);
+  s += '<rect x="' + x1 + '" y="14" width="14" height="' + (BBOT - 14) + '" fill="none" stroke="#4a5866" stroke-width="2"/><rect x="' + (x1 - 2) + '" y="11" width="18" height="5" rx="2" fill="#5d6b79"/><line x1="' + (x1 + 2.2) + '" y1="16" x2="' + (x1 + 2.2) + '" y2="' + (BBOT - 2) + '" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/>';
+  s += '<path d="M' + x1 + ' ' + BBOT + ' L' + (BX - 3) + ' 248 L' + (BX + 3) + ' 248 L' + (x1 + 14) + ' ' + BBOT + '" fill="url(#gGlass)" stroke="#4a5866" stroke-width="2"/>';
+  s += '<path d="M' + (BX - 3) + ' 254 L' + (BX - 3) + ' ' + (BTIP - 4) + ' L' + BX + ' ' + BTIP + ' L' + (BX + 3) + ' ' + (BTIP - 4) + ' L' + (BX + 3) + ' 254" fill="none" stroke="#4a5866" stroke-width="1.8"/>';
+  s += T(BX + 12, 26, 'mL', {a:'start', fs:10, fw:900, c:'#4a5866', halo:1});
+  return s;
+}
+function cockShape(open){
+  return '<rect x="-30" y="-18" width="60" height="36" fill="transparent"/><circle cx="0" cy="0" r="8" fill="url(#gGlass)" stroke="#4a5866" stroke-width="2"/>' +
+    (open ? '<rect x="-4" y="-17" width="8" height="34" rx="3" fill="#2b6cb0" stroke="#123a66" stroke-width="1.5"/>' : '<rect x="-22" y="-4" width="44" height="8" rx="3" fill="#2b6cb0" stroke="#123a66" stroke-width="1.5"/>') + '<circle cx="0" cy="0" r="3" fill="#fff"/>';
+}
+function erlenSVG(cx, by, V, pa, fa){
+  var id = 'ce' + (UID++), nt = by - 112, nb = by - 84, w = 58;
+  var p = 'M' + (cx - 12) + ' ' + nt + ' L' + (cx - 12) + ' ' + nb + ' L' + (cx - w) + ' ' + (by - 12) + ' Q' + (cx - w - 2) + ' ' + by + ' ' + (cx - w + 12) + ' ' + by + ' L' + (cx + w - 12) + ' ' + by + ' Q' + (cx + w + 2) + ' ' + by + ' ' + (cx + w) + ' ' + (by - 12) + ' L' + (cx + 12) + ' ' + nb + ' L' + (cx + 12) + ' ' + nt;
+  var s = '<clipPath id="' + id + '"><path d="' + p + ' Z"/></clipPath><path d="' + p + ' Z" fill="url(#gGlass)"/>';
+  if (V > 0){
+    var ly = by - 3 - V * 1.05;
+    s += '<g clip-path="url(#' + id + ')">' + liqRect(cx - 62, ly, 124, by - ly + 2, '#e6f1fa', null);
+    if (pa > 0) s += '<rect x="' + (cx - 62) + '" y="' + ly.toFixed(1) + '" width="124" height="' + (by - ly + 2).toFixed(1) + '" fill="' + PINK + '" opacity="' + pa.toFixed(2) + '"/>';
+    if (fa > 0) s += '<ellipse cx="' + cx + '" cy="' + (ly + 14).toFixed(1) + '" rx="' + (16 + fa * 26).toFixed(1) + '" ry="' + (7 + fa * 9).toFixed(1) + '" fill="url(#gFlash)" opacity="' + Math.min(1, fa * 1.1).toFixed(2) + '"/>';
+    s += '</g>' + surf(cx - 62, cx + 62, ly, id);
+  }
+  s += '<ellipse cx="' + (cx - 30) + '" cy="' + (by - 34) + '" rx="6" ry="22" transform="rotate(32 ' + (cx - 30) + ' ' + (by - 34) + ')" fill="url(#gShine)" pointer-events="none"/>';
+  [[25, '50'], [50, '100']].forEach(function(m){ var my = by - 3 - m[0] * 1.05, hw = 12 + 46 * (my - nb) / (by - 12 - nb); s += '<line x1="' + (cx + hw - 15).toFixed(1) + '" x2="' + (cx + hw - 6).toFixed(1) + '" y1="' + my.toFixed(1) + '" y2="' + my.toFixed(1) + '" stroke="rgba(38,48,58,.55)" stroke-width="1.3"/>' + T(cx + hw - 18, my + 3.5, m[1], {a:'end', fs:8, fw:800, c:'rgba(38,48,58,.6)'}); });
+  s += '<path d="' + p + '" fill="none" stroke="#4a5866" stroke-width="2.5" stroke-linejoin="round"/><rect x="' + (cx - 15) + '" y="' + (nt - 4) + '" width="30" height="6" rx="3" fill="#5d6b79"/><rect x="' + (cx - 14) + '" y="' + (nt - 3.5) + '" width="28" height="1.6" fill="rgba(255,255,255,.55)"/><path d="M' + (cx - 9.5) + ' ' + (nt + 3) + ' L' + (cx - 9.5) + ' ' + (nb - 2) + '" stroke="rgba(255,255,255,.65)" stroke-width="1.2"/>';
+  s += '<line x1="' + (cx - 38) + '" x2="' + (cx + 38) + '" y1="' + (by - 1.5) + '" y2="' + (by - 1.5) + '" stroke="#6f7f8f" stroke-width="3" stroke-linecap="round"/>' + T(cx, by - 52, '250 mL', {fs:10, fw:900, c:'#4a5866', halo:1});
+  return s;
+}
+function pipShape(full){
+  var s = '<rect x="-24" y="-8" width="48" height="320" fill="transparent"/><circle cx="0" cy="-2" r="11" fill="url(#gRubber)" stroke="#7f1414" stroke-width="2"/>';
+  if (full){ var c = '#e6f1fa'; s += '<rect x="-2.5" y="44" width="5" height="74" fill="' + c + '"/><ellipse cx="0" cy="152" rx="11" ry="33" fill="' + c + '"/><path d="M-2.5 184 L-2.5 288 L0 298 L2.5 288 L2.5 184 Z" fill="' + c + '"/>'; }
+  s += '<path d="M-3.5 8 L-3.5 118 C-3.5 122 -13 128 -13 152 C-13 176 -3.5 182 -3.5 186 L-3.5 288 L0 300 L3.5 288 L3.5 186 C3.5 182 13 176 13 152 C13 128 3.5 122 3.5 118 L3.5 8 Z" fill="' + (full ? 'none' : 'url(#gGlass)') + '" stroke="#4a5866" stroke-width="2"/><ellipse cx="-5" cy="146" rx="3" ry="18" fill="url(#gShine)"/>';
+  s += '<line x1="-8" x2="8" y1="44" y2="44" stroke="#b3261e" stroke-width="2.5"/>' + T(18, 150, '25.00', {a:'start', fs:13, fw:900, c:'#1f3a5f'}) + T(18, 165, 'mL pipet', {a:'start', fs:12, fw:800, c:'#1f3a5f'});
+  return s;
+}
+function naohShape(){
+  var s = '<rect x="-44" y="-4" width="88" height="160" fill="transparent"/><rect x="-14" y="0" width="28" height="18" rx="4" fill="url(#gCap)"/>';
+  s += '<path d="M-10 18 L-10 32 Q-38 38 -38 62 L-38 140 Q-38 150 -28 150 L28 150 Q38 150 38 140 L38 62 Q38 38 10 32 L10 18 Z" fill="url(#gGlass)" stroke="#4a5866" stroke-width="2.5"/>';
+  var lq = liq(NAOHC); s += lq.def + '<path d="M-35 66 L35 66 L35 140 Q35 147 28 147 L-28 147 Q-35 147 -35 140 Z" fill="' + lq.fill + '"/>';
+  s += shine(-34, 50, 6, 88) + '<rect x="-30" y="78" width="60" height="50" rx="6" fill="#fff" stroke="#9aa6b2"/>' + T(0, 95, 'NaOH', {fs:15, fw:900, c:'#1f3a5f'}) + T(0, 110, '0.100 M', {fs:12, fw:900, c:'#1d7a35'}) + T(0, 122, 'KNOWN', {fs:9, fw:900, c:'#5a6672', ls:'1'}) + ghs(25, 56, .55);
+  return s;
+}
+function buretZoom(x, y, rd){
+  var w = 134, hh = 196, cx = x + 74, cy = y + 104, sc = 56, top = y + 24, bot = y + hh - 22, id = 'cz' + (UID++);
+  var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" rx="12" fill="#fff" stroke="#1f3a5f" stroke-width="2.5"/>' + T(x + w / 2, y + 16, '🔍 ZOOM: BURET', {fs:11, fw:900, c:'#1f3a5f', ls:'.5'});
+  s += '<clipPath id="' + id + '"><rect x="' + (cx - 26) + '" y="' + top + '" width="52" height="' + (bot - top) + '"/></clipPath><rect x="' + (cx - 26) + '" y="' + top + '" width="52" height="' + (bot - top) + '" fill="rgba(225,238,250,.45)"/>';
+  s += '<path d="M' + (cx - 26) + ' ' + (cy - 8) + ' Q' + cx + ' ' + (cy + 8) + ' ' + (cx + 26) + ' ' + (cy - 8) + ' L' + (cx + 26) + ' ' + (bot + 10) + ' L' + (cx - 26) + ' ' + (bot + 10) + ' Z" fill="#cfe5f6" clip-path="url(#' + id + ')"/>';
+  s += '<path d="M' + (cx - 26) + ' ' + (cy - 8) + ' Q' + cx + ' ' + (cy + 8) + ' ' + (cx + 26) + ' ' + (cy - 8) + '" fill="none" stroke="#0d2a55" stroke-width="2" clip-path="url(#' + id + ')"/>';
+  var g = '';
+  for (var t = Math.ceil((rd - 1.4) * 10); t <= Math.floor((rd + 1.4) * 10); t++){
+    if (t < 0) continue;
+    var v = t / 10, yy = cy + (v - rd) * sc; if (yy < top + 2 || yy > bot - 2) continue;
+    var whole = t % 10 === 0, half = t % 5 === 0, len = whole ? 30 : half ? 20 : 11;
+    g += '<line x1="' + (cx - 26) + '" x2="' + (cx - 26 + len) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="#26303a" stroke-width="' + (whole ? 2 : 1.2) + '"/>';
+    if (whole) s += T(cx - 32, yy + 4.5, String(t / 10), {a:'end', fs:14, fw:900, c:'#1f3a5f'});
+  }
+  s += g + '<line x1="' + (cx - 26) + '" x2="' + (cx - 26) + '" y1="' + top + '" y2="' + bot + '" stroke="#4a5866" stroke-width="3"/><line x1="' + (cx + 26) + '" x2="' + (cx + 26) + '" y1="' + top + '" y2="' + bot + '" stroke="#4a5866" stroke-width="3"/>';
+  s += '<text x="' + (x + w - 10) + '" y="' + (cy + 5) + '" font-size="15" text-anchor="middle">👁</text>';
+  s += T(x + w / 2, y + hh - 7, '↓ numbers go DOWN ↓', {fs:10, fw:900, c:'#b3261e'});
+  return s;
+}
+function hclBeaker(d){
+  var s = shadowE(588, 399, 46, 5) + beakerSVG(548, 312, 80, 86, d.hcl ? .5 : .62, '#eef6fc', {});
+  return s + '<rect x="556" y="326" width="64" height="38" rx="5" fill="#fff" stroke="#9aa6b2"/>' + T(588, 342, 'HCl', {fs:14, fw:900, c:'#b3141a'}) + T(588, 357, '? M · unknown', {fs:9, fw:900, c:'#5a6672'}) + ghs(612, 382, .45);
+}
+function l3Status(d){
+  if (sid() !== 'titrate') return '';
+  if (d.over) return '<b style="color:#8c1d18">Dark pink: overshot. Tap ↻ Do-over.</b>';
+  if (eOver(d) >= -1e-9) return '<b style="color:#145a27">The pink stays, even when you swirl. 👀</b>';
+  if (d.flash > .05) return d.Vend - d.add < 1.5 ? '<b style="color:#8a5200">⚠ The pink lasts longer now. Slow down: one drop at a time, and swirl!</b>' : '<b>Pink flashes, then fades when you swirl. Keep going.</b>';
+  return '<b>Colorless: there’s still acid in the flask.</b>';
+}
+function l3Draw(d){
+  var h = '', id = ST.id, open = !!(POUR && DR && DR.k === 'cock');
+  /* ring stand */
+  h += shadowE(235, 399, 104, 5) + '<path d="M134 399 L139 385 L331 385 L336 399 Z" fill="url(#gBal)"/><rect x="139" y="385" width="192" height="2" fill="rgba(255,255,255,.25)"/><rect x="190" y="379" width="120" height="7" fill="#ffffff" stroke="#c9d3dd"/>' + T(250, 412, 'white paper', {fs:10, fw:800, c:'#c9d3dd'});
+  h += '<rect x="164" y="14" width="8" height="374" rx="3" fill="url(#gMetalH)" stroke="#5a6672" stroke-width="1"/>';
+  h += '<rect x="214" y="10" width="72" height="238" rx="4" fill="rgba(0,0,0,.08)" transform="translate(3 3)"/><rect x="214" y="10" width="72" height="238" rx="4" fill="#ffffff" stroke="#d5dde5"/>';
+  h += '<rect x="158" y="43" width="20" height="20" rx="3" fill="#2d3b4c"/><circle cx="153" cy="53" r="6" fill="url(#gMetal)" stroke="#1f2832"/><rect x="176" y="49" width="56" height="8" rx="2" fill="url(#gMetal)" stroke="#5a6672"/>' +
+    '<rect x="231" y="43" width="11" height="20" rx="3" fill="#2d3b4c"/><rect x="258" y="43" width="11" height="20" rx="3" fill="#2d3b4c"/><rect x="240" y="45" width="3" height="16" rx="1" fill="#1f2832"/><rect x="257" y="45" width="3" height="16" rx="1" fill="#1f2832"/><circle cx="275" cy="53" r="5" fill="url(#gMetal)" stroke="#1f2832"/>';
+  /* buret */
+  h += buretSVG(d);
+  if (!d.filled || id === 'fill') h += '<path d="M226 -2 L274 -2 L254 16 L254 26 L246 26 L246 16 Z" fill="url(#gPlastic)" fill-opacity=".9" stroke="#4a5866" stroke-width="2"/>';
+  h += T(BX + 42, 120, 'buret', {a:'start', fs:11, fw:800, halo:1}) + T(BX + 42, 134, 'NaOH', {a:'start', fs:11, fw:900, c:'#1f3a5f', halo:1});
+  h += zone('buret', 214, 0, 72, 112, id === 'rinse' || id === 'fill' ? 'pour here' : '');
+  if (atOrPast(2, 'read1')) h += buretZoom(12, 74, reading(d));
+  /* waste beaker */
+  h += shadowE(360, 399, 34, 4) + beakerSVG(332, 342, 56, 56, d.rinsed ? .3 : 0, NAOHC, {}) + '<rect x="340" y="352" width="40" height="14" rx="2" fill="#fffbea" stroke="#d6cb98"/>' + T(360, 362.5, 'WASTE', {fs:8.5, fw:900, c:'#8a5200'});
+  /* shelf + NaOH bottle */
+  h += shelf(498, 188, 152);
+  h += item('naoh', naohShape(), 574, 30, [0, 86, 58]);
+  h += hclBeaker(d);
+  h += zone('hcl', 540, 300, 96, 100, id === 'pip' && !d.pip ? 'fill here' : '');
+  /* flask */
+  var fx = d.placed ? BX : FXP, fby = d.placed ? FBU : FBP, fa = sid() === 'titrate' && !d.over ? d.flash : 0;
+  var fl = erlenSVG(0, 0, d.hcl ? d.hcl + d.add : 0, pinkA(d), fa);
+  h += shadowE(fx, fby + 1, 56, 5);
+  h += item('flask', '<rect x="-62" y="-118" width="124" height="122" fill="transparent"/>' + fl, fx, fby, [0, -40, 66]);
+  h += zone('flask', fx - 62, fby - 124, 124, 128, id === 'ind' ? 'drops here' : id === 'pip' && d.pip ? 'empty it here' : '');
+  if (!d.placed) h += zone('paper', 182, 262, 136, 126, id === 'place' ? 'under the tip' : '');
+  /* stopcock (on top of the buret) */
+  h += item('cock', cockShape(open), BX, 251, [0, 0, 26]);
+  if (open && d.hcl){ var ly = FBU - 3 - (d.hcl + d.add) * 1.05; h += '<path class="flow" d="M' + BX + ' ' + BTIP + ' L' + BX + ' ' + ly.toFixed(1) + '" stroke="#9cc9ec" stroke-width="3" stroke-linecap="round"/>'; }
+  if (ANIM === 'drip') h += '<circle class="fall" cx="' + BX + '" cy="' + (BTIP + 4) + '" r="3.5" fill="#9cc9ec" stroke="#4a7fb0" stroke-width="1"/>';
+  if (id === 'titrate' && !cur().ready && !d.over) h += T(BX + 30, 249, 'tap = 1 drop', {a:'start', fs:10.5, fw:900, c:'#2b6cb0', halo:1}) + T(BX + 30, 262, 'hold = stream', {a:'start', fs:10.5, fw:900, c:'#2b6cb0', halo:1});
+  /* pipet + indicator */
+  if (!past(2, 'pip')) h += item('pip', '<g transform="scale(.78)">' + pipShape(d.pip) + '</g>', 440, 22, [0, 118, 40]);
+  if (atOrPast(2, 'ind') && !past(2, 'ind')) h += item('phth', dbottle(null, 'phenol-', 'phthalein'), 394, 150, [0, 60, 44]);
+  /* particle view */
+  if (d.placed && d.hcl){
+    var nH = eOver(d) >= -1e-9 ? 0 : Math.max(1, Math.round(16 * (1 - d.add / d.Vend))), nOH = eOver(d) > 1e-9 ? Math.max(1, Math.round(16 * eOver(d) / d.Vend * 6)) : 0;
+    h += lensMix(470, 300, 48, [[nH, 'url(#gH)', '+'], [nOH, 'url(#gOH)', '−']], 'PARTICLE VIEW · flask');
+    h += ionKey(424, 368, [['url(#gH)', 'H⁺'], ['url(#gOH)', 'OH⁻']]) + T(470, 386, 'Na⁺ and Cl⁻ not shown', {fs:9.5, fw:700, c:'#6a7682', halo:1});
+  }
+  if (d.over) h += bannerSVG(BX + 120, 150, 180, '✗ TOO PINK', 'you went past the endpoint');
+  return h;
+}
+function l3Note(d){
+  var done = cur().done || S.labs[2].done, used = d.rd2 !== null && d.rd1 !== null ? f2(d.rd2 - d.rd1) + ' mL' : '?';
+  return '<div class="gray"><div class="t">Lab notebook: titration</div><table class="ntab">' +
+    '<tr><th>Known</th><td colspan="2"><b>NaOH</b> in the buret: <b>0.100 M</b></td></tr>' +
+    '<tr><th>Unknown</th><td colspan="2"><b>HCl</b> in the flask: ' + (d.hcl ? '25.00 mL' : '—') + ' of <b>? M</b></td></tr>' +
+    '<tr class="' + (sid() === 'read1' ? 'cur' : '') + '"><th>Initial reading</th><td colspan="2">' + (d.rd1 !== null ? f2(d.rd1) + ' mL' : '?') + '</td></tr>' +
+    '<tr class="' + (sid() === 'read2' ? 'cur' : '') + '"><th>Final reading</th><td colspan="2">' + (d.rd2 !== null ? f2(d.rd2) + ' mL' : '?') + '</td></tr>' +
+    '<tr><th>NaOH used</th><td colspan="2">' + used + ' <small>(final − initial)</small></td></tr>' +
+    '<tr><th>Endpoint color</th><td colspan="2">' + (past(2, 'titrate') ? '<span class="sw" style="background:' + mixC('#ffffff', PINK, .3) + '"></span>faint pink' : '?') + (d.tries ? ' <small>(' + d.tries + ' do-over' + (d.tries > 1 ? 's' : '') + ')</small>' : '') + '</td></tr>' +
+    '<tr><th>HCl concentration</th><td colspan="2" class="ok">' + (done ? d.M.toFixed(4) + ' M <small style="color:#5a6672;font-weight:600">(worked out from your data)</small>' : '? (revealed when the lab is done)') + '</td></tr></table></div>';
+}
+function readOpts(r){
+  var w = Math.floor(r + 1e-9), fr = r2(r - w), up = r2(w + (1 - fr));
+  if (Math.abs(up - r) < .08) up = r2(r + .2);
+  var o = [{v:r, t:'ok'}, {v:up, t:'up'}, {v:r2(r + 1), t:'whole'}, {v:r2(r >= .15 ? r - .1 : r + .1), t:'top'}];
+  var seen = {}; o = o.filter(function(x){ var k = x.v.toFixed(2); if (seen[k]) return false; seen[k] = 1; return true; });
+  return shuffle(o);
+}
+function readExtra(d, key){
+  var L = cur(), o = d[key] || [];
+  return '<div class="ans"><div class="anslbl">✎ YOUR ANSWER: the buret reads…</div><div class="row">' + o.map(function(x, k){
+    var c = L.ready && x.t === 'ok' ? ' right' : L.wrong === k ? ' wrong' : '';
+    return '<button class="opt' + c + '" data-act="rd" data-arg="' + k + '"' + (L.ready ? ' disabled' : '') + '>' + f2(x.v) + ' mL</button>';
+  }).join('') + '</div></div>';
+}
+function addNaOH(v, stream){
+  var d = cur().d;
+  if (sid() !== 'titrate' || d.over || cur().ready || !d.placed) return;
+  d.add = r2(d.add + v);
+  var dist = d.Vend - d.add;
+  d.flash = stream ? Math.max(d.flash, .9) : Math.min(1, d.flash + (dist > 4 ? .45 : .65));
+  cur().fb = null;
+  if (eOver(d) > .12){
+    d.over = 1; d.lastOver = reading(d); stopPour();
+    bad('over', 'Overshot: too pink!', 'Dark pink means there’s extra NaOH in the flask. The reading is too big, so it would look like the HCl is more concentrated than it really is. Tap ↻ Do-over for a fresh flask of the same HCl.');
+  }
+}
+
+/* ===================================================================
+   STEPS
+   =================================================================== */
+var LABS = [
+{name:'Properties of Acids & Bases', short:'Properties', sub:'HCl · NaOH · mystery samples', draw:l1Draw, notebook:l1Note,
+ intro:function(L){ return L.step <= 1 ? '<div class="gray"><div class="t">Today</div>Test a known <b>acid</b> (HCl, hydrochloric acid) and a known <b>base</b> (NaOH, sodium hydroxide) to learn their properties. Then use those properties to identify two <b>mystery samples</b>. <b>Indicator</b>: a substance that changes color in an acid or a base.</div>' : ''; },
+ wrap:'Acids: turn blue litmus red, react with metals like Mg (H₂ gas), conduct electricity, make H⁺ ions. Bases: turn red litmus blue, turn phenolphthalein pink, conduct electricity, make OH⁻ ions. Never taste or touch: test with indicators.',
+ steps:[
+  {id:'blue', kind:'do', head:'BLUE LITMUS', text:'Dip a <span class="kw">blue litmus</span> strip into the <b>HCl</b> and into the <b>NaOH</b>: drag the strip into each beaker.', hint:'Follow the <b style="color:#c56a00">orange arrow</b>: grab the blue strip from the shelf and drop it into the beaker with the <b style="color:#c56a00">dashed orange box</b>. A new strip comes out of the vial each time.', drag:['blit'], glow:['blit'], hot:[], take:'Blue litmus: red in HCl, blue in NaOH.'},
+  {id:'red', kind:'do', head:'RED LITMUS', text:'Now dip a <span class="kw">red litmus</span> strip into each beaker.', hint:'Drag the red strip into the HCl, then the NaOH.', drag:['rlit'], glow:['rlit'], hot:[], take:'Red litmus: red in HCl, blue in NaOH.'},
+  {id:'litq', kind:'q', head:'THE LITMUS RULE', text:'Look at your results. Which rule is correct?', hint:'Check the lab notebook below.',
+   opts:[{lbl:'Acids turn red litmus blue. Bases turn blue litmus red.', t:'Mistake: backwards', why:'Look again: the HCl (acid) turned the BLUE strip red.', mis:'litmus'},
+         {lbl:'Acids turn blue litmus red. Bases turn red litmus blue.', ok:1, why:'Acid: blue litmus → red. Base: red litmus → blue. Memory trick, “BRA”: <b>B</b>lue turns <b>R</b>ed in <b>A</b>cid.'},
+         {lbl:'Acids and bases both turn litmus purple.', t:'Not quite', why:'Litmus is red or blue. Each strip changes color in only one kind of solution.', mis:'litmus'}], take:'Acid: blue → red. Base: red → blue.'},
+  {id:'mg', kind:'do', head:'ADD A METAL', text:'Drop a piece of <span class="kw">magnesium ribbon</span> into each beaker.', hint:'Drag the Mg ribbon into the HCl, then the NaOH. Watch closely.', drag:['mg'], glow:['mg'], hot:[], take:'HCl fizzed with Mg. NaOH didn’t.'},
+  {id:'mgq', kind:'q', head:'WHAT’S THE GAS?', text:'The HCl fizzed with the magnesium. Acids react with active metals like Mg to make…', hint:'Mg + 2HCl → MgCl₂ + ?',
+   opts:[{lbl:'oxygen gas (O₂)', t:'Mistake: no oxygen there', why:'There’s no O in Mg or in HCl. The H in HCl becomes the gas.', mis:'metal'},
+         {lbl:'carbon dioxide (CO₂)', t:'Mistake: no carbon there', why:'There’s no C in Mg or HCl. CO₂ comes from acids + carbonates, like baking soda.', mis:'metal'},
+         {lbl:'hydrogen gas (H₂)', ok:1, why:'Mg + 2HCl → MgCl₂ + H₂. A burning splint makes hydrogen “pop.” Bases don’t react with Mg.'}], take:'Acid + active metal → hydrogen gas.'},
+  {id:'cond', kind:'do', head:'CONDUCTIVITY', text:'Test which solutions conduct electricity: drag the <span class="kw">conductivity tester</span> into the <b>HCl</b>, the <b>NaOH</b> and the <b>distilled water</b>.', hint:'If the bulb lights, electricity is flowing through the solution.', drag:['cond'], glow:['cond'], hot:[], take:'HCl and NaOH lit the bulb. Water didn’t.'},
+  {id:'condq', kind:'q', head:'WHY DOES IT LIGHT?', text:'The bulb lit in HCl and NaOH, but not in distilled water. Acids and bases conduct because they…', hint:'What carries electricity through a liquid?',
+   opts:[{lbl:'break apart into ions (charged particles) in water', ok:1, why:'Moving ions carry the current. Acids and bases are <b>electrolytes</b>. Pure water has almost no ions.'},
+         {lbl:'contain metal', t:'Not quite', why:'HCl has no metal in it at all, and it lit the bulb brightly. Ions carry the current.', mis:'cond'},
+         {lbl:'are warmer than water', t:'Not quite', why:'They’re all at room temperature. Charged particles (ions) carry the current.', mis:'cond'}], take:'Acids and bases make ions, so they conduct.'},
+  {id:'phth', kind:'do', head:'PHENOLPHTHALEIN', text:'Add a few drops of <span class="kw">phenolphthalein</span> (another indicator) to each beaker: drag the bottle to the HCl and to the NaOH.', hint:'Watch the color of each solution.', drag:['phth'], glow:['phth'], hot:[], enter:function(d){ d.coAt = -1; }, take:'Phenolphthalein: pink in NaOH, colorless in HCl.'},
+  {id:'ions', kind:'q', head:'PARTICLE VIEW', text:'Look at the particle views above the beakers. In water, acids make ___ ions and bases make ___ ions.', hint:'Find the ion that HCl has and NaOH doesn’t, and the other way around.',
+   opts:[{lbl:'acids: OH⁻ · bases: H⁺', t:'Mistake: backwards', why:'The HCl particle view has the H⁺ ions. The NaOH view has the OH⁻ ions.', mis:'ions'},
+         {lbl:'acids: Cl⁻ · bases: Na⁺', t:'Not quite', why:'Cl⁻ and Na⁺ are just along for the ride. H⁺ makes HCl an acid. OH⁻ makes NaOH a base.', mis:'ions'},
+         {lbl:'acids: H⁺ · bases: OH⁻', ok:1, why:'Acids release <b>H⁺</b> (hydrogen ions, which ride on water as H₃O⁺). Bases release <b>OH⁻</b> (hydroxide ions). These ions cause every property you tested.'}], take:'Acid → H⁺ ions. Base → OH⁻ ions.'},
+  {id:'safe', kind:'q', head:'SAFETY', text:'Acids taste sour. Bases taste bitter and feel slippery. So, to test an unknown in the lab, you should…', hint:'Look at the safety poster.',
+   opts:[{lbl:'taste a tiny drop', t:'Never!', why:'Never taste anything in a lab. Many acids and bases burn skin, eyes and mouths.', mis:'safety'},
+         {lbl:'use tests like litmus, Mg and indicators, with goggles on', ok:1, why:'Tests and indicators tell you safely. Never taste or touch. Goggles stay on.'},
+         {lbl:'rub a drop between your fingers to feel if it’s slippery', t:'Never!', why:'Never touch chemicals. Strong bases like NaOH feel slippery because they’re starting to dissolve your skin!', mis:'safety'}], take:'Test with indicators. Never taste or touch.'},
+  {id:'mys', kind:'do', head:'MYSTERY SAMPLES', keep:1, text:'Two mystery samples, <b style="color:#6a2fb0">X</b> and <b style="color:#6a2fb0">Y</b>. Test them with any tools you want, then decide: <span class="kw">acid or base?</span>', hint:'Use at least 2 different tests on each one. Compare with your HCl and NaOH results in the notebook.',
+   drag:TOOLS1, glow:[], hot:[], extra:function(d){ return mysExtra(d); }, take:'Identified both mystery samples.'}
+ ],
+ drop:function(k, z){ if (has(TOOLS1, k) && z && z.charAt(0) === 'b') return l1Test(k, +z.slice(1)); },
+ tap:function(k){
+   var d = cur().d;
+   if (k === 'cond' && d.coAt >= 0){ toast('The bulb is ' + {bright:'bright', dim:'dim', none:'off'}[d.r[d.coAt].cond] + ' in ' + bdef(d.coAt, d).n + '.'); return; }
+   if (has(TOOLS1, k)) toast('Drag it into a beaker.');
+ }},
+
+{name:'Red Cabbage Indicator', short:'Cabbage Lab', sub:'red cabbage indicator · pH', draw:l2Draw, notebook:l2Note, status:l2Status,
+ intro:function(L){ return L.step <= 1 ? '<div class="gray"><div class="t">Red cabbage indicator</div>Red cabbage has a purple pigment (anthocyanin) that changes color with <b>pH</b>. Make your own indicator, build a color chart, then test household items. <b>pH scale</b>: below 7 = acid, 7 = neutral, above 7 = base.</div>' : ''; },
+ wrap:'Red cabbage juice is a pH indicator: red/pink = acid, purple = neutral, blue/green/yellow = base. Lower pH = more acidic. Acid + base → neutralization (pH moves toward 7).',
+ steps:[
+  {id:'cab', kind:'do', head:'MAKE THE INDICATOR', text:'Drag the chopped <span class="kw">red cabbage</span> into the beaker of hot water.', hint:'The hot plate keeps the water hot. Heat helps pull the color out of the leaves.', drag:['cab'], glow:['cab'], hot:['hb'], take:'Cabbage is in the hot water.'},
+  {id:'steep', kind:'do', head:'STIR', text:'Stir to pull the color out: drag the <span class="kw">glass rod</span> into the beaker and move it <b>side to side</b>.', hint:function(d){ return 'Color pulled out: <b>' + Math.round(d.stir * 100) + '%</b>'; }, drag:['rod'], glow:['rod'], hot:['hb'], take:'Deep purple cabbage water.'},
+  {id:'strain', kind:'do', head:'STRAIN IT', text:'Pour it through the <span class="kw">filter</span> into the bottle: drag the beaker to the funnel.', hint:'The filter catches the leaves.', drag:['hb'], glow:['hb'], hot:['bottle'], take:'Cabbage juice indicator is in the bottle.'},
+  {id:'whyind', kind:'q', head:'WHAT IS AN INDICATOR?', text:'Cabbage juice is an <span class="kw">indicator</span>. That means it…', hint:'Think back to litmus and phenolphthalein in Lab 1.',
+   opts:[{lbl:'makes solutions more acidic', t:'Not quite', why:'A few drops of indicator barely change anything. It just shows you the pH.', mis:'predict'},
+         {lbl:'changes color depending on how acidic or basic a solution is', ok:1, why:'Its color tells you the pH. Litmus and phenolphthalein are indicators too, but cabbage juice has many colors, so it can tell you HOW acidic or basic.'},
+         {lbl:'only works on cabbage', t:'Not quite', why:'It works in any water solution. That’s why you made it!', mis:'predict'}], take:'Indicator: color shows the pH.'},
+  {id:'std', kind:'do', head:'MAKE A COLOR CHART', text:'These 7 tubes are <b>pH standards</b>: their pH is already known. Drag the <span class="kw">cabbage juice</span> onto each tube (or tap a tube).', hint:function(d){ return 'Done: <b>' + d.std.filter(function(x){ return x; }).length + '</b> of 7.'; }, drag:['ind'], glow:['ind'], hot:['s0', 's1', 's2', 's3', 's4', 's5', 's6'], take:'Color chart made: pH 1 to 13.'},
+  {id:'chart', kind:'q', head:'READ THE pH SCALE', text:'Which of your standard tubes are <span class="kw">acids</span>?', hint:'pH 7 is neutral.',
+   opts:[{lbl:'pH 9, 11 and 13 (blue, green, yellow)', t:'Mistake: those are bases', why:'Above 7 = base.', mis:'ph'},
+         {lbl:'only pH 7 (purple)', t:'Not quite', why:'pH 7 is neutral: not an acid or a base.', mis:'ph'},
+         {lbl:'pH 1, 3 and 5 (red, pink, violet)', ok:1, why:'Below 7 = acid (red, pink). 7 = neutral (purple). Above 7 = base (blue, green, yellow).'}], take:'pH < 7 acid · 7 neutral · > 7 base.'},
+  {id:'samples', kind:'do', head:'ADD THE SAMPLES', text:'Drag each <span class="kw">flashing bottle</span> into an empty well on the spot plate.', hint:function(d){ return '<span id="lstat">' + l2Status(d) + '</span><br><small>Drain cleaner is a strong base: in a real lab, only your teacher handles it.</small>'; },
+   drag:['it0', 'it1', 'it2', 'it3', 'it4', 'it5', 'it6'],
+   glow:function(d){ return [0, 1, 2, 3, 4, 5, 6].filter(function(k){ return wellOf(d, k) < 0; }).map(function(k){ return 'it' + k; }); },
+   hot:function(d){ return [0, 1, 2, 3, 4, 5, 6].filter(function(j){ return d.wells[j] < 0; }).map(function(j){ return 'w' + j; }); },
+   take:'All 7 samples are in the spot plate.'},
+  {id:'juice', kind:'do', head:'ADD CABBAGE JUICE', text:'Drag the <span class="kw">cabbage juice</span> into each flashing well.', hint:function(d){ return '<span id="lstat">' + l2Status(d) + '</span>'; },
+   drag:['ind'], glow:['ind'],
+   hot:function(d){ return [0, 1, 2, 3, 4, 5, 6].filter(function(j){ return !d.ind[j]; }).map(function(j){ return 'w' + j; }); },
+   take:'All 7 samples have cabbage juice.'},
+  {id:'phq', kind:'do', head:'READ THE pH', keep:1, text:function(d){ var k = phqItem(d); return k < 0 ? 'All 7 pH values are in your table.' : 'What is the pH of <span class="kw">' + esc(itName(k)) + '</span>?'; },
+   hint:function(d){ var k = phqItem(d); return k < 0 ? '' : 'Compare its well (circled, and in the Selected Well box) with the color chart tubes. Item <b>' + (d.qi + 1) + '</b> of 7.' + (IT2[k].ph % 2 === 0 ? ' Its color may fall <b>between</b> two tubes.' : ''); },
+   enter:function(d){ d.qi = 0; d.qo = {}; d.sel = wellOf(d, d.order[0]); }, drag:[], glow:[], hot:[], extra:function(d){ return phqExtra(d); }, take:'pH of every item is in the table.'},
+  {id:'sort', kind:'do', head:'ACID, NEUTRAL OR BASE?', keep:1, text:'Use the pH you found to sort each item. Then tap <b>Check</b>.', hint:'Below 7 = acid · 7 = neutral · above 7 = base.', drag:[], glow:[], hot:[], extra:function(d){ return sortExtra(d); }, take:'Sorted every item.'},
+  {id:'strong', kind:'q', head:'MOST ACIDIC', text:'Which item you tested is the <span class="kw">most acidic</span>?', hint:'Most acidic = lowest pH.',
+   opts:[{lbl:'drain cleaner', t:'Mistake: that’s the strongest base', why:'pH 13 is the farthest ABOVE 7, so it’s the most basic.', mis:'ph'},
+         {lbl:'lemon juice', ok:1, why:'Lowest pH = most acidic. Each pH step is 10× more acidic, so pH 2 is 10× more acidic than pH 3.'},
+         {lbl:'distilled water', t:'Not quite', why:'Water is pH 7: neutral.', mis:'ph'}], take:'Lowest pH = most acidic.'},
+  {id:'neut', kind:'do', head:'MIX AN ACID AND A BASE', text:'Make the vinegar <span class="kw">neutral (pH 7)</span>: drag the <b>ammonia</b> (a base) into the <b>vinegar</b> well, one squirt at a time, until it matches the flashing <b>pH 7</b> tube.', hint:function(d){ return 'Each squirt of base raises the pH. Vinegar well now: <b>about pH ' + d.nph + '</b>' + (d.nph < 7 ? ' (still acidic).' : ' (neutral).'); },
+   enter:function(d){ d.nph = 3; d.nAdds = 0; d.sel = wellOf(d, 1); }, drag:['it5'], glow:['it5'], hot:[], take:'Vinegar + ammonia → pH 7 (neutral).'},
+  {id:'neutq', kind:'q', head:'NEUTRALIZATION', text:'Adding a base to the acid moved the pH toward 7. This reaction is called…', hint:'Acid + base → salt + water.',
+   opts:[{lbl:'dilution', t:'Not quite', why:'Dilution only adds water. Here the base reacted with the acid.', mis:'predict'},
+         {lbl:'combustion', t:'Not quite', why:'Combustion is burning in oxygen.', mis:'predict'},
+         {lbl:'neutralization', ok:1, why:'Acid + base → salt + water. In the titration lab you’ll do this one drop at a time to find exactly how much base it takes.'}], take:'Acid + base → neutralization.'}
+ ],
+ drop:function(k, z){
+   var d = cur().d, id = sid();
+   if (k === 'cab'){ if (id === 'cab' && z === 'hb'){ d.cab = 1; d.stir = 0; good('Purple color starts coming out of the leaves right away.', 'Cabbage in!'); } return; }
+   if (k === 'hb'){ if (id === 'strain' && z === 'bottle'){ d.juice = 1; good('The leaves stay in the filter. The purple liquid is your red cabbage juice indicator.', 'Strained!'); } else if (z === 'bottle') notNow(); return; }
+   if (k === 'rod'){ if (id === 'steep' && z === 'hb') toast('Keep the rod in the beaker and move it side to side.'); return; }
+   if (k === 'ind'){
+     if (z && z.charAt(0) === 's') return l2Std(+z.slice(1));
+     if (z && z.charAt(0) === 'w') return l2Ind(+z.slice(1));
+     return;
+   }
+   if (k.slice(0, 2) === 'it' && z && z.charAt(0) === 'w') return l2Put(+k.slice(2), +z.slice(1));
+ },
+ tap:function(k){
+   var id = sid();
+   if (k === 'cab') return this.drop('cab', 'hb');
+   if (k === 'hb') return id === 'strain' ? this.drop('hb', 'bottle') : toast('Leave the beaker on the hot plate for now.');
+   if (k === 'rod') return toast('Drag the rod into the beaker and move it side to side.');
+   if (k === 'ind') return toast(id === 'std' ? 'Drag it onto a tube, or tap a tube.' : id === 'juice' ? 'Drag it into a flashing well.' : 'Not that one yet. Follow the orange box on the left.');
+   if (k.slice(0, 2) === 'it') return toast(id === 'neut' ? 'Drag the bottle into the vinegar well.' : id === 'samples' ? 'Drag the bottle into an empty well.' : 'Not that one yet. Follow the orange box on the left.');
+ },
+ swirlOn:function(k){ return k === 'rod' && sid() === 'steep' && !cur().ready ? {zone:'hb'} : null; },
+ swirl:function(){ var d = cur().d; d.stir = Math.min(1, r2(d.stir + .2)); if (d.stir >= 1){ good('Deep purple! The pigment moved out of the leaves and into the water.', 'Stirred!'); render(); } else { renderBench(); renderLeft(); } }},
+
+{name:'Titration', short:'Titration', sub:'NaOH (known) → HCl (unknown)', draw:l3Draw, notebook:l3Note, status:l3Status,
+ intro:function(){ return '<div class="recipe"><div class="t">📋 Goal</div>Find out how concentrated an <b>unknown HCl</b> solution is. The <b>buret</b> adds <b>0.100 M NaOH</b> (known) to <b>25.00 mL</b> of the HCl until the indicator turns a <b>faint pink</b>.</div>'; },
+ wrap:'At the endpoint, the OH⁻ added exactly used up all the H⁺ in the flask. The volume of NaOH it took tells you how concentrated the HCl was: more NaOH needed = more concentrated acid.',
+ steps:[
+  {id:'rinse', kind:'do', head:'RINSE THE BURET', text:'Rinse the buret with a little <span class="kw">NaOH</span>: drag the NaOH bottle to the top of the buret.', hint:'The rinse drains out into the waste beaker.', drag:['naoh'], glow:['naoh'], hot:['buret'], take:'Buret rinsed with NaOH.'},
+  {id:'whyr', kind:'q', head:'WHY RINSE?', text:'Why rinse the buret with NaOH instead of just water?', hint:'Think about what leftover water would do to the NaOH.',
+   opts:[{lbl:'Water would react with the NaOH', t:'Not quite', why:'Water doesn’t react with NaOH, but leftover water would dilute it.', mis:'rinse'},
+         {lbl:'Leftover water would dilute the NaOH and change its concentration', ok:1, why:'The NaOH must stay exactly 0.100 M. Rinsing with NaOH coats the inside with the same solution.'},
+         {lbl:'To warm up the glass', t:'Not quite', why:'Temperature isn’t the reason. Leftover water would dilute the NaOH.', mis:'rinse'}], take:'Rinse with the solution: no dilution.'},
+  {id:'fill', kind:'do', head:'FILL THE BURET', text:'Drag the NaOH bottle to the buret again to <span class="kw">fill</span> it.', hint:'It fills to near the top.', drag:['naoh'], glow:['naoh'], hot:['buret'], take:'Buret filled with 0.100 M NaOH.'},
+  {id:'read1', kind:'do', head:'READ THE BURET', keep:1, text:'What is the <span class="kw">starting reading</span>? Use the zoom window.', hint:'<b>Buret numbers go DOWN the tube</b>: 0.00 is at the top. Read the <b>bottom of the meniscus</b> at eye level.',
+   enter:function(d){ d.o1 = readOpts(reading(d)); }, drag:[], glow:[], hot:[], extra:function(d){ return readExtra(d, 'o1'); }, take:'Starting reading recorded.'},
+  {id:'pip', kind:'do', head:'MEASURE THE ACID', text:'Use the <span class="kw">25.00 mL pipet</span>: drag it into the <b>HCl</b> beaker to fill it, then into the flask to empty it.', hint:function(d){ return d.pip ? '<b>Pipet is full.</b> Now drag it to the flask.' : 'Drag the pipet into the HCl beaker.'; },
+   drag:['pip'], glow:['pip'], hot:function(d){ return d.pip ? ['flask'] : ['hcl']; }, take:'25.00 mL of HCl in the flask.'},
+  {id:'ind', kind:'do', head:'ADD INDICATOR', text:'Add <span class="kw">3 drops</span> of phenolphthalein to the flask: drag the dropper bottle to the flask (or tap it).', hint:function(d){ return 'Drops: <b>' + d.drops + '</b> of 3.'; }, drag:['phth'], glow:['phth'], hot:['flask'], take:'3 drops of phenolphthalein: still colorless.'},
+  {id:'pinkq', kind:'q', head:'PREDICT', text:'Phenolphthalein is colorless in acid and <b>pink in base</b>. As you add NaOH, the flask will stay pink when…', hint:'Every drop of NaOH reacts with some of the HCl.',
+   opts:[{lbl:'the very first drop of NaOH goes in', t:'Not quite', why:'The first drops react with the acid right away. The flask is still acidic, so the pink fades.', mis:'ind'},
+         {lbl:'all of the HCl is used up and there’s a tiny bit of extra NaOH', ok:1, why:'That’s the <b>endpoint</b>. Until then, every drop of NaOH reacts with HCl, so the pink fades when you swirl.'},
+         {lbl:'never: phenolphthalein only works in water', t:'Not quite', why:'It turned NaOH pink in Lab 1. It will turn pink here too, once there’s extra base.', mis:'ind'}], take:'Pink stays = endpoint.'},
+  {id:'place', kind:'do', head:'SET UP', text:'Drag the flask onto the <span class="kw">white paper</span> under the buret tip.', hint:'White paper makes even a faint pink easy to see.', drag:['flask'], glow:['flask'], hot:['paper'], take:'Flask under the buret, on white paper.'},
+  {id:'titrate', kind:'do', head:'TITRATE!', text:'Add NaOH: <b>tap the stopcock</b> for 1 drop, or <b>press and hold</b> it for a stream. <b>Drag the flask</b> side to side to swirl. Stop at the first <span class="kw">faint pink that stays</span>.', hint:function(d){ return '<span id="lstat">' + l3Status(d) + '</span>'; },
+   drag:['cock', 'flask'], glow:['cock'], hot:[], extra:function(d){ return '<div class="nextrow">' + (d.over ? '<button class="big orange glow" data-act="redo3">↻ Do-over</button>' : '<button class="big pink" data-act="endpt">✓ Faint pink that stays</button>') + '</div>'; }, take:'Reached the endpoint: faint pink.'},
+  {id:'read2', kind:'do', head:'READ THE BURET', keep:1, text:'What is the <span class="kw">final reading</span>? Use the zoom window.', hint:'Numbers go DOWN the tube. Read the bottom of the meniscus.',
+   enter:function(d){ d.o2 = readOpts(reading(d)); }, drag:[], glow:[], hot:[], extra:function(d){ return readExtra(d, 'o2'); }, take:'Final reading recorded.'},
+  {id:'cmp', kind:'q', head:'COMPARE', text:function(d){ return 'It took <b>' + f2(d.rd2 - d.rd1) + ' mL</b> of 0.100 M NaOH to neutralize <b>25.00 mL</b> of HCl. Compared with the NaOH, the HCl is…'; }, hint:'Less than 25 mL of base did the job.',
+   opts:[{lbl:'more concentrated', t:'Mistake: backwards', why:'If the HCl were more concentrated, it would take MORE than 25.00 mL of the base.', mis:'predict'},
+         {lbl:'the same concentration', t:'Not quite', why:'Then the volumes would match: 25.00 mL of each.', mis:'predict'},
+         {lbl:'less concentrated', ok:1, why:'Less than 25.00 mL of base neutralized 25.00 mL of acid, so each mL of the acid has fewer H⁺ than each mL of base has OH⁻.'}], take:'The HCl is less concentrated than 0.100 M.'},
+  {id:'dbl', kind:'q', head:'PREDICT', text:'If the HCl were <b>twice as concentrated</b>, the NaOH needed to reach the endpoint would…', hint:'Twice as much H⁺ to use up.',
+   opts:[{lbl:'double', ok:1, why:'Twice the H⁺ needs twice the OH⁻. More NaOH used = more concentrated acid.'},
+         {lbl:'be cut in half', t:'Mistake: backwards', why:'More acid needs MORE base to neutralize it, not less.', mis:'predict'},
+         {lbl:'stay the same', t:'Not quite', why:'Twice the H⁺ in the flask needs twice as much OH⁻ from the buret.', mis:'predict'}], take:'Twice the acid → twice the base.'},
+  {id:'salt', kind:'q', head:'THE REACTION', text:'What happened in the flask? HCl + NaOH → …', hint:'Look at the particle view: where did the H⁺ go?',
+   opts:[{lbl:'H₂ + O₂', t:'Not quite', why:'No gases formed. H⁺ and OH⁻ joined to make water.', mis:'predict'},
+         {lbl:'NaCl + H₂O (a salt and water)', ok:1, why:'H⁺ + OH⁻ → H₂O. Na⁺ and Cl⁻ stay dissolved as salt. That’s neutralization.'},
+         {lbl:'nothing: they just mix', t:'Not quite', why:'The pink only stayed after all the acid was used up, so they reacted.', mis:'predict'}], take:'HCl + NaOH → NaCl + H₂O.'}
+ ],
+ drop:function(k, z){
+   var d = cur().d, id = sid();
+   if (k === 'naoh'){
+     if (z !== 'buret') return;
+     if (id === 'rinse'){ d.rinsed = 1; good('A little NaOH coated the inside of the buret, then drained out into the waste beaker.', 'Rinsed!'); return; }
+     if (id === 'fill'){ d.filled = 1; good('Filled to just below the 0 line. The funnel comes out, so no extra drips in.', 'Filled!'); return; }
+     notNow(); return;
+   }
+   if (k === 'pip'){
+     if (id !== 'pip'){ notNow(); return; }
+     if (z === 'hcl'){ if (d.pip) toast('It’s already full. Drag it to the flask.'); else { d.pip = 1; cur().fb = null; } return; }
+     if (z === 'flask'){ if (!d.pip){ toast('Fill the pipet from the HCl beaker first.'); return; } d.pip = 0; d.hcl = 25; good('25.00 mL of HCl (unknown concentration) is in the flask.', 'Delivered!'); return; }
+     return;
+   }
+   if (k === 'phth' && z === 'flask') return l3Drop();
+   if (k === 'flask'){ if (id === 'place' && z === 'paper'){ d.placed = 1; good('The flask is under the buret tip, on white paper so even a faint pink is easy to see.', 'Ready to titrate!'); } return; }
+ },
+ tap:function(k){
+   var id = sid();
+   if (k === 'naoh') return (id === 'rinse' || id === 'fill') ? this.drop('naoh', 'buret') : notNow();
+   if (k === 'pip') return toast(cur().d.pip ? 'Drag the pipet to the flask.' : 'Drag the pipet into the HCl beaker.');
+   if (k === 'phth') return l3Drop();
+   if (k === 'flask') return id === 'place' ? this.drop('flask', 'paper') : id === 'titrate' ? toast('Drag the flask side to side to swirl.') : id === 'ind' ? l3Drop() : null;
+   if (k === 'cock'){ if (id !== 'titrate') { toast('The stopcock stays closed until you titrate.'); return; } addNaOH(0.05, false); ANIM = 'drip'; }
+ },
+ pour:function(){ addNaOH(0.25, true); },
+ swirlOn:function(k){ return k === 'flask' && sid() === 'titrate' ? {lockY:1, cx:16, min:10} : null; },
+ swirl:function(){ var d = cur().d; d.flash = Math.max(0, d.flash - .3); renderBench(); updStatus(); }}
+];
+function l2Std(j){
+  var d = cur().d;
+  if (sid() !== 'std'){ toast('pH ' + STD[j] + ' standard.'); return; }
+  if (d.std[j]){ toast('That tube already has cabbage juice.'); return; }
+  d.std[j] = 1; cur().fb = null;
+  if (d.std.every(function(x){ return x; })) good('Your color chart: red → pink → purple → blue → green → yellow as the pH goes from 1 to 13.', 'Color chart made!');
+}
+function l2Put(k, j){
+  var d = cur().d, id = sid();
+  if (id === 'neut'){
+    if (k !== 5){ toast('Use the ammonia (a base).'); return; }
+    if (d.wells[j] !== 1){ toast('Add it to the vinegar well.'); return; }
+    d.nph = Math.min(11, d.nph + 2); d.nAdds++; cur().fb = null;
+    if (d.nph === 7) good('It matches the pH 7 tube: neutral. The base canceled out the acid: pH 3 → 5 → 7.', 'Neutralized!');
+    return;
+  }
+  if (id !== 'samples'){ notNow(); return; }
+  if (wellOf(d, k) >= 0){ toast(itName(k) + ' is already in a well. Try another bottle.'); return; }
+  if (d.wells[j] >= 0){ toast('That well is used. Pick an empty well.'); return; }
+  d.wells[j] = k; d.sel = j; cur().fb = null;
+  if (d.wells.every(function(x){ return x >= 0; })) good('All 7 samples are in the spot plate. Next, add the cabbage juice.', 'Samples in!');
+}
+function l2Ind(j){
+  var d = cur().d;
+  if (sid() !== 'juice'){ notNow(); return; }
+  if (d.wells[j] < 0){ toast('Put a sample in that well first.'); return; }
+  if (d.ind[j]){ d.sel = j; toast('That well already has cabbage juice.'); return; }
+  d.ind[j] = 1; d.sel = j; cur().fb = null;
+  if (d.ind.every(function(x){ return x; })) good('All 7 samples have cabbage juice. Next, read the pH of each one from the color chart.', 'All tested!');
+}
+function l3Drop(){
+  var d = cur().d;
+  if (sid() !== 'ind'){ notNow(); return; }
+  d.drops = Math.min(3, d.drops + 1); cur().fb = null;
+  if (d.drops >= 3) good('3 drops are plenty. The flask stays colorless: phenolphthalein is colorless in acid.', 'Indicator in!');
+}
+
+/* ===================================================================
+   RENDER
+   =================================================================== */
+var TABDEF = LABS.map(function(l, i){ return (i + 1) + ' ' + l.short; });
+function renderTabs(){
+  TABS.innerHTML = LABS.map(function(l, i){
+    if (topicOf(i) !== S.topic) return '';
+    var on = S.tab === i, lk = !unlocked(i), p = pct(i);
+    var cls = 'tab' + (on ? ' on' : '') + (p === 100 ? ' full' : '') + (lk ? ' lock' : '');
+    var sub = lk ? '🔒 Finish Lab ' + i + ' first' : (p === 100 ? '✓ 100%' : p + '%');
+    return '<button class="' + cls + '" data-act="tab" data-arg="' + i + '"' + (on ? ' aria-current="page"' : '') + '>' + esc(TABDEF[i]) + '<small>' + sub + '</small></button>';
+  }).join('');
+}
+function val(x, d){ return typeof x === 'function' ? x(d) : (x || ''); }
+function renderLeft(){
+  var L = cur(), lab = LABS[S.tab], st = stp(), d = L.d, h = '';
+  h += '<div class="pills"><span class="lbl">Lab ' + (S.tab + 1) + '</span>' + lab.steps.map(function(s, k){
+    var dn = L.done || k < L.step;
+    return '<button class="pill' + (!L.done && k === L.step ? ' cur' : '') + (dn ? ' done' : '') + '" disabled>' + (dn ? '✓' : k + 1) + '</button>';
+  }).join('') + '<span class="streak">' + (L.done ? 'Done!' : 'Step ' + (L.step + 1) + ' of ' + lab.steps.length) + '</span></div>';
+  h += lab.intro(L);
+  if (L.done){
+    var nxt = S.tab === 0 ? '<button class="big green glow" data-act="tab" data-arg="1">Go to Lab 2 ▶</button>' : '<button class="big green glow" data-act="card">🏆 ' + (S.topic === 'ab' ? 'Acids &amp; Bases' : 'Titration') + ' Completion Card</button>';
+    h += qbox('LAB ' + (S.tab + 1) + ' COMPLETE', '<span class="kw">' + esc(lab.name) + '</span> ✓', esc(lab.wrap), '', null,
+      '<div class="nextrow">' + nxt + '<button class="big ghost" data-act="redo">↻ Redo this lab</button>' + (topicDone() && S.tab === 0 ? '<button class="big ghost" data-act="card">🏆 Card</button>' : '') + '</div>');
+  } else {
+    if (L.step > 0){ var pv = lab.steps[L.step - 1]; if (pv.take) h += '<div class="doneline">✓ ' + esc(pv.take) + '</div>'; }
+    var head = 'STEP ' + (L.step + 1) + ' OF ' + lab.steps.length + ' · ' + st.head, ans = '', extra = '';
+    if (st.kind === 'q'){
+      ans = '<div class="row col1">' + st.opts.map(function(o, k){
+        var cls = 'opt' + ((L.ready && o.ok) ? ' right' : '') + (L.wrong === k ? ' wrong' : '');
+        var mark = cls.indexOf('right') >= 0 ? '✓ ' : cls.indexOf('wrong') >= 0 ? '✗ ' : '';
+        return '<button class="' + cls + '" data-act="q" data-arg="' + k + '"' + (L.ready ? ' disabled' : '') + '>' + mark + esc(o.lbl) + '</button>';
+      }).join('') + '</div>';
+    } else if (st.extra && (!L.ready || st.keep)) extra = st.extra(d);
+    var nextBtn = L.ready ? '<div class="nextrow"><button class="big green glow" data-act="next">' + (L.step === lab.steps.length - 1 ? 'Finish Lab ' + (S.tab + 1) + ' ▶' : 'Next ▶') + '</button></div>' : '';
+    h += qbox(head, val(st.text, d), val(st.hint, d), ans, L.fb, extra + nextBtn);
+  }
+  h += lab.notebook(d);
+  LEFT.innerHTML = h;
+}
+function updStatus(){ var el = document.getElementById('lstat'), lab = LABS[S.tab]; if (el && lab.status) el.innerHTML = lab.status(cur().d); }
+function benchSVG(){
+  ZONES = []; ST = stp(); HOT = typeof ST.hot === 'function' ? ST.hot(cur().d) : (ST.hot || []); GLOWA = typeof ST.glow === 'function' ? ST.glow(cur().d) : (ST.glow || []);
+  var inner = LABS[S.tab].draw(cur().d, ST);
+  ANIM = null;
+  return '<svg id="bench" class="bench" viewBox="0 0 660 420" role="img" aria-label="lab bench">' + DEFS + benchBG(COUNTERY[S.tab]) + inner + '</svg>';
+}
+function renderBench(){ var w = document.getElementById('bw'); if (w) w.innerHTML = benchSVG(); }
+function renderRight(){
+  var lab = LABS[S.tab];
+  RIGHT.innerHTML = '<div class="panel"><div class="boardt"><h2>🧪 Lab ' + (S.tab + 1) + ': ' + esc(lab.name) + '</h2><span class="sub">' + esc(lab.sub) + '</span></div><div id="bw">' + benchSVG() + '</div>' +
+    '<div class="qhint" style="text-align:center">Drag with a finger or the mouse. Tapping works too. The glowing ring shows what to use next.</div></div>';
+}
+function render(){ if (SW) syncTopic(); renderTabs(); renderLeft(); renderRight(); }
+
+/* flash fades on its own (fast when far from the endpoint, slow when close) */
+setInterval(function(){
+  if (S.tab !== 2 || sid() !== 'titrate') return;
+  var d = cur().d; if (d.flash <= 0) return;
+  var dist = d.Vend - d.add, dec = eOver(d) >= -1e-9 ? .5 : dist > 4 ? .09 : dist > 1.5 ? .035 : .012;
+  d.flash = Math.max(0, d.flash - dec);
+  renderBench(); updStatus();
+}, 100);
+
+/* ===================================================================
+   COMPLETION CARD
+   =================================================================== */
+var MISNAMES = [['litmus','Mixed up litmus colors'],['metal','Acid + metal (H₂ gas)'],['cond','Conductivity / ions'],['ions','H⁺ vs OH⁻ ions'],['safety','Lab safety'],['unknown','Misidentified a mystery sample'],['match','Color match was off'],['ph','pH scale: acid / neutral / base'],['predict','Missed a concept question'],
+  ['rinse','Buret rinsing'],['read','Misread the buret'],['ind','Indicator / endpoint'],['early','Stopped before the endpoint'],['over','Overshot the endpoint']];
+var MIST = {ab:['litmus','metal','cond','ions','safety','unknown','match','ph','predict'], ti:['rinse','read','ind','early','over','predict']};
+function cardData(){
+  var dt = new Date(), t = S.topic, extra = [];
+  if (t === 'ab'){ var d1 = S.labs[0].d; ['X', 'Y'].forEach(function(n, k){ if (d1.ok[k]){ var b = bdef(3 + k, d1); extra.push('Mystery ' + n + ': ' + b.real.n + ' (' + b.type + ')'); } }); }
+  else { var d3 = S.labs[2].d; if (S.labs[2].done && d3.rd2 !== null){ extra.push('NaOH used: ' + f2(d3.rd2 - d3.rd1) + ' mL of 0.100 M'); extra.push('HCl: ' + d3.M.toFixed(4) + ' M'); } }
+  return {when:dt.toLocaleDateString() + ' ' + dt.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}), topic:t === 'ab' ? 'ACIDS & BASES' : 'TITRATION',
+    labs:TOPIC[t].map(function(i){ return [LABS[i].short, pct(i), i + 1]; }), mis:S.mis[t], names:MISNAMES.filter(function(m){ return has(MIST[t], m[0]); }), extra:extra};
+}
+function cardText(){
+  var c = cardData();
+  return 'Acids, Bases & Titration Lab (' + c.topic + '): Completion Card\n' + c.when + '\n' + c.labs.map(function(r){ return 'Lab ' + r[2] + ' ' + r[0] + ': ' + (r[1] === 100 ? '✓ 100%' : r[1] + '%'); }).join('\n') +
+    (c.extra.length ? '\n' + c.extra.join('\n') : '') +
+    '\nMistakes by type:\n' + c.names.map(function(m){ return '  ' + m[1] + ': ' + (c.mis[m[0]] || 0); }).join('\n') + '\n' + PAGE;
+}
+function cardCanvas(){
+  var c = cardData(), cv = document.createElement('canvas'); cv.width = 900; cv.height = 760;
+  var x = cv.getContext('2d'), F2 = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif', ti = c.topic === 'TITRATION';
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 900, 760);
+  x.fillStyle = ti ? '#6b1f4f' : '#1f3a5f'; x.fillRect(0, 0, 900, 90);
+  x.fillStyle = '#fff'; x.font = 'bold 32px ' + F2; x.fillText('Acids, Bases & Titration Lab: ' + c.topic, 30, 52);
+  x.font = '20px ' + F2; x.fillText('Completion Card · ' + c.when, 30, 80);
+  c.labs.forEach(function(r, i){
+    var bx = 30 + i * 424; x.fillStyle = r[1] === 100 ? '#1d7a35' : '#6a7682'; x.fillRect(bx, 110, 412, 74);
+    x.fillStyle = '#fff'; x.font = 'bold 19px ' + F2; x.fillText('Lab ' + r[2] + ': ' + r[0], bx + 12, 140); x.font = 'bold 22px ' + F2; x.fillText(r[1] === 100 ? '✓ 100%' : r[1] + '%', bx + 12, 170);
+  });
+  x.fillStyle = '#15191e'; x.font = '20px ' + F2;
+  c.extra.forEach(function(e, i){ x.fillText(e, 30 + (i % 2) * 430, 222); });
+  var y = 266; x.fillStyle = ti ? '#6b1f4f' : '#1f3a5f'; x.font = 'bold 24px ' + F2; x.fillText('Mistakes by type', 30, y);
+  c.names.forEach(function(m, i){
+    var yy = y + 36 + i * 36; x.fillStyle = '#15191e'; x.font = '20px ' + F2; x.fillText(m[1], 50, yy);
+    x.font = 'bold 20px ' + F2; x.fillText(String(c.mis[m[0]] || 0), 830, yy);
+    x.strokeStyle = '#e1e6ec'; x.lineWidth = 1; x.beginPath(); x.moveTo(40, yy + 12); x.lineTo(860, yy + 12); x.stroke();
+  });
+  x.fillStyle = '#5a6672'; x.font = '18px ' + F2; x.fillText(PAGE, 30, 740);
+  x.strokeStyle = ti ? '#6b1f4f' : '#1f3a5f'; x.lineWidth = 6; x.strokeRect(3, 3, 894, 754);
+  return cv;
+}
+function openCard(){
+  var c = cardData();
+  var rows = c.names.map(function(m){ return '<tr><td>' + esc(m[1]) + '</td><td>' + (c.mis[m[0]] || 0) + '</td></tr>'; }).join('');
+  modal('<div class="card"><h3>🏆 Acids, Bases &amp; Titration Lab: ' + esc(c.topic) + '</h3><div>Completion Card · ' + esc(c.when) + '</div>' +
+    '<div class="row" style="margin:10px 0">' + c.labs.map(function(r){ return '<span class="opt ' + (r[1] === 100 ? 'right' : '') + '">Lab ' + r[2] + ' ' + esc(r[0]) + ': ' + (r[1] === 100 ? '✓ 100%' : r[1] + '%') + '</span>'; }).join('') + '</div>' +
+    (c.extra.length ? '<div style="margin-bottom:8px">' + c.extra.map(esc).join(' · ') + '</div>' : '') +
+    '<b>Mistakes by type</b><table>' + rows + '</table></div><div id="cardmsg" class="qhint" style="min-height:1.3em;margin-top:6px"></div>' +
+    '<div class="mbtns"><button class="big" data-act="cardcopy">📋 Copy</button><button class="big" data-act="cardpng">⬇ Save PNG</button><button class="big" data-act="cardmail">✉ Email using Google</button><button class="big ghost" data-act="close">Close</button></div>');
+}
+var RSARM = null;
+function openSettings(){
+  var rows = LABS.map(function(l, i){
+    var arm = RSARM === String(i);
+    return '<button class="opt rsbtn' + (arm ? ' arm' : '') + '" data-act="rs" data-arg="' + i + '">' + (arm ? '⚠ Tap again to reset Lab ' + (i + 1) : '↺ Reset Lab ' + (i + 1) + ': ' + esc(l.short) + ' <small style="font-weight:600;color:#5a6672">(' + pct(i) + '%)</small>') + '</button>';
+  }).join('');
+  var armAll = RSARM === 'all';
+  modal('<h3>⚙ Settings</h3><div class="qhint" style="margin-bottom:10px">Reset erases progress on this device. You’ll be asked to tap twice.</div>' +
+    '<div class="row col1">' + rows + '<button class="opt rsbtn all' + (armAll ? ' arm' : '') + '" data-act="rs" data-arg="all">' + (armAll ? '⚠ Tap again to reset ALL labs' : '↺ Reset ALL labs (and mistake counts)') + '</button></div>' +
+    '<div class="mbtns"><button class="big ghost" data-act="close">Close</button></div>');
+}
+function cardMsg(t){ var el = document.getElementById('cardmsg'); if (el) el.textContent = t; }
+function copyText(text, done){
+  function fallback(){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(true); } catch(e){ done(false); } ta.remove(); }
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); else fallback(); } catch(e){ fallback(); }
+}
+
+/* ===================================================================
+   ACTIONS
+   =================================================================== */
+var ACT = {
+  tab:function(a){ var i = +a; if (!unlocked(i)){ toast('🔒 Finish Lab ' + i + ' first.'); return; } stopPour(); S.tab = i; S.topic = topicOf(i); S.last[S.topic] = i; save(); render(); LEFT.scrollTop = 0; },
+  next:function(){
+    var L = cur(), lab = LABS[S.tab]; if (!L.ready) return;
+    L.step++; L.ready = false; L.fb = null; L.pick = null; L.wrong = null;
+    if (L.step >= lab.steps.length){ L.done = 1; L.ever = 1; toast(S.tab === 0 ? 'Lab 1 complete! Lab 2 is unlocked.' : S.tab === 1 ? 'ACIDS & BASES complete! 🎉' : 'TITRATION complete! 🎉'); }
+    else { var st = lab.steps[L.step]; if (st.enter) st.enter(L.d); }
+    save(); render(); LEFT.scrollTop = 0;
+  },
+  q:function(a){
+    var L = cur(), st = stp(); if (L.ready || st.kind !== 'q') return;
+    var o = st.opts[+a];
+    if (o.ok){ L.ready = true; L.wrong = null; L.fb = {ok:true, title:'Right!', why:o.why}; if (st.onOk) st.onOk(L.d); }
+    else { L.wrong = +a; bad(o.mis || 'predict', o.t || 'Not quite', o.why); }
+    save(); render();
+  },
+  u1:function(a){
+    var d = cur().d, L = cur(), p = String(a).split(':'), k = +p[0], t = p[1], n = k === 0 ? 'X' : 'Y';
+    if (L.ready || d.ok[k] || sid() !== 'mys') return;
+    if (nTests(d, 3 + k) < 2){ toast('Do at least 2 different tests on ' + n + ' first.'); return; }
+    var b = bdef(3 + k, d); d.cls[k] = t;
+    if (t === b.type){
+      d.ok[k] = 1; cur().fb = null;
+      if (d.ok[0] && d.ok[1]){
+        var X = bdef(3, d), Y = bdef(4, d);
+        good('X was <b>' + esc(X.real.n) + '</b> (' + esc(X.real.sub) + '): ' + (X.type === 'acid' ? 'a weak acid' : 'a weak base') + '. Y was <b>' + esc(Y.real.n) + '</b> (' + esc(Y.real.sub) + '): ' + (Y.type === 'acid' ? 'a weak acid' : 'a weak base') + '. Weak acids and bases make fewer ions, so the bulb was dim and the fizz was slower.', 'Both identified!');
+      } else toast('✓ ' + n + ' is ' + (t === 'acid' ? 'an acid' : 'a base') + '!');
+    } else {
+      var r = d.r[3 + k], list = Object.keys(r).map(function(tl){ return rlong(tl, r[tl]); }).join('; ');
+      bad('unknown', 'Not quite: look at ' + n + '’s results', n + ': ' + esc(list) + '. Compare those with what the HCl (acid) and NaOH (base) did.');
+    }
+    save(); render();
+  },
+  cls:function(a){ var d = cur().d, p = String(a).split(':'), k = +p[0]; if (cur().ready) return; d.cls[k] = p[1]; d.mark[k] = ''; cur().fb = null; save(); render(); },
+  sortchk:function(){
+    var d = cur().d; if (cur().ready) return;
+    if (d.cls.some(function(c){ return !c; })){ toast('Sort all 7 items first.'); return; }
+    var wrong = 0;
+    for (var k = 0; k < 7; k++){ var ok = d.cls[k] === kindOf(IT2[k].ph); d.mark[k] = ok ? 'ok' : 'bad'; if (!ok) wrong++; }
+    if (!wrong) good('Below 7: acids. 7: neutral. Above 7: bases.', 'All sorted!');
+    else bad('ph', wrong + ' not right yet', 'Fix the red rows. Remember: below 7 = acid, exactly 7 = neutral, above 7 = base.');
+    save(); render();
+  },
+  std:function(a){ var j = +a; if (S.tab !== 1) return; if (busyStep()) return; if (sid() === 'std') l2Std(j); else toast('pH ' + STD[j] + ' standard.'); save(); render(); },
+  phq:function(a){
+    var L = cur(), d = L.d, k = phqItem(d), v = +a; if (L.ready || k < 0 || sid() !== 'phq') return;
+    var ph = IT2[k].ph;
+    if (v === ph){
+      d.est[k] = v; L.wrong = null; L.fb = null; d.qi++;
+      if (d.qi >= 7){ d.sel = -1; good('All 7 pH values are in your table.', 'Table complete!'); }
+      else { d.sel = wellOf(d, d.order[d.qi]); toast('✓ ' + itName(k) + ': pH ' + v); }
+    } else { L.wrong = v; bad('match', 'Not quite', 'The ' + esc(itName(k)) + ' well is ' + (ph < v ? 'more red/pink (more acidic)' : 'more blue/green (more basic)') + ' than the pH ' + (v % 2 ? v + ' tube' : v + ' color') + '. Compare again.'); }
+    save(); render();
+  },
+  well:function(a){ var d = cur().d, j = +a; if (S.tab !== 1) return; if (d.wells[j] < 0){ if (sid() === 'samples') toast('Empty well. Drag a bottle here.'); return; } d.sel = j; save(); render(); },
+  rd:function(a){
+    var L = cur(), d = L.d, key = sid() === 'read1' ? 'o1' : 'o2'; if (L.ready) return;
+    var o = (d[key] || [])[+a]; if (!o) return;
+    if (o.t === 'ok'){ L.wrong = null; if (key === 'o1') d.rd1 = o.v; else d.rd2 = o.v; good(f2(o.v) + ' mL. Recorded in your notebook.', 'Good reading!'); }
+    else { L.wrong = +a; bad('read', {up:'Mistake: read upward', whole:'Mistake: wrong whole number', top:'Mistake: read the top of the curve'}[o.t],
+      {up:'Buret numbers get BIGGER going DOWN. Find the last number above the meniscus, then count the small lines (0.1 mL each) going down.', whole:'Look at the last numbered line ABOVE the meniscus. That’s the whole number.', top:'Read the BOTTOM of the curved meniscus, at eye level.'}[o.t]); }
+    save(); render();
+  },
+  endpt:function(){
+    var d = cur().d; if (cur().ready || d.over) return;
+    var e = eOver(d);
+    if (e >= -1e-9 && e <= .12) good('A faint pink that stays: the <b>endpoint</b>. You added just enough NaOH to react with all of the HCl.', 'Endpoint!');
+    else if (d.flash > .08) bad('early', 'Not yet: that pink is fading', 'Swirl and watch. If the pink disappears, there’s still acid in the flask. Add more NaOH, drop by drop near the end.');
+    else bad('early', 'No pink yet', 'The flask is still colorless, so there’s still acid. Keep adding NaOH.');
+    save(); render();
+  },
+  redo3:function(){
+    var d = cur().d; d.add = 0; d.flash = 0; d.over = 0; d.tries++;
+    note('Do-over: fresh flask', 'A new 25.00 mL of the same HCl + 3 drops of phenolphthalein is under the buret, and the buret is refilled to the same starting reading (' + f2(d.init) + ' mL). Last time it went too pink at <b>' + f2(d.lastOver) + ' mL</b>. Stream to about <b>' + f2(Math.max(d.init, d.lastOver - 2)) + ' mL</b>, then go one drop at a time.');
+    save(); render();
+  },
+  redo:function(){ var L = freshLab(S.tab); L.ever = 1; S.labs[S.tab] = L; save(); render(); toast('Lab ' + (S.tab + 1) + ' reset. Your progress still counts.'); },
+  gear:function(){ RSARM = null; openSettings(); },
+  rs:function(a){
+    if (RSARM !== a){ RSARM = a; openSettings(); return; }
+    RSARM = null; stopPour(); DR = null;
+    if (a === 'all') S = fresh();
+    else { var i = +a; S.labs[i] = freshLab(i); if (i === 2) S.mis.ti = {}; }
+    if (!unlocked(S.tab)) S.tab = TOPIC[S.topic][0];
+    S.topic = topicOf(S.tab); S.last[S.topic] = S.tab;
+    flush(); closeModal(); render(); LEFT.scrollTop = 0;
+    toast(a === 'all' ? 'All labs reset. Starting fresh.' : 'Lab ' + (+a + 1) + ' reset.');
+  },
+  card:openCard,
+  cardcopy:function(){ copyText(cardText(), function(ok){ cardMsg(ok ? 'Copied! Paste it into Google Classroom.' : 'Copy didn’t work. Try Save PNG.'); }); },
+  cardpng:function(){ try { var a = document.createElement('a'); a.download = 'acids-bases-titration-lab-card.png'; a.href = cardCanvas().toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); cardMsg('Saved. Upload the PNG to Google Classroom.'); } catch(e){ cardMsg('Couldn’t save. Try Copy.'); } },
+  cardmail:function(){ window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent('Acids, Bases & Titration Lab: Completion Card') + '&body=' + encodeURIComponent(cardText()), '_blank', 'noopener'); },
+  close:closeModal
+};
+/* bigger hit boxes: if a tap/drag starts just outside an object, grab the nearest one within HITPX screen pixels */
+var HITPX = 22;
+function nearestIn(sel, e){
+  var bench = document.getElementById('bench'); if (!bench || !e.target.closest || !e.target.closest('#bw')) return null;
+  var best = null, bd = 1e9;
+  bench.querySelectorAll(sel).forEach(function(g){
+    var r = g.getBoundingClientRect();
+    var dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom), dd = Math.sqrt(dx * dx + dy * dy);
+    if (dd <= HITPX && dd < bd){ bd = dd; best = g; }
+  });
+  return best;
+}
+var suppressClick = false;
+function noClick(){ suppressClick = true; setTimeout(function(){ suppressClick = false; }, 80); }
+document.addEventListener('click', function(e){
+  if (suppressClick){ e.preventDefault(); return; }
+  var el = e.target.closest && e.target.closest('[data-act]'); if (!el) el = nearestIn('[data-act]', e); if (!el || el.disabled) return;
+  var fn = ACT[el.getAttribute('data-act')]; if (fn) fn(el.getAttribute('data-arg'), el);
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+/* ===================================================================
+   DRAGGING (one handler for every bench item)
+   =================================================================== */
+var DR = null, POUR = null, HOLDT = null;
+function svgPt(e){ var svg = document.getElementById('bench'); var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+function inZ(p, z){ return p.x >= z.x && p.x <= z.x + z.w && p.y >= z.y && p.y <= z.y + z.h; }
+var ZPAD = 26;
+function hitZone(p, k){
+  for (var i = ZONES.length - 1; i >= 0; i--){ var z = ZONES[i]; if (z.k !== k && inZ(p, z)) return z.k; }
+  var best = null, bd = 1e9;
+  ZONES.forEach(function(z){ if (z.k === k) return; var dx = Math.max(z.x - p.x, 0, p.x - z.x - z.w), dy = Math.max(z.y - p.y, 0, p.y - z.y - z.h), dd = Math.sqrt(dx * dx + dy * dy); if (dd <= ZPAD && dd < bd){ bd = dd; best = z.k; } });
+  return best;
+}
+function startPour(){ if (POUR) return; if (DR) DR.poured = true; POUR = setInterval(function(){ var lab = LABS[S.tab]; if (!DR || !lab.pour){ stopPour(); return; } lab.pour(); if (cur().d.over){ stopPour(); render(); return; } renderBench(); updStatus(); }, 100); renderBench(); }
+function stopPour(){ if (POUR){ clearInterval(POUR); POUR = null; } }
+document.addEventListener('pointerdown', function(e){
+  var el = e.target.closest && e.target.closest('#bench .ldrag'); if (!el) el = nearestIn('.ldrag', e); if (!el) return;
+  DR = {k:el.getAttribute('data-k'), p0:svgPt(e), dx:0, dy:0, moved:false, bx:+el.getAttribute('data-bx'), by:+el.getAttribute('data-by'), lx:0, dir:0, ext:0};
+  if (el.parentNode && el.getAttribute('data-k') !== 'cock') el.parentNode.appendChild(el);   /* whatever you pick up draws in front */
+  if (DR.k === 'cock' && sid() === 'titrate' && !cur().ready && !cur().d.over){
+    clearTimeout(HOLDT);
+    HOLDT = setTimeout(function(){ if (DR && DR.k === 'cock' && !cur().ready && !cur().d.over) startPour(); }, 260);
+  }
+  e.preventDefault();
+});
+document.addEventListener('pointermove', function(e){
+  if (!DR || DR.k === 'cock') return;
+  var p = svgPt(e), dx = p.x - DR.p0.x, dy = p.y - DR.p0.y;
+  if (!DR.moved && Math.abs(dx) + Math.abs(dy) < 7) return;
+  DR.moved = true;
+  var lab = LABS[S.tab], sw = lab.swirlOn ? lab.swirlOn(DR.k) : null;
+  if (sw){
+    if (sw.lockY) dy = 0;
+    if (sw.cx) dx = clamp(dx, -sw.cx, sw.cx);
+    var inside = true; if (sw.zone){ var zz = zoneOf(sw.zone); inside = !!zz && inZ(p, zz); }
+    var step = dx - DR.lx;
+    if (Math.abs(step) > 2){
+      var dir = step > 0 ? 1 : -1;
+      if (dir !== DR.dir){ if (DR.dir !== 0 && DR.ext > (sw.min || 22) && inside && lab.swirl) lab.swirl(); DR.dir = dir; DR.ext = 0; }
+      DR.ext += Math.abs(step); DR.lx = dx;
+    }
+  }
+  DR.dx = dx; DR.dy = dy;
+  var el = document.querySelector('#bench [data-k="' + DR.k + '"]');
+  if (el) el.setAttribute('transform', 'translate(' + (DR.bx + dx).toFixed(1) + ',' + (DR.by + dy).toFixed(1) + ')');
+  e.preventDefault();
+});
+function endDrag(e, cancel){
+  clearTimeout(HOLDT);
+  if (!DR) return;
+  var d = DR, lab = LABS[S.tab]; stopPour(); noClick();
+  if (cancel){ DR = null; render(); return; }
+  if (d.k === 'cock'){ DR = null; if (!d.poured && !busyStep()) lab.tap('cock'); save(); render(); return; }
+  if (!d.moved){ DR = null; if (!busyStep()) lab.tap(d.k); save(); render(); return; }
+  var p = svgPt(e), z = hitZone(p, d.k); DR = null;
+  if (z && !d.poured && !busyStep()) lab.drop(d.k, z);
+  save(); render();
+}
+document.addEventListener('pointerup', function(e){ endDrag(e, false); });
+document.addEventListener('pointercancel', function(e){ endDrag(e, true); });
+
+/* ---------- topic switch ---------- */
+var SW = document.getElementById('topicSw');
+function syncTopic(){ document.body.classList.toggle('tp-ab', S.topic === 'ab'); document.body.classList.toggle('tp-ti', S.topic === 'ti'); SW.setAttribute('aria-checked', S.topic === 'ti' ? 'true' : 'false'); }
+function setTopic(t){
+  if ((t !== 'ab' && t !== 'ti') || S.topic === t) return;
+  stopPour(); closeModal(); DR = null;
+  S.last[S.topic] = S.tab; S.topic = t;
+  var i = S.last[t]; if (topicOf(i) !== t || !unlocked(i)) i = TOPIC[t][0];
+  S.tab = i; save(); render(); LEFT.scrollTop = 0;
+  toast(t === 'ti' ? 'TITRATION: Lab 3. Your Acids & Bases progress is saved.' : 'ACIDS & BASES: Labs 1 & 2. Your Titration progress is saved.');
+}
+SW.addEventListener('click', function(e){ var seg = e.target.closest('.seg'); if (seg) setTopic(seg.getAttribute('data-topic')); else setTopic(S.topic === 'ab' ? 'ti' : 'ab'); });
+SW.addEventListener('keydown', function(e){ if (e.key === 'ArrowLeft'){ e.preventDefault(); setTopic('ab'); } if (e.key === 'ArrowRight'){ e.preventDefault(); setTopic('ti'); } });
+
+/* ---------- start ---------- */
+var TQ = (Q.get('topic') || '').toLowerCase();
+if (/^tit/.test(TQ) && S.topic !== 'ti'){ S.topic = 'ti'; S.tab = 2; }
+else if (/^(ab|acid)/.test(TQ) && S.topic !== 'ab'){ S.topic = 'ab'; S.tab = S.last.ab < 2 && unlocked(S.last.ab) ? S.last.ab : 0; }
+var LQ = parseInt(Q.get('lab'), 10);
+if (LQ >= 1 && LQ <= 3 && unlocked(LQ - 1)){ S.tab = LQ - 1; S.topic = topicOf(S.tab); }
+if (!unlocked(S.tab)) S.tab = TOPIC[S.topic][0];
+S.last[S.topic] = S.tab;
+render();
+var anyProgress = S.labs.some(function(L){ return L.step > 0 || L.done || L.ever; });
+if (hadSave && anyProgress) setTimeout(function(){ toast('Welcome back — you’re right where you left off'); }, 300);
+window.__T = {S:function(){ return S; }, LABS:LABS, ACT:ACT, render:render, drop:function(k, z){ if (!busyStep()) LABS[S.tab].drop(k, z); save(); render(); }, tap:function(k){ if (!busyStep()) LABS[S.tab].tap(k); save(); render(); },
+  pour:function(n){ for (var i = 0; i < n; i++){ var lab = LABS[S.tab]; if (lab.pour) lab.pour(); } render(); }, swirl:function(n){ for (var i = 0; i < n; i++) LABS[S.tab].swirl(); render(); }, sid:sid, cur:cur};
+})();
+</script>
+</body>
+</html>
