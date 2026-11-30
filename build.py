@@ -202,6 +202,7 @@ def body_widget(cfg, a, related):
     <button type="button" id="ct-about-btn" aria-haspopup="dialog" aria-controls="ct-panel">&#9432; About this activity</button>
   </div>
 </nav>
+<!--email_off--><!-- keeps Cloudflare from turning example addresses like you@school.org into /cdn-cgi/l/email-protection links (Search Console 404) -->
 <section id="ct-panel" role="dialog" aria-modal="true" aria-labelledby="ct-h1" aria-hidden="true">
   <div class="ct-card">
     <div class="ct-top"><h1 id="ct-h1">{esc(a['name'])}</h1><button type="button" class="ct-close" id="ct-close" aria-label="Close">&#10005;</button></div>
@@ -217,6 +218,7 @@ def body_widget(cfg, a, related):
     <p class="ct-foot">{esc(cfg['license'])} Works on Chromebooks, laptops, tablets and projectors. No login, no ads, no student data collected.</p>
   </div>
 </section>
+<!--/email_off-->
 <script>
 (function(){{
   var bar=document.getElementById('ct-bar'),p=document.getElementById('ct-panel');

@@ -318,7 +318,8 @@
     "/burette": "/acids-bases-titration-lab",
     "/neutralization": "/acids-bases-titration-lab",
     "/neutralization-lab": "/acids-bases-titration-lab",
-    "/endpoint": "/acids-bases-titration-lab"
+    "/endpoint": "/acids-bases-titration-lab",
+    "/10": "/"
   },
   "activities": {
     "dimensional-analysis": {
