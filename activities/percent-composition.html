@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percent Composition, Empirical &amp; Molecular Formulas</title>
+<meta name="description" content="Interactive percent composition, empirical formula and molecular formula activity for high school chemistry: learn each step, practice with checked step boxes, then take a quiz.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#eef1f5;color:#15191e;-webkit-tap-highlight-color:transparent;font-size:16px;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+sub{font-size:.68em;line-height:0;vertical-align:-.28em}
+/* header */
+header{display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 10px 5px 64px;background:#1f3a5f;color:#fff;flex-wrap:wrap;flex:none}
+header h1{font-size:1.05rem;margin:0;font-weight:700;line-height:1.15}
+header h1 small{display:block;font-weight:500;font-size:.75rem;opacity:.85}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab{min-height:46px;min-width:92px;padding:3px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#2d4f7c;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.tab small{font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px}
+.tab.on{background:#fff;color:#1f3a5f;border-color:#fff}
+.tab.full{background:#1d7a35;border-color:#9fe0b0;color:#fff}
+.tab.full.on{box-shadow:0 0 0 3px #fff inset}
+.tab.lock{opacity:.62}
+.hbtns{display:flex;gap:6px}
+.hbtn{min-height:46px;min-width:52px;padding:2px 8px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;font-size:1.25rem;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hbtn small{font-size:.66rem;font-weight:700;margin-top:2px}
+/* topic switch (big + color-coded so the teacher can read it from across the room) */
+.swwrap{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tsw{display:flex;gap:4px;padding:4px;border-radius:14px;border:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.28);min-height:56px}
+.tsw .seg{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:120px;min-height:46px;padding:2px 10px;border-radius:10px;border:none;background:transparent;color:rgba(255,255,255,.62);line-height:1.05;transition:background .2s,color .2s}
+.tsw .seg:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.tsw .seg b{font-size:1.2rem;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.tsw .seg small{font-size:.74rem;font-weight:800;margin-top:2px;white-space:nowrap}
+.tsw .sh{display:none}
+.tp-pct .tsw .s-pct{background:#f29d12;color:#2b1a00;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.tp-emp .tsw .s-emp{background:#44d6cc;color:#06302e;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.tp-mol .tsw .s-mol{background:#c9a2ff;color:#24103f;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.tp-emp header{background:#0f5157}
+.tp-emp .tab{background:#17707a}
+.tp-emp .tab.on{background:#fff;color:#0f5157}
+.tp-mol header{background:#3b2463}
+.tp-mol .tab{background:#5a3a8f}
+.tp-mol .tab.on{background:#fff;color:#3b2463}
+.tp-emp .tab.full,.tp-mol .tab.full{background:#1d7a35}
+.tab.full.on,.tp-emp .tab.full.on,.tp-mol .tab.full.on{background:#1d7a35;color:#fff}
+.pctline{display:flex;align-items:center;gap:8px;font-size:1.05rem;font-weight:900;letter-spacing:.02em}
+.pbar2{display:inline-block;width:150px;height:12px;border-radius:7px;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.7);overflow:hidden}
+.pbar2 i{display:block;height:100%;background:#9fe0b0;transition:width .3s}
+.pctline.full{color:#b8f5c8}
+.cband{margin:8px 0;padding:6px 12px;border-radius:10px;font-weight:900;letter-spacing:.03em}
+/* dimensional analysis: units shown full size so students see them cancel */
+.du .u{font-size:.68em;font-weight:800;color:#2b6cb0;margin-left:.14em;position:relative;display:inline-block}
+.du .u.cu{color:#b3261e}
+.du .u.cu::after{content:"";position:absolute;left:50%;width:1.5em;margin-left:-.75em;top:50%;border-top:.15em solid #b3261e;transform:rotate(-35deg)}
+.dabox{display:inline-flex;align-items:center;justify-content:center;min-width:2.6em;min-height:2.2em;border:.07em dashed #f29d12;border-radius:.2em;background:#fff7e6;color:#c56a00;font-weight:900}
+.opt .eq.dab{font-size:1.1rem;display:inline-flex}
+/* layout */
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(380px,44%) 1fr;gap:12px;padding:10px 12px}
+main.wk{grid-template-columns:minmax(520px,1fr) minmax(0,800px)}
+.col{overflow:auto;min-height:0;padding-bottom:6px}
+.panel{background:#fff;border:1px solid #d5dbe2;border-radius:14px;padding:12px}
+#right .panel{min-height:100%;display:flex;flex-direction:column;gap:10px}
+/* step pills */
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pills .lbl{font-weight:700;color:#3b4652;margin-right:2px;font-size:.9rem}
+.pill{min-width:44px;min-height:44px;padding:2px 10px;border-radius:22px;border:2px solid #b9c3ce;background:#fff;font-weight:700;color:#3b4652}
+.pill.cur{border-color:#1f3a5f;background:#1f3a5f;color:#fff}
+.pill.done{border-color:#1d7a35;color:#1d7a35;background:#e6f4ea}
+.pill.cur.done{background:#1d7a35;color:#fff}
+.pill:disabled{opacity:.45}
+.pill.cur:disabled,.pill.done:disabled{opacity:1}
+.streak{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:.85rem;font-weight:700;color:#3b4652}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid #1d7a35;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff}
+.dot.on{background:#1d7a35}
+.streak .dot{width:26px;height:26px;font-size:.9rem}
+.tier{font-size:.8rem;font-weight:800;border-radius:8px;padding:3px 8px;background:#eceff3;color:#3b4652}
+/* gray reference boxes */
+.gray{background:#eceff3;border:1px solid #cfd6de;border-radius:10px;padding:8px 12px;color:#26303a}
+.gray .t{font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#5a6672;text-transform:uppercase;margin-bottom:2px}
+.teach{font-size:1.02rem;line-height:1.4;margin:0 0 8px}
+.story{margin-bottom:8px;font-size:1.05rem;line-height:1.38}
+.st .da .tk.du{align-items:center}
+/* question box */
+.qbox{border:5px solid #f29d12;border-radius:14px;background:#fffdf7;overflow:hidden;margin-bottom:8px}
+.qhead{background:#f29d12;color:#2b1a00;font-weight:800;font-size:.85rem;letter-spacing:.04em;padding:4px 10px}
+.qbody{padding:8px 12px 10px}
+.qtext{font-size:1.15rem;font-weight:800;line-height:1.35}
+.wkq .qtext{font-size:1.08rem;font-weight:600}
+.stepbox{margin-top:8px;border-top:2px dashed #f2c46b;padding-top:6px}
+.stepbox .sl{font-size:.8rem;font-weight:900;color:#c56a00;letter-spacing:.04em}
+.stepbox .si{font-size:1.05rem;font-weight:800;line-height:1.35;margin-top:2px}
+.kw{color:#b3141a;text-decoration:underline;text-decoration-color:#d4202a;text-decoration-thickness:3px;text-underline-offset:3px}
+.qhint{font-size:.92rem;color:#4a5560;margin-top:3px}
+.ans{border:2px dashed #9aa6b2;border-radius:10px;padding:5px 8px 7px;margin-top:6px;background:#fff}
+.anslbl{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#6a7682;margin-bottom:5px}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.row+.row{margin-top:7px}
+.opt{min-height:48px;padding:6px 14px;border-radius:10px;border:2px solid #9aa6b2;background:#f7f9fb;font-weight:700;font-size:1.05rem;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.opt:hover:not(:disabled){border-color:#1f3a5f}
+.opt.right{background:#e6f4ea;border-color:#1d7a35;color:#145a27}
+.opt.wrong{background:#fdecea;border-color:#b3261e;color:#8c1d18}
+.opt.sel{background:#dbe7fb;border-color:#1f3a5f;box-shadow:inset 0 0 0 2px #1f3a5f}
+.opt .eq{font-size:1.15rem}
+.big{min-height:52px;padding:6px 22px;border-radius:12px;border:none;background:#1f3a5f;color:#fff;font-weight:800;font-size:1.15rem}
+.big.green{background:#1d7a35}
+.big.ghost{background:#fff;color:#1f3a5f;border:2px solid #1f3a5f}
+.big.red{background:#b3261e}
+.big:disabled{opacity:.45}
+.nextrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.fb{margin-top:8px;border-radius:10px;padding:7px 10px;font-size:.98rem;line-height:1.35}
+.fb.bad{background:#fdecea;border:2px solid #b3261e;color:#6f1510}
+.fb.good{background:#e6f4ea;border:2px solid #1d7a35;color:#0f4720}
+.fb.note{background:#fff7e6;border:2px solid #f29d12;color:#5a3a00}
+.fb .fbt{display:block}
+.doneline{background:#e6f4ea;border:1px solid #8fcca0;border-left:6px solid #1d7a35;color:#0f4720;border-radius:8px;padding:4px 10px;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.glow{animation:glow 1.1s ease-in-out infinite;position:relative;z-index:1}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(242,157,18,.9)}50%{box-shadow:0 0 0 7px rgba(242,157,18,.35)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* equations */
+.boardt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.boardt h2{margin:0;font-size:1rem;color:#1f3a5f}
+.eqwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:120px;border:2px solid #e1e6ec;border-radius:14px;background:#fbfcfe;padding:10px 6px;overflow:hidden}
+.eq{display:flex;align-items:center;justify-content:center;gap:.3em;font-size:2.1rem;font-weight:700;white-space:nowrap;max-width:100%}
+.eqs{padding:0 .15em;color:#1f3a5f}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle}
+.fn,.fd{display:flex;align-items:center;gap:.18em;padding:0 .2em}
+.fn{border-bottom:.08em solid currentColor;padding-bottom:.08em}
+.fd{padding-top:.08em}
+.times{color:#5d6975;font-weight:600;font-size:.8em}
+.tk{display:inline-flex;align-items:baseline;gap:.12em}
+.tk small{font-size:.42em}
+.symtk{font-style:italic;font-weight:700;color:#26303a}
+.nw{animation:pop .5s}
+@keyframes pop{0%{transform:scale(1.5);color:#c56a00}100%{transform:scale(1)}}
+/* learn visuals */
+.vis{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.vcard{border:2px solid #d5dbe2;border-radius:12px;padding:10px 16px;background:#fbfcfe;min-width:260px}
+.vcard.ok{border-color:#1d7a35;background:#f1faf3}
+.vcard.bad{border-color:#b3261e;background:#fdf3f2}
+.vcard .h{font-weight:800;margin-bottom:6px}
+.vcard .eq{font-size:1.6rem}
+.frame{font-size:1rem;font-weight:800;color:#c56a00;min-height:1.4em;max-width:640px}
+.fcards{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.fcard2{flex:1 1 0;min-width:150px;max-width:230px;border:2px solid #d5dbe2;border-radius:12px;background:#fbfcfe;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.fcard2 .fbig{font-size:1.9rem;font-weight:800;color:#1f3a5f}
+.fcard2 .nm{font-size:.85rem;font-weight:700;color:#5a6672}
+.fcard2 .xn{font-size:1rem;font-weight:900;color:#b3141a}
+.fcard2.hi{border-color:#f29d12;background:#fff7e6}
+.mtab{border-collapse:collapse;font-size:1rem;width:100%;max-width:600px}
+.mtab td,.mtab th{border:1px solid #d5dbe2;padding:6px 8px;text-align:left;vertical-align:middle}
+.mtab th{background:#eceff3;font-size:.85rem}
+.mtab .w{color:#8c1d18;background:#fdf3f2}
+.mtab .r{color:#145a27;background:#f1faf3}
+.fml{font-weight:800;white-space:nowrap}
+/* step table (the student's work) */
+.stwrap{overflow-x:auto;margin:6px 0 8px;-webkit-overflow-scrolling:touch}
+.st{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border:2px solid #c3ccd6;border-radius:12px;overflow:hidden;font-size:1rem}
+.st th{background:#eceff3;color:#26303a;font-size:.82rem;font-weight:800;padding:5px 6px;text-align:center;line-height:1.15;border-bottom:2px solid #c3ccd6;vertical-align:bottom}
+.st th small{display:block;font-weight:600;font-size:.72rem;color:#5a6672;margin-top:1px}
+.st td{padding:5px 6px;text-align:center;border-bottom:1px solid #e1e6ec;vertical-align:middle;white-space:nowrap}
+.st tr:last-child td{border-bottom:none}
+.st td.el{font-weight:900;font-size:1.25rem;color:#1f3a5f}
+.st td.el small{display:block;font-size:.66rem;font-weight:700;color:#5a6672}
+.st tr.tot td{background:#f6f8fb;font-weight:800;border-top:2px solid #c3ccd6}
+.st td.lbl{text-align:right;font-size:.88rem;color:#26303a;white-space:normal}
+.st td.given{font-weight:800;font-size:1.05rem;color:#26303a}
+.st .u2{font-size:.75rem;font-weight:700;color:#5a6672;margin-left:2px}
+.st .op{color:#5d6975;font-weight:800;font-size:.85rem}
+.cell{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;padding:2px 6px;border:2px dashed #b9c3ce;border-radius:9px;background:#fbfcfe;font-weight:800;font-size:1.1rem;color:#9aa6b2;vertical-align:middle}
+.cell.ok{border:2px solid #1d7a35;background:#e6f4ea;color:#0f4720}
+.cell.cur{border:3px solid #f29d12;background:#fff7e6;color:#5a3a00;scroll-margin-bottom:230px;scroll-margin-top:12px}
+.cell.bad{border:3px solid #b3261e;background:#fdecea;color:#8c1d18}
+.cell.sm{min-width:48px}
+.st .da{display:inline-flex;align-items:center;gap:4px;font-size:.95rem}
+.st .da .frac .fn,.st .da .frac .fd{gap:3px;padding:0 3px}
+.st .da .cell{min-width:58px;min-height:40px;font-size:1rem}
+.nbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fbfcfe;border:2px solid #c3ccd6;border-radius:12px;padding:6px 10px;margin:-2px 0 8px;font-weight:800}
+.nbox .eq{font-size:1.1rem;justify-content:flex-start}
+.final{font-size:1.6rem;font-weight:900;color:#0f4720;background:#e6f4ea;border:2px solid #1d7a35;border-radius:12px;padding:6px 12px;text-align:center;margin:6px 0}
+.final small{display:block;font-size:.8rem;font-weight:700;color:#2d5d3a}
+.ok100{color:#1d7a35;font-weight:900}
+/* docked number keypad (no device keyboard needed) */
+.dock{position:sticky;bottom:0;z-index:5;background:#fff;border:3px solid #1f3a5f;border-radius:14px;padding:8px;margin-top:8px;box-shadow:0 -4px 14px rgba(0,0,0,.12)}
+.dock.side{position:static;box-shadow:none;margin:0 0 4px}
+.dock .kplbl{font-size:.85rem;font-weight:800;color:#3b4652;margin-bottom:5px}
+.dock .kptop{display:flex;gap:8px;align-items:stretch}
+.kpd{flex:1;font-size:1.7rem;font-weight:800;border:2px solid #9aa6b2;border-radius:10px;padding:4px 10px;min-height:52px;text-align:right;background:#fbfcfe;overflow:auto;white-space:nowrap}
+.kpd small{font-size:.5em;color:#66727e}
+.kpd .ph{color:#a5afba;font-size:.6em;font-weight:700}
+.kpg6{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:7px}
+.kpg6 button{min-height:48px;border-radius:10px;border:2px solid #b9c3ce;background:#f7f9fb;font-size:1.35rem;font-weight:800}
+.kpg6 button:active{background:#dbe7fb}
+.kchk{min-width:120px}
+/* periodic table (atomic masses from dimensional-analysis.html) */
+.ptInfo{font-size:1rem;min-height:28px;margin-bottom:6px}
+.ptwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;min-width:650px}
+.pt .c{border-radius:5px;padding:2px 1px;text-align:center;font-size:11px;line-height:1.15;border:1px solid rgba(0,0,0,.12);min-height:44px;color:#15191e;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pt .c b{display:block;font-size:15px}
+.pt .s{background:#ffe8cc}.pt .p{background:#d0ebff}.pt .d{background:#fff3bf}.pt .f{background:#e5dbff}
+.pt .c.hl{outline:3px solid #b3141a;outline-offset:-1px;z-index:1}
+.pt .c.pick{background:#1f3a5f;color:#fff}
+.pt .mk{font-size:10px;color:#868e96;display:flex;align-items:center;justify-content:center;background:#f1f3f5;border-radius:4px}
+.method{font-size:.95rem;line-height:1.4}
+.method ol{margin:4px 0 0;padding-left:1.3em}
+.method li{margin:2px 0}
+/* quiz (from periodic-trends.html) */
+.qtop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem;font-weight:800;color:#1f3a5f;margin-bottom:6px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+@media (max-width:700px){.choices{grid-template-columns:1fr}}
+.cardwrap canvas{width:100%;max-width:640px;height:auto;border:2px solid #1f3a5f;border-radius:10px;display:block}
+.lockpanel{border:2px dashed #1f3a5f;border-radius:14px;padding:.8rem 1rem;background:#f6f8fc}
+.lockpanel h2{margin:.1rem 0 .4rem;color:#1f3a5f;font-size:1.3rem}
+.reqlist{list-style:none;padding:0}
+.reqlist li{display:flex;align-items:center;gap:.5rem;margin:.35rem 0}
+.box{display:inline-flex;width:24px;height:24px;border:2px solid #1f3a5f;border-radius:5px;align-items:center;justify-content:center;font-weight:700;background:#fff;color:#fff;flex:none}
+.box.on{background:#1d7a35;border-color:#1d7a35}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px}
+.mbox{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:96vh;overflow:auto;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.mbox.wide{max-width:900px}
+.mbox h3{margin:0 0 8px;color:#1f3a5f}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f3a5f;color:#fff;padding:10px 18px;border-radius:24px;font-weight:700;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .6s;max-width:92vw;text-align:center}
+@media (max-width:1300px) and (min-width:901px){
+  header h1{font-size:.95rem}
+  .tsw .seg{min-width:104px;padding:2px 8px}
+  .tsw .seg b{font-size:1.08rem}
+  .tab{min-width:80px;padding:3px 7px}
+  .hbtn{min-width:46px}
+}
+@media (max-width:1180px){
+  main.wk{display:block;height:auto}
+  main.wk .col{overflow:visible}
+  main.wk #right{margin-top:10px}
+}
+@media (max-width:1180px){
+  html.wkm,html.wkm body{height:auto}
+  html.wkm body{display:block}
+}
+@media (max-width:900px){
+  html,body{height:auto}
+  body{display:block}
+  main{display:block;height:auto}
+  .col{overflow:visible}
+  #right{margin-top:10px}
+  .eq{font-size:1.6rem}
+  .tsw .seg{min-width:0;padding:2px 8px}
+  .tsw .seg b{font-size:1rem}
+}
+@media (max-width:520px){
+  header{padding-left:64px}
+  .tsw .lg{display:none}
+  .tsw .sh{display:inline}
+  .tsw .seg b{font-size:1rem}
+  .tsw .seg small{display:none}
+  .tab{min-width:80px}
+  .st td,.st th{padding:4px 3px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="tp-pct">
+<header>
+  <h1>% Composition &amp; Formulas<small>Empirical · Molecular</small></h1>
+  <div class="swwrap">
+    <div class="tsw" id="topicSw" role="radiogroup" aria-label="Topic">
+      <button class="seg s-pct" data-topic="pct" role="radio" aria-checked="true"><b><span class="lg">% COMPOSITION</span><span class="sh">% COMP.</span></b><small>part ÷ whole × 100</small></button>
+      <button class="seg s-emp" data-topic="emp" role="radio" aria-checked="false"><b><span class="lg">EMPIRICAL</span><span class="sh">EMPIR.</span></b><small>simplest ratio</small></button>
+      <button class="seg s-mol" data-topic="mol" role="radio" aria-checked="false"><b><span class="lg">MOLECULAR</span><span class="sh">MOLEC.</span></b><small>empirical × n</small></button>
+    </div>
+    <div class="pctline" id="pctLine" aria-live="polite"></div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="hbtns">
+    <button class="hbtn" data-act="ptopen" title="Periodic table with atomic masses">🧪<small>Table</small></button>
+    <button class="hbtn" data-act="gear" title="Reset progress">⚙<small>Reset</small></button>
+  </div>
+</header>
+<main id="main">
+  <section class="col" id="left"></section>
+  <section class="col" id="right"></section>
+</main>
+<script>
+/* ===================================================================
+   % COMPOSITION, EMPIRICAL & MOLECULAR FORMULAS
+   chemistryteacher.net/percent-composition
+   Template: molarity-dilution.html (header, topic switch, tabs, qbox,
+   keypad, DA fractions) + periodic-trends.html (Learn → Practice → Quiz,
+   score card) + dimensional-analysis.html (atomic masses, periodic table).
+   =================================================================== */
+(function(){
+var Q = new URLSearchParams(location.search);
+var UNLOCK = Q.get('unlock') === 'all';
+var EMAIL = Q.get('email') || '';
+var KEY = 'ctn-percent-composition-v1';
+var PAGE = 'chemistryteacher.net/percent-composition';
+var LEFT = document.getElementById('left'), RIGHT = document.getElementById('right'), TABS = document.getElementById('tabs'), MAIN = document.getElementById('main');
+var SW = document.getElementById('topicSw'), PCTL = document.getElementById('pctLine');
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function R(a, b){ return a + Math.random() * (b - a); }
+function num(o, k){ return o[k] || 0; }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+/* ===================================================================
+   ATOMIC MASSES — the SAME values as activities/dimensional-analysis.html
+   =================================================================== */
+var EL_SYM = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+var EL_MASS = [1.008,4.003,6.94,9.012,10.81,12.01,14.01,16.00,19.00,20.18,22.99,24.31,26.98,28.09,30.97,32.07,35.45,39.95,39.10,40.08,44.96,47.87,50.94,52.00,54.94,55.85,58.93,58.69,63.55,65.38,69.72,72.63,74.92,78.97,79.90,83.80,85.47,87.62,88.91,91.22,92.91,95.95,98,101.07,102.91,106.42,107.87,112.41,114.82,118.71,121.76,127.60,126.90,131.29,132.91,137.33,138.91,140.12,140.91,144.24,145,150.36,151.96,157.25,158.93,162.50,164.93,167.26,168.93,173.05,174.97,178.49,180.95,183.84,186.21,190.23,192.22,195.08,196.97,200.59,204.38,207.2,208.98,209,210,222,223,226,227,232.04,231.04,238.03,237,244,243,247,247,251,252,257,258,259,266,267,268,269,270,277,278,281,282,285,286,289,290,293,294,294];
+var EL_NAME = 'Hydrogen,Helium,Lithium,Beryllium,Boron,Carbon,Nitrogen,Oxygen,Fluorine,Neon,Sodium,Magnesium,Aluminum,Silicon,Phosphorus,Sulfur,Chlorine,Argon,Potassium,Calcium,Scandium,Titanium,Vanadium,Chromium,Manganese,Iron,Cobalt,Nickel,Copper,Zinc,Gallium,Germanium,Arsenic,Selenium,Bromine,Krypton,Rubidium,Strontium,Yttrium,Zirconium,Niobium,Molybdenum,Technetium,Ruthenium,Rhodium,Palladium,Silver,Cadmium,Indium,Tin,Antimony,Tellurium,Iodine,Xenon,Cesium,Barium,Lanthanum,Cerium,Praseodymium,Neodymium,Promethium,Samarium,Europium,Gadolinium,Terbium,Dysprosium,Holmium,Erbium,Thulium,Ytterbium,Lutetium,Hafnium,Tantalum,Tungsten,Rhenium,Osmium,Iridium,Platinum,Gold,Mercury,Thallium,Lead,Bismuth,Polonium,Astatine,Radon,Francium,Radium,Actinium,Thorium,Protactinium,Uranium,Neptunium,Plutonium,Americium,Curium,Berkelium,Californium,Einsteinium,Fermium,Mendelevium,Nobelium,Lawrencium,Rutherfordium,Dubnium,Seaborgium,Bohrium,Hassium,Meitnerium,Darmstadtium,Roentgenium,Copernicium,Nihonium,Flerovium,Moscovium,Livermorium,Tennessine,Oganesson'.split(',');
+var MASS = {}, ZOF = {}, NAMEOF = {};
+EL_SYM.forEach(function(s, i){ MASS[s] = EL_MASS[i]; ZOF[s] = i + 1; NAMEOF[s] = EL_NAME[i]; });
+var RADIO = {43:1,61:1,84:1,85:1,86:1,87:1,88:1,89:1};
+function massStr(z){ var m = EL_MASS[z - 1]; if (RADIO[z] || z >= 93) return String(m); var d = (String(m).split('.')[1] || '').length; return d >= 2 ? String(m) : m.toFixed(2); }
+function amS(sym){ return massStr(ZOF[sym]); }
+function elPos(z){
+  if (z === 1) return [1,1]; if (z === 2) return [1,18];
+  if (z <= 10) return [2, z <= 4 ? z - 2 : z + 8];
+  if (z <= 18) return [3, z <= 12 ? z - 10 : z];
+  if (z <= 36) return [4, z - 18];
+  if (z <= 54) return [5, z - 36];
+  if (z <= 56) return [6, z - 54];
+  if (z <= 71) return [9, z - 54];
+  if (z <= 86) return [6, z - 68];
+  if (z <= 88) return [7, z - 86];
+  if (z <= 103) return [10, z - 86];
+  return [7, z - 100];
+}
+
+/* ---------- formulas (no parentheses; each element written once) ---------- */
+function parseF(f){ var out = [], re = /([A-Z][a-z]?)(\d*)/g, m; while ((m = re.exec(f))) out.push([m[1], m[2] ? +m[2] : 1]); return out; }
+function buildF(pairs){ return pairs.map(function(p){ return p[0] + (p[1] === 1 ? '' : p[1]); }).join(''); }
+function fH(f){ return '<span class="fml">' + esc(f).replace(/(\d+)/g, '<sub>$1</sub>') + '</span>'; }
+var SUBD = '₀₁₂₃₄₅₆₇₈₉';
+function subU(f){ return String(f).replace(/\d/g, function(d){ return SUBD[+d]; }); }
+function mmOf(f){ return parseF(f).reduce(function(s, p){ return s + MASS[p[0]] * p[1]; }, 0); }
+function f2(x){ return Number(x).toFixed(2); }
+function f1(x){ return Number(x).toFixed(1); }
+function p3(x){ var s = Number(x).toPrecision(3); if (s.indexOf('e') >= 0) s = String(Number(s)); return s; }
+
+/* ---------- small HTML builders (from molarity-dilution.html) ---------- */
+function fr(n, d){ return '<span class="frac"><span class="fn">' + n + '</span><span class="fd">' + d + '</span></span>'; }
+function sv(s){ return '<span class="symtk">' + s + '</span>'; }
+function nu(n, u){ return '<span class="tk"><b>' + n + '</b>' + (u ? '<small>' + u + '</small>' : '') + '</span>'; }
+var TM = '<span class="times">×</span>';
+function E(l, r){ return '<div class="eq">' + l + '<span class="eqs">=</span>' + r + '</div>'; }
+/* dimensional analysis (given/1 × conversion factor), units cross out when they cancel */
+function qu(v, u, c){ return '<span class="tk du"><b>' + v + '</b>' + (u ? '<span class="u' + (c ? ' cu' : '') + '">' + u + '</span>' : '') + '</span>'; }
+/* fac = [top, topUnit, bottom, bottomUnit] or null (empty box); cancel = cross out the start unit and the factor's bottom unit */
+function daEq(start, su, fac, cancel, res, ru){
+  var h = fr(qu(start, su, cancel), qu('1')) + TM + (fac ? fr(qu(fac[0], fac[1]), qu(fac[2], fac[3], cancel)) : '<span class="dabox">?</span>');
+  return '<div class="eq da">' + h + (res ? '<span class="eqs">=</span>' + qu(res, ru) : '') + '</div>';
+}
+function facBtn(start, su, top, tu, bot, bu){ return '<span class="eq dab">' + fr(qu(start, su), qu('1')) + TM + fr(qu(top, tu), qu(bot, bu)) + '</span>'; }
+
+/* ---------- UI helpers (from molarity-dilution.html) ---------- */
+function qbox(head, qtext, hint, ansHTML, fbH, extra, step){
+  return '<div class="qbox"><div class="qhead">❓ ' + head + '</div><div class="qbody"><div class="qtext">' + qtext + '</div>' +
+    (hint ? '<div class="qhint">' + hint + '</div>' : '') + (step || '') +
+    (ansHTML ? '<div class="ans"><div class="anslbl">✎ YOUR ANSWER</div>' + ansHTML + '</div>' : '') +
+    (fbH || '') + (extra || '') + '</div></div>';
+}
+function fbHTML(fb){
+  if (!fb) return '';
+  var cls = fb.note ? 'note' : fb.ok ? 'good' : 'bad', mk = fb.note ? '' : fb.ok ? '✓ ' : '✗ ';
+  return '<div class="fb ' + cls + '" role="status">' + (fb.title ? '<b class="fbt">' + mk + esc(fb.title) + '</b>' : '') + (fb.why ? fb.why : '') + (fb.html || '') + '</div>';
+}
+function toast(msg){
+  document.querySelectorAll('.toast').forEach(function(x){ x.remove(); });
+  var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(function(){ t.style.opacity = '0'; }, 3200); setTimeout(function(){ t.remove(); }, 4000);
+}
+var modalEl = null;
+function modal(html, wide){
+  closeModal();
+  modalEl = document.createElement('div'); modalEl.className = 'modal';
+  modalEl.innerHTML = '<div class="mbox' + (wide ? ' wide' : '') + '" role="dialog" aria-modal="true">' + html + '</div>';
+  modalEl.addEventListener('click', function(e){ if (e.target === modalEl) closeModal(); });
+  document.body.appendChild(modalEl);
+}
+function closeModal(){ if (modalEl){ modalEl.remove(); modalEl = null; } }
+function fitEqs(){
+  document.querySelectorAll('.eqwrap .eq').forEach(function(el){
+    el.style.fontSize = '';
+    var fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 13 && n < 40){ fs -= 1.5; el.style.fontSize = fs + 'px'; n++; }
+  });
+}
+
+/* ===================================================================
+   ON-SCREEN PERIODIC TABLE (layout from dimensional-analysis.html openPT)
+   =================================================================== */
+var PT = {pick:0};
+function ptCells(full, hl){
+  var cells = '';
+  for (var z = 1; z <= (full ? 118 : 118); z++){
+    var pos = elPos(z), r = pos[0], c = pos[1];
+    if (!full && r >= 9) continue;
+    var blk = (r >= 9) ? 'f' : (c <= 2 || z === 2) ? 's' : (c >= 13) ? 'p' : 'd';
+    var cls = 'c ' + blk + (hl && hl[EL_SYM[z - 1]] ? ' hl' : '') + (PT.pick === z ? ' pick' : '');
+    cells += '<button class="' + cls + '" data-act="el" data-arg="' + z + '" style="grid-row:' + r + ';grid-column:' + c + '" aria-label="' + EL_NAME[z - 1] + ', ' + massStr(z) + '"><b>' + EL_SYM[z - 1] + '</b>' + massStr(z) + '</button>';
+  }
+  cells += '<div class="mk" style="grid-row:6;grid-column:3">57–71</div><div class="mk" style="grid-row:7;grid-column:3">89–103</div>';
+  if (full) cells += '<div style="grid-row:8;grid-column:1/-1;height:8px"></div>';
+  return cells;
+}
+function ptInfo(){
+  if (!PT.pick) return '🧪 <b>Periodic table: atomic masses (g/mol).</b> Tap an element to see it.' + (KP.on ? ' On an atomic-mass step, tapping it types it for you.' : '');
+  var z = PT.pick;
+  return '<b>' + EL_SYM[z - 1] + '</b> — ' + EL_NAME[z - 1] + ' · atomic number ' + z + ' · atomic mass <b>' + massStr(z) + ' g/mol</b>';
+}
+function ptPanel(hl){
+  return '<div class="ptInfo" id="ptInfo">' + ptInfo() + '</div><div class="ptwrap"><div class="pt">' + ptCells(false, hl) + '</div></div>';
+}
+function openPT(){
+  modal('<h3>🧪 Periodic Table — atomic masses (g/mol)</h3><div class="ptInfo" id="ptInfoM">' + ptInfo() + '</div><div class="ptwrap"><div class="pt">' + ptCells(true) + '</div></div><div class="qhint">Molar mass of a compound = add up (atomic mass × number of atoms).</div><div class="mbtns"><button class="big ghost" data-act="close">Close</button></div>', true);
+}
+
+/* ===================================================================
+   DOCKED NUMBER KEYPAD (molarity-dilution.html keypad, docked so the
+   step table and periodic table stay visible). Students do the math on
+   their TI-30XIIS and tap the result here.
+   =================================================================== */
+var KP = {on:false, s:'', label:''};
+function kpReset(label){ KP.on = true; KP.s = ''; KP.label = label || ''; }
+function kpDisp(){ return KP.s ? esc(KP.s) : '<span class="ph">tap numbers ↓</span>'; }
+function dockHTML(label, unit, side){
+  var keys = ['7','8','9','4','5','6','1','2','3','0','.','⌫'];
+  return '<div class="dock' + (side ? ' side' : '') + '" id="dock"><div class="kplbl">✎ ' + label + '</div><div class="kptop"><div class="kpd" id="kpd">' + kpDisp() + (unit ? ' <small>' + esc(unit) + '</small>' : '') + '</div>' +
+    '<button class="big green kchk" data-act="kchk">✓ Check</button></div>' +
+    '<div class="kpg6">' + keys.map(function(k){ return '<button data-act="kp" data-arg="' + k + '" aria-label="' + (k === '⌫' ? 'backspace' : k) + '">' + k + '</button>'; }).join('') + '</div></div>';
+}
+function kpKey(k){
+  if (k === '⌫') KP.s = KP.s.slice(0, -1);
+  else if (k === 'C') KP.s = '';
+  else if (k === '.'){ if (KP.s.indexOf('.') < 0) KP.s = (KP.s || '0') + '.'; }
+  else if (/^\d$/.test(k)){ if (KP.s.replace('.', '').length < 8) KP.s = (KP.s === '0' ? '' : KP.s) + k; }
+  kpPaint();
+}
+function kpPaint(){
+  var d = document.getElementById('kpd'); if (d){ var u = d.querySelector('small'); d.innerHTML = kpDisp() + (u ? ' ' + u.outerHTML : ''); }
+  var c = document.getElementById('curcell'); if (c) c.textContent = KP.s || '?';
+}
+function kpVal(){ var x = parseFloat(KP.s); return KP.s && !isNaN(x) ? x : null; }
+
+/* ===================================================================
+   PROBLEM ENGINE (no DOM): step boxes, expected values, mistake names
+   Every value is checked against the student's OWN earlier answers
+   (carry-forward), so one rounding choice never snowballs.
+   =================================================================== */
+var NAMES = {H2O:'water', CO2:'carbon dioxide', NH3:'ammonia', CH4:'methane', MgCl2:'magnesium chloride', Fe2O3:'iron(III) oxide (rust)', Al2O3:'aluminum oxide', CaCl2:'calcium chloride', Na2O:'sodium oxide', SO2:'sulfur dioxide', SO3:'sulfur trioxide', N2O:'dinitrogen monoxide', NaCl:'sodium chloride (salt)', CaO:'calcium oxide (lime)', K2O:'potassium oxide', CuCl2:'copper(II) chloride', PCl3:'phosphorus trichloride', CCl4:'carbon tetrachloride', MgO:'magnesium oxide', SiO2:'silicon dioxide (sand)',
+  C6H12O6:'glucose', C2H6O:'ethanol', CaCO3:'calcium carbonate (chalk)', KNO3:'potassium nitrate', H2SO4:'sulfuric acid', C3H8O:'isopropyl alcohol', NaNO3:'sodium nitrate', K2CO3:'potassium carbonate', HNO3:'nitric acid', C2H4O2:'acetic acid (vinegar)', Na2SO4:'sodium sulfate', MgSO4:'magnesium sulfate (Epsom salt)', NaOH:'sodium hydroxide', KOH:'potassium hydroxide', C12H22O11:'sucrose (table sugar)', NaHCO3:'sodium bicarbonate (baking soda)', C3H6O:'acetone',
+  C2H2:'acetylene', C6H6:'benzene', C2H4:'ethylene', C3H6:'propene', C2H6:'ethane', N2O4:'dinitrogen tetroxide', H2O2:'hydrogen peroxide', C4H10:'butane', P4O10:'tetraphosphorus decoxide', B2H6:'diborane', C4H8:'butene', N2H4:'hydrazine', C8H8:'styrene', C3H6O3:'lactic acid', C4H8O2:'ethyl acetate', C6H10O4:'adipic acid', C4H4O4:'fumaric acid', C6H8O6:'vitamin C', C2H8N2:'ethylenediamine', C4H10O2:'butanediol', C2H4Cl2:'dichloroethane', C8H10N4O2:'caffeine', C10H14N2:'nicotine', C10H8:'naphthalene', C6H12:'cyclohexane', C5H10O5:'ribose', NO2:'nitrogen dioxide', C6H4Cl2:'dichlorobenzene', C3H8:'propane'};
+function fname(f){ return NAMES[f] ? NAMES[f] : 'a compound'; }
+
+/* ---------- problem pools, easy → hard ---------- */
+var LABC = [
+  {f:'MgO', how:'A student burns magnesium ribbon in a crucible to make magnesium oxide.'},
+  {f:'CuO', how:'A student heats copper powder in air to make copper(II) oxide.'},
+  {f:'ZnS', how:'A student heats zinc with sulfur to make zinc sulfide.'},
+  {f:'Fe2O3', how:'A student scrapes rust (iron oxide) off an old nail and analyzes it.'},
+  {f:'NaCl', how:'A lab analyzes a sample of table salt.'},
+  {f:'CaO', how:'A lab analyzes a sample of lime (calcium oxide).'},
+  {f:'Al2O3', how:'A lab analyzes a sample of aluminum oxide.'},
+  {f:'CuS', how:'A student heats copper wire with sulfur to make copper(II) sulfide.'},
+  {f:'Ag2O', how:'A student heats silver oxide and measures what it breaks down into.'},
+  {f:'MgCl2', how:'A student reacts magnesium with hydrochloric acid and dries the product.'}];
+var POOL = {
+  pct:[ 'lab',
+    ['H2O','CO2','NH3','CH4','MgCl2','Fe2O3','Al2O3','CaCl2','Na2O','SO2','SO3','N2O','NaCl','CaO','K2O','CuCl2','PCl3','CCl4','MgO','SiO2'],
+    ['C6H12O6','C2H6O','CaCO3','KNO3','H2SO4','C3H8O','NaNO3','K2CO3','HNO3','C2H4O2','Na2SO4','MgSO4','NaOH','KOH','C3H6O','NaHCO3']],
+  emp:[
+    ['CH4','SO3','CO2','NO2','NaCl','MgO','SO2','H2O','NH3','CCl4','MgCl2','CaCl2','CuO','ZnS','N2O','SiO2'],
+    ['CH2O','C2H6O','NaOH','KNO3','CaCO3','Na2SO4','H2SO4','C3H8O','HNO3','K2CO3','MgSO4','NaNO3','C2H4O'],
+    ['Fe2O3','P2O5','Al2O3','C3H8','N2O5','N2O3','Cr2O3','Fe3O4','C3H4','Co2O3','Mn2O7','Na2S2O3','K2Cr2O7','C3H4O3']],
+  mol:[
+    [['CH','C2H2'],['CH','C6H6'],['CH2','C2H4'],['CH2','C3H6'],['CH3','C2H6'],['NO2','N2O4'],['HO','H2O2'],['C2H5','C4H10'],['P2O5','P4O10'],['BH3','B2H6'],['CH2','C4H8'],['NH2','N2H4'],['CH','C8H8']],
+    [['CH2O','C2H4O2'],['CH2O','C3H6O3'],['CH2O','C6H12O6'],['C2H4O','C4H8O2'],['C3H5O2','C6H10O4'],['CHO','C4H4O4'],['C3H4O3','C6H8O6'],['CH4N','C2H8N2'],['C2H5O','C4H10O2'],['CH2Cl','C2H4Cl2']],
+    [['C4H5N2O','C8H10N4O2'],['C5H7N','C10H14N2'],['C5H4','C10H8'],['CH2','C6H12'],['C12H22O11','C12H22O11'],['CH2O','C5H10O5'],['NO2','NO2'],['C3H2Cl','C6H4Cl2']]]
+};
+NAMES.N2O5 = 'dinitrogen pentoxide'; NAMES.N2O3 = 'dinitrogen trioxide'; NAMES.Cr2O3 = 'chromium(III) oxide'; NAMES.Fe3O4 = 'magnetite (iron oxide)'; NAMES.C3H4 = 'propyne'; NAMES.Co2O3 = 'cobalt(III) oxide'; NAMES.Mn2O7 = 'manganese(VII) oxide'; NAMES.Na2S2O3 = 'sodium thiosulfate'; NAMES.K2Cr2O7 = 'potassium dichromate'; NAMES.C3H4O3 = 'pyruvic acid'; NAMES.P2O5 = 'phosphorus pentoxide'; NAMES.CH2O = 'formaldehyde'; NAMES.C2H4O = 'acetaldehyde'; NAMES.ZnS = 'zinc sulfide'; NAMES.Ag2O = 'silver oxide'; NAMES.CuS = 'copper(II) sulfide'; NAMES.Cu2S = 'copper(I) sulfide'; NAMES.CuO = 'copper(II) oxide';
+
+function stp(t, r){ return {t:t, r:(r === undefined ? -1 : r)}; }
+function skey(s){ return s.t + (s.r >= 0 ? s.r : ''); }
+function baseP(kind, tier, rows, steps){ return {kind:kind, tier:tier, rows:rows, steps:steps, v:{}, cur:0, miss:0, tries:0, shown:0, fb:null, bad:null, last:null, opts:null}; }
+
+/* % composition from a formula */
+function genPF(f, tier){
+  var rows = parseF(f).map(function(p){ return {el:p[0], n:p[1]}; }), st = [];
+  rows.forEach(function(r, i){ st.push(stp('sub', i), stp('am', i), stp('ms', i)); });
+  st.push(stp('mm')); rows.forEach(function(r, i){ st.push(stp('pc', i)); }); st.push(stp('sum'));
+  var p = baseP('pf', tier, rows, st); p.f = f; return p;
+}
+/* % composition from lab masses (masses of each part) */
+function genLab(c, tier, total){
+  var rows = parseF(c.f).map(function(p){ return {el:p[0], n:p[1]}; }), mm = mmOf(c.f);
+  total = total || Math.round(R(3, 9.99) * 100) / 100;
+  var left = total;
+  rows.forEach(function(r, i){
+    if (i < rows.length - 1){ r.g = Math.round(total * MASS[r.el] * r.n / mm * 100) / 100; left -= r.g; }
+    else r.g = Math.round(left * 100) / 100;
+  });
+  var st = [stp('tot')]; rows.forEach(function(r, i){ st.push(stp('pl', i)); }); st.push(stp('sum'));
+  var p = baseP('lab', tier, rows, st); p.f = c.f; p.how = c.how; return p;
+}
+/* empirical formula from percent composition */
+function genEmp(f, tier){
+  var rows = parseF(f).map(function(p){ return {el:p[0], n:p[1]}; }), mm = mmOf(f), st = [];
+  rows.forEach(function(r){ r.pct = Math.round(MASS[r.el] * r.n / mm * 1000) / 10; });
+  rows.forEach(function(r, i){ st.push(stp('g', i)); });
+  rows.forEach(function(r, i){ st.push(stp('am', i), stp('mo', i)); });
+  st.push(stp('sm')); rows.forEach(function(r, i){ st.push(stp('ra', i)); });
+  st.push(stp('mult')); rows.forEach(function(r, i){ st.push(stp('sb', i)); }); st.push(stp('fm'));
+  var p = baseP('emp', tier, rows, st); p.f = f; return p;
+}
+/* molecular formula from the empirical formula + molar mass */
+function genMol(pair, tier){
+  var ef = pair[0], mf = pair[1], rows = parseF(ef).map(function(p){ return {el:p[0], n:p[1]}; }), st = [];
+  var big = parseF(mf); rows.forEach(function(r, i){ r.N = big[i][1]; });
+  rows.forEach(function(r, i){ st.push(stp('sub', i), stp('am', i), stp('ms', i)); });
+  st.push(stp('efm'), stp('n')); rows.forEach(function(r, i){ st.push(stp('ns', i)); }); st.push(stp('fm'));
+  var p = baseP('mol', tier, rows, st); p.ef = ef; p.f = mf; p.MM = Number(f2(mmOf(mf))); return p;
+}
+
+/* ---------- expected values ---------- */
+var TOL = {am:[.01,.02], ms:[.01,.05], mm:[.01,.05], efm:[.01,.05], pc:[.01,.2], pl:[.01,.2], sum:[.01,.3], tot:[.005,.02], g:[.005,.05], mo:[.015,.006], sm:[.015,.006], ra:[.03,.03], n:[.01,.05]};
+function close(x, y, tol){ tol = tol || [.01, .02]; return Math.abs(x - y) <= Math.max(tol[0] * Math.abs(y), tol[1]); }
+function V(p, k){ var x = p.v[k]; return x ? x.n : null; }
+function sumRows(p, pre){ var s = 0; p.rows.forEach(function(r, i){ s += V(p, pre + i); }); return s; }
+function ratios(p){ return p.rows.map(function(r, i){ return V(p, 'ra' + i); }); }
+function multFor(rs){ for (var m = 1; m <= 4; m++){ if (rs.every(function(r){ return Math.abs(r * m - Math.round(r * m)) <= 0.12; })) return m; } return 1; }
+function molsOf(p){ return p.rows.map(function(r, i){ return V(p, 'mo' + i); }); }
+function expect(p, s){
+  var i = s.r, row = p.rows[i];
+  switch (s.t){
+    case 'sub': return {n:row.n, int:1};
+    case 'am': return {n:MASS[row.el]};
+    case 'ms': return {n:V(p, 'am' + i) * V(p, 'sub' + i)};
+    case 'mm': case 'efm': return {n:sumRows(p, 'ms')};
+    case 'pc': return {n:V(p, 'ms' + i) / V(p, 'mm') * 100};
+    case 'sum': return {n:sumRows(p, p.kind === 'lab' ? 'pl' : 'pc')};
+    case 'tot': return {n:p.rows.reduce(function(a, r){ return a + r.g; }, 0)};
+    case 'pl': return {n:row.g / V(p, 'tot') * 100};
+    case 'g': return {n:row.pct};
+    case 'mo': return {n:V(p, 'g' + i) / V(p, 'am' + i)};
+    case 'sm': return {n:Math.min.apply(null, molsOf(p))};
+    case 'ra': return {n:V(p, 'mo' + i) / V(p, 'sm')};
+    case 'mult': return {n:multFor(ratios(p)), ch:1};
+    case 'sb': return {n:Math.round(V(p, 'ra' + i) * V(p, 'mult')), int:1};
+    case 'n': var x = p.MM / V(p, 'efm'); return {n:Math.round(x), raw:x};
+    case 'ns': return {n:row.n * V(p, 'n'), int:1};
+    case 'fm': return {n:0, ch:1};
+  }
+  return {n:0};
+}
+/* "too rounded": the student's number is the right answer rounded too far (10 for 10.3). Not a mistake: try again. */
+function tooRounded(x, y){
+  if (!isFinite(y) || y === 0) return false;
+  var c = [Math.round(y), Math.trunc(y), Number(y.toFixed(1)), Math.trunc(y * 10) / 10, Number(y.toFixed(2)), Math.trunc(y * 100) / 100, Number(y.toPrecision(1)), Number(y.toPrecision(2))];
+  return c.some(function(v){ return Math.abs(x - v) < 1e-9; });
+}
+var ROUNDMSG = 'Your number is close, but it’s rounded too much. Keep more digits: copy at least 3 digits from your calculator (like 10.3, 1.25 or 0.0832). Fix it and check again. <b>This doesn’t count as a mistake.</b>';
+function check(p, s, x){
+  var e = expect(p, s);
+  if (e.int) return Math.abs(x - e.n) < 1e-9;
+  if (s.t === 'n') return close(x, e.raw, TOL.n) || (Math.abs(x - e.n) < 1e-9 && Math.abs(e.raw - e.n) <= 0.1);
+  return close(x, e.n, TOL[s.t]);
+}
+function correctF(p){
+  if (p.kind === 'emp') return buildF(p.rows.map(function(r, i){ return [r.el, V(p, 'sb' + i)]; }));
+  if (p.kind === 'mol') return buildF(p.rows.map(function(r, i){ return [r.el, V(p, 'ns' + i)]; }));
+  return p.f;
+}
+function fmtS(t, x){
+  if (t === 'sub' || t === 'sb' || t === 'ns' || t === 'mult' || t === 'n') return String(Math.round(x));
+  if (t === 'am'){ var d = (String(x).split('.')[1] || '').length; return d >= 2 ? String(x) : Number(x).toFixed(2); }
+  if (t === 'ms' || t === 'mm' || t === 'efm' || t === 'tot') return f2(x);
+  if (t === 'pc' || t === 'pl' || t === 'sum' || t === 'g') return f1(x);
+  if (t === 'mo' || t === 'sm') return p3(x);
+  if (t === 'ra') return f2(x);
+  return String(x);
+}
+var UNIT = {am:'g/mol', ms:'g/mol', mm:'g/mol', efm:'g/mol', pc:'%', pl:'%', sum:'%', tot:'g', g:'g', mo:'mol', sm:'mol'};
+
+/* ---------- mistake names ---------- */
+var MIS = [['sub','Forgot the subscript in molar mass'],['large','Divided by the largest instead of the smallest'],['round','Rounded 1.5 to 2 (instead of multiplying)'],
+  ['wmass','Divided by the wrong mass'],['x100','Forgot × 100'],['anum','Used the atomic number, not the atomic mass'],['flip','Conversion factor upside down'],
+  ['add','Added instead of multiplied'],['ones','Wrote the 1s in the formula'],['count','Miscounted a subscript'],['other','Other mistake']];
+function D(mk, title, why){ return {mk:mk, title:title, why:why}; }
+function otherEl(p, i){ return p.rows.filter(function(r, k){ return k !== i; }); }
+function diag(p, s, x){
+  var i = s.r, row = p.rows[i], el = row ? row.el : '', e = expect(p, s), t = TOL[s.t] || [.01, .02];
+  function c(y){ return isFinite(y) && y !== null && close(x, y, t); }
+  var fx = p.kind === 'mol' ? p.ef : p.f;
+  switch (s.t){
+    case 'sub':
+      if (row.n === 1) return D('count', 'Mistake: no number means 1', 'There is no small number after ' + el + ' in ' + fH(fx) + ', so there is <b>1</b> ' + el + ' atom.');
+      return D('count', 'Mistake: miscounted the subscript', 'Look at the small number written right after ' + el + ' in ' + fH(fx) + '. That subscript tells how many ' + el + ' atoms there are.');
+    case 'am':
+      if (x === ZOF[el]) return D('anum', 'Mistake: that’s the atomic number', x + ' is ' + el + '’s <b>atomic number</b> (the whole number). Use the <b>atomic mass</b>: the decimal number under ' + el + ' on the periodic table.');
+      var oth = otherEl(p, i).filter(function(r){ return close(x, MASS[r.el], [.005, .01]); })[0];
+      if (oth) return D('other', 'Mistake: that’s the mass of ' + oth.el, x + ' is the atomic mass of <b>' + oth.el + '</b>. This row is <b>' + el + '</b>. Tap ' + el + ' on the periodic table.');
+      return D('other', 'Not ' + el + '’s atomic mass', 'Find <b>' + el + '</b> (' + NAMEOF[el] + ') on the periodic table. The atomic mass is the decimal number under the symbol.');
+    case 'ms':
+      var a = V(p, 'am' + i), n = V(p, 'sub' + i);
+      if (n > 1 && c(a)) return D('sub', 'Mistake: forgot the subscript', 'There are <b>' + n + '</b> ' + el + ' atoms, so the ' + el + ' part weighs ' + fmtS('am', a) + ' × ' + n + '. Multiply by the subscript.');
+      if (c(a + n)) return D('add', 'Mistake: added instead of multiplied', 'Atomic mass <b>×</b> number of atoms: ' + fmtS('am', a) + ' × ' + n + ', not ' + fmtS('am', a) + ' + ' + n + '.');
+      return D('other', 'Check the multiplication', 'Mass of ' + el + ' = atomic mass × atoms = ' + fmtS('am', a) + ' × ' + n + '. Do it on your calculator.');
+    case 'mm': case 'efm':
+      var noSub = p.rows.reduce(function(a2, r, k){ return a2 + V(p, 'am' + k); }, 0);
+      if (Math.abs(noSub - e.n) > 0.05 && c(noSub)) return D('sub', 'Mistake: forgot the subscripts', 'You added the atomic masses. Add the <b>Mass</b> column instead: it already has each atomic mass × its subscript.');
+      return D('other', 'Add the whole Mass column', 'Add every number in the Mass column: ' + p.rows.map(function(r, k){ return p.v['ms' + k].s; }).join(' + ') + '.');
+    case 'pc':
+      var ms = V(p, 'ms' + i), mm = V(p, 'mm'), am = V(p, 'am' + i);
+      if (c(e.n / 100) || close(x, e.n / 100, [.01, .002])) return D('x100', 'Mistake: forgot × 100', ms.toFixed(2) + ' ÷ ' + mm.toFixed(2) + ' = ' + p3(e.n / 100) + '. That’s a decimal. × 100 turns it into a percent: <b>' + f1(e.n) + '</b>.');
+      if (row.n > 1 && c(am / mm * 100)) return D('sub', 'Mistake: forgot the subscript', 'Use the ' + el + ' <b>mass in the formula</b> (' + p.v['ms' + i].s + ', which includes × ' + row.n + '), not the atomic mass.');
+      if (c(mm / ms * 100) || c(mm / ms)) return D('wmass', 'Mistake: divided by the wrong mass (upside down)', 'The part goes on top and the whole goes on the bottom: ' + el + ' mass ÷ molar mass × 100.');
+      var wrong = [];
+      otherEl(p, i).forEach(function(r){ var k = p.rows.indexOf(r); wrong.push(ms / V(p, 'ms' + k) * 100, ms / V(p, 'am' + k) * 100); });
+      wrong.push(ms / am * 100);
+      if (wrong.some(c)) return D('wmass', 'Mistake: divided by the wrong mass', 'Divide by the <b>molar mass of the whole compound</b> (' + p.v.mm.s + '), not by one element.');
+      return D('other', 'Check the math', '% ' + el + ' = mass of ' + el + ' ÷ molar mass × 100 = ' + p.v['ms' + i].s + ' ÷ ' + p.v.mm.s + ' × 100.');
+    case 'pl':
+      var g = row.g, tot = V(p, 'tot');
+      if (c(e.n / 100) || close(x, e.n / 100, [.01, .002])) return D('x100', 'Mistake: forgot × 100', g + ' ÷ ' + p.v.tot.s + ' = ' + p3(e.n / 100) + '. That’s a decimal. × 100 turns it into a percent.');
+      if (c(tot / g * 100) || c(tot / g)) return D('wmass', 'Mistake: divided by the wrong mass (upside down)', 'Part ÷ whole: ' + el + ' mass on top, total mass on the bottom.');
+      if (otherEl(p, i).some(function(r){ return c(g / r.g * 100); })) return D('wmass', 'Mistake: divided by the wrong mass', 'Divide by the <b>total mass</b> of the sample (' + p.v.tot.s + ' g), not by the other element’s mass.');
+      return D('other', 'Check the math', '% ' + el + ' = mass of ' + el + ' ÷ total mass × 100 = ' + g.toFixed(2) + ' ÷ ' + p.v.tot.s + ' × 100.');
+    case 'tot':
+      return D('other', 'Check the total', 'The total mass is all the parts added together: ' + p.rows.map(function(r){ return r.g.toFixed(2); }).join(' + ') + '.');
+    case 'sum':
+      return D('other', 'Check the total', 'Add your percents: ' + p.rows.map(function(r, k){ return p.v[(p.kind === 'lab' ? 'pl' : 'pc') + k].s; }).join(' + ') + '.');
+    case 'g':
+      if (c(row.pct / 100)) return D('other', 'Mistake: don’t divide by 100', 'In a <b>100 g</b> sample, ' + row.pct + '% is just <b>' + row.pct + ' g</b>. Change the % sign to g.');
+      return D('other', 'Use the 100 g trick', 'Pretend the sample is exactly 100 g. Then ' + row.pct + '% of it is ' + row.pct + ' g.');
+    case 'mo':
+      var gg = V(p, 'g' + i), aa = V(p, 'am' + i);
+      if (c(gg * aa)) return D('flip', 'Mistake: the factor is upside down', 'g must be on the <b>bottom</b> of the conversion factor so g cancels: ' + p.v['g' + i].s + ' g/1 × 1 mol/' + p.v['am' + i].s + ' g. Multiply the tops, divide by the bottoms.');
+      if (c(gg / ZOF[el])) return D('anum', 'Mistake: used the atomic number', 'Use the atomic mass (' + p.v['am' + i].s + '), not the atomic number (' + ZOF[el] + ').');
+      return D('other', 'Check the math', p.v['g' + i].s + ' g/1 × 1 mol/' + p.v['am' + i].s + ' g. Tops: ' + p.v['g' + i].s + ' × 1. Bottoms: 1 × ' + p.v['am' + i].s + '. Multiply the tops, divide by the bottoms.');
+    case 'sm':
+      var ms2 = molsOf(p), mx = Math.max.apply(null, ms2);
+      if (c(mx) && Math.abs(mx - e.n) > 1e-6) return D('large', 'Mistake: picked the largest', 'Pick the <b>smallest</b> number in the mol column. Dividing by the smallest makes it come out to 1 and everything else 1 or more.');
+      return D('other', 'Pick the smallest', 'Look down the mol column and type the smallest number there.');
+    case 'ra':
+      var mo = V(p, 'mo' + i), big = Math.max.apply(null, molsOf(p));
+      if (Math.abs(big - V(p, 'sm')) > 1e-6 && c(mo / big)) return D('large', 'Mistake: divided by the largest instead of the smallest', 'Divide by the <b>smallest</b> number of moles (' + p.v.sm.s + '), not the largest.');
+      if (c(V(p, 'sm') / mo)) return D('wmass', 'Mistake: upside down', 'Each mol ÷ the smallest: ' + p.v['mo' + i].s + ' ÷ ' + p.v.sm.s + '.');
+      return D('other', 'Check the math', el + ': ' + p.v['mo' + i].s + ' ÷ ' + p.v.sm.s + ' = ?');
+    case 'sb':
+      var ra = V(p, 'ra' + i), m = V(p, 'mult');
+      if (m > 1 && x === Math.round(ra)) return D('round', 'Mistake: rounded ' + p.v['ra' + i].s + ' to ' + x + ' (instead of multiplying)', 'Don’t round ' + p.v['ra' + i].s + '. Multiply first: ' + p.v['ra' + i].s + ' × ' + m + ' = ' + f2(ra * m) + ', then round that.');
+      if (m > 1 && close(x, ra * m, [.001, .001])) return D('other', 'Round to a whole number', f2(ra * m) + ' is very close to <b>' + Math.round(ra * m) + '</b>. Subscripts are whole numbers.');
+      return D('other', 'Check the subscript', el + ': ' + p.v['ra' + i].s + ' × ' + m + ' = ' + f2(ra * m) + ' → round to the nearest whole number.');
+    case 'n':
+      if (c(V(p, 'efm') / p.MM)) return D('wmass', 'Mistake: divided by the wrong mass', 'n = <b>molar mass ÷ empirical formula mass</b> = ' + f2(p.MM) + ' ÷ ' + p.v.efm.s + '. The big number goes on top, so n is 1 or more.');
+      var nos = p.rows.reduce(function(a2, r, k){ return a2 + V(p, 'am' + k); }, 0);
+      if (Math.abs(nos - V(p, 'efm')) > .05 && c(p.MM / nos)) return D('sub', 'Mistake: forgot the subscripts', 'Use the empirical formula mass from your table (' + p.v.efm.s + '), which includes the subscripts.');
+      return D('other', 'Check the math', 'n = ' + f2(p.MM) + ' ÷ ' + p.v.efm.s + '. It should be very close to a whole number.');
+    case 'ns':
+      var n2 = V(p, 'n');
+      if (x === row.n + n2 && row.n + n2 !== row.n * n2) return D('add', 'Mistake: added instead of multiplied', 'Multiply the subscript by n: ' + row.n + ' × ' + n2 + ', not ' + row.n + ' + ' + n2 + '.');
+      if (x === row.n && n2 > 1) return D('other', 'Mistake: every subscript gets multiplied', 'Multiply <b>every</b> subscript by n, even an invisible 1: ' + row.n + ' × ' + n2 + '.');
+      if (x === n2 && row.n > 1) return D('other', 'Mistake: forgot the empirical subscript', el + ' already has ' + row.n + ' in the empirical formula. New subscript = ' + row.n + ' × ' + n2 + '.');
+      return D('other', 'Check the subscript', el + ': ' + row.n + ' × ' + n2 + ' = ?');
+  }
+  return D('other', 'Not quite', 'Check that step again.');
+}
+
+/* ---------- choice steps ---------- */
+var MULTOPT = [{n:1, h:'<b>× 1</b> · all are (almost) whole numbers, just round'}, {n:2, h:'<b>× 2</b> · one ends in about <b>.5</b>'}, {n:3, h:'<b>× 3</b> · one ends in about <b>.33 or .67</b>'}];
+function multWhy(p, n){
+  var m = expect(p, stp('mult')).n, rs = ratios(p).map(f2).join(' : ');
+  if (n === 1 && m === 2) return D('round', 'Mistake: rounded 1.5 to 2', 'Your ratios are ' + rs + '. A number ending in .5 is <b>not</b> close to a whole number. Don’t round it: × 2 turns .5 into a whole number (1.5 × 2 = 3).');
+  if (n === 1 && m === 3) return D('round', 'Mistake: rounded instead of multiplying', 'Your ratios are ' + rs + '. Endings like .33 or .67 can’t be rounded. × 3 makes them whole (1.33 × 3 = 4, 1.67 × 3 = 5).');
+  if (n === 2 && m === 3) return D('other', 'Not × 2', 'Your ratios are ' + rs + '. × 2 fixes .5 endings. For .33 or .67 endings use × 3.');
+  if (n === 3 && m === 2) return D('other', 'Not × 3', 'Your ratios are ' + rs + '. A .5 ending only needs × 2.');
+  return D('other', 'They’re already whole', 'Your ratios are ' + rs + '. They’re already within 0.1 of whole numbers, so just round (× 1).');
+}
+function fmOpts(p){
+  var good = correctF(p), out = [{f:good, ok:1}], seen = {}; seen[good] = 1;
+  function add(f, mk, title, why){ if (!seen[f]){ seen[f] = 1; out.push({f:f, mk:mk, title:title, why:why}); } }
+  if (p.kind === 'emp'){
+    var subs = p.rows.map(function(r, i){ return V(p, 'sb' + i); }), m = V(p, 'mult');
+    if (subs.some(function(x){ return x === 1; })) add(p.rows.map(function(r, i){ return r.el + subs[i]; }).join(''), 'ones', 'Mistake: don’t write the 1s', 'A subscript of 1 is never written: C₁H₂O₁ is just CH₂O.');
+    if (m > 1) add(buildF(p.rows.map(function(r, i){ return [r.el, Math.max(1, Math.round(V(p, 'ra' + i)))]; })), 'round', 'Mistake: rounded instead of multiplying', 'That formula comes from rounding the ratios. You multiplied by ' + m + ' to get whole numbers, so use those.');
+    add(buildF(p.rows.map(function(r, i){ return [r.el, subs[i] * 2]; })), 'other', 'Not the simplest ratio', 'Every subscript there can be divided by 2. An empirical formula is the <b>simplest</b> whole-number ratio.');
+    add(buildF(p.rows.map(function(r, i){ return [r.el, subs[(i + 1) % subs.length]]; })), 'other', 'Subscripts on the wrong elements', 'Each subscript goes right after <b>its own</b> element. Check your table row by row.');
+  } else {
+    var n = V(p, 'n');
+    if (n > 1){
+      add(p.ef, 'other', 'That’s the empirical formula', 'n = ' + n + ', so every subscript gets multiplied by ' + n + '.');
+      add(buildF(p.rows.map(function(r, i){ return [r.el, i === 0 ? r.n * n : r.n]; })), 'other', 'Mistake: multiplied only the first subscript', 'Multiply <b>every</b> subscript by n, including invisible 1s.');
+      add(buildF(p.rows.map(function(r){ return [r.el, r.n + n]; })), 'add', 'Mistake: added instead of multiplied', 'Subscripts get <b>multiplied</b> by n: ' + p.ef + ' × ' + n + '.');
+    } else {
+      add(buildF(p.rows.map(function(r){ return [r.el, r.n * 2]; })), 'other', 'n = 1', 'n = 1, so the molecular formula is the <b>same</b> as the empirical formula.');
+      add(buildF(p.rows.map(function(r){ return [r.el, r.n + 1]; })), 'add', 'Mistake: added 1', 'n = 1: multiply by 1, which changes nothing.');
+    }
+  }
+  return shuffle(out.slice(0, 4));
+}
+
+/* ===================================================================
+   STEP TABLES (one row per element) — live in Practice, animated in Learn
+   =================================================================== */
+function curKey(p){ var s = p.steps[p.cur]; return s ? skey(s) : ''; }
+function cellH(p, key, o, sm){
+  var v = p.v[key], cls = 'cell' + (sm ? ' sm' : '');
+  if (v) return '<span class="' + cls + ' ok' + (p.last === key ? ' nw' : '') + '">' + esc(v.s) + '</span>';
+  if (o.live && curKey(p) === key){
+    if (p.bad && p.bad.k === key) return '<span class="' + cls + ' bad shake" id="curcell">' + esc(p.bad.s) + '</span>';
+    return '<span class="' + cls + ' cur glow" id="curcell">' + (KP.s ? esc(KP.s) : '?') + '</span>';
+  }
+  return '<span class="' + cls + '">&nbsp;</span>';
+}
+function u2(s){ return '<span class="u2">' + s + '</span>'; }
+function sumMark(p, k){ var v = p.v[k]; if (!v) return ''; return Math.abs(v.n - 100) <= 1.5 ? ' <span class="ok100">≈ 100 ✓</span>' : ''; }
+function tablePF(p, o){
+  var h = '<div class="stwrap"><table class="st"><tr><th>Element</th><th>Atoms<small>subscript</small></th><th>Atomic mass<small>g/mol</small></th><th>Mass in formula<small>atomic mass × atoms</small></th><th>% by mass<small>mass ÷ molar mass × 100</small></th></tr>';
+  p.rows.forEach(function(r, i){
+    h += '<tr><td class="el">' + r.el + '</td><td>' + cellH(p, 'sub' + i, o, 1) + '</td><td>' + cellH(p, 'am' + i, o) + '</td><td>' + cellH(p, 'ms' + i, o) + '</td><td>' + cellH(p, 'pc' + i, o) + u2('%') + '</td></tr>';
+  });
+  return h + '<tr class="tot"><td colspan="3" class="lbl">Molar mass (add the column) =</td><td>' + cellH(p, 'mm', o) + u2('g/mol') + '</td><td>' + cellH(p, 'sum', o) + u2('%') + sumMark(p, 'sum') + '</td></tr></table></div>';
+}
+function tableLab(p, o){
+  var h = '<div class="stwrap"><table class="st"><tr><th>Element</th><th>Mass in the sample<small>from the lab</small></th><th>% by mass<small>part ÷ total × 100</small></th></tr>';
+  p.rows.forEach(function(r, i){ h += '<tr><td class="el">' + r.el + '</td><td class="given">' + f2(r.g) + u2('g') + '</td><td>' + cellH(p, 'pl' + i, o) + u2('%') + '</td></tr>'; });
+  return h + '<tr class="tot"><td class="lbl">Total =</td><td>' + cellH(p, 'tot', o) + u2('g') + '</td><td>' + cellH(p, 'sum', o) + u2('%') + sumMark(p, 'sum') + '</td></tr></table></div>';
+}
+function daCell(p, i, o){
+  var canc = !!p.v['am' + i];
+  return '<span class="da">' + fr('<span class="tk du">' + cellH(p, 'g' + i, o, 1) + '<span class="u' + (canc ? ' cu' : '') + '">g</span></span>', qu('1')) + TM + fr(qu('1', 'mol'), '<span class="tk du">' + cellH(p, 'am' + i, o, 1) + '<span class="u' + (canc ? ' cu' : '') + '">g</span></span>') +
+    '<span class="eqs">=</span>' + cellH(p, 'mo' + i, o, 1) + u2('mol') + '</span>';
+}
+function tableEmp(p, o){
+  var m = p.v.mult ? p.v.mult.s : '?';
+  var h = '<div class="stwrap"><table class="st"><tr><th>Element</th><th>% → grams → moles<small>grams in a 100 g sample/1 × 1 mol/atomic mass g</small></th><th>÷ smallest<small>mol ÷ smallest</small></th><th>× ' + esc(m) + '<small>subscript</small></th></tr>';
+  p.rows.forEach(function(r, i){
+    h += '<tr><td class="el">' + r.el + '<small>' + f1(r.pct) + '%</small></td><td>' + daCell(p, i, o) + '</td><td>' + cellH(p, 'ra' + i, o, 1) + '</td><td>' + cellH(p, 'sb' + i, o, 1) + '</td></tr>';
+  });
+  return h + '<tr class="tot"><td colspan="2" class="lbl">Smallest number of moles = ' + cellH(p, 'sm', o) + u2('mol') + '</td><td colspan="2"></td></tr></table></div>';
+}
+function tableMol(p, o){
+  var h = '<div class="stwrap"><table class="st"><tr><th>Element</th><th>Subscript<small>in ' + fH(p.ef) + '</small></th><th>Atomic mass<small>g/mol</small></th><th>Mass<small>atomic mass × subscript</small></th><th>New subscript<small>subscript × n</small></th></tr>';
+  p.rows.forEach(function(r, i){
+    h += '<tr><td class="el">' + r.el + '</td><td>' + cellH(p, 'sub' + i, o, 1) + '</td><td>' + cellH(p, 'am' + i, o) + '</td><td>' + cellH(p, 'ms' + i, o) + '</td><td>' + cellH(p, 'ns' + i, o, 1) + '</td></tr>';
+  });
+  h += '<tr class="tot"><td colspan="3" class="lbl">Empirical formula mass (add the column) =</td><td>' + cellH(p, 'efm', o) + u2('g/mol') + '</td><td></td></tr></table></div>';
+  var efm = p.v.efm ? esc(p.v.efm.s) : '?';
+  h += '<div class="nbox"><span>n =</span><span class="eq">' + fr(nu('molar mass'), nu('empirical formula mass')) + '<span class="eqs">=</span>' + fr(qu(f2(p.MM), 'g/mol', !!p.v.efm), qu(efm, 'g/mol', !!p.v.efm)) + '<span class="eqs">=</span>' + cellH(p, 'n', o, 1) + '</span></div>';
+  return h;
+}
+function tableHTML(p, o){ o = o || {}; return p.kind === 'pf' ? tablePF(p, o) : p.kind === 'lab' ? tableLab(p, o) : p.kind === 'emp' ? tableEmp(p, o) : tableMol(p, o); }
+
+/* the problem statement */
+function andList(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + (a.length > 2 ? ',' : '') + ' and ' + a[a.length - 1]; }
+function storyHTML(p){
+  if (p.kind === 'pf') return 'Find the percent composition of <b>' + esc(fname(p.f)) + '</b>, ' + fH(p.f) + '.';
+  if (p.kind === 'lab') return esc(p.how) + ' The compound is <b>' + esc(fname(p.f)) + ', ' + fH(p.f) + '</b>. The sample contains ' + andList(p.rows.map(function(r){ return '<b>' + f2(r.g) + ' g of ' + NAMEOF[r.el].toLowerCase() + ' (' + r.el + ')</b>'; })) + '. Find the percent composition.';
+  if (p.kind === 'emp') return 'A compound is ' + andList(p.rows.map(function(r){ return '<b>' + f1(r.pct) + '% ' + r.el + '</b>'; })) + ' by mass. Find its <b>empirical formula</b>.';
+  return 'A compound has the empirical formula <b>' + fH(p.ef) + '</b> and a molar mass of <b>' + f2(p.MM) + ' g/mol</b>. Find its <b>molecular formula</b>.';
+}
+function finalHTML(p){
+  if (p.kind === 'pf' || p.kind === 'lab'){
+    var k = p.kind === 'lab' ? 'pl' : 'pc';
+    return '<div class="final"><small>Percent composition of ' + fH(p.f) + '</small>' + p.rows.map(function(r, i){ return r.el + ' ' + esc(p.v[k + i].s) + '%'; }).join(' · ') + '</div>';
+  }
+  if (p.kind === 'emp') return '<div class="final"><small>Empirical formula</small>' + fH(correctF(p)) + '</div>';
+  return '<div class="final"><small>Molecular formula (' + fH(p.ef) + ' × ' + V(p, 'n') + ')</small>' + fH(correctF(p)) + '</div>';
+}
+
+/* ---------- scaffolding: what to do in each step box ---------- */
+var STEPLBL = {sub:'COUNT THE ATOMS', am:'ATOMIC MASS', ms:'MASS IN THE FORMULA', mm:'MOLAR MASS', efm:'EMPIRICAL FORMULA MASS', pc:'PERCENT', pl:'PERCENT', sum:'CHECK: ABOUT 100%?', tot:'TOTAL MASS', g:'% → GRAMS', mo:'GRAMS → MOLES', sm:'SMALLEST MOLES', ra:'DIVIDE BY THE SMALLEST', mult:'WHOLE NUMBERS?', sb:'SUBSCRIPT', n:'FIND n', ns:'MULTIPLY THE SUBSCRIPTS', fm:'WRITE THE FORMULA'};
+function instr(p, s){
+  var i = s.r, r = p.rows[i], el = r ? r.el : '', full = p.tier < 2, fx = p.kind === 'mol' ? p.ef : p.f;
+  function vs(k){ return p.v[k] ? esc(p.v[k].s) : '?'; }
+  switch (s.t){
+    case 'sub': return 'How many <b>' + el + '</b> atoms are in ' + fH(fx) + '?' + (full ? ' Look for the small number right after ' + el + '. No number means 1.' : '');
+    case 'am': return 'Type the <b>atomic mass of ' + el + '</b>.' + (full ? ' Find ' + el + ' on the periodic table (it’s outlined in red). Tip: tap it to type it.' : '') + (p.kind === 'emp' ? ' It goes on the bottom of the conversion factor, next to g, so grams cancel.' : '');
+    case 'ms': return 'Mass of ' + el + ' = atomic mass × atoms' + (full ? ' = ' + vs('am' + i) + ' × ' + vs('sub' + i) : '') + '.';
+    case 'mm': return '<b>Molar mass</b> = add the whole Mass column' + (full ? ': ' + p.rows.map(function(x, k){ return vs('ms' + k); }).join(' + ') : '') + '.';
+    case 'efm': return '<b>Empirical formula mass</b> = add the whole Mass column' + (full ? ': ' + p.rows.map(function(x, k){ return vs('ms' + k); }).join(' + ') : '') + '.';
+    case 'pc': return '% ' + el + ' = mass of ' + el + ' ÷ molar mass × 100' + (full ? ' = ' + vs('ms' + i) + ' ÷ ' + vs('mm') + ' × 100' : '') + '.';
+    case 'pl': return '% ' + el + ' = mass of ' + el + ' ÷ total mass × 100' + (full ? ' = ' + f2(r.g) + ' ÷ ' + vs('tot') + ' × 100' : '') + '.';
+    case 'tot': return 'Total mass of the sample = add the masses of the parts' + (full ? ': ' + p.rows.map(function(x){ return f2(x.g); }).join(' + ') : '') + '.';
+    case 'sum': return '<b>Check your work:</b> add your percents. They should add up to about 100%.';
+    case 'g': return 'Pretend you have a <b>100 g</b> sample. ' + f1(r.pct) + '% of 100 g = how many grams of ' + el + '? (It goes on top of the fraction.)';
+    case 'mo': return 'Grams → moles of ' + el + ': ' + vs('g' + i) + ' g/1 × 1 mol/' + vs('am' + i) + ' g. ' + (full ? 'g cancels and mol is left. Multiply the tops, divide by the bottoms.' : '');
+    case 'sm': return 'Look at the mol column. Type the <b>smallest</b> number of moles.';
+    case 'ra': return el + ': divide by the smallest' + (full ? ' → ' + vs('mo' + i) + ' ÷ ' + vs('sm') : '') + '.';
+    case 'mult': return 'Look at your ratios: <b>' + p.rows.map(function(x, k){ return vs('ra' + k); }).join(' : ') + '</b>. Are they whole numbers?' + (full ? ' Within 0.1 of a whole number (like 1.98 or 2.04) → just round.' : '');
+    case 'sb': var m = V(p, 'mult'); return el + ': ' + (m > 1 ? vs('ra' + i) + ' × ' + m + ', then round' : 'round ' + vs('ra' + i)) + ' to the nearest whole number. That’s the subscript.';
+    case 'n': return '<b>n = molar mass ÷ empirical formula mass</b>' + (full ? ' = ' + f2(p.MM) + ' ÷ ' + vs('efm') : '') + '. Round to a whole number.';
+    case 'ns': return el + ': new subscript = subscript × n' + (full ? ' = ' + r.n + ' × ' + vs('n') : '') + '.';
+    case 'fm': return p.kind === 'emp' ? 'Write the empirical formula with your subscripts. Don’t write subscripts of 1.' : 'Write the molecular formula with the new subscripts.';
+  }
+  return '';
+}
+function kpLabel(p, s){
+  var el = s.r >= 0 ? p.rows[s.r].el : '';
+  return {sub:'number of ' + el + ' atoms', am:'atomic mass of ' + el, ms:'mass of ' + el + ' in the formula', mm:'molar mass', efm:'empirical formula mass', pc:'% ' + el, pl:'% ' + el, sum:'total of your percents',
+    tot:'total mass', g:'grams of ' + el, mo:'moles of ' + el, sm:'smallest number of moles', ra:el + ' ÷ smallest', sb:'subscript of ' + el, n:'n', ns:'new subscript of ' + el}[s.t] || '';
+}
+/* fill the first k steps with exact values (Learn "I do" frames) */
+function demo(p, k){
+  var q = clone(p); q.v = {}; q.last = null;
+  for (var j = 0; j < k && j < q.steps.length; j++){
+    var s = q.steps[j], key = skey(s), e = expect(q, s);
+    q.v[key] = {n:e.n, s:s.t === 'fm' ? correctF(q) : fmtS(s.t, e.n)}; q.last = key;
+  }
+  q.cur = k; return q;
+}
+function demoBox(p, k, cap){ var q = demo(p, k); return '<div class="gray story" style="text-align:left;width:100%">' + storyHTML(q) + '</div>' + tableHTML(q, {}) + (k >= p.steps.length ? finalHTML(q) : ''); }
+/* index of the last step of a given type (for grouping demo frames by column) */
+function upto(p, t){ var k = -1; p.steps.forEach(function(s, j){ if (s.t === t) k = j; }); return k + 1; }
+
+/* ===================================================================
+   LEARN DATA (I do): short teach text, an animated worked example on
+   the right, and one check question per stop.
+   =================================================================== */
+var PAL = ['#2b6cb0', '#d1497b', '#1d7a35', '#c56a00', '#6a2fb0'];
+function pctBar(parts, title){
+  var W = 560, x = 20, h = '<svg viewBox="0 0 ' + W + ' 112" width="100%" style="max-width:560px" role="img" aria-label="' + esc(title) + '">';
+  parts.forEach(function(pt, i){
+    var w = (W - 40) * pt.p / 100, col = PAL[i % PAL.length];
+    h += '<rect x="' + x + '" y="18" width="' + w + '" height="52" fill="' + col + '" stroke="#fff" stroke-width="2"/>';
+    if (w > 46) h += '<text x="' + (x + w / 2) + '" y="40" fill="#fff" font-size="17" font-weight="800" text-anchor="middle">' + esc(pt.el) + '</text><text x="' + (x + w / 2) + '" y="61" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">' + esc(pt.lab) + '</text>';
+    else h += '<text x="' + (x + w / 2) + '" y="12" fill="' + col + '" font-size="13" font-weight="800" text-anchor="middle">' + esc(pt.el + ' ' + pt.lab) + '</text>';
+    x += w;
+  });
+  h += '<text x="' + (W / 2) + '" y="96" font-size="15" font-weight="700" fill="#26303a" text-anchor="middle">' + esc(title) + '</text></svg>';
+  return h;
+}
+function wrapEq(inner){ return '<div class="eqwrap" style="flex:0 0 auto;min-height:96px;width:100%">' + inner + '</div>'; }
+function cards(list, hiIdx){
+  return '<div class="fcards">' + list.map(function(c, i){ return '<div class="fcard2' + (i === hiIdx ? ' hi' : '') + '">' + (c.top ? '<div class="xn">' + c.top + '</div>' : '') + '<div class="fbig">' + c.big + '</div>' + (c.nm ? '<div class="nm">' + c.nm + '</div>' : '') + '</div>'; }).join('') + '</div>';
+}
+function kAt(p, key){ for (var j = 0; j < p.steps.length; j++) if (skey(p.steps[j]) === key) return j + 1; return p.steps.length; }
+function dv(p, k, key){ return demo(p, k).v[key].s; }
+
+/* ---------------- % COMPOSITION ---------------- */
+var L_LAB = genLab(LABC[0], 0, 4.00), L_CO2 = genPF('CO2', 0), L_H2O = genPF('H2O', 0);
+var PSTOPS = [
+  {id:'what', title:'What is percent composition?',
+   teach:'<b>Percent composition</b> tells what percent of a compound’s <b>mass</b> comes from each element. It’s the same math as any percent: <b>% = part ÷ whole × 100</b>.',
+   q:'A 50.0 g bag of trail mix has <span class="kw">10.0 g of raisins</span>. What percent of the mass is raisins?', hint:'Part ÷ whole × 100.',
+   opts:[{lbl:'20.0%', ok:1, why:'10.0 g ÷ 50.0 g = 0.200, and × 100 = 20.0%.'},
+     {lbl:'0.200%', t:'Mistake: forgot × 100', why:'10.0 ÷ 50.0 = 0.200 is a decimal. × 100 turns it into a percent: 20.0%.'},
+     {lbl:'500%', t:'Mistake: divided by the wrong mass (upside down)', why:'50.0 ÷ 10.0 puts the whole on top. Part on top: 10.0 ÷ 50.0 × 100 = 20.0%.'},
+     {lbl:'10.0%', t:'Mistake: that’s grams, not percent', why:'10.0 is the mass of raisins. Percent compares it to the whole: 10.0 ÷ 50.0 × 100 = 20.0%.'}],
+   take:'% = part ÷ whole × 100.',
+   frames:[
+     {cap:'Every 100 g of water (H₂O) has 11.2 g of hydrogen and 88.8 g of oxygen.', h:function(){ return pctBar([{el:'H', p:11.2, lab:'11.2 g'}, {el:'O', p:88.8, lab:'88.8 g'}], '100 g of water'); }},
+     {cap:'% H = part ÷ whole × 100', h:function(){ return pctBar([{el:'H', p:11.2, lab:'11.2 g'}, {el:'O', p:88.8, lab:'88.8 g'}], '100 g of water') + wrapEq(E(sv('% H'), fr(qu('11.2', 'g'), qu('100', 'g')) + TM + nu('100')) ); }},
+     {cap:'g cancels: 11.2 ÷ 100 × 100 = 11.2% hydrogen', h:function(){ return pctBar([{el:'H', p:11.2, lab:'11.2%'}, {el:'O', p:88.8, lab:'88.8%'}], 'water is 11.2% H and 88.8% O by mass') + wrapEq(E(sv('% H'), fr(qu('11.2', 'g', 1), qu('100', 'g', 1)) + TM + nu('100') + '<span class="eqs">=</span>' + nu('11.2', '%'))); }},
+     {cap:'11.2% + 88.8% = 100%. The percents always add up to about 100%.', h:function(){ return pctBar([{el:'H', p:11.2, lab:'11.2%'}, {el:'O', p:88.8, lab:'88.8%'}], '11.2% + 88.8% = 100%'); }}]},
+  {id:'lab', title:'Percent composition from lab masses',
+   teach:'In a lab you <b>measure the mass of each part</b>. Add the parts to get the total. Then for each element: <b>% = mass of the part ÷ total mass × 100</b>.',
+   q:'A 20.0 g sample has <span class="kw">5.00 g of sulfur</span> and 15.0 g of oxygen. What is the % sulfur?', hint:'Divide by the TOTAL mass, then × 100.',
+   opts:[{lbl:'25.0%', ok:1, why:'5.00 g ÷ 20.0 g × 100 = 25.0%.'},
+     {lbl:'0.250%', t:'Mistake: forgot × 100', why:'5.00 ÷ 20.0 = 0.250 is a decimal. × 100 → 25.0%.'},
+     {lbl:'33.3%', t:'Mistake: divided by the wrong mass', why:'5.00 ÷ 15.0 divides by the oxygen. Divide by the total: 5.00 ÷ 20.0 × 100 = 25.0%.'},
+     {lbl:'400%', t:'Mistake: divided by the wrong mass (upside down)', why:'Part on top, total on the bottom: 5.00 ÷ 20.0 × 100 = 25.0%.'}],
+   take:'Lab: % = mass of the part ÷ total mass × 100.',
+   frames:[
+     {cap:'The lab gives the mass of each part.', h:function(){ return demoBox(L_LAB, 0); }},
+     {cap:'Total mass = add the parts.', h:function(){ return demoBox(L_LAB, 1); }},
+     {cap:'% Mg = mass of Mg ÷ total mass × 100', h:function(){ return demoBox(L_LAB, 2); }},
+     {cap:'% O = mass of O ÷ total mass × 100', h:function(){ return demoBox(L_LAB, 3); }},
+     {cap:'Check: the percents add up to 100% ✓', h:function(){ return demoBox(L_LAB, 4); }}]},
+  {id:'mm', title:'Molar mass from a formula',
+   teach:'<b>Molar mass</b> = add up (<b>atomic mass × subscript</b>) for every element. The subscript is the small number after the symbol. <b>No number means 1.</b> Get atomic masses from the periodic table.',
+   q:'What is the molar mass of ' + fH('CO2') + '?', hint:'C: 12.01 × 1. O: 16.00 × 2. Then add.',
+   opts:[{lbl:'44.01 g/mol', ok:1, why:'12.01 × 1 + 16.00 × 2 = 12.01 + 32.00 = 44.01 g/mol.'},
+     {lbl:'28.01 g/mol', t:'Mistake: forgot the subscript in molar mass', why:'There are 2 O atoms. O: 16.00 × 2 = 32.00. Total 12.01 + 32.00 = 44.01.'},
+     {lbl:'30.01 g/mol', t:'Mistake: added the subscript', why:'Multiply the atomic mass BY the subscript (16.00 × 2), don’t add 2.'}],
+   take:'Molar mass = add up (atomic mass × subscript).',
+   frames:[
+     {cap:'Make a row for each element in CO₂.', h:function(){ return demoBox(L_CO2, 0); }},
+     {cap:'C: 1 atom × 12.01 = 12.01', h:function(){ return demoBox(L_CO2, 3); }},
+     {cap:'O: 2 atoms × 16.00 = 32.00. Don’t forget the subscript!', h:function(){ return demoBox(L_CO2, 6); }},
+     {cap:'Molar mass = 12.01 + 32.00 = 44.01 g/mol', h:function(){ return demoBox(L_CO2, 7); }}]},
+  {id:'form', title:'Percent composition from a formula',
+   teach:'With a formula, pretend you have 1 mole. The <b>part</b> is the element’s mass in the formula (atomic mass × subscript). The <b>whole</b> is the molar mass. <b>% = mass of the element part ÷ molar mass × 100</b>.',
+   q:'What is the % carbon in ' + fH('CO2') + '? (Molar mass = 44.01 g/mol)', hint:'C part = 12.01. Divide by the molar mass, then × 100.',
+   opts:[{lbl:'27.3%', ok:1, why:'12.01 ÷ 44.01 × 100 = 27.3% C.'},
+     {lbl:'0.273%', t:'Mistake: forgot × 100', why:'12.01 ÷ 44.01 = 0.273 is a decimal. × 100 → 27.3%.'},
+     {lbl:'42.9%', t:'Mistake: forgot the subscript in molar mass', why:'42.9% comes from 12.01 ÷ 28.01, a molar mass without O × 2. The molar mass is 44.01.'},
+     {lbl:'72.7%', t:'That’s the oxygen', why:'32.00 ÷ 44.01 × 100 = 72.7% is the O. The C part is 12.01: 12.01 ÷ 44.01 × 100 = 27.3%.'}],
+   take:'% = element part ÷ molar mass × 100.',
+   frames:[
+     {cap:'Water, H₂O. First find the mass of each part.', h:function(){ return demoBox(L_H2O, 6); }},
+     {cap:'Molar mass = 2.02 + 16.00 = 18.02 g/mol', h:function(){ return demoBox(L_H2O, 7); }},
+     {cap:'% H = 2.02 ÷ 18.02 × 100 = 11.2%', h:function(){ return demoBox(L_H2O, 8); }},
+     {cap:'% O = 16.00 ÷ 18.02 × 100 = 88.8%', h:function(){ return demoBox(L_H2O, 9); }},
+     {cap:'Check: 11.2% + 88.8% = 100% ✓', h:function(){ return demoBox(L_H2O, 10); }}]},
+  {id:'check', title:'Check: do they add to about 100%?',
+   teach:'The percents of all the elements in a compound must add up to <b>about 100%</b> (99.9% or 100.1% is fine from rounding). If they don’t, something went wrong. Find it before you move on.',
+   q:'A student found <span class="kw">52.2% C, 13.1% H and 44.7% O</span>. What should they do?', hint:'Add them up.',
+   opts:[{lbl:'Recheck: they add up to 110%', ok:1, why:'52.2 + 13.1 + 44.7 = 110.0%. That’s too much, so there’s a mistake somewhere. (The real answer is 34.7% O.)'},
+     {lbl:'Nothing. It looks fine.', t:'Add them up first', why:'52.2 + 13.1 + 44.7 = 110.0%. Percents must add up to about 100%, so something is wrong.'},
+     {lbl:'Round each one to a whole number', t:'Rounding won’t fix it', why:'They add up to 110%. Rounding still leaves about 110%. Find the mistake.'}],
+   take:'The percents must add up to about 100%.',
+   frames:[
+     {cap:'Glucose, C₆H₁₂O₆: 40.0% + 6.7% + 53.3% = 100.0% ✓', h:function(){ return pctBar([{el:'C', p:40, lab:'40.0%'}, {el:'H', p:6.7, lab:'6.7%'}, {el:'O', p:53.3, lab:'53.3%'}], 'glucose: adds to 100.0% ✓') + '<div class="vcard ok"><div class="h">✓ About 100%: good!</div></div>'; }},
+     {cap:'A student got 40.0% + 6.7% + 63.3% = 110.0% ✗', h:function(){ return pctBar([{el:'C', p:40 / 1.1, lab:'40.0%'}, {el:'H', p:6.7 / 1.1, lab:'6.7%'}, {el:'O', p:63.3 / 1.1, lab:'63.3%'}], 'adds to 110.0% ✗') + '<div class="vcard bad"><div class="h">✗ 110%: too much. Find the mistake!</div></div>'; }}]}
+];
+
+/* ---------------- EMPIRICAL ---------------- */
+var L_CH2O = genEmp('CH2O', 1), L_FE2O3 = genEmp('Fe2O3', 2);
+var ESTOPS = [
+  {id:'what', title:'What is an empirical formula?',
+   teach:'An <b>empirical formula</b> is the <b>simplest whole-number ratio</b> of atoms in a compound. Divide all the subscripts by the biggest number that goes into all of them. Glucose, C₆H₁₂O₆, ÷ 6 → <b>CH₂O</b>.',
+   q:'What is the empirical formula of ' + fH('C2H4') + '?', hint:'What number goes into both 2 and 4?',
+   opts:[{h:fH('CH2'), ok:1, why:'C₂H₄ ÷ 2 → CH₂. That’s the simplest whole-number ratio, 1 : 2.'},
+     {h:fH('C2H4'), t:'Not the simplest', why:'2 and 4 can both be divided by 2, so C₂H₄ isn’t the simplest ratio. ÷ 2 → CH₂.'},
+     {h:fH('CH4'), t:'Divide every subscript', why:'You divided C by 2 but not H. ÷ 2 on both: C₂H₄ → CH₂.'}],
+   take:'Empirical formula = simplest whole-number ratio.',
+   frames:[
+     {cap:'Glucose: C₆H₁₂O₆ ÷ 6 → CH₂O', h:function(){ return cards([{big:fH('C6H12O6'), nm:'glucose'}, {top:'÷ 6', big:'→'}, {big:fH('CH2O'), nm:'empirical formula'}], 2); }},
+     {cap:'Ethane: C₂H₆ ÷ 2 → CH₃', h:function(){ return cards([{big:fH('C2H6'), nm:'ethane'}, {top:'÷ 2', big:'→'}, {big:fH('CH3'), nm:'empirical formula'}], 2); }},
+     {cap:'Water: H₂O can’t be simplified, so H₂O is already empirical.', h:function(){ return cards([{big:fH('H2O'), nm:'water'}, {top:'÷ ?', big:'→'}, {big:fH('H2O'), nm:'already simplest'}], 2); }}]},
+  {id:'g100', title:'Step 1: Pretend you have 100 g',
+   teach:'Percents are easiest if you <b>pretend the sample is exactly 100 g</b>. Then each percent is just grams: <b>40.0% C → 40.0 g C</b>. Change the % sign to g.',
+   q:'A compound is <span class="kw">27.3% carbon</span>. In a 100 g sample, how many grams of carbon are there?', hint:'Pretend the sample is 100 g.',
+   opts:[{lbl:'27.3 g', ok:1, why:'27.3% of 100 g = 27.3 g. With 100 g, % becomes g.'},
+     {lbl:'0.273 g', t:'Don’t divide by 100', why:'27.3% of 100 g is 27.3 g, not 0.273 g.'},
+     {lbl:'72.7 g', t:'That’s the rest', why:'72.7 g is everything that isn’t carbon. Carbon is 27.3 g.'}],
+   take:'Assume 100 g: % → g.',
+   frames:[
+     {cap:'A compound is 40.0% C, 6.7% H and 53.3% O.', h:function(){ return pctBar([{el:'C', p:40, lab:'40.0%'}, {el:'H', p:6.7, lab:'6.7%'}, {el:'O', p:53.3, lab:'53.3%'}], 'percent by mass'); }},
+     {cap:'Pretend the sample is exactly 100 g …', h:function(){ return pctBar([{el:'C', p:40, lab:'40.0%'}, {el:'H', p:6.7, lab:'6.7%'}, {el:'O', p:53.3, lab:'53.3%'}], '100 g sample'); }},
+     {cap:'… then 40.0% → 40.0 g, 6.7% → 6.7 g, 53.3% → 53.3 g', h:function(){ return pctBar([{el:'C', p:40, lab:'40.0 g'}, {el:'H', p:6.7, lab:'6.7 g'}, {el:'O', p:53.3, lab:'53.3 g'}], '100 g sample'); }}]},
+  {id:'mol', title:'Step 2: Grams → moles',
+   teach:'Change each mass to moles with <b>dimensional analysis</b>: start with what you’re given over 1, then × the conversion factor <b>1 mol / atomic mass g</b>. Put <b>g on the bottom</b> so the grams cancel and mol is left.',
+   q:'Which setup turns <span class="kw">53.3 g of O</span> into moles?', hint:'The g has to cancel.',
+   opts:[{h:facBtn('53.3', 'g O', '1', 'mol O', '16.00', 'g O'), ok:1, why:'g is on top in 53.3 g and on the bottom in the factor, so g cancels. 53.3 ÷ 16.00 = 3.33 mol O.'},
+     {h:facBtn('53.3', 'g O', '16.00', 'g O', '1', 'mol O'), t:'Mistake: conversion factor upside down', why:'g is on top twice, so it can’t cancel. Flip the factor: 1 mol / 16.00 g.'},
+     {h:facBtn('53.3', 'g O', '1', 'mol O', '8', 'g O'), t:'Mistake: used the atomic number', why:'8 is oxygen’s atomic number. Use the atomic mass: 16.00 g = 1 mol.'}],
+   take:'g/1 × 1 mol/atomic mass g: grams cancel, mol is left.',
+   frames:[
+     {cap:'Start with what you’re given, over 1', h:function(){ return wrapEq(daEq('40.0', 'g C', null)); }},
+     {cap:'× the conversion factor: 1 mol C = 12.01 g C. Put g on the BOTTOM.', h:function(){ return wrapEq(daEq('40.0', 'g C', ['1', 'mol C', '12.01', 'g C'])); }},
+     {cap:'g on top and g on the bottom cancel', h:function(){ return wrapEq(daEq('40.0', 'g C', ['1', 'mol C', '12.01', 'g C'], true)); }},
+     {cap:'Only mol is left: multiply the tops, divide by the bottoms → 3.33 mol C ✓', h:function(){ return wrapEq(daEq('40.0', 'g C', ['1', 'mol C', '12.01', 'g C'], true, '3.33', 'mol C')); }}]},
+  {id:'small', title:'Step 3: Divide by the smallest',
+   teach:'Divide every number of moles by the <b>smallest</b> number of moles. The smallest one becomes 1 and the others become 1 or more. These are the <b>mole ratios</b>.',
+   q:'You have <span class="kw">1.25 mol Fe and 1.88 mol O</span>. Divide both by …', hint:'Which one is smaller?',
+   opts:[{lbl:'1.25 (the smallest)', ok:1, why:'Fe: 1.25 ÷ 1.25 = 1.00. O: 1.88 ÷ 1.25 = 1.50.'},
+     {lbl:'1.88 (the largest)', t:'Mistake: divided by the largest instead of the smallest', why:'Dividing by the largest gives numbers less than 1 (0.665). Always divide by the smallest.'},
+     {lbl:'3.13 (the total)', t:'Not the total', why:'Divide by the smallest number of moles, 1.25, so the smallest becomes 1.'}],
+   take:'Divide every mol by the smallest mol.',
+   frames:[
+     {cap:'Moles of each element from Step 2', h:function(){ return demoBox(L_CH2O, kAt(L_CH2O, 'mo2')); }},
+     {cap:'The smallest is 3.33 mol', h:function(){ return demoBox(L_CH2O, kAt(L_CH2O, 'sm')); }},
+     {cap:'C: 3.33 ÷ 3.33 = 1.00', h:function(){ return demoBox(L_CH2O, kAt(L_CH2O, 'ra0')); }},
+     {cap:'H: 6.65 ÷ 3.33 = 2.00 · O: 3.33 ÷ 3.33 = 1.00', h:function(){ return demoBox(L_CH2O, kAt(L_CH2O, 'ra2')); }}]},
+  {id:'whole', title:'Step 4: Make whole numbers',
+   teach:'Ratios close to whole (like 1.98 or 2.04) just round. But <b>~.5 → × 2</b> and <b>~.33 or ~.67 → × 3</b>. Multiply <b>every</b> ratio by the same number. Never round 1.5 to 2!',
+   q:'Your ratios are <span class="kw">Fe 1.00 : O 1.50</span>. What’s next?', hint:'1.50 ends in .5.',
+   opts:[{h:'× 2 → 2 : 3 → ' + fH('Fe2O3'), ok:1, why:'1.00 × 2 = 2 and 1.50 × 2 = 3. The formula is Fe₂O₃.'},
+     {h:'Round → 1 : 2 → ' + fH('FeO2'), t:'Mistake: rounded 1.5 to 2', why:'1.50 is NOT close to a whole number. Multiply by 2: 1 : 1.5 → 2 : 3 → Fe₂O₃.'},
+     {h:'× 3 → 3 : 4.5', t:'× 3 is for .33 and .67', why:'4.5 still isn’t whole. For a .5 ending, × 2: 2 : 3.'}],
+   take:'~.5 → × 2. ~.33 or ~.67 → × 3. Never round 1.5.',
+   frames:[
+     {cap:'1.00 : 1.50. 1.50 ends in .5, so × 2 → 2 : 3', h:function(){ return cards([{big:'1 : 1.50'}, {top:'× 2', big:'→'}, {big:'2 : 3'}], 2); }},
+     {cap:'1.00 : 1.33. 1.33 ends in .33, so × 3 → 3 : 4', h:function(){ return cards([{big:'1 : 1.33'}, {top:'× 3', big:'→'}, {big:'3 : 4'}], 2); }},
+     {cap:'1.00 : 2.67. 2.67 ends in .67, so × 3 → 3 : 8', h:function(){ return cards([{big:'1 : 2.67'}, {top:'× 3', big:'→'}, {big:'3 : 8'}], 2); }},
+     {cap:'1.00 : 1.98. That’s within 0.1 of 2, so just round → 1 : 2', h:function(){ return cards([{big:'1 : 1.98'}, {top:'round', big:'→'}, {big:'1 : 2'}], 2); }}]},
+  {id:'all', title:'Put it all together',
+   teach:'The whole method: <b>% → g</b> (100 g) → <b>g → mol</b> (dimensional analysis) → <b>÷ smallest</b> → <b>whole numbers</b> → <b>write the formula</b>. Don’t write subscripts of 1.',
+   q:'A compound is <span class="kw">40.0% C, 6.7% H, 53.3% O</span>. The ratios are 1 : 2 : 1. What is the empirical formula?', hint:'A subscript of 1 is not written.',
+   opts:[{h:fH('CH2O'), ok:1, why:'C 1, H 2, O 1 → CH₂O. 1s are not written.'},
+     {h:'C₁H₂O₁', t:'Mistake: wrote the 1s in the formula', why:'Subscripts of 1 are never written: CH₂O.'},
+     {h:fH('C2H4O2'), t:'Not the simplest', why:'2 : 4 : 2 can be divided by 2. The simplest ratio is 1 : 2 : 1 → CH₂O.'}],
+   take:'% → g → mol → ÷ smallest → whole numbers → formula.',
+   frames:[
+     {cap:'Iron oxide is 69.9% Fe and 30.1% O.', h:function(){ return demoBox(L_FE2O3, 0); }},
+     {cap:'1. Pretend 100 g: % → g', h:function(){ return demoBox(L_FE2O3, kAt(L_FE2O3, 'g1')); }},
+     {cap:'2. g → mol: 69.9 g Fe/1 × 1 mol/55.85 g Fe', h:function(){ return demoBox(L_FE2O3, kAt(L_FE2O3, 'mo0')); }},
+     {cap:'2. g → mol: 30.1 g O/1 × 1 mol/16.00 g O', h:function(){ return demoBox(L_FE2O3, kAt(L_FE2O3, 'mo1')); }},
+     {cap:'3. The smallest is 1.25 mol. Divide by it.', h:function(){ return demoBox(L_FE2O3, kAt(L_FE2O3, 'ra1')); }},
+     {cap:'4. 1.50 ends in .5, so × 2 → 2 and 3', h:function(){ return demoBox(L_FE2O3, kAt(L_FE2O3, 'sb1')); }},
+     {cap:'5. Write the formula: Fe₂O₃ ✓', h:function(){ return demoBox(L_FE2O3, L_FE2O3.steps.length); }}]}
+];
+
+/* ---------------- MOLECULAR ---------------- */
+var L_GLU = genMol(['CH2O', 'C6H12O6'], 1), L_BENZ = genMol(['CH', 'C6H6'], 0);
+var MSTOPS = [
+  {id:'what', title:'Empirical vs. molecular formula',
+   teach:'The <b>molecular formula</b> is the real number of atoms in one molecule. It is always a whole-number multiple (<b>n</b>) of the empirical formula. Three different compounds all have the empirical formula CH₂O.',
+   q:fH('C6H12O6') + ' is ' + fH('CH2O') + ' times what number?', hint:'C: 1 → 6.',
+   opts:[{lbl:'6', ok:1, why:'CH₂O × 6 = C₆H₁₂O₆. Every subscript × 6.'},
+     {lbl:'12', t:'Look at all the subscripts', why:'H goes from 2 → 12, which is × 6, not × 12. C goes 1 → 6. n = 6.'},
+     {lbl:'3', t:'Check C', why:'C goes from 1 to 6, so n = 6.'}],
+   take:'Molecular formula = empirical formula × n.',
+   frames:[
+     {cap:'CH₂O × 1 = formaldehyde (30.03 g/mol)', h:function(){ return cards([{top:'× 1', big:fH('CH2O'), nm:'formaldehyde · 30.03 g/mol'}, {top:'× 2', big:fH('C2H4O2'), nm:'acetic acid · 60.05 g/mol'}, {top:'× 6', big:fH('C6H12O6'), nm:'glucose · 180.16 g/mol'}], 0); }},
+     {cap:'CH₂O × 2 = acetic acid, C₂H₄O₂ (60.05 g/mol)', h:function(){ return cards([{top:'× 1', big:fH('CH2O'), nm:'formaldehyde · 30.03 g/mol'}, {top:'× 2', big:fH('C2H4O2'), nm:'acetic acid · 60.05 g/mol'}, {top:'× 6', big:fH('C6H12O6'), nm:'glucose · 180.16 g/mol'}], 1); }},
+     {cap:'CH₂O × 6 = glucose, C₆H₁₂O₆ (180.16 g/mol)', h:function(){ return cards([{top:'× 1', big:fH('CH2O'), nm:'formaldehyde · 30.03 g/mol'}, {top:'× 2', big:fH('C2H4O2'), nm:'acetic acid · 60.05 g/mol'}, {top:'× 6', big:fH('C6H12O6'), nm:'glucose · 180.16 g/mol'}], 2); }}]},
+  {id:'efm', title:'Step 1: Empirical formula mass',
+   teach:'The <b>empirical formula mass</b> is the molar mass of the empirical formula: add up (<b>atomic mass × subscript</b>). Same method as molar mass.',
+   q:'What is the empirical formula mass of ' + fH('CH2O') + '?', hint:'C 12.01 × 1, H 1.008 × 2, O 16.00 × 1.',
+   opts:[{lbl:'30.03 g/mol', ok:1, why:'12.01 + 2.016 + 16.00 = 30.03 g/mol.'},
+     {lbl:'29.02 g/mol', t:'Mistake: forgot the subscript in molar mass', why:'There are 2 H: 1.008 × 2 = 2.016. Total 30.03.'},
+     {lbl:'31.02 g/mol', t:'Mistake: added the subscript', why:'Multiply 1.008 × 2; don’t add 2.'}],
+   take:'Empirical formula mass = add up (atomic mass × subscript).',
+   frames:[
+     {cap:'Empirical formula CH₂O. Make a row for each element.', h:function(){ return demoBox(L_GLU, 0); }},
+     {cap:'C: 12.01 × 1 = 12.01', h:function(){ return demoBox(L_GLU, 3); }},
+     {cap:'H: 1.008 × 2 = 2.02 (don’t forget the subscript)', h:function(){ return demoBox(L_GLU, 6); }},
+     {cap:'O: 16.00 × 1 = 16.00', h:function(){ return demoBox(L_GLU, 9); }},
+     {cap:'Empirical formula mass = 12.01 + 2.02 + 16.00 = 30.03 g/mol', h:function(){ return demoBox(L_GLU, 10); }}]},
+  {id:'n', title:'Step 2: Find n',
+   teach:'<b>n = molar mass ÷ empirical formula mass</b>. The molar mass is given in the problem. n should come out very close to a whole number (1, 2, 3 …).',
+   q:'Empirical formula ' + fH('NO2') + ' (46.01 g/mol). The molar mass is <span class="kw">92.02 g/mol</span>. What is n?', hint:'Big number ÷ small number.',
+   opts:[{lbl:'2', ok:1, why:'92.02 ÷ 46.01 = 2.00, so n = 2.'},
+     {lbl:'0.5', t:'Mistake: divided by the wrong mass', why:'46.01 ÷ 92.02 is upside down. n = molar mass ÷ empirical formula mass = 92.02 ÷ 46.01 = 2.'},
+     {lbl:'46.01', t:'That’s the empirical formula mass', why:'Divide: 92.02 ÷ 46.01 = 2.'}],
+   take:'n = molar mass ÷ empirical formula mass.',
+   frames:[
+     {cap:'n = molar mass ÷ empirical formula mass', h:function(){ return wrapEq(E(sv('n'), fr(nu('molar mass'), nu('empirical formula mass')))); }},
+     {cap:'Glucose: molar mass 180.16 g/mol. CH₂O: 30.03 g/mol.', h:function(){ return wrapEq(E(sv('n'), fr(qu('180.16', 'g/mol'), qu('30.03', 'g/mol')))); }},
+     {cap:'g/mol cancels: 180.16 ÷ 30.03 = 6.00 → n = 6', h:function(){ return wrapEq(E(sv('n'), fr(qu('180.16', 'g/mol', 1), qu('30.03', 'g/mol', 1)) + '<span class="eqs">=</span>' + nu('6.00'))); }}]},
+  {id:'mult', title:'Step 3: Multiply every subscript by n',
+   teach:'Multiply <b>every</b> subscript in the empirical formula by n, including the invisible 1s. <b>CH₂O × 6 = C₆H₁₂O₆</b>.',
+   q:'Empirical formula ' + fH('NO2') + ', n = 2. What is the molecular formula?', hint:'N has an invisible 1.',
+   opts:[{h:fH('N2O4'), ok:1, why:'N: 1 × 2 = 2. O: 2 × 2 = 4. N₂O₄.'},
+     {h:fH('NO4'), t:'Multiply every subscript', why:'N has an invisible 1, and 1 × 2 = 2. N₂O₄.'},
+     {h:fH('N3O4'), t:'Mistake: added instead of multiplied', why:'Multiply by n: N 1 × 2 = 2, O 2 × 2 = 4. N₂O₄.'}],
+   take:'Every subscript × n (including invisible 1s).',
+   frames:[
+     {cap:'CH₂O has subscripts 1, 2 and 1 (1s are invisible).', h:function(){ return cards([{top:'C', big:'1'}, {top:'H', big:'2'}, {top:'O', big:'1'}], -1); }},
+     {cap:'n = 6: multiply every subscript by 6', h:function(){ return cards([{top:'C', big:'1 × 6'}, {top:'H', big:'2 × 6'}, {top:'O', big:'1 × 6'}], -1); }},
+     {cap:'→ 6, 12, 6 → C₆H₁₂O₆ ✓', h:function(){ return cards([{top:'C', big:'6'}, {top:'H', big:'12'}, {top:'O', big:'6'}], -1) + '<div class="final">' + fH('C6H12O6') + '</div>'; }}]},
+  {id:'all', title:'Put it all together',
+   teach:'The whole method: <b>empirical formula mass</b> → <b>n = molar mass ÷ empirical formula mass</b> → <b>multiply every subscript by n</b>.',
+   q:'Empirical formula ' + fH('CH2') + ' (14.03 g/mol). Molar mass = <span class="kw">42.08 g/mol</span>. Molecular formula?', hint:'n = 42.08 ÷ 14.03.',
+   opts:[{h:fH('C3H6'), ok:1, why:'n = 42.08 ÷ 14.03 = 3.00. CH₂ × 3 = C₃H₆.'},
+     {h:fH('CH2'), t:'That’s the empirical formula', why:'n = 3, so multiply every subscript by 3: C₃H₆.'},
+     {h:fH('C3H2'), t:'Multiply every subscript', why:'H: 2 × 3 = 6. C₃H₆.'}],
+   take:'Empirical formula mass → n → multiply every subscript.',
+   frames:[
+     {cap:'CH, molar mass 78.11 g/mol', h:function(){ return demoBox(L_BENZ, 0); }},
+     {cap:'1. Empirical formula mass = 12.01 + 1.008 = 13.02 g/mol', h:function(){ return demoBox(L_BENZ, kAt(L_BENZ, 'efm')); }},
+     {cap:'2. n = 78.11 ÷ 13.02 = 6.00 → n = 6', h:function(){ return demoBox(L_BENZ, kAt(L_BENZ, 'n')); }},
+     {cap:'3. C: 1 × 6 = 6 · H: 1 × 6 = 6', h:function(){ return demoBox(L_BENZ, kAt(L_BENZ, 'ns1')); }},
+     {cap:'C₆H₆ (benzene) ✓', h:function(){ return demoBox(L_BENZ, L_BENZ.steps.length); }}]},
+  {id:'one', title:'When n = 1',
+   teach:'Sometimes the molar mass <b>equals</b> the empirical formula mass. Then <b>n = 1</b> and the molecular formula is the <b>same</b> as the empirical formula (like H₂O or NO₂).',
+   q:'Empirical formula ' + fH('NO2') + ' (46.01 g/mol). Molar mass = <span class="kw">46.01 g/mol</span>. Molecular formula?', hint:'n = 46.01 ÷ 46.01.',
+   opts:[{h:fH('NO2'), ok:1, why:'n = 46.01 ÷ 46.01 = 1. × 1 changes nothing: NO₂.'},
+     {h:fH('N2O4'), t:'n isn’t 2 here', why:'46.01 ÷ 46.01 = 1, so the formula stays NO₂.'},
+     {lbl:'You can’t tell', t:'You can tell', why:'n = 1, so molecular = empirical = NO₂.'}],
+   take:'n = 1 → molecular formula = empirical formula.',
+   frames:[
+     {cap:'NO₂: molar mass 46.01, empirical formula mass 46.01', h:function(){ return wrapEq(E(sv('n'), fr(qu('46.01', 'g/mol', 1), qu('46.01', 'g/mol', 1)) + '<span class="eqs">=</span>' + nu('1'))); }},
+     {cap:'n = 1 → the molecular formula is the same: NO₂', h:function(){ return cards([{big:fH('NO2'), nm:'empirical'}, {top:'× 1', big:'→'}, {big:fH('NO2'), nm:'molecular'}], 2); }}]}
+];
+
+/* ===================================================================
+   STATE (each topic keeps its own progress) — from molarity-dilution.html
+   =================================================================== */
+var TOPIC = {
+  pct:{key:'pct', q:'percent', name:'% Composition', title:'Percent Composition', stops:PSTOPS, band:'#f29d12', bandTxt:'#2b1a00', head:'#1f3a5f', sub:'part ÷ whole × 100',
+    method:'<ol><li><b>Molar mass</b> = add up (atomic mass × subscript)</li><li><b>% from a formula</b> = element part ÷ molar mass × 100</li><li><b>% from lab masses</b> = mass of the part ÷ total mass × 100</li><li><b>Check:</b> the percents add up to about 100%</li></ol>'},
+  emp:{key:'emp', q:'empirical', name:'Empirical Formula', title:'Empirical Formulas', stops:ESTOPS, band:'#44d6cc', bandTxt:'#06302e', head:'#0f5157', sub:'simplest whole-number ratio',
+    method:'<ol><li><b>% → g:</b> pretend you have 100 g</li><li><b>g → mol:</b> g/1 × 1 mol/atomic mass g (g cancels)</li><li><b>÷ the smallest</b> number of moles</li><li><b>Whole numbers:</b> ~.5 → × 2 · ~.33 or ~.67 → × 3 · close to whole → round</li><li><b>Write the formula</b> (don’t write 1s)</li></ol>'},
+  mol:{key:'mol', q:'molecular', name:'Molecular Formula', title:'Molecular Formulas', stops:MSTOPS, band:'#c9a2ff', bandTxt:'#24103f', head:'#3b2463', sub:'empirical formula × n',
+    method:'<ol><li><b>Empirical formula mass</b> = add up (atomic mass × subscript)</li><li><b>n</b> = molar mass ÷ empirical formula mass</li><li><b>Multiply every subscript</b> by n (CH₂O × 6 = C₆H₁₂O₆)</li></ol>'}
+};
+var TKEYS = ['pct', 'emp', 'mol'];
+function freshT(){ return {tab:'learn', learn:{cur:'', done:{}}, prac:{streak:0, best:0, done:0, count:0, p:null, last:''}, quiz:{attempts:0, best:null, done:0, cur:null}, mis:{}}; }
+function fresh(){ return {topic:'pct', pct:freshT(), emp:freshT(), mol:freshT()}; }
+var S, C, TD, hadSave = false;
+try { var raw = localStorage.getItem(KEY); if (raw){ S = JSON.parse(raw); hadSave = true; } } catch(e){}
+function okT(t){ return t && t.learn && t.prac && t.quiz && t.mis && typeof t.learn.done === 'object'; }
+if (!S || !TKEYS.every(function(k){ return okT(S[k]); })){ S = fresh(); hadSave = false; }
+var TQ = (Q.get('topic') || '').toLowerCase();
+if (/^(per|pct|%|comp)/.test(TQ)) S.topic = 'pct'; else if (/^emp/.test(TQ)) S.topic = 'emp'; else if (/^mol/.test(TQ)) S.topic = 'mol';
+if (TKEYS.indexOf(S.topic) < 0) S.topic = 'pct';
+function syncC(){
+  C = S[S.topic]; TD = TOPIC[S.topic];
+  TKEYS.forEach(function(k){ document.body.classList.toggle('tp-' + k, S.topic === k); });
+}
+syncC();
+var saveT = null;
+function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); });
+
+/* ---------- progress ---------- */
+function ids(list){ return list.map(function(x){ return x.id; }); }
+function cntDone(list, done){ return list.reduce(function(n, x){ return n + (done[x.id] ? 1 : 0); }, 0); }
+function learnPct(c, td){ c = c || C; td = td || TD; return Math.round(cntDone(td.stops, c.learn.done) / td.stops.length * 100); }
+/* topic % complete: Learn 40% + Practice 40% (best streak of 3) + Quiz 20% (one finished attempt) */
+function topicPct(c, td){
+  c = c || C; td = td || TD;
+  var l = cntDone(td.stops, c.learn.done) / td.stops.length, pr = c.prac.done ? 1 : Math.min(c.prac.best, 3) / 3;
+  return Math.round(40 * l + 40 * pr + (c.quiz.done ? 20 : 0));
+}
+function unlocked(t){
+  if (UNLOCK || t === 'learn') return true;
+  if (t === 'prac') return learnPct() === 100;
+  return learnPct() === 100 && !!C.prac.done;
+}
+function firstOpen(list, done){ for (var i = 0; i < list.length; i++) if (!done[list[i].id]) return list[i].id; return list[list.length - 1].id; }
+function ensureValid(){ if (ids(TD.stops).indexOf(C.learn.cur) < 0) C.learn.cur = firstOpen(TD.stops, C.learn.done); }
+var TABDEF = [['learn','1 Learn'],['prac','2 Practice'],['quiz','3 Quiz']];
+var LOCKMSG = {prac:'Finish Learn first', quiz:'Master Practice first'}, LOCKSHORT = {prac:'after Learn', quiz:'after Practice'};
+function renderTabs(){
+  TABS.innerHTML = TABDEF.map(function(d){
+    var t = d[0], on = C.tab === t, lk = !unlocked(t), sub, full = false;
+    if (lk) sub = '🔒 ' + LOCKSHORT[t];
+    else if (t === 'learn'){ var p = learnPct(); full = p === 100; sub = full ? '✓ 100%' : p + '%'; }
+    else if (t === 'prac'){ full = !!C.prac.done; sub = full ? '✓ mastered' : 'streak ' + C.prac.streak + ' of 3'; }
+    else { full = !!C.quiz.done; sub = C.quiz.best !== null ? 'best ' + C.quiz.best + '/10' : 'ready'; }
+    var cls = 'tab' + (on ? ' on' : '') + (full ? ' full' : '') + (lk ? ' lock' : '');
+    return '<button class="' + cls + '" data-act="tab" data-arg="' + t + '"' + (on ? ' aria-current="page"' : '') + '>' + d[1] + '<small>' + sub + '</small></button>';
+  }).join('');
+  SW.querySelectorAll('.seg').forEach(function(b){ b.setAttribute('aria-checked', b.getAttribute('data-topic') === S.topic ? 'true' : 'false'); });
+  var pc = topicPct();
+  PCTL.className = 'pctline' + (pc === 100 ? ' full' : '');
+  PCTL.innerHTML = '<span class="pbar2" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '" aria-label="' + esc(TD.name) + ' progress"><i style="width:' + pc + '%"></i></span><span>' + pc + '% complete</span>';
+}
+
+/* ===================================================================
+   PART 1: LEARN (from molarity-dilution.html)
+   =================================================================== */
+var LV = {pick:null, wrong:null, frame:0, timer:null, hold:0};
+function stopById(id){ var L = TD.stops; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return L[0]; }
+function dotsHTML(n){ return '<div class="row" style="justify-content:center;gap:6px" aria-hidden="true">' + Array.apply(null, Array(n)).map(function(x, k){ return '<span class="dot' + (k <= LV.frame ? ' on' : '') + '"></span>'; }).join('') + '</div><div class="qhint">The animation repeats. Watch it as many times as you need.</div>'; }
+function framesHTML(stop){
+  var f = stop.frames[Math.min(LV.frame, stop.frames.length - 1)];
+  return '<div class="vis"><div class="frame">' + esc(f.cap) + '</div>' + f.h() + dotsHTML(stop.frames.length) + '</div>';
+}
+function playFrames(){
+  clearInterval(LV.timer); LV.frame = 0; LV.hold = 0;
+  var stop = stopById(C.learn.cur), n = stop.frames.length, topic = S.topic;
+  if (!n) return;
+  LV.timer = setInterval(function(){
+    if (C.tab !== 'learn' || C.learn.cur !== stop.id || S.topic !== topic){ clearInterval(LV.timer); return; }
+    if (LV.frame >= n - 1){ if (++LV.hold < 2) return; LV.hold = 0; LV.frame = 0; }
+    else LV.frame++;
+    renderLearnRight(); fitEqs();
+  }, 2300);
+}
+function renderLearnRight(){
+  var st = stopById(C.learn.cur);
+  RIGHT.innerHTML = '<div class="panel"><div class="boardt"><h2>' + esc(st.title) + '</h2></div>' + framesHTML(st) + '</div>';
+}
+function renderLearn(){
+  var list = TD.stops, i = ids(list).indexOf(C.learn.cur), st = list[i], done = C.learn.done[st.id];
+  var pills = '<div class="pills"><span class="lbl">Learn</span>' + list.map(function(s, k){
+    var en = UNLOCK || k === 0 || C.learn.done[list[k - 1].id] || C.learn.done[s.id];
+    return '<button class="pill' + (k === i ? ' cur' : '') + (C.learn.done[s.id] ? ' done' : '') + '" data-act="lstop" data-arg="' + s.id + '"' + (en ? '' : ' disabled') + ' aria-label="Learn stop ' + (k + 1) + '">' + (C.learn.done[s.id] ? '✓' : k + 1) + '</button>';
+  }).join('') + '</div>';
+  var prev = i > 0 && C.learn.done[list[i - 1].id] ? '<div class="doneline">✓ ' + esc(list[i - 1].take) + '</div>' : '';
+  var opts = '<div class="row">' + st.opts.map(function(o, k){
+    var cls = 'opt' + ((done && o.ok) || LV.pick === k ? ' right' : '') + (LV.wrong === k ? ' wrong' : '');
+    var mark = cls.indexOf('right') >= 0 ? '✓ ' : cls.indexOf('wrong') >= 0 ? '✗ ' : '';
+    return '<button class="' + cls + '" data-act="lopt" data-arg="' + k + '"' + (done ? ' disabled' : '') + '>' + mark + (o.h || esc(o.lbl)) + '</button>';
+  }).join('') + '</div>';
+  var fb = null;
+  if (LV.wrong !== null && !done){ var w = st.opts[LV.wrong]; fb = {ok:false, title:w.t, why:esc(w.why)}; }
+  if (done){ var r = st.opts.filter(function(o){ return o.ok; })[0]; fb = {ok:true, title:'Right!', why:esc(r.why)}; }
+  var last = i === list.length - 1;
+  var next = done ? '<div class="nextrow"><button class="big" data-act="lnext">' + (last ? 'Go to Practice ▶' : 'Next ▶') + '</button></div>' : '';
+  LEFT.innerHTML = pills + prev + '<div class="cband" style="background:' + TD.band + ';color:' + TD.bandTxt + '">' + esc(TD.name.toUpperCase()) + ' · LEARN ' + (i + 1) + ' OF ' + list.length + ': ' + esc(st.title) + '</div>' +
+    '<p class="teach">' + st.teach + '</p>' + qbox('QUESTION ' + (i + 1) + ' OF ' + list.length, st.q, st.hint, opts, fbHTML(fb)) + next;
+  renderLearnRight();
+}
+
+/* ===================================================================
+   PART 2: PRACTICE (We do) — every step box is checked
+   Easy → Medium → Hard: the problem gets harder with each one in a row.
+   =================================================================== */
+var TIERS = ['Easy', 'Medium', 'Hard'];
+function newPracProblem(){
+  var pr = C.prac, tier = pr.done ? 1 + Math.floor(Math.random() * 2) : Math.min(pr.streak, 2), pool = POOL[S.topic][tier], p, guard = 0;
+  do {
+    if (S.topic === 'pct') p = tier === 0 ? genLab(pick(LABC), 0) : genPF(pick(pool), tier);
+    else if (S.topic === 'emp') p = genEmp(pick(pool), tier);
+    else p = genMol(pick(pool), tier);
+  } while (p.f === pr.last && guard++ < 12);
+  pr.last = p.f; pr.count++; pr.p = p; KP.s = ''; KP.fresh = false;
+}
+/* wide screens: keypad sits beside the periodic table; narrow: docked under the work */
+function sideDock(){ return window.innerWidth > 1180; }
+function isChoice(s){ return s.t === 'mult' || s.t === 'fm'; }
+function okTitle(p, s, val){
+  if (s.t === 'sum') return Math.abs(val - 100) <= 1.5 ? 'They add up to about 100% ✓' : 'Matches your percents, but it isn’t about 100%. Recheck!';
+  if (s.t === 'sm') return 'Correct: ' + p.v[skey(s)].s + ' mol is the smallest.';
+  if (s.t === 'mult') return val === 1 ? 'Correct: they are already (almost) whole.' : 'Correct: × ' + val + ' makes them whole.';
+  if (s.t === 'fm') return 'Correct!';
+  if (s.t === 'n') return 'Correct: n = ' + val + '.';
+  return 'Correct: ' + p.v[skey(s)].s + (UNIT[s.t] ? ' ' + UNIT[s.t] : '');
+}
+function cleanTyped(s){ s = String(s || ''); if (/\.$/.test(s)) s = s.slice(0, -1); return s; }
+function pSubmit(x, choice){
+  var pr = C.prac, p = pr.p, s = p && p.steps[p.cur]; if (!s) return;
+  var key = skey(s), ok, d = null, val = x, txt = '';
+  if (s.t === 'mult'){ ok = choice === expect(p, s).n; if (!ok) d = multWhy(p, choice); val = choice; txt = String(choice); }
+  else if (s.t === 'fm'){ var o = p.opts[choice]; ok = !!o.ok; if (!ok) d = D(o.mk, o.title, o.why); txt = o.f; }
+  else {
+    if (x === null){ p.fb = {note:true, title:'Type a number first', why:'Tap the number keys, then ✓ Check.'}; render(); return; }
+    ok = check(p, s, x); if (!ok) d = diag(p, s, x);
+    if (!ok && d.mk === 'other' && s.t !== 'n' && !expect(p, s).int && tooRounded(x, expect(p, s).n)){
+      p.fb = {note:true, title:'Too rounded: try again', why:ROUNDMSG}; p.bad = null; KP.fresh = false;
+      save(); render(); scrollCur(); return;
+    }
+    if (s.t === 'n') val = expect(p, s).n;
+    txt = s.t === 'n' ? String(val) : cleanTyped(KP.s);
+  }
+  if (ok){
+    p.v[key] = {n:val, s:txt}; p.last = key; p.cur++; p.tries = 0; p.bad = null; p.wrongOpt = null;
+    p.fb = {ok:true, title:okTitle(p, s, val)};
+    KP.s = ''; KP.fresh = false;
+    if (p.cur >= p.steps.length) finishP(p);
+  } else {
+    p.miss++; p.tries++; C.mis[d.mk] = (C.mis[d.mk] || 0) + 1;
+    p.fb = {ok:false, title:d.title, why:d.why};
+    if (isChoice(s)) p.wrongOpt = s.t === 'mult' ? 'm' + choice : 'f' + choice;
+    else { p.bad = {k:key, s:KP.s}; KP.fresh = true; }
+  }
+  save(); render(); scrollCur();
+}
+function showMe(){
+  var p = C.prac.p, s = p && p.steps[p.cur]; if (!s) return;
+  var key = skey(s), e = expect(p, s), txt;
+  if (s.t === 'fm'){ txt = correctF(p); }
+  else txt = fmtS(s.t, e.n);
+  p.v[key] = {n:e.n, s:txt}; p.last = key; p.shown = 1; p.cur++; p.tries = 0; p.bad = null; p.wrongOpt = null;
+  p.fb = {note:true, title:'Here it is: ' + txt + (UNIT[s.t] ? ' ' + UNIT[s.t] : ''), why:'Look at how it was done, then keep going. (Using “Show me” means this problem won’t count toward the streak.)'};
+  KP.s = ''; KP.fresh = false;
+  if (p.cur >= p.steps.length) finishP(p);
+  save(); render(); scrollCur();
+}
+function finishP(p){
+  var pr = C.prac;
+  if (p.shown){ pr.streak = 0; p.pmsg = 'Done. You used “Show me”, so this one doesn’t count. The streak starts over.'; }
+  else if (p.miss === 0){
+    pr.streak = Math.min(3, pr.streak + 1); pr.best = Math.max(pr.best, pr.streak);
+    if (pr.streak >= 3 && !pr.done){ pr.done = 1; p.lvlDone = 1; p.pmsg = '3 in a row with no mistakes! Practice mastered ✓ The Quiz is unlocked.'; }
+    else p.pmsg = pr.done ? 'No mistakes! (Practice is already mastered.)' : 'No mistakes! Streak: ' + pr.streak + ' of 3. The next one is a little harder.';
+  } else { pr.streak = 0; p.pmsg = 'Solved, but with ' + p.miss + ' mistake' + (p.miss > 1 ? 's' : '') + ', so the streak starts over. You need 3 in a row with no mistakes.'; }
+}
+function scrollCur(){
+  var el = document.getElementById('curcell') || document.querySelector('.final');
+  if (el && el.scrollIntoView){ try { el.scrollIntoView({block:'nearest'}); } catch(e){} }
+}
+function streakHTML(){
+  var pr = C.prac, sk = pr.streak;
+  return '<span class="streak" aria-label="streak ' + sk + ' of 3">' + (pr.done ? '✓ mastered · ' : '') + '3 in a row' + [0,1,2].map(function(i){ return '<span class="dot' + (i < sk ? ' on' : '') + '">' + (i < sk ? '✓' : '') + '</span>'; }).join('') + '</span>';
+}
+function renderPractice(){
+  var pr = C.prac; if (!pr.p) newPracProblem();
+  var p = pr.p, s = p.steps[p.cur], fin = p.cur >= p.steps.length;
+  var top = '<div class="pills"><span class="lbl">Practice · We do</span><span class="tier">' + TIERS[p.tier] + '</span>' + streakHTML() + '</div>';
+  var head = esc(TD.name.toUpperCase()) + ' · PROBLEM ' + pr.count;
+  var body = '';
+  if (!fin){
+    var ans = '';
+    if (s.t === 'mult') ans = '<div class="row">' + MULTOPT.map(function(o){ return '<button class="opt' + (p.wrongOpt === 'm' + o.n ? ' wrong' : '') + '" data-act="pchoice" data-arg="' + o.n + '">' + o.h + '</button>'; }).join('') + '</div>';
+    if (s.t === 'fm'){ if (!p.opts) p.opts = fmOpts(p); ans = '<div class="row">' + p.opts.map(function(o, k){ return '<button class="opt' + (p.wrongOpt === 'f' + k ? ' wrong' : '') + '" data-act="pchoice" data-arg="' + k + '" style="font-size:1.4rem">' + (o.mk === 'ones' ? esc(subU(o.f)) : fH(o.f)) + '</button>'; }).join('') + '</div>'; }
+    var fbx = fbHTML(p.fb) + (p.tries >= 2 ? '<div class="nextrow" style="margin-top:6px"><button class="big ghost" data-act="showme">💡 Show me this step</button></div>' : '');
+    var step = '<div class="stepbox"><div class="sl">STEP ' + (p.cur + 1) + ' OF ' + p.steps.length + ' — ' + STEPLBL[s.t] + '</div><div class="si">' + instr(p, s) + '</div></div>';
+    body = qbox(head, storyHTML(p), '', ans, fbx, '', step);
+  } else {
+    var good = p.miss === 0 && !p.shown, btn;
+    if (p.lvlDone) btn = '<button class="big green" data-act="tab" data-arg="quiz">Go to the Quiz ▶</button><button class="big ghost" data-act="pnext">Keep practicing</button>';
+    else btn = '<button class="big' + (good ? ' green' : '') + '" data-act="pnext">Next problem ▶</button>' + (pr.done ? '<button class="big ghost" data-act="tab" data-arg="quiz">Go to the Quiz</button>' : '');
+    body = qbox(head + ' · DONE', storyHTML(p), '', '', finalHTML(p) + fbHTML(good ? {ok:true, title:p.pmsg} : {note:true, title:p.pmsg}) + '<div class="nextrow" style="margin-top:8px">' + btn + '</div>');
+  }
+  var dock = '', side = sideDock();
+  if (!fin && !isChoice(s)) dock = dockHTML('Typing: ' + kpLabel(p, s), UNIT[s.t], side);
+  LEFT.innerHTML = '<div class="wkq">' + (fin ? top + body + tableHTML(p, {live:false}) : top + body + tableHTML(p, {live:true}) + (side ? '' : dock)) + '</div>';
+  var hl = {}; if (s && s.t === 'am' && p.tier < 2) hl[p.rows[s.r].el] = 1;
+  RIGHT.innerHTML = '<div class="panel">' + (side ? dock : '') + ptPanel(hl) + '<div class="gray method"><div class="t">' + esc(TD.name) + ': the steps</div>' + TD.method + '</div></div>';
+}
+
+/* ===================================================================
+   PART 3: QUIZ — 10 random questions per attempt from a bank of 30+
+   per topic; feedback after each; score card (from periodic-trends.html)
+   =================================================================== */
+function mmWork(f){ return parseF(f).map(function(p){ return amS(p[0]) + (p[1] > 1 ? ' × ' + p[1] : ''); }).join(' + '); }
+function partOf(f, el){ var p = parseF(f).filter(function(x){ return x[0] === el; })[0]; return MASS[el] * p[1]; }
+function NUM(q, ans, unit, tol, short, exp){ return {type:'num', q:q, ans:ans, unit:unit || '', tol:tol || [.01, .02], short:short, exp:exp}; }
+function MC(q, choices, short, exp){ return {type:'mc', q:q, choices:choices, short:short, exp:exp}; }
+function qPct(f, el){
+  var mm = mmOf(f), n = parseF(f).filter(function(x){ return x[0] === el; })[0][1], part = MASS[el] * n, pc = part / mm * 100;
+  return NUM('What is the percent by mass of <b>' + el + '</b> in ' + fH(f) + ' (' + esc(fname(f)) + ')?', pc, '%', [.01, .2], '% ' + el + ' in ' + subU(f),
+    'Molar mass = ' + mmWork(f) + ' = ' + f2(mm) + ' g/mol. ' + el + ' part = ' + amS(el) + (n > 1 ? ' × ' + n : '') + ' = ' + f2(part) + '. % ' + el + ' = ' + f2(part) + ' ÷ ' + f2(mm) + ' × 100 = <b>' + f1(pc) + '%</b>.');
+}
+function qMM(f){ var mm = mmOf(f); return NUM('What is the molar mass of ' + fH(f) + ' (' + esc(fname(f)) + ')?', mm, 'g/mol', [.01, .05], 'Molar mass of ' + subU(f), 'Add up atomic mass × subscript: ' + mmWork(f) + ' = <b>' + f2(mm) + ' g/mol</b>.'); }
+function qMoles(g, el){ var m = g / MASS[el]; return NUM('How many moles are in <b>' + g + ' g of ' + el + '</b>?', m, 'mol', [.015, .006], 'Moles in ' + g + ' g ' + el, g + ' g ' + el + '/1 × 1 mol ' + el + '/' + amS(el) + ' g ' + el + ' = <b>' + p3(m) + ' mol</b>. (g cancels.)'); }
+/* empirical formula from percents: solve the real way for the explanation */
+function solved(p){ return demo(p, p.steps.length); }
+function empWork(f){
+  var q = solved(genEmp(f, 0)), m = q.v.mult.n;
+  return 'Moles: ' + q.rows.map(function(r, i){ return r.el + ' ' + q.v['mo' + i].s; }).join(', ') + '. ÷ ' + q.v.sm.s + ' → ' + q.rows.map(function(r, i){ return q.v['ra' + i].s; }).join(' : ') +
+    (m > 1 ? ' → × ' + m + ' → ' : ' → ') + q.rows.map(function(r, i){ return q.v['sb' + i].s; }).join(' : ') + ' → <b>' + esc(subU(f)) + '</b>.';
+}
+function variants(f, extra){
+  var pr = parseF(f), out = [], seen = {}; seen[f] = 1;
+  function add(x){ if (x && !seen[x]){ seen[x] = 1; out.push(x); } }
+  (extra || []).forEach(add);
+  add(buildF(pr.map(function(p){ return [p[0], p[1] * 2]; })));
+  add(buildF(pr.map(function(p, i){ return [p[0], pr[(i + 1) % pr.length][1]]; })));
+  pr.forEach(function(p, i){ add(buildF(pr.map(function(x, k){ return [x[0], k === i ? x[1] + 1 : x[1]]; }))); });
+  return out.slice(0, 3);
+}
+function qEmpPct(f, extra){
+  var p = genEmp(f, 0), pcs = andList(p.rows.map(function(r){ return f1(r.pct) + '% ' + r.el; }));
+  return MC('A compound is <b>' + pcs + '</b> by mass. What is its empirical formula?', [fH(f)].concat(variants(f, extra).map(fH)), 'Empirical formula: ' + pcs.replace(/<[^>]+>/g, ''), empWork(f));
+}
+function qSimplify(mf, ef){ var n = parseF(mf)[0][1] / parseF(ef)[0][1]; return MC('What is the empirical formula of ' + fH(mf) + ' (' + esc(fname(mf)) + ')?', [fH(ef)].concat(variants(ef, [mf]).map(fH)), 'Empirical formula of ' + subU(mf), 'Divide every subscript by ' + n + ': ' + esc(subU(mf)) + ' ÷ ' + n + ' → <b>' + esc(subU(ef)) + '</b>, the simplest whole-number ratio.'); }
+function qEFM(ef){ var m = mmOf(ef); return NUM('What is the empirical formula mass of ' + fH(ef) + '?', m, 'g/mol', [.01, .05], 'Empirical formula mass of ' + subU(ef), 'Add up atomic mass × subscript: ' + mmWork(ef) + ' = <b>' + f2(m) + ' g/mol</b>.'); }
+function qN(ef, mf){ var MM = Number(f2(mmOf(mf))), e = mmOf(ef), n = Math.round(MM / e); return NUM('Empirical formula ' + fH(ef) + ', molar mass <b>' + f2(MM) + ' g/mol</b>. What is n?', n, '', [.02, .06], 'n for ' + subU(ef) + ' (' + f2(MM) + ' g/mol)', 'Empirical formula mass = ' + f2(e) + ' g/mol. n = molar mass ÷ empirical formula mass = ' + f2(MM) + ' ÷ ' + f2(e) + ' = <b>' + n + '</b>.'); }
+function qMolF(ef, mf){
+  var MM = Number(f2(mmOf(mf))), e = mmOf(ef), n = Math.round(MM / e), pr = parseF(ef), ex = [];
+  if (n > 1){ ex.push(ef); ex.push(buildF(pr.map(function(p, i){ return [p[0], i === 0 ? p[1] * n : p[1]]; }))); ex.push(buildF(pr.map(function(p){ return [p[0], p[1] + n]; }))); }
+  else { ex.push(buildF(pr.map(function(p){ return [p[0], p[1] * 2]; }))); ex.push(buildF(pr.map(function(p){ return [p[0], p[1] * 3]; }))); }
+  return MC('Empirical formula ' + fH(ef) + ', molar mass <b>' + f2(MM) + ' g/mol</b>. What is the molecular formula?', [fH(mf)].concat(variants(mf, ex).map(fH)), 'Molecular formula: ' + subU(ef) + ', ' + f2(MM) + ' g/mol',
+    'Empirical formula mass = ' + f2(e) + '. n = ' + f2(MM) + ' ÷ ' + f2(e) + ' = ' + n + '. ' + esc(subU(ef)) + ' × ' + n + ' = <b>' + esc(subU(mf)) + '</b>.');
+}
+var BANK = {
+  pct:[
+    qPct('H2O', 'H'), qPct('H2O', 'O'), qPct('CO2', 'C'), qPct('NaCl', 'Na'), qPct('NaCl', 'Cl'), qPct('NH3', 'N'), qPct('CH4', 'H'), qPct('Fe2O3', 'Fe'), qPct('Fe2O3', 'O'),
+    qPct('Al2O3', 'Al'), qPct('CaCl2', 'Ca'), qPct('MgO', 'Mg'), qPct('SO3', 'S'), qPct('C6H12O6', 'C'), qPct('C6H12O6', 'O'), qPct('CaCO3', 'Ca'), qPct('KNO3', 'N'), qPct('NaOH', 'Na'),
+    qMM('CO2'), qMM('H2SO4'), qMM('C6H12O6'), qMM('Fe2O3'),
+    NUM('A student burns magnesium to make magnesium oxide, <b>' + fH('MgO') + '</b>. The product contains <b>2.40 g of Mg</b> and <b>1.60 g of O</b>. What is the % Mg?', 60.0, '%', [.01, .2], 'Lab: % Mg in MgO (2.40 g Mg + 1.60 g O)', 'Total = 2.40 + 1.60 = 4.00 g. % Mg = 2.40 ÷ 4.00 × 100 = <b>60.0%</b>.'),
+    NUM('A <b>5.00 g</b> sample of carbon dioxide, <b>' + fH('CO2') + '</b>, contains <b>1.36 g of carbon</b>. What is the % carbon?', 27.2, '%', [.01, .2], 'Lab: % C in CO₂ (1.36 g in 5.00 g)', '% C = 1.36 ÷ 5.00 × 100 = <b>27.2%</b>.'),
+    NUM('A sample of copper(I) sulfide, <b>' + fH('Cu2S') + '</b>, contains <b>7.20 g of Cu</b> and <b>1.80 g of S</b>. What is the % Cu?', 80.0, '%', [.01, .2], 'Lab: % Cu in Cu₂S (7.20 g Cu + 1.80 g S)', 'Total = 7.20 + 1.80 = 9.00 g. % Cu = 7.20 ÷ 9.00 × 100 = <b>80.0%</b>.'),
+    NUM('An <b>8.00 g</b> sample of calcium oxide, <b>' + fH('CaO') + '</b>, contains <b>2.28 g of O</b>. The rest is calcium. What is the % Ca?', 71.5, '%', [.01, .2], 'Lab: % Ca in CaO (8.00 g sample, 2.28 g O)', 'Ca = 8.00 − 2.28 = 5.72 g. % Ca = 5.72 ÷ 8.00 × 100 = <b>71.5%</b>.'),
+    NUM('A sample of methane, <b>' + fH('CH4') + '</b>, contains <b>0.750 g of H</b> and <b>2.25 g of C</b>. What is the % H?', 25.0, '%', [.01, .2], 'Lab: % H in CH₄ (0.750 g H + 2.25 g C)', 'Total = 0.750 + 2.25 = 3.00 g. % H = 0.750 ÷ 3.00 × 100 = <b>25.0%</b>.'),
+    MC('The percents of all the elements in a compound should add up to about …', ['100%', '50%', 'its molar mass', 'it depends on the sample size'], 'Percents add up to ~100%', 'Every gram belongs to some element, so the percents always add up to about <b>100%</b>.'),
+    MC('A student got <b>0.273</b> for the % C in CO₂. What mistake did they make?', ['Forgot × 100', 'Forgot the subscript in molar mass', 'Divided by the wrong mass', 'Nothing. It’s right.'], 'Diagnose: 0.273 for % C', '12.01 ÷ 44.01 = 0.273 is a decimal. <b>× 100</b> → 27.3%.'),
+    MC('A student says the molar mass of H₂O is <b>17.01 g/mol</b>. What went wrong?', ['Forgot the subscript: H is 1.008 × 2', 'Used the atomic number for O', 'Forgot × 100', 'Nothing. It’s right.'], 'Diagnose: H₂O = 17.01 g/mol', '1.008 + 16.00 = 17.01 leaves out the subscript. H: 1.008 × 2 = 2.016, so H₂O = <b>18.02 g/mol</b>.'),
+    MC('In a lab, to find the % of an element in a sample, you divide the element’s mass by …', ['the total mass of the sample', 'the mass of the other element', 'its atomic mass', '100'], 'Lab: divide by what?', '% = mass of the part ÷ <b>total mass</b> × 100.'),
+    MC('Which has the larger % hydrogen by mass?', [fH('CH4') + ' (methane)', fH('C2H6') + ' (ethane)', 'They are the same', 'You can’t tell without a lab'], 'Larger % H: CH₄ or C₂H₆', 'CH₄: 4.032 ÷ 16.04 = 25.1% H. C₂H₆: 6.048 ÷ 30.07 = 20.1% H. <b>CH₄</b> has more.'),
+    MC('A 10.0 g sample and a 100. g sample of pure water are analyzed. How do their % H compare?', ['They are the same', 'The 100. g sample has a higher % H', 'The 10.0 g sample has a higher % H', 'The 100. g sample is 10 times higher'], '10 g vs 100 g sample of water', 'Percent composition doesn’t depend on the size of the sample. Water is always <b>11.2% H</b>.'),
+    MC('A student’s percents add up to <b>115%</b>. What does that mean?', ['There’s a mistake somewhere: recheck', 'The compound has extra mass', 'Round each to a whole number', 'It’s fine'], 'Percents add to 115%', 'Percents must add up to about 100%. 115% means <b>a mistake</b>.'),
+    MC('Which setup gives the % N in ' + fH('NH3') + ' (molar mass 17.03 g/mol)?', ['14.01 ÷ 17.03 × 100', '17.03 ÷ 14.01 × 100', '14.01 ÷ 3.02 × 100', '14.01 ÷ 17.03'], 'Setup: % N in NH₃', 'Part ÷ whole × 100: <b>14.01 ÷ 17.03 × 100</b> = 82.3%.'),
+    MC('In ' + fH('Fe2O3') + ', what is the mass of the <b>O part</b> used for % O?', ['48.00 (16.00 × 3)', '16.00', '19.00 (16.00 + 3)', '159.70'], 'O part in Fe₂O₃', 'There are 3 O atoms: 16.00 × 3 = <b>48.00</b>.')
+  ],
+  emp:[
+    qEmpPct('CH4'), qEmpPct('SO3', ['SO2']), qEmpPct('CH2O'), qEmpPct('Fe2O3', ['FeO2']), qEmpPct('P2O5', ['PO3', 'PO2']), qEmpPct('C3H8', ['CH3']), qEmpPct('Al2O3', ['AlO2']),
+    qEmpPct('CO2', ['CO']), qEmpPct('NO2', ['NO']), qEmpPct('N2O', ['NO2']), qEmpPct('NaCl'), qEmpPct('Fe3O4', ['FeO']), qEmpPct('C2H6O', ['CH3O']), qEmpPct('N2O5', ['NO3']),
+    qSimplify('C6H12O6', 'CH2O'), qSimplify('C2H6', 'CH3'), qSimplify('C4H10', 'C2H5'), qSimplify('H2O2', 'HO'), qSimplify('C6H6', 'CH'), qSimplify('N2O4', 'NO2'),
+    qMoles(40.0, 'C'), qMoles(6.7, 'H'), qMoles(53.3, 'O'), qMoles(69.9, 'Fe'), qMoles(25.0, 'S'), qMoles(30.4, 'N'),
+    NUM('You have <b>1.25 mol Fe</b> and <b>1.88 mol O</b>. Divide by the smallest. What is the ratio for <b>O</b>?', 1.88 / 1.25, '', [.03, .03], 'Ratio: 1.88 mol O ÷ 1.25', 'The smallest is 1.25. O: 1.88 ÷ 1.25 = <b>1.50</b>. (Then × 2 → Fe₂O₃.)'),
+    NUM('You have <b>2.17 mol N</b> and <b>4.35 mol O</b>. Divide by the smallest. What is the ratio for <b>O</b>?', 4.35 / 2.17, '', [.03, .03], 'Ratio: 4.35 mol O ÷ 2.17', 'The smallest is 2.17. O: 4.35 ÷ 2.17 = <b>2.00</b>. (NO₂)'),
+    NUM('You have <b>1.41 mol P</b> and <b>3.53 mol O</b>. Divide by the smallest. What is the ratio for <b>O</b>?', 3.53 / 1.41, '', [.03, .03], 'Ratio: 3.53 mol O ÷ 1.41', 'The smallest is 1.41. O: 3.53 ÷ 1.41 = <b>2.50</b>. (Then × 2 → P₂O₅.)'),
+    NUM('A compound is <b>52.2% C</b>. If you have a 100 g sample, how many grams of C is that?', 52.2, 'g', [.005, .05], '52.2% C → grams in 100 g', 'In a 100 g sample, 52.2% is <b>52.2 g</b>.'),
+    MC('Why do we pretend the sample is exactly 100 g?', ['So each percent becomes grams', 'Because every sample is 100 g', 'So the moles come out whole', 'To get the molar mass'], 'Why assume 100 g?', 'With 100 g, 40.0% → 40.0 g. <b>Percent becomes grams.</b>'),
+    MC('After you find the moles of each element, you divide each one by …', ['the smallest number of moles', 'the largest number of moles', 'the molar mass', '100'], 'Divide the moles by …', 'Divide by the <b>smallest</b> number of moles so it becomes 1.'),
+    MC('The mole ratio is <b>1 : 1.5</b>. What is the whole-number ratio?', ['2 : 3', '1 : 2', '1 : 1', '3 : 4'], 'Fix 1 : 1.5', '.5 → × 2: 1 × 2 = 2, 1.5 × 2 = 3 → <b>2 : 3</b>. Don’t round 1.5 to 2.'),
+    MC('The mole ratio is <b>1 : 1.33</b>. What is the whole-number ratio?', ['3 : 4', '1 : 1', '2 : 3', '1 : 2'], 'Fix 1 : 1.33', '.33 → × 3: 1 × 3 = 3, 1.33 × 3 = 4 → <b>3 : 4</b>.'),
+    MC('The mole ratio is <b>1 : 2.67</b>. What is the whole-number ratio?', ['3 : 8', '1 : 3', '2 : 5', '3 : 7'], 'Fix 1 : 2.67', '.67 → × 3: 1 × 3 = 3, 2.67 × 3 = 8 → <b>3 : 8</b>.'),
+    MC('Which setup changes <b>24.0 g of C</b> into moles?', [facBtn('24.0', 'g C', '1', 'mol C', '12.01', 'g C'), facBtn('24.0', 'g C', '12.01', 'g C', '1', 'mol C'), facBtn('24.0', 'g C', '1', 'mol C', '6', 'g C'), facBtn('24.0', 'g C', '1', 'mol C', '100', 'g C')], 'g → mol setup for 24.0 g C', 'g goes on the bottom so it cancels: 24.0 g/1 × <b>1 mol / 12.01 g</b> = 2.00 mol.'),
+    MC('A student’s ratios came out <b>0.50 and 1.00</b>. What mistake did they make?', ['Divided by the largest instead of the smallest', 'Forgot × 100', 'Rounded 1.5 to 2', 'Nothing. That’s right.'], 'Diagnose: ratios 0.50 and 1.00', 'Dividing by the smallest makes the smallest 1 and the rest 1 or more. A ratio below 1 means they <b>divided by the largest</b>.'),
+    MC('Which one is an empirical formula (already the simplest ratio)?', [fH('CH2'), fH('C2H4'), fH('C6H6'), fH('H2O2')], 'Which is empirical?', 'CH₂ can’t be simplified. C₂H₄, C₆H₆ and H₂O₂ can all be divided down.')
+  ],
+  mol:[
+    qEFM('CH2O'), qEFM('CH'), qEFM('NO2'), qEFM('CH2'), qEFM('P2O5'), qEFM('C2H5'),
+    qN('CH2O', 'C6H12O6'), qN('CH', 'C6H6'), qN('NO2', 'N2O4'), qN('CH2', 'C3H6'), qN('C2H5', 'C4H10'), qN('P2O5', 'P4O10'),
+    qMolF('CH2O', 'C6H12O6'), qMolF('CH', 'C6H6'), qMolF('NO2', 'N2O4'), qMolF('CH2', 'C3H6'), qMolF('C2H5', 'C4H10'), qMolF('P2O5', 'P4O10'), qMolF('HO', 'H2O2'),
+    qMolF('CH2O', 'C2H4O2'), qMolF('CH3', 'C2H6'), qMolF('C4H5N2O', 'C8H10N4O2'), qMolF('C5H7N', 'C10H14N2'), qMolF('NO2', 'NO2'),
+    MC(fH('CH2O') + ' × 6 = ?', [fH('C6H12O6'), fH('C6H2O'), fH('C7H8O7'), fH('C6H12O')], 'CH₂O × 6', 'Multiply every subscript by 6: C 1 × 6, H 2 × 6, O 1 × 6 → <b>C₆H₁₂O₆</b>.'),
+    MC('How do you find n?', ['molar mass ÷ empirical formula mass', 'empirical formula mass ÷ molar mass', 'molar mass × empirical formula mass', 'molar mass − empirical formula mass'], 'How to find n', '<b>n = molar mass ÷ empirical formula mass</b>. The bigger number goes on top.'),
+    MC('A student got <b>n = 0.167</b>. What went wrong?', ['Divided by the wrong mass (upside down)', 'Forgot × 100', 'Rounded 1.5 to 2', 'Nothing. n can be 0.167.'], 'Diagnose: n = 0.167', 'n is always a whole number, 1 or more. 0.167 means they did empirical ÷ molar mass. <b>Molar mass ÷ empirical formula mass.</b>'),
+    MC('A student wrote CH₂O × 6 = <b>C₆H₂O</b>. What’s wrong?', ['They multiplied only the first subscript', 'They added instead of multiplied', 'n should be 2', 'Nothing. It’s right.'], 'Diagnose: CH₂O × 6 = C₆H₂O', 'Multiply <b>every</b> subscript by n: C₆H₁₂O₆.'),
+    MC('n must always be …', ['a whole number (1, 2, 3 …)', 'less than 1', 'a decimal like 1.5', 'the molar mass'], 'n must be …', 'A molecule can’t have part of an atom, so n is a <b>whole number</b>.'),
+    MC('Which two compounds have the same empirical formula?', [fH('C2H2') + ' and ' + fH('C6H6'), fH('C2H4') + ' and ' + fH('C2H6'), fH('H2O') + ' and ' + fH('H2O2'), fH('CO') + ' and ' + fH('CO2')], 'Same empirical formula', 'C₂H₂ ÷ 2 = CH and C₆H₆ ÷ 6 = CH. Both are <b>CH</b>.'),
+    MC('What does the molecular formula tell you that the empirical formula doesn’t?', ['The actual number of atoms in one molecule', 'The simplest ratio of atoms', 'The percent by mass', 'The color of the compound'], 'Molecular vs. empirical', 'The empirical formula is the simplest ratio. The molecular formula is the <b>actual number of atoms</b>.'),
+    MC('A student says the empirical formula mass of CH₂O is <b>29.02 g/mol</b>. What went wrong?', ['Forgot the subscript: H is 1.008 × 2', 'Divided by the wrong mass', 'Used the atomic number', 'Nothing. It’s right.'], 'Diagnose: CH₂O = 29.02', '12.01 + 1.008 + 16.00 = 29.02 leaves out the 2. H: 1.008 × 2 = 2.016 → <b>30.03 g/mol</b>.'),
+    MC('Which is <b>NOT</b> a possible molecular formula for the empirical formula ' + fH('CH2') + '?', [fH('C3H8'), fH('C2H4'), fH('C3H6'), fH('C4H8')], 'Not a multiple of CH₂', 'C₂H₄, C₃H₆ and C₄H₈ are CH₂ × 2, 3, 4. <b>C₃H₈</b> is not (H would need to be 6).')
+  ]
+};
+
+var QZ = {sel:null, note:null};
+function quizItem(i){ return BANK[S.topic][i]; }
+function drawQuestions(){
+  var all = BANK[S.topic].map(function(q, i){ return i; }), num = shuffle(all.filter(function(i){ return BANK[S.topic][i].type === 'num'; })), mc = shuffle(all.filter(function(i){ return BANK[S.topic][i].type === 'mc'; }));
+  var chosen = num.slice(0, 4).concat(mc.slice(0, 4)), rest = shuffle(all.filter(function(i){ return chosen.indexOf(i) < 0; }));
+  while (chosen.length < 10) chosen.push(rest.pop());
+  return shuffle(chosen);
+}
+function startQuiz(){
+  var qz = C.quiz; qz.attempts++;
+  qz.cur = {attempt:qz.attempts, ids:drawQuestions(), idx:0, results:[], ord:{}, finished:null};
+  QZ.sel = null; QZ.note = null; KP.s = ''; save(); render();
+}
+function quizLockHTML(){
+  var lc = cntDone(TD.stops, C.learn.done), n = TD.stops.length, pr = C.prac;
+  function req(ok, txt){ return '<li><span class="box' + (ok ? ' on' : '') + '">' + (ok ? '✓' : '') + '</span><span>' + (ok ? 'Done: ' : 'Still needed: ') + txt + '</span></li>'; }
+  return '<div class="lockpanel"><h2>🔒 The ' + esc(TD.name) + ' Quiz is locked</h2><p>Finish these to unlock it:</p><ul class="reqlist">' +
+    req(lc >= n, 'Learn: answer every stop (' + lc + '/' + n + ')') + req(!!pr.done, 'Practice: 3 in a row with no mistakes (best streak ' + pr.best + '/3)') + '</ul>' +
+    '<div class="nextrow"><button class="big" data-act="tab" data-arg="learn">Go to Learn</button><button class="big ghost" data-act="tab" data-arg="prac">Go to Practice</button></div></div>';
+}
+function renderQuiz(){
+  var qz = C.quiz, cur = qz.cur, h = '';
+  RIGHT.innerHTML = '<div class="panel">' + ptPanel({}) + '</div>';
+  if (!unlocked('quiz')){ LEFT.innerHTML = quizLockHTML(); return; }
+  if (!cur){
+    LEFT.innerHTML = '<div class="cband" style="background:' + TD.band + ';color:' + TD.bandTxt + '">' + esc(TD.name.toUpperCase()) + ' QUIZ</div>' +
+      '<p class="teach">10 questions drawn at random from a bank of ' + BANK[S.topic].length + ': some multiple choice, some you calculate and type on the keypad (use your calculator; no sig figs or units needed). You get feedback after each answer. Unlimited retakes.</p>' +
+      '<p class="teach"><b>Attempts so far: ' + qz.attempts + (qz.best !== null ? ' · Best score: ' + qz.best + '/10' : '') + '</b></p>' +
+      '<div class="nextrow"><button class="big green" data-act="qstart">' + (qz.attempts ? 'Start a new attempt' : 'Start the quiz') + ' ▶</button></div>';
+    return;
+  }
+  if (cur.idx >= cur.ids.length){ renderScore(); return; }
+  var q = quizItem(cur.ids[cur.idx]), res = cur.results[cur.idx], answered = !!res, score = cur.results.filter(function(r){ return r.ok; }).length;
+  h += '<div class="qtop"><span>Question ' + (cur.idx + 1) + ' of ' + cur.ids.length + '</span><span>Attempt #' + cur.attempt + ' · Score so far: ' + score + '</span></div>';
+  var ans = '', fb = '';
+  if (q.type === 'mc'){
+    if (!cur.ord[cur.idx]) cur.ord[cur.idx] = shuffle(q.choices.map(function(c, k){ return k; }));
+    ans = '<div class="choices">' + cur.ord[cur.idx].map(function(k){
+      var cls = 'opt';
+      if (answered){ if (k === 0) cls += ' right'; else if (k === res.sel) cls += ' wrong'; }
+      else if (QZ.sel === k) cls += ' sel';
+      var mark = answered ? (k === 0 ? '✓ ' : k === res.sel ? '✗ ' : '') : '';
+      return '<button class="' + cls + '" data-act="qpick" data-arg="' + k + '"' + (answered ? ' disabled' : '') + '>' + mark + q.choices[k] + '</button>';
+    }).join('') + '</div>';
+    if (!answered) ans += '<div class="nextrow" style="margin-top:8px"><button class="big" data-act="qcheck"' + (QZ.sel === null ? ' disabled' : '') + '>Check answer</button></div>';
+  } else if (answered){
+    ans = '<div class="kpd" style="max-width:320px">' + esc(res.sel) + (q.unit ? ' <small>' + esc(q.unit) + '</small>' : '') + '</div>';
+  }
+  if (!answered && QZ.note) fb = fbHTML(QZ.note);
+  if (answered){
+    var corr = res.ok ? '' : 'Correct answer: <b>' + (q.type === 'mc' ? q.choices[0] : fmtAns(q)) + '</b>. ';
+    fb = fbHTML({ok:res.ok, title:res.ok ? 'Correct!' : 'Not quite.', why:corr + q.exp});
+    fb += '<div class="nextrow" style="margin-top:8px"><button class="big" data-act="qnext">' + (cur.idx === cur.ids.length - 1 ? 'See my score card ▶' : 'Next question ▶') + '</button></div>';
+  }
+  var side = sideDock(), dock = q.type === 'num' && !answered ? dockHTML('Your answer', q.unit, side) : '';
+  h += qbox('QUESTION ' + (cur.idx + 1) + ' OF ' + cur.ids.length, q.q, dock ? 'Do the math on your calculator, then type the answer on the keypad' + (side ? ' (right)' : ' below') + '.' : '', ans, fb);
+  LEFT.innerHTML = h + (side ? '' : dock);
+  if (side && dock) RIGHT.innerHTML = '<div class="panel">' + dock + ptPanel({}) + '</div>';
+}
+function fmtAns(q){ var a = q.ans, s = Math.abs(a) >= 100 ? f2(a) : Math.abs(a) >= 10 ? (q.unit === 'g/mol' ? f2(a) : f1(a)) : Number.isInteger(a) ? String(a) : (q.unit === 'mol' ? p3(a) : f2(a)); return s + (q.unit ? ' ' + q.unit : ''); }
+function quizCheck(){
+  var cur = C.quiz.cur; if (!cur || cur.results[cur.idx]) return;
+  var q = quizItem(cur.ids[cur.idx]), ok, sel;
+  if (q.type === 'mc'){ if (QZ.sel === null) return; sel = QZ.sel; ok = sel === 0; }
+  else {
+    var x = kpVal(); if (x === null){ toast('Type your answer on the keypad first.'); return; }
+    sel = cleanTyped(KP.s); ok = close(x, q.ans, q.tol);
+    if (!ok && tooRounded(x, q.ans)){ QZ.note = {note:true, title:'Too rounded: try again', why:ROUNDMSG}; KP.fresh = false; render(); return; }
+  }
+  QZ.note = null;
+  cur.results[cur.idx] = {short:q.short, ok:ok, sel:sel};
+  QZ.sel = null; KP.s = ''; save(); render();
+}
+function quizNext(){
+  var cur = C.quiz.cur; if (!cur) return;
+  cur.idx++; QZ.sel = null; QZ.note = null; KP.s = '';
+  if (cur.idx >= cur.ids.length){
+    cur.finished = Date.now();
+    var sc = cur.results.filter(function(r){ return r.ok; }).length, qz = C.quiz;
+    qz.done = 1; qz.best = qz.best === null ? sc : Math.max(qz.best, sc);
+  }
+  save(); render(); LEFT.scrollTop = 0; window.scrollTo(0, 0);
+}
+
+/* ---------- Score card (from periodic-trends.html, with the topic name) ---------- */
+var CARD_TITLE = 'Percent Composition, Empirical & Molecular – Score Card', CARD_URL = PAGE;
+function whenText(d){ try { return d.toLocaleString('en-US', {weekday:'short', year:'numeric', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); } catch (e){ return d.toString(); } }
+function drawCard(){
+  var cur = C.quiz.cur, r = cur.results, score = r.filter(function(x){ return x.ok; }).length, W = 1000, rowH = 50, top = 322, H = top + r.length * rowH + 70;
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var c = cv.getContext('2d'), F = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  c.fillStyle = TD.head; c.fillRect(0, 0, W, 124);
+  c.fillStyle = '#fff'; c.font = '700 34px ' + F; c.textBaseline = 'alphabetic'; c.fillText(CARD_TITLE, 40, 64);
+  c.font = '24px ' + F; c.fillText(CARD_URL, 40, 104);
+  c.fillStyle = TD.band; c.fillRect(40, 140, 920, 52);
+  c.fillStyle = TD.bandTxt; c.font = '900 30px ' + F; c.fillText('TOPIC: ' + TD.name.toUpperCase(), 58, 177);
+  c.fillStyle = '#111'; c.font = '24px ' + F;
+  c.fillText('Date/time: ' + whenText(new Date(cur.finished || Date.now())), 40, 236);
+  c.fillText('Attempt #' + cur.attempt, 40, 272);
+  c.textAlign = 'right'; c.font = '20px ' + F; c.fillText('Score', 960, 222);
+  c.font = '700 60px ' + F; c.fillText(score + ' / ' + r.length, 960, 280);
+  c.textAlign = 'left';
+  c.strokeStyle = TD.head; c.lineWidth = 3; c.beginPath(); c.moveTo(40, 296); c.lineTo(960, 296); c.stroke();
+  r.forEach(function(x, i){
+    var y = top + i * rowH, cy = y + 8;
+    if (i % 2){ c.fillStyle = '#f2f5fb'; c.fillRect(30, y - 22, 940, rowH); }
+    c.fillStyle = x.ok ? '#1b7f3b' : '#b3261e'; c.beginPath(); c.arc(62, cy - 8, 16, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = '#fff'; c.lineWidth = 4; c.beginPath();
+    if (x.ok){ c.moveTo(54, cy - 8); c.lineTo(60, cy - 1); c.lineTo(71, cy - 16); } else { c.moveTo(55, cy - 15); c.lineTo(69, cy - 1); c.moveTo(69, cy - 15); c.lineTo(55, cy - 1); }
+    c.stroke();
+    c.fillStyle = '#111'; c.font = '22px ' + F;
+    var t = (i + 1) + '. ' + x.short, full = t;
+    while (c.measureText(t).width > 720 && t.length > 4) t = t.slice(0, -2);
+    if (t !== full) t += '…';
+    c.fillText(t, 95, cy);
+    c.textAlign = 'right'; c.font = '700 20px ' + F; c.fillStyle = x.ok ? '#145c2b' : '#8c1d18'; c.fillText(x.ok ? '✓ Correct' : '✗ Missed', 960, cy); c.textAlign = 'left';
+  });
+  c.fillStyle = '#444'; c.font = '18px ' + F; c.fillText(TD.title + ' · ' + CARD_URL, 40, H - 26);
+  return cv;
+}
+function cardSummaryText(){
+  var cur = C.quiz.cur, r = cur.results, score = r.filter(function(x){ return x.ok; }).length;
+  return [CARD_TITLE, 'Topic: ' + TD.name.toUpperCase(), CARD_URL, 'Date/time: ' + whenText(new Date(cur.finished || Date.now())), 'Attempt #: ' + cur.attempt, 'Score: ' + score + '/' + r.length, '']
+    .concat(r.map(function(x, i){ return (i + 1) + '. ' + (x.ok ? '✓' : '✗') + ' ' + x.short; })).concat(['', '(My score card image is attached.)']).join('\n');
+}
+var CARDCV = null;
+function renderScore(){
+  var cur = C.quiz.cur, r = cur.results, score = r.filter(function(x){ return x.ok; }).length;
+  LEFT.innerHTML = '<div class="cband" style="background:' + TD.band + ';color:' + TD.bandTxt + '">' + esc(TD.name.toUpperCase()) + ' QUIZ</div><h2 style="margin:4px 0;color:#1f3a5f">Quiz complete: ' + score + ' / ' + r.length + '</h2>' +
+    '<p class="teach">Download your score card, then email it (or copy it) to your teacher. Step 1: Download PNG. Step 2: Email via Gmail and attach the file. Or just show your teacher this screen.</p>' +
+    '<div class="nextrow"><button class="big" data-act="cardpng">⬇ Download PNG</button><button class="big ghost" data-act="cardcopy">📋 Copy image</button><button class="big ghost" data-act="cardmail">✉ Email via Gmail</button><button class="big ghost" data-act="qstart">↻ Retake quiz (new attempt)</button></div>' +
+    '<div class="qhint" id="cardmsg" aria-live="polite" style="min-height:1.3em"></div><div class="cardwrap" id="cardwrap"></div>';
+  CARDCV = drawCard();
+  document.getElementById('cardwrap').appendChild(CARDCV);
+}
+function cardMsg(t){ var el = document.getElementById('cardmsg'); if (el) el.textContent = t; }
+function cardFile(){ return TD.q + '-quiz-score-card-attempt-' + C.quiz.cur.attempt + '.png'; }
+
+/* ===================================================================
+   RENDER + ACTIONS (from molarity-dilution.html)
+   =================================================================== */
+function render(){
+  syncC();
+  ensureValid();
+  if (!unlocked(C.tab)) C.tab = 'learn';
+  var work = C.tab !== 'learn';
+  MAIN.classList.toggle('wk', work); document.documentElement.classList.toggle('wkm', work);
+  KP.on = work;
+  renderTabs();
+  if (C.tab === 'learn') renderLearn();
+  else if (C.tab === 'prac') renderPractice();
+  else renderQuiz();
+  fitEqs();
+}
+function goTab(t){
+  if (!unlocked(t)){ modal('<h3>🔒 ' + esc(LOCKMSG[t]) + '</h3><p>The parts unlock in order: Learn → Practice → Quiz. The Quiz opens after 3 Practice problems in a row with no mistakes.</p><div class="mbtns"><button class="big" data-act="close">OK</button></div>'); return; }
+  closeModal();
+  C.tab = t; LV.pick = null; LV.wrong = null; KP.s = ''; save(); render();
+  if (t === 'learn') startStop();
+  LEFT.scrollTop = 0; RIGHT.scrollTop = 0;
+}
+function startStop(){ LV.pick = null; LV.wrong = null; render(); playFrames(); }
+function setTopic(t){
+  if (TKEYS.indexOf(t) < 0 || S.topic === t) return;
+  S.topic = t; closeModal(); KP.s = ''; QZ.sel = null; QZ.note = null; LV.pick = null; LV.wrong = null; clearInterval(LV.timer); PT.pick = 0;
+  save(); render();
+  if (C.tab === 'learn') playFrames();
+  LEFT.scrollTop = 0; window.scrollTo(0, 0);
+  toast(TOPIC[t].name.toUpperCase() + ' (' + TOPIC[t].sub + '). Each topic saves its own progress.');
+}
+function resetTopic(k){ S[k] = freshT(); }
+function gearModal(armed){
+  modal('<h3>⚙ Reset progress</h3><p>Progress is saved in this browser. Resetting can’t be undone.</p>' +
+    '<div class="mbtns" style="flex-direction:column;align-items:stretch">' +
+    '<button class="big' + (armed === 'one' ? ' red' : ' ghost') + '" data-act="reset" data-arg="one">' + (armed === 'one' ? 'Tap again to erase ' + esc(TD.name) : 'Reset this topic: ' + esc(TD.name)) + '</button>' +
+    '<button class="big' + (armed === 'all' ? ' red' : ' ghost') + '" data-act="reset" data-arg="all">' + (armed === 'all' ? 'Tap again to erase ALL 3 topics' : 'Reset all 3 topics') + '</button>' +
+    '<button class="big" data-act="close">Cancel</button></div>');
+}
+var ARMED = null;
+function doCardBlob(cb){ var cv = CARDCV || drawCard(); if (cv.toBlob) cv.toBlob(function(b){ cb(b, cv); }, 'image/png'); else cb(null, cv); }
+
+var ACT = {
+  tab:function(a){ goTab(a); },
+  close:function(){ closeModal(); ARMED = null; },
+  ptopen:function(){ openPT(); },
+  gear:function(){ ARMED = null; gearModal(null); },
+  reset:function(a){
+    if (ARMED !== a){ ARMED = a; gearModal(a); return; }
+    if (a === 'all') S = fresh(); else resetTopic(S.topic);
+    S.topic = S.topic || 'pct'; ARMED = null; closeModal(); KP.s = ''; flush(); render(); if (C.tab === 'learn') playFrames();
+    toast(a === 'all' ? 'All progress erased.' : TD.name + ' progress erased.');
+  },
+  el:function(a){
+    var z = +a; PT.pick = z;
+    var info = document.getElementById('ptInfoM') || document.getElementById('ptInfo');
+    var p = C.tab === 'prac' && C.prac.p, s = p && p.steps[p.cur];
+    if (s && s.t === 'am' && !modalEl){ KP.s = massStr(z); KP.fresh = false; if (p.bad){ p.bad = null; } }
+    document.querySelectorAll('.pt .c.pick').forEach(function(b){ b.classList.remove('pick'); });
+    document.querySelectorAll('.pt .c[data-arg="' + z + '"]').forEach(function(b){ b.classList.add('pick'); });
+    if (info) info.innerHTML = ptInfo();
+    kpPaint();
+  },
+  /* learn */
+  lstop:function(a){ C.learn.cur = a; save(); startStop(); LEFT.scrollTop = 0; },
+  lopt:function(a){
+    var st = stopById(C.learn.cur), o = st.opts[+a];
+    if (o.ok){ LV.pick = +a; LV.wrong = null; C.learn.done[st.id] = 1; save(); }
+    else LV.wrong = +a;
+    render();
+  },
+  lnext:function(){ var l = ids(TD.stops), i = l.indexOf(C.learn.cur); if (i < l.length - 1){ C.learn.cur = l[i + 1]; save(); startStop(); LEFT.scrollTop = 0; } else goTab('prac'); },
+  /* keypad (practice + quiz) */
+  kp:function(a){
+    if (KP.fresh && /^[\d.]$/.test(a)){ KP.s = ''; }
+    KP.fresh = false;
+    var p = C.tab === 'prac' && C.prac.p; if (p && p.bad){ p.bad = null; var cc = document.getElementById('curcell'); if (cc) cc.className = cc.className.replace(' bad shake', ' cur glow'); }
+    kpKey(a);
+  },
+  kchk:function(){ if (C.tab === 'prac') pSubmit(kpVal()); else if (C.tab === 'quiz') quizCheck(); },
+  /* practice */
+  pchoice:function(a){ pSubmit(null, +a); },
+  showme:function(){ showMe(); },
+  pnext:function(){ newPracProblem(); save(); render(); LEFT.scrollTop = 0; window.scrollTo(0, 0); },
+  /* quiz */
+  qstart:function(){ startQuiz(); LEFT.scrollTop = 0; },
+  qpick:function(a){ var cur = C.quiz.cur; if (!cur || cur.results[cur.idx]) return; QZ.sel = +a; render(); },
+  qcheck:function(){ quizCheck(); },
+  qnext:function(){ quizNext(); },
+  cardpng:function(){
+    var fname2 = cardFile();
+    doCardBlob(function(b, cv){
+      function go(url){ var a = document.createElement('a'); a.href = url; a.download = fname2; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); if (url.indexOf('blob:') === 0) URL.revokeObjectURL(url); }, 1500); }
+      if (b) go(URL.createObjectURL(b)); else go(cv.toDataURL('image/png'));
+      cardMsg('Saved as ' + fname2 + ' (check your Downloads).');
+    });
+  },
+  cardcopy:function(){
+    var cv = CARDCV || drawCard();
+    if (!(navigator.clipboard && window.ClipboardItem && cv.toBlob)){ cardMsg('Copying images is not supported in this browser. Use Download PNG instead.'); return; }
+    try {
+      var item = new ClipboardItem({'image/png':new Promise(function(res){ cv.toBlob(res, 'image/png'); })});
+      navigator.clipboard.write([item]).then(function(){ cardMsg('Score card copied! Paste it where your teacher asked.'); }, function(){ cardMsg('Copy was blocked. Use Download PNG instead.'); });
+    } catch (e){ cardMsg('Copy was blocked. Use Download PNG instead.'); }
+  },
+  cardmail:function(){
+    var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(CARD_TITLE + ' (' + TD.name + ')') + '&body=' + encodeURIComponent(cardSummaryText());
+    window.open(url, '_blank', 'noopener');
+    cardMsg('Gmail opened in a new tab. Add your teacher’s address and attach the PNG you downloaded.');
+  }
+};
+
+SW.addEventListener('click', function(e){ var seg = e.target.closest('.seg'); if (seg) setTopic(seg.getAttribute('data-topic')); });
+SW.addEventListener('keydown', function(e){
+  var i = TKEYS.indexOf(S.topic);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ e.preventDefault(); setTopic(TKEYS[Math.max(0, i - 1)]); SW.querySelector('[data-topic="' + S.topic + '"]').focus(); }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); setTopic(TKEYS[Math.min(2, i + 1)]); SW.querySelector('[data-topic="' + S.topic + '"]').focus(); }
+});
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  var fn = ACT[el.dataset.act]; if (fn) fn(el.dataset.arg, el);
+});
+/* a physical keyboard also works (optional; the on-screen keypad is all students need) */
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){ ACT.close(); return; }
+  if (modalEl || !document.getElementById('dock')) return;
+  if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (/^[0-9.]$/.test(e.key)){ e.preventDefault(); ACT.kp(e.key); }
+  else if (e.key === 'Backspace'){ e.preventDefault(); ACT.kp('⌫'); }
+  else if (e.key === 'Enter' && !(e.target && e.target.tagName === 'BUTTON')){ e.preventDefault(); ACT.kchk(); }
+});
+var lastSide = sideDock();
+window.addEventListener('resize', function(){ var sd = sideDock(); if (sd !== lastSide && C.tab !== 'learn'){ lastSide = sd; render(); } else lastSide = sd; fitEqs(); });
+
+/* ---------- start ---------- */
+render();
+if (C.tab === 'learn') playFrames();
+var anyProgress = cntDone(TD.stops, C.learn.done) || C.prac.count || C.quiz.attempts;
+if (hadSave && anyProgress) setTimeout(function(){ toast('Welcome back — you’re right where you left off'); }, 300);
+window.__T = {S:function(){ return S; }, C:function(){ return C; }, expect:expect, check:check, diag:diag, skey:skey, BANK:BANK, POOL:POOL, genEmp:genEmp, genMol:genMol, genPF:genPF, genLab:genLab, demo:demo, render:render, setTopic:setTopic, goTab:goTab, pSubmit:pSubmit, newPracProblem:newPracProblem, KP:KP, correctF:correctF, fmOpts:fmOpts};
+})();
+</script>
+</body>
+</html>
