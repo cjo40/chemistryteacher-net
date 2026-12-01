@@ -8,6 +8,7 @@
   "about_site": "ChemistryTeacher.net is made by a high school chemistry teacher with about twenty years in the classroom. Each activity was built to fix a spot where students usually get stuck, then tested with real classes. Teachers are welcome to use every activity with their students for free. Please link to the page here instead of re-posting the files.",
   "license": "Free for classroom use. Please link to ChemistryTeacher.net rather than re-hosting.",
   "units": [
+    "Lab Safety & Equipment",
     "Measurement & Math",
     "Matter & Change",
     "Atomic Structure",
@@ -364,7 +365,25 @@
     "/empirical-formula-practice": "/percent-composition",
     "/molecular-formula-practice": "/percent-composition",
     "/percent-composition-empirical-formula": "/percent-composition",
-    "/empirical-formula-from-percent": "/percent-composition"
+    "/empirical-formula-from-percent": "/percent-composition",
+    "/safety": "/lab-safety",
+    "/lab-safety-rules": "/lab-safety",
+    "/safety-rules": "/lab-safety",
+    "/chemistry-lab-safety": "/lab-safety",
+    "/lab-safety-quiz": "/lab-safety",
+    "/safety-contract": "/lab-safety",
+    "/lab-safety-contract": "/lab-safety",
+    "/safety-equipment": "/lab-safety",
+    "/ghs-pictograms": "/lab-safety",
+    "/hazard-pictograms": "/lab-safety",
+    "/hazard-symbols": "/lab-safety",
+    "/spot-the-hazard": "/lab-safety",
+    "/lab-equipment": "/lab-safety?topic=equipment",
+    "/equipment": "/lab-safety?topic=equipment",
+    "/chemistry-lab-equipment": "/lab-safety?topic=equipment",
+    "/lab-equipment-names": "/lab-safety?topic=equipment",
+    "/lab-equipment-quiz": "/lab-safety?topic=equipment",
+    "/lab-tools": "/lab-safety?topic=equipment"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1595,6 +1614,41 @@
         "Quiz: unlocks after Learn and Practice. 10 random questions with feedback after each, then download, copy or email the score card."
       ],
       "classroom": "Teach one topic per day: % Composition, then Empirical, then Molecular (about 20–40 minutes each). Link straight to a topic with ?topic=percent, ?topic=empirical or ?topic=molecular, and add ?unlock=all to open every section for a demo. The big switch and % complete under it can be read from across the room. Students use their own calculator (built around the TI-30XIIS) and can turn in the quiz score card on Google Classroom.",
+      "bar": "tl"
+    },
+    "lab-safety": {
+      "name": "Lab Safety & Equipment",
+      "title": "Chemistry Lab Safety Rules & Lab Equipment Names: Photos, Videos, Practice & Quiz",
+      "description": "Free interactive lab safety and lab equipment activity for high school chemistry: safety rules with real photos and videos, Spot the Hazard, Safe or Unsafe swipe, GHS pictograms, equipment names and uses, and a quiz.",
+      "unit": "Lab Safety & Equipment",
+      "order": 0,
+      "card": "Learn the lab safety rules and the name and job of every piece of lab equipment, with real classroom photos and short videos. Spot the Hazard, swipe Safe or Unsafe, match GHS pictograms, drag equipment labels, then take a 10-question quiz for each topic.",
+      "topics": [
+        "lab safety rules",
+        "safety contract",
+        "goggles",
+        "dress for lab",
+        "eyewash station",
+        "safety shower",
+        "fire extinguisher",
+        "fire blanket",
+        "fume hood",
+        "broken glass",
+        "GHS hazard pictograms",
+        "lab equipment names",
+        "measures vs holds liquids",
+        "graduated cylinder and meniscus",
+        "Bunsen burner and hot plate",
+        "beaker tongs and test tube holder"
+      ],
+      "about": "A first-week-of-school activity for students who are new to the chemistry lab. A big 2-position switch at the top picks the topic: LAB SAFETY or EQUIPMENT. Each topic has its own Learn → Practice → Quiz and its own % complete under the switch, so the teacher can check screens from across the room. Lab Safety has 28 rules from a typical high school student safety contract, written in simple words and grouped into 8 sections: behavior, your work area, dress for lab, safety equipment (eyewash, safety shower, fire extinguisher, fire blanket, broken-glass box, exits, goggles and waste, fume hood, aprons), accidents, handling chemicals, glassware and heat, and the 6 GHS hazard pictograms. Every rule has a real photo or short video showing the safe or unsafe way (✓ or ✗). Safety practice has 4 types: Spot the Hazard (tap every hazard in a lab photo), Safe or Unsafe? (swipe left for UNSAFE, right for SAFE), What do you do if…? and Match the pictogram. Equipment uses real classroom photos of 23 pieces in 7 groups: measuring mass, measures vs holds liquids, measuring volume (graduated cylinder, buret, pipet, reading the meniscus), holding, heating (hot plate, Bunsen burner, ring stand set-up), gripping hot things (beaker tongs, test tube holder, test tube clamp, forceps) and other tools, each with what it looks like, what it's for and what not to do. Equipment practice has Drag the labels, Which tool for the job? and Set up the station. Mastery is 3 correct in a row with no mistakes for each practice type, and the Quiz unlocks after Learn and Practice. Each Quiz is 10 random questions from a bank of 40+ per topic, with feedback after each and a score card showing the topic to download, copy or email. Works on touchscreen Chromebooks and iPads with no typing. Progress saves on the device. No student names are collected.",
+      "how": [
+        "Pick the topic with the big switch at the top: LAB SAFETY or EQUIPMENT. Each topic saves its own progress.",
+        "Learn: read each rule or piece of equipment and look at the photo or video. Tap Next rule to go through every card in a section.",
+        "Practice: do each practice type until you get 3 in a row with no mistakes. In Safe or Unsafe?, swipe left for UNSAFE and right for SAFE.",
+        "Quiz: unlocks after Learn and Practice. 10 random questions with feedback after each, then download, copy or email the score card."
+      ],
+      "classroom": "Use it in the first week before the first lab, before students sign the safety contract. Teach one topic per day: Lab Safety, then Equipment (about 20–40 minutes each). Link straight to a topic with ?topic=safety or ?topic=equipment, and add ?unlock=all to open every section for a demo. The big switch and % complete under it can be read from across the room. Students can turn in the quiz score card on Google Classroom.",
       "bar": "tl"
     }
   }

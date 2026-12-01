@@ -6,9 +6,15 @@ Free for classroom use. Please link to ChemistryTeacher.net rather than re-hosti
 
 <!-- ACTIVITIES:START (made by make_readme.py from site.json; edit site.json, not this list) -->
 
-## All activities (35)
+## All activities (36)
 
 Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones) and needs no login. Open them at [chemistryteacher.net](https://chemistryteacher.net).
+
+### Lab Safety & Equipment
+
+| Activity | What students do | Topics |
+|---|---|---|
+| **[Lab Safety & Equipment](https://chemistryteacher.net/lab-safety)** | Learn the lab safety rules and the name and job of every piece of lab equipment, with real classroom photos and short videos. Spot the Hazard, swipe Safe or Unsafe, match GHS pictograms, drag equipment labels, then take a 10-question quiz for each topic. | lab safety rules, safety contract, goggles, dress for lab, eyewash station, safety shower, fire extinguisher, fire blanket |
 
 ### Measurement & Math
 
