@@ -6,7 +6,7 @@ Free for classroom use. Please link to ChemistryTeacher.net rather than re-hosti
 
 <!-- ACTIVITIES:START (made by make_readme.py from site.json; edit site.json, not this list) -->
 
-## All activities (34)
+## All activities (35)
 
 Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones) and needs no login. Open them at [chemistryteacher.net](https://chemistryteacher.net).
 
@@ -30,6 +30,7 @@ Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones
 | **[Physical vs Chemical Changes](https://chemistryteacher.net/physical-chemical-changes)** | Test 11 substances with heat, acid, water, a magnet and fire on a virtual lab bench, spot real vs. fake evidence, and classify physical vs chemical. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/physical-chemical-changes-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/physical-chemical-changes-worksheet.docx) | physical properties, chemical properties, physical changes, chemical changes, evidence of a chemical change, precipitate, gas production, color change |
 | **[Balancing Chemical Equations](https://chemistryteacher.net/balancing-equations)** | Balance equations by tapping + and − on the coefficients. Molecule models multiply on screen, an atom tally turns green when each element matches, and a 10-question quiz checks it all. | balancing chemical equations, law of conservation of mass, coefficients vs subscripts, counting atoms, coefficient × subscript, lowest whole-number ratio, synthesis, decomposition |
 | **[Types of Chemical Reactions](https://chemistryteacher.net/types-of-reactions)** | Watch real lab demos (burning magnesium, copper carbonate, zinc in copper sulfate, a white precipitate, burning alcohol, acid + base), name the evidence, and classify each reaction. Includes equation parts, state symbols and a 10-question quiz. | types of chemical reactions, synthesis, decomposition, single replacement, double replacement, combustion, acid–base neutralization, reactants and products |
+| **[Percent Composition, Empirical & Molecular Formulas](https://chemistryteacher.net/percent-composition)** | Find percent composition from a formula or lab masses, turn percents into an empirical formula (100 g → moles → ÷ smallest → whole numbers), and multiply up to the molecular formula. Every step box is checked, with a 10-question quiz per topic. | percent composition, percent by mass, molar mass, empirical formula, molecular formula, assume a 100 g sample, grams to moles, dimensional analysis |
 
 ### Atomic Structure
 

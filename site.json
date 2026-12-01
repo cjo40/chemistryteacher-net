@@ -352,7 +352,19 @@
     "/evidence-of-a-chemical-reaction": "/types-of-reactions",
     "/evidence-of-chemical-reactions": "/types-of-reactions",
     "/reactants-and-products": "/types-of-reactions",
-    "/precipitate": "/types-of-reactions"
+    "/precipitate": "/types-of-reactions",
+    "/percent-composition-calculator": "/percent-composition",
+    "/percent-by-mass": "/percent-composition",
+    "/percent-composition-practice": "/percent-composition",
+    "/empirical-formula": "/percent-composition",
+    "/empirical-formulas": "/percent-composition",
+    "/molecular-formula": "/percent-composition",
+    "/molecular-formulas": "/percent-composition",
+    "/empirical-and-molecular-formulas": "/percent-composition",
+    "/empirical-formula-practice": "/percent-composition",
+    "/molecular-formula-practice": "/percent-composition",
+    "/percent-composition-empirical-formula": "/percent-composition",
+    "/empirical-formula-from-percent": "/percent-composition"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1550,6 +1562,39 @@
         "Teachers: ?unlock=all opens every part for a demo, ?email=you@school.org fills in your address on the email button, and ↺ Reset clears progress on that device."
       ],
       "classroom": "Play the Learn demo videos on the projector and have the class call out the evidence before anyone taps, then let students do Practice and the Quiz on their own. The % complete badge and the green tabs can be read from across the room. Students can download or email the quiz score card to turn in on Google Classroom. Balancing is not required: every equation is shown already balanced (use the Balancing Equations trainer for that).",
+      "bar": "tl"
+    },
+    "percent-composition": {
+      "name": "Percent Composition, Empirical & Molecular Formulas",
+      "title": "Percent Composition, Empirical & Molecular Formulas: Step-by-Step Practice with a Periodic Table & Quiz",
+      "description": "Free interactive practice for percent composition, empirical formulas and molecular formulas: checked step boxes, dimensional analysis for grams to moles, named mistakes, an on-screen periodic table and a quiz.",
+      "unit": "Matter & Change",
+      "order": 4,
+      "card": "Find percent composition from a formula or lab masses, turn percents into an empirical formula (100 g → moles → ÷ smallest → whole numbers), and multiply up to the molecular formula. Every step box is checked, with a 10-question quiz per topic.",
+      "topics": [
+        "percent composition",
+        "percent by mass",
+        "molar mass",
+        "empirical formula",
+        "molecular formula",
+        "assume a 100 g sample",
+        "grams to moles",
+        "dimensional analysis",
+        "divide by the smallest",
+        "whole-number mole ratios",
+        "empirical formula mass",
+        "n = molar mass ÷ empirical formula mass",
+        "multiplying subscripts",
+        "common mistakes"
+      ],
+      "about": "A calculations trainer for students who are new to formulas from data. A big 3-position switch at the top picks the topic: % COMPOSITION, EMPIRICAL or MOLECULAR. Each topic has its own Learn → Practice → Quiz and its own % complete under the switch, so the teacher can check screens from across the room. Learn has 5–6 short stops with an animated worked example and a check question. % Composition covers part ÷ whole × 100, percent from lab masses, molar mass as a sum of (atomic mass × subscript), percent from a formula, and checking that the percents add up to about 100%. Empirical covers the simplest whole-number ratio, pretending the sample is 100 g, grams → moles with dimensional analysis (given/1 × 1 mol/atomic mass g, with the grams crossed out as they cancel), dividing by the smallest number of moles, and making whole numbers (~.5 → × 2, ~.33 or ~.67 → × 3). Molecular covers the empirical formula mass, n = molar mass ÷ empirical formula mass, and multiplying every subscript by n (CH₂O × 6 = C₆H₁₂O₆), including n = 1. Practice is a step table with one row per element. Every box is checked against the student's own earlier answers, and mistakes are named: forgot the subscript in molar mass, divided by the largest instead of the smallest, rounded 1.5 to 2, divided by the wrong mass, forgot × 100, used the atomic number, conversion factor upside down and added instead of multiplied. A number that is only rounded too far gets a second chance and doesn't count. Problems go Easy → Medium → Hard, and 3 correct in a row with no mistakes unlocks the Quiz. The on-screen periodic table uses the same atomic masses as the Dimensional Analysis Lab, and tapping an element types its mass. Answers are tapped on a number keypad (no device keyboard needed) and graded on value only, not sig figs or units. Each Quiz is 10 random questions from a bank of 33–38 per topic, with feedback after each and a score card showing the topic to download, copy or email. Progress saves on the device. No student names are collected.",
+      "how": [
+        "Pick the topic with the big switch at the top: % COMPOSITION, EMPIRICAL or MOLECULAR. Each topic saves its own progress.",
+        "Learn: go through the stops in order. Watch the worked example on the right and answer each question box.",
+        "Practice: read the problem and the current step in the orange box, do the math on your calculator, and tap the answer on the keypad. Tap an element on the periodic table to type its atomic mass. Get 3 in a row with no mistakes (Easy → Medium → Hard).",
+        "Quiz: unlocks after Learn and Practice. 10 random questions with feedback after each, then download, copy or email the score card."
+      ],
+      "classroom": "Teach one topic per day: % Composition, then Empirical, then Molecular (about 20–40 minutes each). Link straight to a topic with ?topic=percent, ?topic=empirical or ?topic=molecular, and add ?unlock=all to open every section for a demo. The big switch and % complete under it can be read from across the room. Students use their own calculator (built around the TI-30XIIS) and can turn in the quiz score card on Google Classroom.",
       "bar": "tl"
     }
   }
