@@ -331,7 +331,28 @@
     "/coefficients": "/balancing-equations",
     "/conservation-of-mass": "/balancing-equations",
     "/law-of-conservation-of-mass": "/balancing-equations",
-    "/equation-balancer": "/balancing-equations"
+    "/equation-balancer": "/balancing-equations",
+    "/types-of-chemical-reactions": "/types-of-reactions",
+    "/chemical-reactions": "/types-of-reactions",
+    "/reaction-types": "/types-of-reactions",
+    "/types-of-reaction": "/types-of-reactions",
+    "/classifying-reactions": "/types-of-reactions",
+    "/classifying-chemical-reactions": "/types-of-reactions",
+    "/synthesis": "/types-of-reactions",
+    "/synthesis-reactions": "/types-of-reactions",
+    "/decomposition": "/types-of-reactions",
+    "/decomposition-reactions": "/types-of-reactions",
+    "/single-replacement": "/types-of-reactions",
+    "/double-replacement": "/types-of-reactions",
+    "/single-displacement": "/types-of-reactions",
+    "/double-displacement": "/types-of-reactions",
+    "/combustion": "/types-of-reactions",
+    "/combustion-reactions": "/types-of-reactions",
+    "/state-symbols": "/types-of-reactions",
+    "/evidence-of-a-chemical-reaction": "/types-of-reactions",
+    "/evidence-of-chemical-reactions": "/types-of-reactions",
+    "/reactants-and-products": "/types-of-reactions",
+    "/precipitate": "/types-of-reactions"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1496,6 +1517,39 @@
         "Teachers: ?unlock=all opens every part for a demo, ?email=you@school.org fills in your address on the email button, and ↺ Reset clears progress on that device."
       ],
       "classroom": "Do Learn and Guided together on the projector, then let students work through Practice and take the Quiz on their own. The % complete badge at the top and the Quiz tab score can be read from across the room. Students can copy or email the completion card (with their quiz score) to turn in on Google Classroom.",
+      "bar": "tl"
+    },
+    "types-of-reactions": {
+      "name": "Types of Chemical Reactions",
+      "title": "Types of Chemical Reactions: Equations, State Symbols & Real Lab Demo Videos (Interactive Practice & Quiz)",
+      "description": "Free interactive activity on the 6 types of chemical reactions: parts of an equation, state symbols (s) (l) (g) (aq), evidence of a reaction, and real lab demo videos to classify, with A/B/C/D pattern hints and a quiz.",
+      "unit": "Matter & Change",
+      "order": 3,
+      "card": "Watch real lab demos (burning magnesium, copper carbonate, zinc in copper sulfate, a white precipitate, burning alcohol, acid + base), name the evidence, and classify each reaction. Includes equation parts, state symbols and a 10-question quiz.",
+      "topics": [
+        "types of chemical reactions",
+        "synthesis",
+        "decomposition",
+        "single replacement",
+        "double replacement",
+        "combustion",
+        "acid–base neutralization",
+        "reactants and products",
+        "coefficients vs subscripts",
+        "state symbols (s) (l) (g) (aq)",
+        "aqueous",
+        "evidence of a chemical reaction",
+        "precipitate",
+        "reaction patterns A + B → AB"
+      ],
+      "about": "An activity for students who are new to chemical reactions. Learn has 10 stops, each with a yellow question box: tap the parts of 2H₂ + O₂ → 2H₂O (reactants, products, the arrow that means \"yields\", the + sign, a coefficient and a subscript) next to a particle picture; animated particle boxes for (s), (l), (g) and (aq); the five kinds of evidence (gas, color change, precipitate, temperature change, light); then six real classroom demo videos, one per reaction type: magnesium burning (synthesis), heating green copper(II) carbonate until it turns black (decomposition), zinc in copper(II) sulfate (single replacement), zinc acetate + sodium phosphate making a white precipitate (double replacement), isopropyl alcohol burning (combustion) and hydrochloric acid + sodium hydroxide with phenolphthalein (acid–base neutralization). Students watch each video, tap all the evidence they saw, then match the equation to its color-coded pattern. The last stop reviews all six patterns on flip cards. Practice (We do) has 3 levels: pick the reactants or products and the state symbols from a lab description, classify equations with an optional A/B/C/D letter hint, and watch a demo → name the evidence → classify it. Every step is checked and the mistake is named (for example \"combustion always has O₂ as a reactant\"); 3 correct in a row with no mistakes completes a level. A bonus mode asks students to predict the products. The Quiz draws 10 questions from a bank of 80+ and ends with a score card to screenshot or email. All equations are shown already balanced. Progress saves on the device, a big % complete sits at the top, and no student names are collected.",
+      "how": [
+        "Learn: go through the 10 stops in order. Tap the parts of the equation, tap the particle boxes, then for each demo video: watch it, tap ALL the evidence you saw, and pick the pattern that fits the equation.",
+        "Practice: Level 1 is reactants/products and state symbols, Level 2 is classifying equations (💡 shows the A/B/C/D letters), Level 3 is watch → evidence → classify. Get 3 in a row with no mistakes to finish each level. ★ Bonus (predict the products) is optional.",
+        "Quiz: unlocks after Learn and Practice. 10 random questions, feedback after each, then a score card to download, copy or email.",
+        "Teachers: ?unlock=all opens every part for a demo, ?email=you@school.org fills in your address on the email button, and ↺ Reset clears progress on that device."
+      ],
+      "classroom": "Play the Learn demo videos on the projector and have the class call out the evidence before anyone taps, then let students do Practice and the Quiz on their own. The % complete badge and the green tabs can be read from across the room. Students can download or email the quiz score card to turn in on Google Classroom. Balancing is not required: every equation is shown already balanced (use the Balancing Equations trainer for that).",
       "bar": "tl"
     }
   }
