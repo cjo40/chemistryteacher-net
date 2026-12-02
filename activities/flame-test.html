@@ -31,8 +31,7 @@ main{max-width:1400px;margin:0 auto;padding:12px;display:grid;gap:12px}
 .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}
 canvas{display:block;width:100%;border-radius:10px}
 #benchCv,#bohrCv{height:330px;touch-action:manipulation}
-#specCv{height:226px;touch-action:pan-y;cursor:crosshair}
-#specCv.ref{height:300px}
+#specCv{height:136px;touch-action:pan-y;cursor:crosshair}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .row+.row{margin-top:8px}
 .lbl{font-weight:700;color:var(--muted);min-width:96px}
@@ -118,10 +117,8 @@ body:has(#ct-bar.pos-tl) .top{padding-left:58px}
   </div>
 
   <section class="panel">
-    <div class="ph"><h2>Spectroscope</h2>
-      <div class="ctrls"><label for="refSel">Compare to</label><select class="sel" id="refSel"></select></div>
-    </div>
-    <div class="cvwrap"><canvas id="specCv" aria-label="Emission spectrum 380 to 780 nanometers with zoom strip"></canvas><div class="tip" id="tip" hidden></div></div>
+    <div class="ph"><h2>Spectroscope</h2></div>
+    <div class="cvwrap"><canvas id="specCv" aria-label="Emission spectrum 380 to 780 nanometers"></canvas><div class="tip" id="tip" hidden></div></div>
     <p class="legend" id="legend"></p>
   </section>
 
@@ -773,12 +770,10 @@ function drawScale(b,x0,y,W,l0,l1,minor,major,dec){
   for(let l=Math.ceil(l0/minor)*minor;l<=l1+1e-6;l+=minor){const x=x0+(l-l0)/(l1-l0)*W,big=Math.abs(l/major-Math.round(l/major))<1e-6;
     b.fillRect(x-.5,y,1,big?8:4);if(big)b.fillText(l.toFixed(dec),x,y+20);}b.textAlign='left';}
 const zoomRange=()=>{const c=clamp(S.zoomC[S.mode],LMIN+ZOOMW/2,LMAX-ZOOMW/2);return [c-ZOOMW/2,c+ZOOMW/2];};
-function refSpec(){const k=S.ref[S.mode];if(!k)return null;const d=(S.mode==='flame'?FLAME:LAMP)[k];return d?{spec:spectrumOf({bands:[],lines:[],...d,hidden:false},false),name:d.name}:null;}
 function drawSpec(dt){
-  const hasRef=!!S.ref[S.mode];specCv.classList.toggle('ref',hasRef);
   const rs=sizeCanvas(specCv);const w=specCv._w,h=specCv._h,ctx=specCv.getContext('2d');
-  const Ly=specLayout(w,h),{pad,W}=Ly,spec=liveSpec(),s=cur(),ref=refSpec(),[z0,z1]=zoomRange();
-  const key=[w,h,specCv._d,S.mode,S.sel[S.mode],S.mode==='flame'&&S.cobalt,energized(),S.ref[S.mode],z0].join('|');
+  const Ly=specLayout(w,h),{pad,W}=Ly,spec=liveSpec(),s=cur();
+  const key=[w,h,specCv._d,S.mode,S.sel[S.mode],S.mode==='flame'&&S.cobalt,energized()].join('|');
   if(key!==bufKey||rs){bufKey=key;buf.width=specCv.width;buf.height=specCv.height;const b=buf.getContext('2d');b.setTransform(specCv._d,0,0,specCv._d,0,0);
     b.fillStyle='#05070c';b.fillRect(0,0,w,h);
     renderStrip(b,pad,Ly.mainY,W,Ly.mainH,spec,LMIN,LMAX,.3);
@@ -786,31 +781,19 @@ function drawSpec(dt){
     b.fillText(spec?('Live: '+s.shown+(S.mode==='flame'&&S.cobalt?' (through cobalt glass)':'')):(s?'No light reaching the spectroscope':'No sample'),pad+8,Ly.mainY+16);
     drawScale(b,pad,Ly.mainY+Ly.mainH,W,LMIN,LMAX,10,50,0);
     for(let i=0;i<W;i++){const l=LMIN+i/W*(LMAX-LMIN);b.fillStyle=rgbStr(wlRGB(l),.55);b.fillRect(pad+i,Ly.scaleY+28,1.2,4);}
-    // zoom bracket on main
-    const zx0=pad+(z0-LMIN)/(LMAX-LMIN)*W,zx1=pad+(z1-LMIN)/(LMAX-LMIN)*W;
-    b.strokeStyle='rgba(255,209,102,.9)';b.lineWidth=1.5;b.strokeRect(zx0,Ly.mainY+1,Math.max(3,zx1-zx0),Ly.mainH-2);
-    b.strokeStyle='rgba(255,209,102,.35)';b.beginPath();b.moveTo(zx0,Ly.scaleY+34);b.lineTo(pad,Ly.zoomY);b.moveTo(zx1,Ly.scaleY+34);b.lineTo(pad+W,Ly.zoomY);b.stroke();
-    b.fillStyle='#ffd166';b.font='600 12px '+FONT;b.fillText(`ZOOM  ${z0.toFixed(1)} – ${z1.toFixed(1)} nm`,pad+4,Ly.zLabY);
-    b.fillStyle='#8f9bb8';b.textAlign='right';b.fillText(W>560?'drag the yellow box (or the zoom strip) to move · click a line to jump':'drag the yellow box to move',pad+W,Ly.zLabY);b.textAlign='left';
-    renderStrip(b,pad,Ly.zoomY,W,Ly.zoomH,spec,z0,z1,.05);
-    drawScale(b,pad,Ly.zoomY+Ly.zoomH,W,z0,z1,.5,2,0);
-    if(ref){renderStrip(b,pad,Ly.refY,W,Ly.refH,ref.spec,LMIN,LMAX,.3);b.fillStyle='rgba(210,220,240,.8)';b.font='600 12px '+FONT;b.fillText('Reference: '+ref.name+'  (same 380–780 nm scale as Live)',pad+8,Ly.refY+16);}
   }
   ctx.clearRect(0,0,w,h);ctx.drawImage(buf,0,0,w,h);
   const xAt=(l,l0,l1)=>pad+(l-l0)/(l1-l0)*W;
   S.pulses=S.pulses.filter(p=>{p.age+=dt*(S.paused?0:1);const a=(1-p.age/1.3)*p.a;if(a<=0)return false;
-    ctx.strokeStyle=`rgba(255,255,255,${a})`;ctx.lineWidth=2;let x=xAt(p.l,LMIN,LMAX);ctx.strokeRect(x-6,Ly.mainY+2,12,Ly.mainH-4);
-    if(p.l>=z0&&p.l<=z1){x=xAt(p.l,z0,z1);ctx.strokeRect(x-8,Ly.zoomY+2,16,Ly.zoomH-4);}return true;});
-  if(S.hover){const sec=S.hover.sec,[l0,l1]=sec==='zoom'?[z0,z1]:[LMIN,LMAX],x=xAt(S.hover.l,l0,l1),y0=sec==='zoom'?Ly.zoomY:sec==='ref'?Ly.refY:Ly.mainY,hh=sec==='zoom'?Ly.zoomH:sec==='ref'?Ly.refH:Ly.mainH;
+    ctx.strokeStyle=`rgba(255,255,255,${a})`;ctx.lineWidth=2;let x=xAt(p.l,LMIN,LMAX);ctx.strokeRect(x-6,Ly.mainY+2,12,Ly.mainH-4);return true;});
+  if(S.hover){const x=xAt(S.hover.l,LMIN,LMAX),y0=Ly.mainY,hh=Ly.mainH;
     ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y0+hh);ctx.stroke();ctx.setLineDash([]);}
 }
 function specHit(ev){
   const r=specCv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,w=specCv._w,h=specCv._h,Ly=specLayout(w,h),{pad,W}=Ly;
   let sec=null,spec=null,l0=LMIN,l1=LMAX,hidden=false;
   if(y>=Ly.mainY&&y<=Ly.mainY+Ly.mainH){sec='main';spec=liveSpec();}
-  else if(y>=Ly.zoomY&&y<=Ly.zoomY+Ly.zoomH){sec='zoom';spec=liveSpec();[l0,l1]=zoomRange();}
-  else if(Ly.hasRef&&y>=Ly.refY&&y<=Ly.refY+Ly.refH){sec='ref';const rf=refSpec();spec=rf&&rf.spec;}
-  if(!sec)return null;hidden=sec!=='ref'&&!!(spec&&spec.hidden);
+  if(!sec)return null;hidden=!!(spec&&spec.hidden);
   const l=l0+(x-pad)/W*(l1-l0);if(x<pad-3||x>pad+W+3)return null;
   if(!spec)return {x,y,sec,l:clamp(l,l0,l1),none:true};
   const ppn=W/(l1-l0);let best=null,bd=1e9;
@@ -825,11 +808,11 @@ function tipHTML(h){
   const f=h.hit;if(!f)return `<b>${h.l.toFixed(1)} nm</b> · ${colorName(h.l)} — no light here`;
   const E=ephJ(f.l),fr=C/(f.l*1e-9),block=f.T!=null&&f.T<.1?'<br><i>blocked by the cobalt glass</i>':'';
   if(f.t==='line'){let head=`<b>${f.l.toFixed(1)} nm</b>`;
-    if(h.sec!=='zoom'&&f.group&&f.group.length>1)head=`<b>${f.group.map(v=>v.toFixed(1)).join(' & ')} nm</b> — ${f.group.length} lines only ${(f.group[f.group.length-1]-f.group[0]).toFixed(1)} nm apart (see Zoom)`;
-    return `${head} · ${colorName(f.l)}<br>f = ${sci(fr)} Hz · E = ${sci(E)} J${block}<br><small>Click/tap to zoom here and see this electron drop</small>`;}
+    if(f.group&&f.group.length>1)head=`<b>${f.group.map(v=>v.toFixed(1)).join(' & ')} nm</b> — ${f.group.length} lines only ${(f.group[f.group.length-1]-f.group[0]).toFixed(1)} nm apart`;
+    return `${head} · ${colorName(f.l)}<br>f = ${sci(fr)} Hz · E = ${sci(E)} J${block}<br><small>Click/tap to see this electron drop</small>`;}
   if(f.t==='band'&&f.b.phos)return `<b>Phosphor glow ≈ ${f.l} nm</b> · ${colorName(f.l)}<br>From the ${f.b.m} phosphor coating, lit up by mercury’s invisible UV light<br><small>Click/tap to see how it is made</small>`;
   if(f.t==='band')return f.b.shade==='v'
-    ?`<b>Band head ${f.l.toFixed(1)} nm</b> · ${colorName(f.l)}<br>Molecular band${!h.hidden?' ('+f.b.m+')':''}: sharp edge on the red side, shaded toward violet — zoom in to see the many close lines inside it<br><small>Click/tap to see this drop</small>`
+    ?`<b>Band head ${f.l.toFixed(1)} nm</b> · ${colorName(f.l)}<br>Molecular band${!h.hidden?' ('+f.b.m+')':''}: sharp edge on the red side, shaded toward violet — made of many close lines<br><small>Click/tap to see this drop</small>`
     :`<b>Band ≈ ${f.l} nm</b> · ${colorName(f.l)}<br>Blurred: from ${!h.hidden?f.b.m+' ':''}molecules formed in the flame${block}<br><small>Click/tap to see this drop</small>`;
   return `<b>${f.l.toFixed(0)} nm</b> · ${colorName(f.l)} · E = ${sci(E)} J<br>continuous — every wavelength is present`;
 }
@@ -837,28 +820,12 @@ function specMove(ev){const h=specHit(ev),tip=$('tip');
   if(!h){tip.hidden=true;S.hover=null;return;}
   S.hover={l:h.l,sec:h.sec};tip.innerHTML=tipHTML(h);tip.hidden=false;
   const w=specCv._w;let tx=h.x+14;if(tx>w-250)tx=Math.max(4,h.x-262);tip.style.left=tx+'px';tip.style.top=Math.max(0,h.y-78)+'px';}
-let drag=null;
-function inBracket(h){if(!h||h.sec!=='main')return false;const [z0,z1]=zoomRange(),pad=4/(specCv._w-24)*(LMAX-LMIN);return h.l>=z0-pad&&h.l<=z1+pad;}
 function playHit(h){if(!h||!h.hit||!energized())return;const f=h.hit;
   BO.queue=f.t==='line'?{t:'line',ln:f.ln}:f.t==='band'?{t:'band',b:f.b,l:f.l}:{t:'cont',l:f.l};
   if(!cur().continuous){BO.tr=null;BO.idle=0;}if(S.paused)setPaused(false);}
-specCv.addEventListener('pointermove',ev=>{
-  if(drag){const dx=ev.clientX-drag.x0,W=specCv._w-24;if(Math.abs(dx)>4)drag.moved=true;
-    if(drag.moved){$('tip').hidden=true;S.hover=null;
-      S.zoomC[S.mode]=clamp(drag.sec==='main'?drag.c0+dx/W*(LMAX-LMIN):drag.c0-dx/W*ZOOMW,LMIN+ZOOMW/2,LMAX-ZOOMW/2);}
-    return;}
-  specMove(ev);const h=specHit(ev);specCv.style.cursor=h&&(h.sec==='zoom'||inBracket(h))?'grab':'crosshair';});
-specCv.addEventListener('pointerleave',()=>{if(!drag){$('tip').hidden=true;S.hover=null;}});
-specCv.addEventListener('pointerdown',ev=>{const h=specHit(ev);if(!h||h.sec==='ref'){specMove(ev);return;}
-  const inside=inBracket(h);
-  if(h.sec==='main'&&!inside)S.zoomC[S.mode]=clamp(h.l,LMIN+ZOOMW/2,LMAX-ZOOMW/2);
-  drag={x0:ev.clientX,c0:S.zoomC[S.mode],sec:h.sec,moved:false,h};
-  try{specCv.setPointerCapture(ev.pointerId);}catch(e){}
-  specCv.style.cursor=h.sec==='zoom'||h.sec==='main'?'grabbing':'crosshair';specMove(ev);});
-function endDrag(ev){if(!drag)return;const d=drag;drag=null;
-  try{specCv.releasePointerCapture(ev.pointerId);}catch(e){}specCv.style.cursor='crosshair';
-  if(!d.moved)playHit(d.h);}
-specCv.addEventListener('pointerup',endDrag);specCv.addEventListener('pointercancel',endDrag);
+specCv.addEventListener('pointermove',specMove);
+specCv.addEventListener('pointerleave',()=>{$('tip').hidden=true;S.hover=null;});
+specCv.addEventListener('pointerdown',ev=>{specMove(ev);playHit(specHit(ev));});
 
 /* ================= UI ================= */
 function defaultBohrText(){const s=cur();
@@ -896,10 +863,8 @@ function renderControls(){const c=$('benchCtrls');c.innerHTML='';
   $('legend').innerHTML=(S.mode==='flame'
     ?'Sharp lines = atoms · Soft blurred bands = molecules (CaOH, SrOH/SrCl, BaOH/BaCl, CuCl) formed in the flame. '
     :'Each gas has its own set of lines — its “fingerprint.” The bulb gives a continuous spectrum. ')
-    +'Lines closer than about 1 nm (like sodium’s 589.0 &amp; 589.6 nm pair) look like one line on the full scale — drag the yellow zoom box to separate them in the Zoom strip.';
+    +'Lines closer than about 1 nm (like sodium’s 589.0 &amp; 589.6 nm pair) look like one line — hover over or tap it to see both wavelengths.';
 }
-function renderRef(){const r=$('refSel'),src=S.mode==='flame'?FLAME:LAMP;
-  r.innerHTML='<option value="">— nothing —</option>'+Object.keys(src).map(k=>`<option value="${k}">${src[k].name}</option>`).join('');r.value=S.ref[S.mode];}
 function optionsFor(u){if(u.mixture)return MIX_OPTS;const src=u.mode==='flame'?FLAME:LAMP;
   return (u.mode==='flame'?Object.keys(FLAME):GASES).map(k=>[k,u.mode==='flame'?`${src[k].name} (${src[k].label})`:src[k].name]);}
 function answerName(u){if(u.mixture)return 'Sodium + potassium';const d=(u.mode==='flame'?FLAME:LAMP)[u.ans];return u.mode==='flame'?`${d.name} (${d.label})`:d.name;}
@@ -918,7 +883,7 @@ function renderCards(){
 function renderProgress(){const n=S.unk.filter(u=>u.solved).length;$('progText').textContent=`Unknowns: ${n} / 7`;$('progBar').style.width=(n/7*100)+'%';
   const done=n===7;$('cardBtn').hidden=!done;$('doneBar').classList.toggle('show',done);}
 function renderAll(){$('modeSwitch').setAttribute('aria-checked',S.mode==='flame');
-  renderChips();renderControls();renderRef();renderCards();renderProgress();renderObs();setBohrText(defaultBohrText());}
+  renderChips();renderControls();renderCards();renderProgress();renderObs();setBohrText(defaultBohrText());}
 function markViewed(){const s=cur();if(s&&s.unk&&energized()&&!s.unk.viewed){s.unk.viewed=true;save();}}
 function select(sel){S.sel[S.mode]=sel;FL.parts=[];
   if(S.mode==='flame')S.loopT=sel?0:1;else S.power=true;
@@ -927,7 +892,6 @@ function select(sel){S.sel[S.mode]=sel;FL.parts=[];
 function setMode(m){if(S.mode===m)return;S.mode=m;S.hover=null;$('tip').hidden=true;bohrReset();renderAll();}
 $('modeSwitch').addEventListener('click',()=>setMode(S.mode==='flame'?'lamp':'flame'));
 $('modeSwitch').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();setMode('lamp');}else if(e.key==='ArrowRight'){e.preventDefault();setMode('flame');}});
-$('refSel').addEventListener('change',e=>{S.ref[S.mode]=e.target.value;});
 function setPaused(p){S.paused=p;const b=$('pauseBtn');b.setAttribute('aria-pressed',p);b.textContent=p?'Play':'Pause';}
 $('pauseBtn').addEventListener('click',()=>setPaused(!S.paused));
 
@@ -939,8 +903,8 @@ const HINTS={'Li|Sr':'Close — lithium and strontium are both crimson red. Chec
   'He|Ne':'Neon’s lines are crowded into the orange-red. Helium’s lines are spread from violet to red.',
   'H|Hg':'Look for mercury’s bright green 546.1 nm line — hydrogen has no green line.',
   'Ar|Xe':'Argon’s strongest lines are deep red (696–772 nm) plus a crowd of blue lines. Xenon’s strongest are green and blue (484.4, 529.2, 533.9, 541.9 nm).',
-  'H|N2':'Hydrogen gives a few sharp lines. Nitrogen gives wide shaded bands — zoom in on one.',
-  'Ar|N2':'Nitrogen gives shaded molecular bands; argon gives sharp atomic lines. Zoom in to tell them apart.',
+  'H|N2':'Hydrogen gives a few sharp lines. Nitrogen gives wide shaded bands.',
+  'Ar|N2':'Nitrogen gives shaded molecular bands; argon gives sharp atomic lines.',
   'N2|Ne':'Nitrogen’s red light comes in evenly spaced shaded bands; neon’s comes in many sharp lines.',
   'Ar|Ne':'Neon is packed with orange-red lines from 585–660 nm. Argon has almost nothing there — its red lines start at 696 nm.',
   'Hg|Xe':'Mercury has just a few strong lines (violet, blue, green, yellow pair). Xenon has dozens.'};
@@ -952,7 +916,7 @@ function checkUnknown(u){
   if(u.pick===u.ans){u.solved=true;u.msg=u.mixture?'✓ Correct! The cobalt glass blocks sodium’s yellow, so potassium’s violet shows through.':'✓ Correct!';u.cls='ok';}
   else{u.cls='bad';
     if(u.mixture)u.msg=u.pick==='Na'?'Sodium’s yellow is so bright it can hide other colors. Look through the cobalt glass.':'Not quite. With the cobalt glass blocking the yellow, what color is left? Compare it with the known salts through the glass.';
-    else{const key=[u.pick,u.ans].sort().join('|');u.msg='✗ '+(HINTS[key]||'Not a match. Use “Compare to” to line up its spectrum with each known.');}}
+    else{const key=[u.pick,u.ans].sort().join('|');u.msg='✗ '+(HINTS[key]||'Not a match. Compare its spectrum with each known.');}}
   save();renderCards();renderChips();renderProgress();
   if(S.unk.every(x=>x.solved)&&!S.doneAt){S.doneAt=Date.now();save();}
   if(S.unk.every(x=>x.solved)&&!S.shownDone){S.shownDone=true;save();openCard();}
