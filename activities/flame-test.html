@@ -110,12 +110,9 @@ body:has(#ct-bar.pos-tl) .top{padding-left:58px}
       <div class="ph"><h2>Inside the Atom</h2>
         <div class="ctrls">
           <button class="btn" id="pauseBtn" aria-pressed="false">Pause</button>
-          <select class="sel" id="speedSel" aria-label="Animation speed">
-            <option value="0.5">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option>
-          </select>
         </div>
       </div>
-      <canvas id="bohrCv" aria-label="Bohr model and energy levels"></canvas>
+      <canvas id="bohrCv" aria-label="Bohr model of the atom"></canvas>
       <p class="obs" id="bohrText" aria-live="polite"></p>
     </section>
   </div>
@@ -295,7 +292,7 @@ const H_UP={'656.3':3,'486.1':4,'434.0':5,'410.2':6,'397.0':7,'388.9':8,'383.5':
 
 /* ================= state ================= */
 const S={mode:'lamp',sel:{flame:null,lamp:'k:H'},cobalt:false,power:true,ref:{flame:'',lamp:''},unk:[],
-  speed:1,paused:false,doneAt:null,shownDone:false,loopT:1,pulses:[],hover:null,zoomC:{flame:589.3,lamp:656.3}};
+  speed:0.5,paused:false,doneAt:null,shownDone:false,loopT:1,pulses:[],hover:null,zoomC:{flame:589.3,lamp:656.3}};
 const KEY='ct-flame-test-v1';
 function save(){try{localStorage.setItem(KEY,JSON.stringify({unk:S.unk,doneAt:S.doneAt,shownDone:S.shownDone}));}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');
@@ -628,13 +625,12 @@ function electronDot(ctx,x,y,big){ctx.save();ctx.globalCompositeOperation='light
   ctx.fillStyle=big?'#f0f8ff':'#cfe6ff';ctx.beginPath();ctx.arc(x,y,big?4.6:2.3,0,6.283);ctx.fill();}
 function drawBohr(ctx,w,h){
   const s=cur(),on=energized();
-  const narrow=w<430,aw=narrow?w*.56:w*.58,cx=aw*.5,cy=h*.52,R=Math.min(aw*.47,h*.43);
+  const aw=w,cx=aw*.5,cy=h*.52,R=Math.min(aw*.47,h*.43);
   BO.geo={cx,cy,R};
   let g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h));g.addColorStop(0,'#111a2d');g.addColorStop(1,'#060912');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle='#26314b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(aw,8);ctx.lineTo(aw,h-8);ctx.stroke();
   ctx.save();ctx.beginPath();ctx.rect(0,0,aw,h);ctx.clip();
   if(!s||!on){ctx.fillStyle='#6f7c9a';ctx.font='600 15px '+FONT;ctx.textAlign='center';
-    ctx.fillText(!s?(S.mode==='flame'?'No sample in the flame':'Choose a lamp'):'Power is off',cx,cy);ctx.textAlign='left';ctx.restore();drawLadder(ctx,aw,w,h,null);return;}
+    ctx.fillText(!s?(S.mode==='flame'?'No sample in the flame':'Choose a lamp'):'Power is off',cx,cy);ctx.textAlign='left';ctx.restore();return;}
   if(s.continuous){
     const cols=6,rows=4,gx=R*1.5/(cols-1),gy=R*1.1/(rows-1);BO.lat=[];const t=performance.now()/1000,jig=S.paused?0:3;
     for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
@@ -695,7 +691,6 @@ function drawBohr(ctx,w,h){
     ctx.fillStyle='#e6ebff';ctx.font='600 12px '+FONT;ctx.textAlign='center';ctx.fillText('phosphor coating on the glass',cx,Math.max(14,cy-R*1.02-8));ctx.textAlign='left';}
   for(const p of BO.photons)drawPhoton(ctx,p);
   ctx.restore();
-  drawLadder(ctx,aw,w,h,s);
 }
 function drawLadder(ctx,x0,w,h,s){
   const L0=x0+10,R0=w-8,top=38,bot=h-14,ax=L0+4;
@@ -935,7 +930,6 @@ $('modeSwitch').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.prevent
 $('refSel').addEventListener('change',e=>{S.ref[S.mode]=e.target.value;});
 function setPaused(p){S.paused=p;const b=$('pauseBtn');b.setAttribute('aria-pressed',p);b.textContent=p?'Play':'Pause';}
 $('pauseBtn').addEventListener('click',()=>setPaused(!S.paused));
-$('speedSel').addEventListener('change',e=>{S.speed=+e.target.value;});
 
 const HINTS={'Li|Sr':'Close — lithium and strontium are both crimson red. Check the spectroscope: one has a single sharp red line, the other has several blurred red bands.',
   'Ca|Sr':'Compare the bands: calcium has a green band near 554 nm and a strong orange band near 622 nm; strontium’s bands are deeper red.',
