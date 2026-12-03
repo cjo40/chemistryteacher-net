@@ -577,8 +577,11 @@ function editTarget() {
   return tk;
 }
 function autoSym(tk) { // typing a bottom number fills in the element
-  if (tk.sym !== '' && ZOF[tk.sym] === undefined) return; // keep particles (n, p, e, γ)
-  const z = /^\d+$/.test(tk.Z) ? parseInt(tk.Z, 10) : NaN;
+  const z = /^-?\d+$/.test(tk.Z) ? parseInt(tk.Z, 10) : NaN;
+  // Keep a particle symbol (n, p, e, γ) only while the bottom number still fits that particle
+  // (or is still being typed); otherwise switch to the element for the new number.
+  if (tk.sym !== '' && ZOF[tk.sym] === undefined &&
+      (tk.Z === '' || tk.Z === '-' || SPECIES.some(s => s.sym === tk.sym && s.Z === z))) return;
   tk.sym = (z >= 1 && z <= 118) ? SYMS[z - 1] : '';
   if (tk.sym) $('selinfo').textContent = `Bottom number ${z} → ${tk.sym} — ${NAMES[z - 1]}`;
 }
@@ -600,7 +603,7 @@ function onSign() {
   tk.Z = tk.Z.startsWith('-') ? tk.Z.slice(1) : '-' + tk.Z;
   autoSym(tk); edited(); render();
 }
-function onBack() { const tk = editTarget(); if (!tk) return; const c = cur(); tk[c.field] = tk[c.field].slice(0, -1); c.fresh = false; if (c.field === 'Z') autoSym(tk); edited(); render(); }
+function onBack() { const tk = editTarget(); if (!tk) return; const c = cur(); tk[c.field] = tk[c.field].slice(0, -1); if (tk[c.field] === '-') tk[c.field] = ''; c.fresh = false; if (c.field === 'Z') autoSym(tk); edited(); render(); }
 function onClearField() { const tk = editTarget(); if (!tk) return; const c = cur(); tk[c.field] = ''; c.fresh = false; if (c.field === 'Z') autoSym(tk); edited(); render(); }
 function insertOp(type) {
   const c = cur(); if (c.done || !isBuild()) return;
