@@ -407,7 +407,17 @@
         "Enter the starting amount, then add conversion factors so the unwanted units cancel.",
         "Open the periodic table for molar masses in mole and stoichiometry (4-fraction) problems."
       ],
-      "classroom": "Use it as a warm-up before a conversions quiz, on the projector to model setups, or as stoichiometry practice where students must show every factor."
+      "classroom": "Use it as a warm-up before a conversions quiz, on the projector to model setups, or as stoichiometry practice where students must show every factor.",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "dimensional-analysis-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "dimensional-analysis-worksheet.docx"
+        }
+      ]
     },
     "atomic-theory": {
       "name": "History of Atomic Theory",
@@ -625,6 +635,10 @@
         {
           "label": "Worksheet",
           "file": "lewis-dot-structures-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "lewis-dot-structures-worksheet.docx"
         }
       ]
     },
@@ -651,7 +665,17 @@
         "Use the built-in periodic table (blue numbers show group charges) and the Reference list of polyatomic ions.",
         "Check the Score Card to see your progress."
       ],
-      "classroom": "Use it as daily nomenclature practice, homework, or test review. The Score Card gives students and teachers a quick progress check."
+      "classroom": "Use it as daily nomenclature practice, homework, or test review. The Score Card gives students and teachers a quick progress check.",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "naming-compounds-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "naming-compounds-worksheet.docx"
+        }
+      ]
     },
     "gas-laws": {
       "name": "Gas Law Lab",
@@ -676,7 +700,17 @@
         "Record at least 3 trials (5 or more is better), then graph them. Try P against 1/V for Boyle's law.",
         "Turn on the \"constant?\" column and answer the challenge questions. Data can be copied to Google Sheets or downloaded as CSV."
       ],
-      "classroom": "Use it as a full virtual lab, as a pre-lab before a real syringe lab, or to let absent students collect data. Measurement error can be switched on for realistic data."
+      "classroom": "Use it as a full virtual lab, as a pre-lab before a real syringe lab, or to let absent students collect data. Measurement error can be switched on for realistic data.",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "gas-laws-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "gas-laws-worksheet.docx"
+        }
+      ]
     },
     "heating-curve": {
       "name": "Heating Curve Simulator",
@@ -738,7 +772,17 @@
         "Use the Calculations and Questions tabs to solve for heat and specific heat.",
         "Open Real Lab to watch the class experiment videos, and the Reference Table for formulas and specific heat values."
       ],
-      "classroom": "Use it as a full virtual lab, a pre-lab before the real calorimetry lab, or a make-up lab for absent students."
+      "classroom": "Use it as a full virtual lab, a pre-lab before the real calorimetry lab, or a make-up lab for absent students.",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "calorimetry-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "calorimetry-worksheet.docx"
+        }
+      ]
     },
     "compounds-vs-molecules": {
       "name": "Compounds vs Molecules: Classifying Matter",
@@ -809,7 +853,17 @@
         "When the Lab Checklist is done, take the 10-question quiz and download, copy or email your score card."
       ],
       "classroom": "Use it as notes and a virtual lab before a real hot pack / cold pack or calorimetry lab, as a make-up lab for absent students, or as review before a thermochemistry quiz. The score card can be turned in through Google Classroom or Gmail.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "endothermic-exothermic-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "endothermic-exothermic-worksheet.docx"
+        }
+      ]
     },
     "periodic-trends": {
       "name": "Periodic Trends",
@@ -839,7 +893,17 @@
         "When the Practice Checklist is done, take the 10-question quiz and download, copy or email your score card."
       ],
       "classroom": "Use it as interactive notes on periodic trends, as a practice day before a trends worksheet, or as review before a periodic table test. The score card can be turned in through Google Classroom or Gmail.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "periodic-trends-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "periodic-trends-worksheet.docx"
+        }
+      ]
     },
     "physical-chemical-changes": {
       "name": "Physical vs Chemical Changes",
@@ -1010,7 +1074,17 @@
         "Finish all five sections to reach 100% complete. Teachers can add ?unlock=teacher to the address to open every section for a demo."
       ],
       "classroom": "Use the Size Zoom on the projector to open the unit, assign Learn and Practice as independent work, or use the Power Stepper and the within-an-order-of-magnitude stop for estimation discussions. Progress saves on each student's device.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "scientific-notation-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "scientific-notation-worksheet.docx"
+        }
+      ]
     },
     "calculator-skills": {
       "name": "Calculator Skills for Chemistry",
@@ -1044,7 +1118,25 @@
         "Teachers can add ?teacher to the address to unlock every section, or ?mode=da / ?mode=mole to open a specific topic."
       ],
       "classroom": "Do the Dimensional Analysis topic on one day and Moles & Stoichiometry at least a week later. Check progress at a glance: the badge under the slider says 100% COMPLETE for the topic on screen. Use Show Me on the projector to model both keying methods, especially dividing by two numbers on the bottom.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Dimensional Analysis Worksheet",
+          "file": "calculator-skills-da-worksheet.pdf"
+        },
+        {
+          "label": "Dimensional Analysis Worksheet",
+          "file": "calculator-skills-da-worksheet.docx"
+        },
+        {
+          "label": "Moles & Stoich Worksheet",
+          "file": "calculator-skills-moles-worksheet.pdf"
+        },
+        {
+          "label": "Moles & Stoich Worksheet",
+          "file": "calculator-skills-moles-worksheet.docx"
+        }
+      ]
     },
     "significant-figures": {
       "name": "Significant Figures & Measurement",
@@ -1084,7 +1176,17 @@
         "Teachers can add ?unlock to the address to open every section for a demo."
       ],
       "classroom": "Use Learn stops 2 and 3 on the projector before a real graduated-cylinder or buret lab, then have students finish Practice A (Read a graduated cylinder) before they measure. Practice E pairs well with a density lab: the screen shows the calculator answer, and students decide how to round it.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "significant-figures-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "significant-figures-worksheet.docx"
+        }
+      ]
     },
     "graphing": {
       "name": "Graphing Like a Scientist",
@@ -1124,7 +1226,17 @@
         "Teachers: add ?unlock=all to open every part for a demo, ?mode=free to open Free Form directly, and ?email=you@school.org to fill in your address on the email buttons."
       ],
       "classroom": "Do Learn and Guided together on the projector the first week, then let students finish Graph It on their own (about 25–45 minutes total). After any lab with time-based data, send students to Free Form to graph their own results and turn in the PNG on Google Classroom — the data table is printed with the graph so you can check the plotting.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "graphing-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "graphing-worksheet.docx"
+        }
+      ]
     },
     "solving-for-a-variable": {
       "name": "Solving for a Variable",
@@ -1164,7 +1276,17 @@
         "Teachers: add ?unlock=all to open every part for a demo, ?mode=free to open Free Form directly, and ?email=you@school.org to fill in your address on the email buttons."
       ],
       "classroom": "Do Learn and Guided together on the projector, then let students work through Practice on their own (about 20 minutes for a fast student, 40 for a slow one). Walk around and check the green ✓ 100% tabs. Later in the year, send students to Free Form for any lab or homework calculation — it shows the rearranged formula so they can copy it into their notes.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "solving-for-a-variable-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "solving-for-a-variable-worksheet.docx"
+        }
+      ]
     },
     "reading-graphs": {
       "name": "Graph of the Day: Reading & Interpreting Graphs",
@@ -1240,7 +1362,17 @@
         "Teachers: ?unlock=all opens every part for a demo, ?mode=free opens Free Form directly, and ?email=you@school.org fills in your address on the email buttons."
       ],
       "classroom": "Use after the Gas Law Lab: do Learn and Guided together on the projector, then let students work through Practice on their own. Leave the combined gas law off the first day and turn it on later. Walk around and check the WITH/WITHOUT switch and the green ✓ 100% tabs. Students can use Free Form for lab and homework gas law calculations.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "gas-law-calculations-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "gas-law-calculations-worksheet.docx"
+        }
+      ]
     },
     "molarity-dilution-lab": {
       "name": "Molarity & Dilution Lab",
@@ -1275,7 +1407,25 @@
         "Teachers: ?unlock=all opens every lab for a demo, ?lab=3 opens a lab directly, and ?email=you@school.org fills in your address on the email button."
       ],
       "classroom": "Use it before Molarity & Dilution Calculations so students see what molarity and dilution mean first. Do Molarity (Labs 1–2) one day and Dilution (Labs 3–4) another day. Walk around and check the color of the switch at the top (orange = Molarity, aqua = Dilution) and the green ✓ 100% tabs. Lab 2 is a good pre-lab before students make a solution in a real volumetric flask.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Molarity Lab Worksheet",
+          "file": "molarity-dilution-lab-molarity-worksheet.pdf"
+        },
+        {
+          "label": "Molarity Lab Worksheet",
+          "file": "molarity-dilution-lab-molarity-worksheet.docx"
+        },
+        {
+          "label": "Dilution Lab Worksheet",
+          "file": "molarity-dilution-lab-dilution-worksheet.pdf"
+        },
+        {
+          "label": "Dilution Lab Worksheet",
+          "file": "molarity-dilution-lab-dilution-worksheet.docx"
+        }
+      ]
     },
     "molarity-dilution": {
       "name": "Molarity & Dilution Calculations",
@@ -1310,7 +1460,25 @@
         "Teachers: ?unlock=all opens every part for a demo, ?mode=free opens Free Form directly, and ?email=you@school.org fills in your address on the email buttons."
       ],
       "classroom": "Do Molarity Learn and Guided together on the projector, then let students work through Practice on their own. Switch to Dilution on another day. Walk around and check the color of the switch at the top (orange = Molarity, aqua = Dilution) and the green ✓ 100% tabs. Students can use Free Form for lab and homework solution calculations.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Molarity Worksheet",
+          "file": "molarity-dilution-molarity-worksheet.pdf"
+        },
+        {
+          "label": "Molarity Worksheet",
+          "file": "molarity-dilution-molarity-worksheet.docx"
+        },
+        {
+          "label": "Dilution Worksheet",
+          "file": "molarity-dilution-dilution-worksheet.pdf"
+        },
+        {
+          "label": "Dilution Worksheet",
+          "file": "molarity-dilution-dilution-worksheet.docx"
+        }
+      ]
     },
     "ph-calculations": {
       "name": "pH Calculations",
@@ -1345,7 +1513,17 @@
         "Teachers: ?unlock=all opens every part for a demo, ?mode=free opens Free Form directly, and ?email=you@school.org fills in your address on the email buttons."
       ],
       "classroom": "Do Learn and Guided together on the projector, then let students work through Practice on their own. Walk around and check for the green ✓ 100% tabs and the level pills. The calculator box under each answer shows the exact TI-30XIIS keys, so students can check their own calculator work. Students can use Free Form for homework and titration lab pH calculations.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "ph-calculations-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "ph-calculations-worksheet.docx"
+        }
+      ]
     },
     "density-calculations": {
       "name": "Density Calculations",
@@ -1378,7 +1556,17 @@
         "Teachers: ?unlock=all opens every part for a demo, ?mode=lab or ?mode=free opens that part directly, and ?email=you@school.org fills in your address on the email buttons."
       ],
       "classroom": "Do Learn together on the projector, then let students do the Lab in pairs before Guided and Practice. Walk around and check the color of the switch above the bench (blue = displacement, orange = L × W × H), the lab notebook table, and the green ✓ 100% tabs. Pair it with a real density lab: students can check their own data in Free Form.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "density-calculations-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "density-calculations-worksheet.docx"
+        }
+      ]
     },
     "specific-heat-calculations": {
       "name": "Specific Heat Calculations",
@@ -1411,7 +1599,17 @@
         "Teachers: ?unlock=all opens every part for a demo, ?mode=free opens Free Form directly, and ?email=you@school.org fills in your address on the email buttons."
       ],
       "classroom": "Do Learn and Guided together on the projector, then let students work through Practice on their own. Walk around and check the WITH / WITHOUT Calorimetry switch, the green ✓ 100% tabs and the level pills. Use it before or after the Calorimetry & Specific Heat Lab, and have students check their own lab data in Free Form.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "specific-heat-calculations-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "specific-heat-calculations-worksheet.docx"
+        }
+      ]
     },
     "le-chateliers-principle": {
       "name": "Le Chatelier’s Principle",
@@ -1446,7 +1644,17 @@
         "Teachers: ?unlock=all opens every part for a demo, and ?email=you@school.org fills in your address on the email button."
       ],
       "classroom": "Project the Notes animations and discuss each stop together, then let students work through Practice on their own. The Lab works well as a virtual version (or pre-lab) of the cobalt chloride and NO₂/N₂O₄ demos: have students write their predictions before each test. Walk around and check for the green ✓ 100% tabs, and collect the completion card in Google Classroom.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "le-chateliers-principle-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "le-chateliers-principle-worksheet.docx"
+        }
+      ]
     },
     "reaction-rates": {
       "name": "Reaction Rates",
@@ -1479,7 +1687,17 @@
         "Teachers: ?unlock=all opens every part for a demo, ?mode=explore opens the free-explore lab, and ?email=you@school.org fills in your address on the email button."
       ],
       "classroom": "Project the Notes particle boxes and have students count the flashes (reactions) in each box before answering. Practice works well as independent work. Use the Lab as a virtual pre-lab for a marble chips and acid or antacid tablet lab: students write predictions before each trial and copy the data table into their notebooks. Walk around and check for the green ✓ 100% tabs, and collect the score card in Google Classroom.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "reaction-rates-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "reaction-rates-worksheet.docx"
+        }
+      ]
     },
     "acids-bases-titration-lab": {
       "name": "Acids, Bases & Titration Lab",
@@ -1514,7 +1732,25 @@
         "Teachers: the ⚙ button resets Lab 1, 2, 3 or everything; ?unlock=all opens every lab for a demo, ?lab=3 opens a lab directly, and ?email=you@school.org fills in your address on the email button."
       ],
       "classroom": "Use Lab 1 and Lab 2 before pH Calculations so students see what acids, bases and pH mean first, and Lab 3 as a pre-lab before a real titration. Do Acids & Bases (Labs 1–2) one day and Titration (Lab 3) another day. Walk around and check the color of the switch at the top (orange = Acids & Bases, pink = Titration) and the green ✓ 100% tabs.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Acids & Bases Worksheet",
+          "file": "acids-bases-titration-lab-acids-bases-worksheet.pdf"
+        },
+        {
+          "label": "Acids & Bases Worksheet",
+          "file": "acids-bases-titration-lab-acids-bases-worksheet.docx"
+        },
+        {
+          "label": "Titration Worksheet",
+          "file": "acids-bases-titration-lab-titration-worksheet.pdf"
+        },
+        {
+          "label": "Titration Worksheet",
+          "file": "acids-bases-titration-lab-titration-worksheet.docx"
+        }
+      ]
     },
     "balancing-equations": {
       "name": "Balancing Chemical Equations",
@@ -1547,7 +1783,17 @@
         "Teachers: ?unlock=all opens every part for a demo, ?email=you@school.org fills in your address on the email button, and ↺ Reset clears progress on that device."
       ],
       "classroom": "Do Learn and Guided together on the projector, then let students work through Practice and take the Quiz on their own. The % complete badge at the top and the Quiz tab score can be read from across the room. Students can copy or email the completion card (with their quiz score) to turn in on Google Classroom.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "balancing-equations-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "balancing-equations-worksheet.docx"
+        }
+      ]
     },
     "types-of-reactions": {
       "name": "Types of Chemical Reactions",
@@ -1580,7 +1826,17 @@
         "Teachers: ?unlock=all opens every part for a demo, ?email=you@school.org fills in your address on the email button, and ↺ Reset clears progress on that device."
       ],
       "classroom": "Play the Learn demo videos on the projector and have the class call out the evidence before anyone taps, then let students do Practice and the Quiz on their own. The % complete badge and the green tabs can be read from across the room. Students can download or email the quiz score card to turn in on Google Classroom. Balancing is not required: every equation is shown already balanced (use the Balancing Equations trainer for that).",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "types-of-reactions-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "types-of-reactions-worksheet.docx"
+        }
+      ]
     },
     "percent-composition": {
       "name": "Percent Composition, Empirical & Molecular Formulas",
@@ -1613,7 +1869,33 @@
         "Quiz: unlocks after Learn and Practice. 10 random questions with feedback after each, then download, copy or email the score card."
       ],
       "classroom": "Teach one topic per day: % Composition, then Empirical, then Molecular (about 20–40 minutes each). Link straight to a topic with ?topic=percent, ?topic=empirical or ?topic=molecular, and add ?unlock=all to open every section for a demo. The big switch and % complete under it can be read from across the room. Students use their own calculator (built around the TI-30XIIS) and can turn in the quiz score card on Google Classroom.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "% Composition Worksheet",
+          "file": "percent-composition-percent-worksheet.pdf"
+        },
+        {
+          "label": "% Composition Worksheet",
+          "file": "percent-composition-percent-worksheet.docx"
+        },
+        {
+          "label": "Empirical Worksheet",
+          "file": "percent-composition-empirical-worksheet.pdf"
+        },
+        {
+          "label": "Empirical Worksheet",
+          "file": "percent-composition-empirical-worksheet.docx"
+        },
+        {
+          "label": "Molecular Worksheet",
+          "file": "percent-composition-molecular-worksheet.pdf"
+        },
+        {
+          "label": "Molecular Worksheet",
+          "file": "percent-composition-molecular-worksheet.docx"
+        }
+      ]
     },
     "lab-safety": {
       "name": "Lab Safety & Equipment",
@@ -1648,7 +1930,25 @@
         "Quiz: unlocks after Learn and Practice. 10 random questions with feedback after each, then download, copy or email the score card."
       ],
       "classroom": "Use it in the first week before the first lab, before students sign the safety contract. Teach one topic per day: Lab Safety, then Equipment (about 20–40 minutes each). Link straight to a topic with ?topic=safety or ?topic=equipment, and add ?unlock=all to open every section for a demo. The big switch and % complete under it can be read from across the room. Students can turn in the quiz score card on Google Classroom.",
-      "bar": "tl"
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Lab Safety Worksheet",
+          "file": "lab-safety-safety-worksheet.pdf"
+        },
+        {
+          "label": "Lab Safety Worksheet",
+          "file": "lab-safety-safety-worksheet.docx"
+        },
+        {
+          "label": "Lab Equipment Worksheet",
+          "file": "lab-safety-equipment-worksheet.pdf"
+        },
+        {
+          "label": "Lab Equipment Worksheet",
+          "file": "lab-safety-equipment-worksheet.docx"
+        }
+      ]
     }
   }
 }
