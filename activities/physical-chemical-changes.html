@@ -1385,6 +1385,16 @@ function clickSceneSVG(scene,order){
    QUIZ ENGINE
    ===================================================================== */
 let Q=null;
+/* ---- saved quiz: a quiz in progress, the last score card and the best score survive a reload or restart ---- */
+const QKEY="pcc_quiz_v1";
+function qSave(){try{localStorage.setItem(QKEY,JSON.stringify(Q?{bi:Q.items.map(q=>QBANK.indexOf(q)),i:Q.i,score:Q.score,res:Q.res,attempt:Q.attempt,done:Q.done,orders:Q.orders,when:Q.when?+Q.when:null}:null))}catch(e){}}
+function qLoad(){try{const d=JSON.parse(localStorage.getItem(QKEY)||"null");if(!d||!Array.isArray(d.bi)||!d.bi.length)return;
+ const items=d.bi.map(i=>QBANK[i]);if(items.some(q=>!q)||!Array.isArray(d.orders))return;const res=Array.isArray(d.res)?d.res:[];
+ Q={items,i:Math.max(0,d.i|0),score:d.score|0,res,attempt:d.attempt|0,done:!!d.done,orders:d.orders,when:d.when?new Date(d.when):null,rec:res.length>=items.length}}catch(e){}}
+function qRecord(){if(!Q||Q.rec||Q.res.length<Q.items.length)return;Q.rec=true;ST.quizLast={score:Q.score,attempt:Q.attempt,when:Date.now()};
+ ST.quizBest=Math.max(ST.quizBest==null?-1:ST.quizBest,Q.score);save();updateAll()}
+function qSummary(){if(ST.quizLast==null)return"";const d=new Date(ST.quizLast.when);
+ return `<p>✓ Last attempt #${ST.quizLast.attempt}: <b>${ST.quizLast.score}/10</b> (${d.toLocaleDateString([],{month:"short",day:"numeric"})} ${d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}) · Best: <b>${ST.quizBest}/10</b></p>`}
 const TYPE_NAME={mc:"Multiple choice",sort:"Drag to sort",click:"Click on the diagram"};
 function startQuiz(){
  const mc=shuffle(QBANK.filter(q=>q.t==="mc")).slice(0,6),so=shuffle(QBANK.filter(q=>q.t==="sort")).slice(0,2),cl=shuffle(QBANK.filter(q=>q.t==="click")).slice(0,2);
@@ -1392,18 +1402,19 @@ function startQuiz(){
  ST.attempts=(ST.attempts||0)+1;save();
  Q={items,i:0,score:0,res:[],attempt:ST.attempts,done:false,
   orders:items.map(q=>q.t==="mc"?shuffle(q.ch.map((_,i)=>i)):q.t==="sort"?shuffle(q.items.map((_,i)=>i)):shuffle([0,1,2,3]))};
- renderQuiz();updateAll();
+ qSave();renderQuiz();updateAll();
 }
 function renderQuiz(){
+ if(!qLoad.done){qLoad.done=true;qLoad()}
  const root=$("#quizRoot");
- if(Q&&!Q.done){if(Q.res.length>Q.i)Q.i++;if(Q.i>=Q.items.length){Q.done=true}else{renderQ();return}}
+ if(Q&&!Q.done){if(Q.res.length>Q.i)Q.i++;if(Q.i>=Q.items.length){Q.done=true;qRecord();qSave()}else{renderQ();return}}
  if(Q&&Q.done){renderResults();return}
  if(!quizUnlocked()){
   const s=labStats(),L=ST.viewed.length;
   const row=(d,t)=>`<li>${d?'<span class="okt">✓</span>':'<span class="badt">✗</span>'} ${t}</li>`;
   root.innerHTML=`<div class="card locked"><svg width="56" height="62" viewBox="0 0 18 20" aria-hidden="true"><rect x="2" y="9" width="14" height="10" rx="2" fill="#0f172a"/><path d="M5 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#0f172a" stroke-width="2.2"/></svg><h2>The Quiz is locked</h2><p>Finish these first:</p><ul>${row(L>=STOPS.length,`View all ${STOPS.length} Learn stops (${L}/${STOPS.length})`)}${row(s.n>=10,`Run 10 different Lab Bench tests (${Math.min(s.n,10)}/10)`)}${row(s.chem>=3,`Classify 3 chemical changes correctly (${Math.min(s.chem,3)}/3)`)}${row(s.phys>=3,`Classify 3 physical changes correctly (${Math.min(s.phys,3)}/3)`)}${row(s.best>=80,`Finish a Swipe Sort deck with 80%+ (best: ${s.best}%)`)}</ul><p><button class="btn" data-go="learn">Go to Learn</button> <button class="btn pri" data-go="lab">Go to Lab</button></p></div>`;
   return}
- root.innerHTML=`<div class="card locked"><h2>Quiz: Physical vs Chemical</h2><p>10 questions drawn at random from a bank of ${QBANK.length}: multiple choice, drag-to-sort and click-on-diagram. You get feedback after every answer and a score card at the end. Unlimited retakes.</p><p><b>Attempts so far:</b> ${ST.attempts||0}</p><button class="btn acc" id="qstart">▶ Start attempt #${(ST.attempts||0)+1}</button></div>`;
+ root.innerHTML=`<div class="card locked"><h2>Quiz: Physical vs Chemical</h2><p>10 questions drawn at random from a bank of ${QBANK.length}: multiple choice, drag-to-sort and click-on-diagram. You get feedback after every answer and a score card at the end. Unlimited retakes.</p>${qSummary()}<p><b>Attempts so far:</b> ${ST.attempts||0}</p><button class="btn acc" id="qstart">▶ Start attempt #${(ST.attempts||0)+1}</button></div>`;
  $("#qstart").onclick=startQuiz;
 }
 function renderQ(){
@@ -1442,10 +1453,10 @@ function renderQ(){
  }
 }
 function finishQ(ok,extra){
- const it=Q.items[Q.i];Q.res.push({ok,s:it.s});if(ok)Q.score++;
+ const it=Q.items[Q.i];Q.res.push({ok,s:it.s});if(ok)Q.score++;qRecord();qSave();
  $("#qfb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><p>${ok?'<span class="okt">✓ Correct!</span>':'<span class="badt">✗ Not quite.</span>'} ${it.x}</p>${extra?`<p class="small">${extra}</p>`:""}</div>`;
  const last=Q.i===Q.items.length-1,b=$("#qcheck");b.disabled=false;b.className="btn pri";b.textContent=last?"See my score card ▶":"Next question ▶";
- b.onclick=()=>{Q.i++;if(Q.i>=Q.items.length){Q.done=true;Q.when=new Date();renderResults()}else renderQ();window.scrollTo({top:0})};
+ b.onclick=()=>{Q.i++;if(Q.i>=Q.items.length){Q.done=true;Q.when=new Date();qSave();renderResults()}else{qSave();renderQ()}window.scrollTo({top:0})};
  $(".qhead span:nth-child(2)").textContent=`Score: ${Q.score} / ${Q.res.length}`;
  b.focus();
 }
@@ -1496,7 +1507,7 @@ function updateAll(){
  $("#tabsub-learn").textContent=`${L}/${STOPS.length} stops viewed`;
  $("#tabsub-lab").textContent=`Checklist ${done}/4`;
  $("#quizlock").toggleAttribute("hidden",unl);
- $("#tabsub-quiz").textContent=unl?(ST.attempts?`Attempts: ${ST.attempts}`:"Unlocked!"):`Needs: ${L<STOPS.length?`Learn ${L}/${STOPS.length}`:""}${L<STOPS.length&&done<4?" + ":""}${done<4?`Lab ${done}/4`:""}`;
+ $("#tabsub-quiz").textContent=unl?(ST.quizBest!=null?`✓ best ${ST.quizBest}/10`:ST.attempts?`Attempts: ${ST.attempts}`:"Unlocked!"):`Needs: ${L<STOPS.length?`Learn ${L}/${STOPS.length}`:""}${L<STOPS.length&&done<4?" + ":""}${done<4?`Lab ${done}/4`:""}`;
  $("#tab-quiz").setAttribute("aria-label",unl?"Quiz":"Quiz (locked)");
 }
 let curTab="learn";
@@ -1518,7 +1529,7 @@ function init(){
  $("#sbP").onclick=()=>answerSwipe("P");$("#sbC").onclick=()=>answerSwipe("C");
  document.addEventListener("keydown",e=>{if(curTab!=="lab"||$("#swipe").hidden||!deck||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowLeft"){e.preventDefault();answerSwipe("P")}else if(e.key==="ArrowRight"){e.preventDefault();answerSwipe("C")}});
  $("#quizRoot").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)showTab(b.dataset.go)});
- let resetArm=0;$("#resetBtn").onclick=()=>{const b=$("#resetBtn");if(Date.now()-resetArm<4000){try{localStorage.removeItem("pcc_v1")}catch(_){}location.reload()}else{resetArm=Date.now();b.textContent="Click again to erase all progress";setTimeout(()=>b.textContent="Reset my progress",4000)}};
+ let resetArm=0;$("#resetBtn").onclick=()=>{const b=$("#resetBtn");if(Date.now()-resetArm<4000){try{localStorage.removeItem("pcc_v1");localStorage.removeItem(QKEY)}catch(_){}location.reload()}else{resetArm=Date.now();b.textContent="Click again to erase all progress";setTimeout(()=>b.textContent="Reset my progress",4000)}};
  buildLabUI();renderLog();renderCard();
  showTab("learn");
 }

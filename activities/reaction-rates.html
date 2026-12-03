@@ -367,6 +367,8 @@ if (!S || !S.notes || !S.prac || !S.lab || !S.quiz){ S = fresh(); hadSave = fals
 /* older saves had a 5th practice level (graphs) */
 if (S.prac.done.length > 4){ S.prac.done = S.prac.done.slice(0, 4); S.prac.streak = S.prac.streak.slice(0, 4); if (S.prac.lvl > 3) S.prac.lvl = 3; if (S.prac.p && (S.prac.p.kind === 'graph' || S.prac.p.lvl > 3)) S.prac.p = null; }
 if (S.quiz.run && S.quiz.run.list.some(function(it){ return it.type === 'graph'; })) S.quiz.run = null;
+/* a quiz whose last question was answered before the tab closed (without pressing Finish) gets its score recorded */
+(function(){ var R = S.quiz && S.quiz.run; if (R && !R.done && !R.rec && R.list && R.ans && R.ans.length >= R.list.length) recordQuiz(R); })();
 var saveT = null;
 function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
@@ -1634,7 +1636,9 @@ function qcur(){ var R = S.quiz.run; return R && !R.done ? R.list[R.i] : null; }
 function quizAnswer(k){
   var R = S.quiz.run, it = qcur(); if (!it || R.answered) return;
   var o = it.opts[k]; if (!o) return;
-  R.answered = true; R.pick = k; R.ans[R.i] = !!o.ok; save(); render();
+  R.answered = true; R.pick = k; R.ans[R.i] = !!o.ok;
+  if (R.i === R.list.length - 1) recordQuiz(R); /* score counts even if the tab is closed before Finish */
+  save(); render();
 }
 function quizRankTap(id){
   var R = S.quiz.run, it = qcur(); if (!it || R.answered) return;
@@ -1646,7 +1650,9 @@ function quizRankCheck(){
   var R = S.quiz.run, it = qcur(); if (!it || R.answered || it.r.picks.length < 3) return;
   var p = it.r, byId = {}; p.cards.forEach(function(c){ byId[c.id] = c; });
   var ok = p.picks.every(function(id, k){ return byId[id].rank === k; });
-  R.answered = true; R.ans[R.i] = ok; R.rankWas = p.picks.slice(); save(); render();
+  R.answered = true; R.ans[R.i] = ok; R.rankWas = p.picks.slice();
+  if (R.i === R.list.length - 1) recordQuiz(R);
+  save(); render();
 }
 function quizNext(){
   var R = S.quiz.run; if (!R) return;
@@ -1660,12 +1666,15 @@ function quizBy(R){
   return by;
 }
 function finishQuiz(){
-  var R = S.quiz.run; R.done = true;
+  var R = S.quiz.run; recordQuiz(R); R.done = true;
+  setTimeout(openCard, 400);
+}
+function recordQuiz(R){
+  if (!R || R.rec) return; R.rec = true;
   var score = cnt(R.ans);
   var d = new Date();
   S.quiz.last = {score:score, by:quizBy(R), attempt:R.attempt, when:d.toLocaleDateString(undefined, {weekday:'short', year:'numeric', month:'short', day:'numeric'}) + ' ' + d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'})};
   S.quiz.best = S.quiz.best === null ? score : Math.max(S.quiz.best, score);
-  setTimeout(openCard, 400);
 }
 function quizDots(R){
   return '<div class="qdots">' + R.list.map(function(it, k){

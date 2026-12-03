@@ -457,7 +457,7 @@ function updateTabs() {
   if (quizUnlocked()) {
     qt.classList.remove('locked');
     $('#quiz-tl').innerHTML = '3 · Quiz';
-    $('#need-quiz').textContent = state.attempts ? `attempts: ${state.attempts}` : 'unlocked!';
+    $('#need-quiz').textContent = state.quizBest != null ? `✓ best ${state.quizBest}/10` : state.attempts ? `attempts: ${state.attempts}` : 'unlocked!';
     qt.setAttribute('aria-label', 'Quiz (unlocked)');
   } else {
     qt.classList.add('locked');
@@ -1231,9 +1231,32 @@ function drawQuestions() {
 function startQuiz() {
   state.attempts++; saveState();
   quiz = { attempt: state.attempts, qs: drawQuestions(), idx: 0, results: [], finished: null };
-  updateTabs(); renderQuiz();
+  qSave(); updateTabs(); renderQuiz();
+}
+/* ---- saved quiz: a quiz in progress, the last score card and the best score survive a reload or restart ---- */
+const QKEY = 'periodic-trends-quiz-v1';
+function qSave() { try { localStorage.setItem(QKEY, JSON.stringify(quiz ? { bi: quiz.qs.map(q => BANK.indexOf(q)), idx: quiz.idx, results: quiz.results, attempt: quiz.attempt, finished: quiz.finished ? +quiz.finished : null } : null)); } catch (e) { } }
+function qLoad() {
+  try {
+    const d = JSON.parse(localStorage.getItem(QKEY) || 'null'); if (!d || !Array.isArray(d.bi) || !d.bi.length) return;
+    const qs = d.bi.map(i => BANK[i]); if (qs.some(q => !q)) return;
+    const results = Array.isArray(d.results) ? d.results : [];
+    quiz = { attempt: d.attempt | 0, qs, idx: Math.max(d.idx | 0, results.length), results, finished: d.finished ? new Date(d.finished) : null, rec: results.length >= qs.length };
+    if (quiz.idx >= qs.length && !quiz.finished) quiz.finished = new Date();
+  } catch (e) { }
+}
+function qRecord() {
+  if (!quiz || quiz.rec || quiz.results.length < quiz.qs.length) return; quiz.rec = true;
+  const n = quiz.results.filter(r => r.ok).length; state.quizLast = { score: n, attempt: quiz.attempt, when: Date.now() };
+  state.quizBest = Math.max(state.quizBest == null ? -1 : state.quizBest, n); saveState(); updateTabs();
+}
+function qSummary() {
+  if (state.quizLast == null) return null;
+  const d = new Date(state.quizLast.when);
+  return h('p', { class: 'stats' }, `✓ Last attempt #${state.quizLast.attempt}: ${state.quizLast.score}/10 (${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}) · Best: ${state.quizBest}/10`);
 }
 function renderQuiz() {
+  if (!qLoad.done) { qLoad.done = true; qLoad(); }
   const area = $('#quizArea'); area.innerHTML = '';
   if (!quizUnlocked()) {
     const lc = learnCount(), c = checks();
@@ -1250,6 +1273,7 @@ function renderQuiz() {
   if (!quiz) {
     area.append(h('h2', null, 'Periodic Trends Quiz'),
       h('p', null, `10 questions drawn at random from a bank of ${BANK.length}: multiple choice, drag-to-rank and click-the-element. You get feedback after each answer. Unlimited retakes.`),
+      qSummary() || '',
       h('p', { class: 'stats' }, `Attempts so far: ${state.attempts}`),
       h('button', { class: 'btn', onclick: startQuiz }, state.attempts ? 'Start a new attempt' : 'Start the quiz'));
     return;
@@ -1292,7 +1316,7 @@ function renderQuestion() {
     if (checkBtn.dataset.done) return;
     checkBtn.dataset.done = '1';
     const ok = getAnswer();
-    quiz.results.push({ short: q.short, ok });
+    quiz.results.push({ short: q.short, ok }); qRecord(); qSave();
     showResult();
     fb.className = 'fb ' + (ok ? 'ok' : 'bad');
     let corr = '';
@@ -1300,7 +1324,7 @@ function renderQuestion() {
     fb.innerHTML = `<div class="head">${ok ? '✓ Correct!' : '✗ Not quite.'}</div><div>${corr}${q.explain}</div>`;
     checkBtn.hidden = true; nextBtn.hidden = false; nextBtn.focus();
   });
-  nextBtn.addEventListener('click', () => { quiz.idx++; if (quiz.idx >= quiz.qs.length) quiz.finished = new Date(); renderQuiz(); window.scrollTo({ top: 0 }); });
+  nextBtn.addEventListener('click', () => { quiz.idx++; if (quiz.idx >= quiz.qs.length) quiz.finished = new Date(); qSave(); renderQuiz(); window.scrollTo({ top: 0 }); });
   area.append(h('div', { class: 'qactions' }, checkBtn, nextBtn), fb);
 }
 function clickTable(onPick, hl) {
@@ -1412,7 +1436,7 @@ function init() {
   $('#resetBtn').addEventListener('click', () => {
     const b = $('#resetBtn');
     if (!resetArmed) { resetArmed = true; b.textContent = 'Click again to erase all progress'; setTimeout(() => { resetArmed = false; b.textContent = 'Reset my progress'; }, 4000); return; }
-    try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(QKEY); } catch (e) { /* ignore */ }
     location.reload();
   });
   showStop(Math.min(state.stop, NSTOPS - 1));

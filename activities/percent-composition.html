@@ -1090,6 +1090,10 @@ function syncC(){
   TKEYS.forEach(function(k){ document.body.classList.toggle('tp-' + k, S.topic === k); });
 }
 syncC();
+/* a quiz whose last question was answered before the tab closed (without pressing the last Next) gets its score recorded */
+['pct', 'emp', 'mol'].forEach(function(k){ var t = S[k], cur = t && t.quiz && t.quiz.cur;
+  if (cur && !cur.rec && cur.ids && cur.results && cur.results.filter(Boolean).length >= cur.ids.length){ cur.rec = true;
+    var sc = cur.results.filter(function(r){ return r && r.ok; }).length; t.quiz.done = 1; t.quiz.best = t.quiz.best === null ? sc : Math.max(t.quiz.best, sc); } });
 var saveT = null;
 function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
@@ -1457,17 +1461,19 @@ function quizCheck(){
   }
   QZ.note = null;
   cur.results[cur.idx] = {short:q.short, ok:ok, sel:sel};
+  if (cur.idx === cur.ids.length - 1) recordQuiz(cur); /* score counts even if the tab is closed before the last Next */
   QZ.sel = null; KP.s = ''; save(); render();
 }
 function quizNext(){
   var cur = C.quiz.cur; if (!cur) return;
   cur.idx++; QZ.sel = null; QZ.note = null; KP.s = '';
-  if (cur.idx >= cur.ids.length){
-    cur.finished = Date.now();
-    var sc = cur.results.filter(function(r){ return r.ok; }).length, qz = C.quiz;
-    qz.done = 1; qz.best = qz.best === null ? sc : Math.max(qz.best, sc);
-  }
+  if (cur.idx >= cur.ids.length){ cur.finished = Date.now(); recordQuiz(cur); }
   save(); render(); LEFT.scrollTop = 0; window.scrollTo(0, 0);
+}
+function recordQuiz(cur){
+  if (!cur || cur.rec) return; cur.rec = true;
+  var sc = cur.results.filter(function(r){ return r && r.ok; }).length, qz = C.quiz;
+  qz.done = 1; qz.best = qz.best === null ? sc : Math.max(qz.best, sc);
 }
 
 /* ---------- Score card (from periodic-trends.html, with the topic name) ---------- */

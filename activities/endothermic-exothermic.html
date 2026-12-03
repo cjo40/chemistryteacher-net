@@ -273,7 +273,7 @@ var ICON={
 
 /* ---------- state ---------- */
 var KEY='ctn_endo_exo_v1';
-var S={viewed:[],sol:{},chal:[],sorted:[],sortDone:false,attempts:0};
+var S={viewed:[],sol:{},chal:[],sorted:[],sortDone:false,attempts:0,quizLast:null,quizBest:null};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'){for(var k in S){if(Object.prototype.hasOwnProperty.call(saved,k))S[k]=saved[k];}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
@@ -926,7 +926,7 @@ function updateLocks(){
   var n=needs(),q=$('#tab-quiz'),locked=!(n.stops===0&&n.tasks===0);
   q.classList.toggle('locked',locked);
   var parts=[];if(n.stops)parts.push(n.stops+' Learn stop'+(n.stops>1?'s':''));if(n.tasks)parts.push(n.tasks+' Lab task'+(n.tasks>1?'s':''));
-  q.innerHTML=locked?ICON.lock+'<span>3 · Quiz</span><span class="need">Needs '+parts.join(' + ')+'</span>':'<span>3 · Quiz</span>';
+  q.innerHTML=locked?ICON.lock+'<span>3 · Quiz</span><span class="need">Needs '+parts.join(' + ')+'</span>':'<span>3 · Quiz</span>'+(S.quizBest!=null?'<span class="need">✓ best '+S.quizBest+'/10</span>':'');
   q.setAttribute('aria-label',locked?'Quiz, locked. Still needed: '+parts.join(' and '):'Quiz');
   $('#ckl').innerHTML=CHECK.map(function(c,i){var d=c.d();return '<li class="'+(d?'done':'')+'"><button data-goto="'+c.s+'"><span class="ckbox" aria-hidden="true">'+(d?'✓':'')+'</span><span>'+c.l+(c.x?c.x():'')+' — <span class="st">'+(d?'done':'to do')+'</span></span></button></li>';}).join('');
   var dn=CHECK.length-n.tasks;
@@ -987,6 +987,18 @@ var BANK=[
   {type:'click',q:'Click the energy level of the reactants.',dg:{R:140,P:40,pk:200},target:'reactants',ex:'Reactants are the starting level on the left side.',s:'Click reactants'}
 ];
 var Q={list:[],i:0,ans:[],score:0,answered:false,finished:false,attempt:0,date:null};
+/* ---- saved quiz: a quiz in progress, the last score card and the best score survive a reload or restart ---- */
+var QKEY='endo-exo-quiz-v1';
+function qSave(){try{localStorage.setItem(QKEY,JSON.stringify(Q.list.length?{i:Q.i,ans:Q.ans,score:Q.score,finished:Q.finished,attempt:Q.attempt,date:Q.date?+Q.date:null,
+  list:Q.list.map(function(q){return {bi:BANK.indexOf(q.src),type:q.type,order:q.order,items:q.items,letters:q.letters};})}:null));}catch(e){}}
+function qLoad(){try{var d=JSON.parse(localStorage.getItem(QKEY)||'null');if(!d||!d.list||!d.list.length)return;
+  var list=d.list.map(function(x){var q={src:BANK[x.bi],type:x.type};if(x.order)q.order=x.order;if(x.items)q.items=x.items;if(x.letters)q.letters=x.letters;return q;});
+  if(list.some(function(q){return !q.src;}))return;
+  Q={list:list,i:Math.max(0,Math.min(d.i|0,list.length-1)),ans:d.ans||[],score:d.score|0,answered:false,finished:!!d.finished,attempt:d.attempt|0,date:d.date?new Date(d.date):null,rec:!!d.finished};}catch(e){}}
+function qRecord(){if(Q.rec||Q.ans.length<Q.list.length)return;Q.rec=true;S.quizLast={score:Q.score,attempt:Q.attempt,when:Date.now()};
+  S.quizBest=Math.max(S.quizBest==null?-1:S.quizBest,Q.score);save();updateLocks();}
+function qSummary(){if(S.quizLast==null)return '';var d=new Date(S.quizLast.when);
+  return '<p style="font-size:1.05rem">✓ Last attempt #'+S.quizLast.attempt+': <b>'+S.quizLast.score+'/10</b> ('+d.toLocaleDateString([],{month:'short',day:'numeric'})+' '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+') · Best: <b>'+S.quizBest+'/10</b></p>';}
 function drawQuiz(){
   var mc=shuffle(BANK.filter(function(b){return b.type==='mc';})).slice(0,6),so=shuffle(BANK.filter(function(b){return b.type==='sort';})).slice(0,2),cl=shuffle(BANK.filter(function(b){return b.type==='click';})).slice(0,2);
   return shuffle(mc.concat(so,cl)).map(function(b){
@@ -997,7 +1009,7 @@ function drawQuiz(){
     return q;});
 }
 function renderQuizHome(){
-  var el=$('#quiz');
+  var el=$('#quiz');if(!qLoad.done){qLoad.done=true;qLoad();}
   if(!quizUnlocked()){
     var n=needs(),miss=[];
     STOPS.forEach(function(s,i){if(S.viewed.indexOf(i)<0)miss.push('<li><button class="btn sm" data-gostop="'+i+'">Learn stop '+(i+1)+': '+s.title+'</button></li>');});
@@ -1005,11 +1017,11 @@ function renderQuizHome(){
     el.innerHTML='<div class="card lockbox"><h2>'+ICON.lock.replace('<svg','<svg style="width:26px;height:26px;vertical-align:-4px"')+' Quiz locked</h2><p>The quiz unlocks after you <b>view every Learn stop</b> and <b>complete the Lab Checklist</b>. Still needed ('+(n.stops+n.tasks)+'):</p><ul>'+miss.join('')+'</ul></div>';
     return;
   }
-  if(Q.list.length&&!Q.finished){if(Q.ans.length>Q.i){if(Q.i<Q.list.length-1)Q.i++;else{Q.finished=true;Q.date=Q.date||new Date();renderCard();return;}}renderQ();return;}
+  if(Q.list.length&&!Q.finished){if(Q.ans.length>Q.i){if(Q.i<Q.list.length-1)Q.i++;else{Q.finished=true;Q.date=Q.date||new Date();qRecord();qSave();renderCard();return;}}renderQ();return;}
   if(Q.finished){renderCard();return;}
-  el.innerHTML='<div class="card"><h2>Quiz: Endothermic vs Exothermic</h2><ul><li><b>10 questions</b> drawn at random from a bank of '+BANK.length+': multiple choice, drag-to-sort, and click-on-diagram.</li><li>You get feedback after every answer.</li><li>Unlimited retakes. Each attempt draws a new set.</li><li>At the end you get a <b>score card</b> to download, copy, or email.</li></ul><p>Attempts so far: <b>'+S.attempts+'</b></p><button class="btn pri" id="qStart">Start attempt #'+(S.attempts+1)+'</button></div>';
+  el.innerHTML='<div class="card"><h2>Quiz: Endothermic vs Exothermic</h2><ul><li><b>10 questions</b> drawn at random from a bank of '+BANK.length+': multiple choice, drag-to-sort, and click-on-diagram.</li><li>You get feedback after every answer.</li><li>Unlimited retakes. Each attempt draws a new set.</li><li>At the end you get a <b>score card</b> to download, copy, or email.</li></ul>'+qSummary()+'<p>Attempts so far: <b>'+S.attempts+'</b></p><button class="btn pri" id="qStart">Start attempt #'+(S.attempts+1)+'</button></div>';
 }
-function startQuiz(){S.attempts++;save();Q={list:drawQuiz(),i:0,ans:[],score:0,answered:false,finished:false,attempt:S.attempts,date:null};renderQ();}
+function startQuiz(){S.attempts++;save();Q={list:drawQuiz(),i:0,ans:[],score:0,answered:false,finished:false,attempt:S.attempts,date:null};qSave();renderQ();}
 function renderQ(){
   var el=$('#quiz'),q=Q.list[Q.i],b=q.src,typeName={mc:'Multiple choice',sort:'Drag to sort',click:'Click on the diagram'}[q.type];
   var h='<div class="card"><div class="qhead"><span>Question '+(Q.i+1)+' of '+Q.list.length+'</span><span>Attempt #'+Q.attempt+' · Score: '+Q.score+'</span></div><div class="bar" style="margin:.35rem 0"><i style="width:'+(Q.i/Q.list.length*100)+'%"></i></div>'+
@@ -1038,7 +1050,7 @@ function drawQSort(){
   var btn=$('#qSortCheck');if(btn)btn.disabled=Q.answered||q.items.some(function(it){return it.at==='pool';});
 }
 function grade(ok,extra){
-  var q=Q.list[Q.i];Q.answered=true;if(ok)Q.score++;Q.ans.push({ok:ok,s:q.src.s});
+  var q=Q.list[Q.i];Q.answered=true;if(ok)Q.score++;Q.ans.push({ok:ok,s:q.src.s});qRecord();qSave();
   $('#qfb').innerHTML='<div class="fb '+(ok?'good':'bad')+'"><b>'+(ok?'✓ Correct!':'✗ Not quite.')+'</b> '+(extra||'')+q.src.ex+'</div>';
   $('#qNext').hidden=false;$('#qNext').focus();
   $('.qhead span:last-child').textContent='Attempt #'+Q.attempt+' · Score: '+Q.score;
@@ -1048,7 +1060,7 @@ function quizClick(e){
   if(b&&b.id==='qStart'){startQuiz();return;}
   if(b&&b.hasAttribute('data-gostop')){showTab('learn');renderStop(+b.getAttribute('data-gostop'));return;}
   if(b&&b.hasAttribute('data-golab')){goLab(b.getAttribute('data-golab'));return;}
-  if(b&&b.id==='qNext'){if(Q.i<Q.list.length-1){Q.i++;renderQ();window.scrollTo(0,0);}else{Q.finished=true;Q.date=new Date();renderCard();window.scrollTo(0,0);}return;}
+  if(b&&b.id==='qNext'){if(Q.i<Q.list.length-1){Q.i++;qSave();renderQ();window.scrollTo(0,0);}else{Q.finished=true;Q.date=new Date();qRecord();qSave();renderCard();window.scrollTo(0,0);}return;}
   if(b&&b.id==='qRetake'){Q={list:[],i:0,ans:[],score:0,answered:false,finished:false,attempt:0,date:null};startQuiz();window.scrollTo(0,0);return;}
   if(b&&b.id==='dlPng'){downloadCard();return;}
   if(b&&b.id==='cpPng'){copyCard();return;}
@@ -1155,7 +1167,7 @@ var rsT=0;window.addEventListener('resize',function(){clearTimeout(rsT);rsT=setT
 var resetArm=0;
 $('#resetAll').addEventListener('click',function(){
   var b=this;if(Date.now()-resetArm>4000){resetArm=Date.now();b.textContent='Click again to erase all progress';return;}
-  try{localStorage.removeItem(KEY);}catch(e){}location.reload();
+  try{localStorage.removeItem(KEY);localStorage.removeItem(QKEY);}catch(e){}location.reload();
 });
 
 /* ---------- init ---------- */

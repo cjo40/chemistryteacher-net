@@ -1016,8 +1016,19 @@ const BANK=[
 ];
 const TYPEL={mc:'Multiple choice',tf:'True / False',sort:'Drag to sort',panels:'Click the diagram',venn:'Click the diagram',flow:'Click the diagram'};
 let Q=null;
+/* ---- saved quiz: a quiz in progress, the last score card and the best score survive a reload or restart ---- */
+const QKEY='cvm-quiz-v1';
+function qSave(){try{localStorage.setItem(QKEY,JSON.stringify(Q?{i:Q.i,attempt:Q.attempt,done:Q.done,items:Q.items.map(x=>({bi:BANK.indexOf(x.q),ok:x.ok,ch:x.ch,boxes:x.boxes}))}:null));}catch(e){}}
+function qLoad(){try{const d=JSON.parse(localStorage.getItem(QKEY)||'null');if(!d||!Array.isArray(d.items)||!d.items.length)return;
+  const items=d.items.map(x=>({q:BANK[x.bi],ok:x.ok===true||x.ok===false?x.ok:null,ch:x.ch||null,boxes:x.boxes||null}));if(items.some(x=>!x.q))return;
+  Q={items,i:Math.max(0,Math.min(d.i|0,items.length-1)),attempt:d.attempt|0,done:!!d.done,answered:false};
+  if(!Q.done&&Q.items[Q.i].ok!==null){if(Q.i<Q.items.length-1)Q.i++;else Q.done=true;}}catch(e){Q=null;}}
+function qRecord(){if(!Q||Q.rec||Q.items.some(x=>x.ok===null))return;Q.rec=true;const n=Q.items.filter(x=>x.ok).length;
+  S.quizLast={score:n,attempt:Q.attempt,when:Date.now()};S.quizBest=Math.max(S.quizBest==null?-1:S.quizBest,n);save();updateStatus();}
+function qSummary(){if(S.quizLast==null)return'';const d=new Date(S.quizLast.when);
+  return `<p class="big">✓ Last attempt #${S.quizLast.attempt}: <b>${S.quizLast.score}/10</b> (${d.toLocaleDateString([],{month:'short',day:'numeric'})} ${d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}) · Best: <b>${S.quizBest}/10</b></p>`;}
 function quizLocked(){const st=labStatus();return!(S.viewed.length>=STOPS.length&&st.a&&st.b&&st.c);}
-function renderQuiz(){const root=$('#quizRoot');
+function renderQuiz(){const root=$('#quizRoot');if(!qLoad.done){qLoad.done=true;qLoad();}
   if(quizLocked()){const st=labStatus();const miss=STOPS.map((s,i)=>i).filter(i=>!S.viewed.includes(i));
     root.innerHTML=`<div class="panel lockbox"><h2 style="display:flex;gap:.5rem;align-items:center;margin-top:0">${LOCK} Quiz locked</h2><p>The quiz unlocks after you view <b>every Learn stop</b> and finish the <b>Lab Checklist</b>. Still needed:</p><ul>
      ${miss.length?`<li>Learn: view stop${miss.length>1?'s':''} ${miss.map(i=>`<button class="linkbtn" data-stop="${i}">${i+1}</button>`).join(', ')}</li>`:'<li>✓ Learn: all stops viewed</li>'}
@@ -1028,18 +1039,18 @@ function renderQuiz(){const root=$('#quizRoot');
     $$('[data-lab]',root).forEach(b=>b.onclick=()=>{setPane('lab');$(`.subtab[data-lab="${b.dataset.lab}"]`).click();});return;}
   if(Q&&!Q.done){showQ();return;}
   if(Q&&Q.done){showScore();return;}
-  root.innerHTML=`<div class="panel startbox"><h2 style="margin-top:0">Quiz: Compounds vs Molecules</h2><p class="big">10 questions drawn at random from a bank of ${BANK.length}. Mixed formats: multiple choice, true/false, drag-to-sort and click-on-diagram. Feedback after every answer. Unlimited retakes.</p><p>Attempts so far: <b>${S.attempts}</b></p><button class="primary" id="qStart" style="font-size:1.15rem;padding:.5em 1.6em">Start attempt #${S.attempts+1} ▶</button></div>`;
+  root.innerHTML=`<div class="panel startbox"><h2 style="margin-top:0">Quiz: Compounds vs Molecules</h2><p class="big">10 questions drawn at random from a bank of ${BANK.length}. Mixed formats: multiple choice, true/false, drag-to-sort and click-on-diagram. Feedback after every answer. Unlimited retakes.</p>${qSummary()}<p>Attempts so far: <b>${S.attempts}</b></p><button class="primary" id="qStart" style="font-size:1.15rem;padding:.5em 1.6em">Start attempt #${S.attempts+1} ▶</button></div>`;
   $('#qStart').onclick=startQuiz;}
 function startQuiz(){S.attempts++;save();
   const sorts=shuffle(BANK.filter(q=>q.t==='sort')).slice(0,2);const clicks=shuffle(BANK.filter(q=>['panels','venn','flow'].includes(q.t))).slice(0,2);
   const rest=shuffle(BANK.filter(q=>!sorts.includes(q)&&!clicks.includes(q))).slice(0,6);
   Q={items:shuffle(sorts.concat(clicks,rest)).map(q=>({q,ok:null,ch:q.ch?shuffle(q.ch):null,boxes:q.boxes?shuffle(q.boxes):null})),i:0,attempt:S.attempts,done:false,answered:false};
-  showQ();}
+  qSave();showQ();}
 function showQ(){const root=$('#quizRoot');const it=Q.items[Q.i],q=it.q;const score=Q.items.filter(x=>x.ok).length;
   root.innerHTML=`<div class="panel"><div class="qhead"><span>Question ${Q.i+1} of 10 · <span class="qtype">${TYPEL[q.t]}</span></span><span>Attempt #${Q.attempt} · Score so far: ${score}</span></div><div class="pbar" style="margin-bottom:.6rem"><div class="pfill" style="width:${Q.i*10}%"></div></div><div class="qtext">${q.q}</div><div id="qBody"></div><div class="fb" id="qFb" aria-live="polite"></div><div class="qnav"><button class="primary" id="qNext" hidden>${Q.i===9?'See score card ▶':'Next question ▶'}</button></div></div>`;
   const body=$('#qBody'),fb=$('#qFb'),nx=$('#qNext');Q.answered=false;
-  const finish=ok=>{it.ok=ok;Q.answered=true;fb.className='fb '+(ok?'good':'bad');fb.innerHTML=`<b>${ok?'✓ Correct.':'✗ Not quite.'}</b> ${q.x}`;nx.hidden=false;nx.focus();};
-  nx.onclick=()=>{if(Q.i<9){Q.i++;showQ();}else{Q.done=true;showScore();}};
+  const finish=ok=>{it.ok=ok;Q.answered=true;qRecord();qSave();fb.className='fb '+(ok?'good':'bad');fb.innerHTML=`<b>${ok?'✓ Correct.':'✗ Not quite.'}</b> ${q.x}`;nx.hidden=false;nx.focus();};
+  nx.onclick=()=>{if(Q.i<9){Q.i++;qSave();showQ();}else{Q.done=true;qRecord();qSave();showScore();}};
   if(q.t==='mc'||q.t==='tf'){const ch=q.t==='tf'?['True','False']:it.ch;const right=q.t==='tf'?(q.a?'True':'False'):(q.ans||q.ch[0]);
     body.innerHTML=`<div class="choices">${ch.map((c,k)=>`<button class="choice" data-k="${k}">${String.fromCharCode(65+k)}. ${c}</button>`).join('')}</div>`;
     $$('.choice',body).forEach(b=>b.onclick=()=>{if(Q.answered)return;const c=ch[+b.dataset.k];const ok=c===right;$$('.choice',body).forEach(x=>{x.disabled=true;if(ch[+x.dataset.k]===right)x.classList.add('right');});if(!ok)b.classList.add('wrong');finish(ok);});}
@@ -1076,7 +1087,7 @@ function showScore(){const root=$('#quizRoot');const n=Q.items.filter(x=>x.ok).l
   $('#sCp').onclick=async()=>{try{if(!navigator.clipboard||!window.ClipboardItem)throw 0;await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>c.toBlob(r,'image/png'))})]);st.textContent='Score card copied — paste it anywhere.';}catch(e){st.textContent='This browser can\'t copy images. Use Download PNG instead.';}};
   $('#sGm').onclick=()=>{const body=`Compounds vs Molecules: Classifying Matter\nchemistryteacher.net/compounds-vs-molecules\nDate & time: ${stamp()}\nAttempt #${Q.attempt}\nScore: ${n}/10\n\n${Q.items.map((it,k)=>`${it.ok?'✓':'✗'} ${k+1}. ${it.q.short}`).join('\n')}\n\n(Score card PNG attached.)`;
     window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=&su=${encodeURIComponent('Compounds vs Molecules – Score Card')}&body=${encodeURIComponent(body)}`,'_blank','noopener');st.textContent='Gmail opened in a new tab — attach the downloaded PNG.';};
-  $('#sRe').onclick=()=>{Q=null;renderQuiz();};}
+  $('#sRe').onclick=()=>{Q=null;qSave();renderQuiz();};}
 
 /* ============ tabs, status, init ============ */
 let curPane='learn';
@@ -1089,11 +1100,11 @@ function updateStatus(){const n=S.viewed.length,st=labStatus(),labN=[st.a,st.b,s
   $('#tstat-lab').textContent=labN===3?'✓':`${labN}/3`;
   const lk=quizLocked();const tq=$('#tab-quiz');tq.classList.toggle('locked',lk);
   const need=[];if(n<STOPS.length)need.push(`${STOPS.length-n} stop${STOPS.length-n>1?'s':''}`);if(labN<3)need.push(`${3-labN} lab task${3-labN>1?'s':''}`);
-  $('#tstat-quiz').innerHTML=lk?`${LOCK}<span>needs ${need.join(' + ')}</span>`:'';
+  $('#tstat-quiz').innerHTML=lk?`${LOCK}<span>needs ${need.join(' + ')}</span>`:(S.quizBest!=null?`✓ best ${S.quizBest}/10`:'');
   tq.setAttribute('aria-label',lk?`Quiz (locked: needs ${need.join(' and ')})`:'Quiz');
   if(labInited)renderChecklist();}
 $$('.tab').forEach(t=>t.onclick=()=>setPane(t.dataset.pane));
-$('#resetBtn').onclick=function(){if(this.dataset.arm){S={viewed:[],labABest:0,labB:false,built:[],attempts:0};save();location.reload();}else{this.dataset.arm='1';this.textContent='Click again to confirm reset';setTimeout(()=>{delete this.dataset.arm;this.textContent='Reset progress';},4000);}};
+$('#resetBtn').onclick=function(){if(this.dataset.arm){S={viewed:[],labABest:0,labB:false,built:[],attempts:0};save();try{localStorage.removeItem(QKEY);}catch(e){}location.reload();}else{this.dataset.arm='1';this.textContent='Click again to confirm reset';setTimeout(()=>{delete this.dataset.arm;this.textContent='Reset progress';},4000);}};
 learnInit();showStop(0);updateStatus();
 </script>
 </body>

@@ -214,7 +214,7 @@ const tableState={showK:false,divC:false};
 
 // ---------- storage (best effort) ----------
 const SKEY='gasLawLab.v4';
-function save(){try{localStorage.setItem(SKEY,JSON.stringify({state,modeState,dataStore,graphState,tableState}))}catch(e){}}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({state,modeState,dataStore,graphState,tableState,quiz}))}catch(e){}}
 function load(){try{
   const s=JSON.parse(localStorage.getItem(SKEY)||'null'); if(!s)return;
   if(s.state)Object.assign(state,s.state);
@@ -225,6 +225,8 @@ function load(){try{
     if(s.graphState&&s.graphState[m])Object.assign(graphState[m],s.graphState[m]);
   }
   if(s.tableState)Object.assign(tableState,s.tableState);
+  // quick-check quiz progress for each law (saved so it survives a reload or restart)
+  if(s.quiz)for(const m of MODES){const z=s.quiz[m];if(z&&Array.isArray(z.order)&&QUIZ[m]&&z.order.length===QUIZ[m].length)quiz[m]={order:z.order,idx:z.idx|0,pick:Number.isInteger(z.pick)?z.pick:null,right:z.right|0,done:z.done|0};}
 }catch(e){}}
 
 // ---------- units & formatting ----------
@@ -550,7 +552,7 @@ function renderQuiz(){
   $('quizScore').textContent=z.done?`Score: ${z.right} / ${z.done}`:'';
   if(z.idx>=z.order.length){
     b.innerHTML=`<p class="quizq">You finished all ${qs.length} questions! Score: ${z.right} / ${z.done}</p><button type="button" class="btn primary" id="qAgain">Start over</button>`;
-    $('qAgain').onclick=()=>{newQuiz(m);renderQuiz();};return;}
+    $('qAgain').onclick=()=>{newQuiz(m);save();renderQuiz();};return;}
   const q=qs[z.order[z.idx]];
   let h=`<p class="hint">Question ${z.idx+1} of ${qs.length}</p><p class="quizq">${q.q}</p><div class="choices">`;
   h+=q.o.map((o,i)=>{let cls='btn big';if(z.pick!==null){if(i===q.a)cls+=' right';else if(i===z.pick)cls+=' wrong';}
@@ -559,8 +561,8 @@ function renderQuiz(){
     h+=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'✓ Correct!':'✗ Not quite. The answer is: '+q.o[q.a]+'.'}</b> ${q.why}<br><span class="hint">Try it in the model: ${q.tr}</span></div>
         <div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="qNext">Next question →</button></div>`;}
   b.innerHTML=h;
-  b.querySelectorAll('button[data-i]').forEach(btn=>btn.onclick=()=>{if(z.pick!==null)return;z.pick=+btn.dataset.i;z.done++;if(z.pick===q.a)z.right++;renderQuiz();});
-  if($('qNext'))$('qNext').onclick=()=>{z.idx++;z.pick=null;renderQuiz();};
+  b.querySelectorAll('button[data-i]').forEach(btn=>btn.onclick=()=>{if(z.pick!==null)return;z.pick=+btn.dataset.i;z.done++;if(z.pick===q.a)z.right++;save();renderQuiz();});
+  if($('qNext'))$('qNext').onclick=()=>{z.idx++;z.pick=null;save();renderQuiz();};
 }
 
 // ---------- simulation drawing ----------

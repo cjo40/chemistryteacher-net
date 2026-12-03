@@ -841,7 +841,8 @@ EXP.neutron={title:'🧪 Chadwick’s experiment: finding the neutral particle',
    LEARN VIEW
    ===================================================================== */
 let cur=0,labelsOn=true,compareOn=false,view='learn';
-const visited=new Set([0]);
+const visited=new Set([0].concat((()=>{try{const a=JSON.parse(store.get('ath_visited','[]'));return Array.isArray(a)?a.filter(n=>Number.isInteger(n)&&n>=0&&n<STOPS.length):[]}catch(e){return[]}})()));
+function saveVisited(){store.set('ath_visited',JSON.stringify([...visited]))}
 const cv=$('#expCanvas'),cx=cv.getContext('2d');
 let curExp=null,playing=!reduced,last=0;
 
@@ -907,7 +908,7 @@ function renderProgress(){
 
 function go(i){
   if(i<0||i>=STOPS.length||(i===cur&&curExp))return;
-  cur=i;const before=visited.size;visited.add(i);
+  cur=i;const before=visited.size;visited.add(i);if(visited.size!==before)saveVisited();
   renderStop();renderProgress();
   if(before<STOPS.length&&visited.size===STOPS.length)toast('🔓 Quiz unlocked! Click “Quiz” at the top when you’re ready.');
 }
@@ -998,15 +999,16 @@ function quizIntro(){
   $('#quizCard').innerHTML=`<h2 style="margin-top:0">📝 Atomic Models Quiz</h2>
   <p>You will get <b>5 questions</b> drawn at random from a bank of ${BANK.length}. Answer choices are shuffled every time.</p>
   <ul><li>No names needed. Your score card shows only the score, date/time, and attempt number.</li><li>While the quiz is running, Learn mode is locked.</li><li>You can retake the quiz as many times as you like.</li></ul>
+  ${(()=>{const L=savedJSON('athq_last'),B=savedJSON('athq_best');return L?`<p class="small" style="font-size:1rem">✓ Last attempt #${L.attempt}: <b>${L.score}/${L.total}</b> (${esc(L.when)})${B?` · Best: <b>${B.score}/${B.total}</b>`:''}</p>`:''})()}
   <p class="small">Next attempt: <b>#${getAttempts()+1}</b></p>
-  <div class="endBtns"><button class="btn primary" id="startQ">Start quiz ▶</button><button class="btn" id="backL">← Back to Learn</button></div>`;
-  $('#startQ').onclick=startQuiz;$('#backL').onclick=()=>setMode('learn');$('#startQ').focus();
+  <div class="endBtns"><button class="btn primary" id="startQ">Start quiz ▶</button>${savedJSON('athq_last')?'<button class="btn" id="lastCard">📄 My last score card</button>':''}<button class="btn" id="backL">← Back to Learn</button></div>`;
+  $('#startQ').onclick=startQuiz;if($('#lastCard'))$('#lastCard').onclick=showSavedCard;$('#backL').onclick=()=>setMode('learn');$('#startQ').focus();
 }
 function startQuiz(){
   const pics=shuffle(BANK.filter(b=>b.pic)).slice(0,2);
   const rest=shuffle(BANK.filter(b=>!pics.includes(b))).slice(0,3);
   quiz.qs=shuffle(pics.concat(rest)).map(b=>({b,choices:shuffle(b.a.map((t,i)=>({t,ok:i===0}))),pick:-1}));
-  quiz.i=0;quiz.active=true;renderProgress();renderQ();
+  quiz.i=0;quiz.active=true;saveRun();renderProgress();renderQ();
 }
 function renderQ(){
   const q=quiz.qs[quiz.i],n=quiz.qs.length,L='ABCD';
@@ -1017,10 +1019,10 @@ function renderQ(){
   <div class="qFoot"><span class="hintKeys">Tip: press A–D to choose, Enter for next.</span><button class="btn primary" id="nextQ" ${q.pick<0?'disabled':''}>${quiz.i===n-1?'Finish ✓':'Next ►'}</button></div>`;
   $('#quizCard').querySelectorAll('.choice').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
   $('#nextQ').onclick=nextQ;
-  const qb=$('#quitQ');qb.onclick=()=>{if(qb.dataset.armed){quiz.active=false;setMode('learn')}else{qb.dataset.armed='1';qb.textContent='Click again to quit';qb.style.color='#b91c1c'}};
+  const qb=$('#quitQ');qb.onclick=()=>{if(qb.dataset.armed){quiz.active=false;saveRun();setMode('learn')}else{qb.dataset.armed='1';qb.textContent='Click again to quit';qb.style.color='#b91c1c'}};
 }
-function pick(i){quiz.qs[quiz.i].pick=i;renderQ();const b=$('#quizCard').querySelectorAll('.choice')[i];if(b)b.focus()}
-function nextQ(){if(quiz.qs[quiz.i].pick<0)return;if(quiz.i<quiz.qs.length-1){quiz.i++;renderQ()}else finishQuiz()}
+function pick(i){quiz.qs[quiz.i].pick=i;saveRun();renderQ();const b=$('#quizCard').querySelectorAll('.choice')[i];if(b)b.focus()}
+function nextQ(){if(quiz.qs[quiz.i].pick<0)return;if(quiz.i<quiz.qs.length-1){quiz.i++;saveRun();renderQ()}else finishQuiz()}
 function quizKey(e){
   const k=e.key.toUpperCase(),m={A:0,B:1,C:2,D:3,'1':0,'2':1,'3':2,'4':3};
   if(k in m&&!e.ctrlKey&&!e.metaKey&&!e.altKey){pick(m[k]);e.preventDefault()}
@@ -1040,10 +1042,24 @@ function finishQuiz(){
   const score=items.filter(x=>x.ok).length;
   lastResult={score,total:items.length,pct:Math.round(score/items.length*100),when:whenTxt,attempt,items,
     fname:`atomic-theory-quiz-${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}-${pad2(now.getHours())}${pad2(now.getMinutes())}.png`};
+  saveRun();saveResult(lastResult);
   cardPromise=buildCard(lastResult);
   blobPromise=cardPromise.then(c=>new Promise(res=>c.toBlob(res,'image/png')));
   setMode('score');renderScore();
 }
+/* ---- saved quiz: the quiz in progress, the last score card and the best score survive a reload or restart ---- */
+function saveRun(){store.set('athq_run',quiz.active?JSON.stringify({i:quiz.i,qs:quiz.qs.map(q=>({bi:BANK.indexOf(q.b),choices:q.choices,pick:q.pick}))}):'')}
+function loadRun(){try{const d=JSON.parse(store.get('athq_run','')||'null');if(!d||!Array.isArray(d.qs)||!d.qs.length)return false;
+  const qs=d.qs.map(x=>({b:BANK[x.bi],choices:x.choices,pick:Number.isInteger(x.pick)?x.pick:-1}));if(qs.some(q=>!q.b||!Array.isArray(q.choices)))return false;
+  quiz.qs=qs;quiz.i=Math.max(0,Math.min(d.i|0,qs.length-1));quiz.active=true;return true}catch(e){return false}}
+function savedJSON(k){try{return JSON.parse(store.get(k,'')||'null')}catch(e){return null}}
+function saveResult(R){store.set('athq_last',JSON.stringify(R));const b=savedJSON('athq_best');
+  if(!b||R.score>b.score)store.set('athq_best',JSON.stringify({score:R.score,total:R.total,pct:R.pct,when:R.when,attempt:R.attempt}));renderQuizBadge()}
+function renderQuizBadge(){const b=savedJSON('athq_best');let s=$('#quizBest');if(!b){if(s)s.remove();return}
+  if(!s){s=document.createElement('span');s.id='quizBest';s.style.cssText='margin-left:.35em;font-size:.8em;font-weight:800;opacity:.9';$('#mQuiz').append(s)}
+  s.textContent=`✓ best ${b.score}/${b.total}`}
+function showSavedCard(){const R=savedJSON('athq_last');if(!R||!Array.isArray(R.items))return;lastResult=R;
+  cardPromise=buildCard(lastResult);blobPromise=cardPromise.then(c=>new Promise(res=>c.toBlob(res,'image/png')));setMode('score');renderScore()}
 function mailBody(R){
   let s=`History of Atomic Theory – Quiz Results\nScore: ${R.score}/${R.total} (${R.pct}%)\nDate/time: ${R.when}\nAttempt #: ${R.attempt}\n\n`;
   R.items.forEach((it,i)=>{s+=`Q${i+1} ${it.ok?'✓':'✗'} ${it.q}\n   Your answer: ${it.your}\n`;if(!it.ok)s+=`   Correct answer: ${it.correct}\n`});
@@ -1145,7 +1161,8 @@ function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');cl
 let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(view==='learn'){layoutRail();fitCanvas()}},80)});
 if(window.ResizeObserver)new ResizeObserver(()=>{if(view==='learn')fitCanvas()}).observe(cv);
 
-renderStop();renderProgress();requestAnimationFrame(loop);
+renderStop();renderProgress();renderQuizBadge();requestAnimationFrame(loop);
+if(loadRun()&&visited.size===STOPS.length){setMode('quiz');renderQ()}
 // test hook (no effect for students)
 window.__ATH={go,visited,STOPS,startQuiz,pick,nextQ,setMode,get quiz(){return quiz}};
 })();

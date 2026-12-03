@@ -1344,7 +1344,7 @@ function renderQuiz(){
   }
   if(!Q.list.length || Q.done){
     el.innerHTML=`<div class="card"><h2>Quiz</h2><p>10 questions drawn at random from a bank of ${QBANK.length}. Numeric answers are graded on value <b>and</b> sig figs (units are not graded). Unlimited retakes.</p>
-     <p>Attempts so far: <b>${S.quizAttempts}</b>${S.lastScore?` · Last score: <b>${S.lastScore.score}/10</b> (attempt #${S.lastScore.attempt})`:''}</p><div class="row"><button class="btn" id="qstart">Start attempt #${S.quizAttempts+1}</button>${S.lastScore?'<button class="btn sec" id="qlast">View last score card</button>':''}</div>
+     <p>Attempts so far: <b>${S.quizAttempts}</b>${S.lastScore?` · Last score: <b>${S.lastScore.score}/10</b> (attempt #${S.lastScore.attempt})`:''}${S.bestScore!=null?` · Best: <b>${S.bestScore}/10</b>`:''}</p><div class="row"><button class="btn" id="qstart">Start attempt #${S.quizAttempts+1}</button>${S.lastScore?'<button class="btn sec" id="qlast">View last score card</button>':''}</div>
      <p class="small muted">A quiz attempt in progress is not saved — finish it in one sitting. Your score card is saved.</p></div>`;
     if($('#qlast')) $('#qlast').onclick=()=>{ const L=S.lastScore; Object.assign(Q,{score:L.score, attempt:L.attempt, results:L.results, finished:new Date(L.finished), done:true}); renderScore(); };
     $('#qstart').onclick=()=>{ S.quizAttempts++; save(); buildQuiz(); Q.done=false; Q.attempt=S.quizAttempts; renderQuiz(); }; return;
@@ -1357,6 +1357,9 @@ function renderQuiz(){
   const qin=$('#qin',el);
   const submit=(v,btn)=>{ if(Q.answered) return; Q.answered=true; const r=q.grade(v); if(r.ok) Q.score++;
     Q.results.push({short:q.short, ok:r.ok});
+    if(Q.results.length>=Q.list.length){ /* save the score now, even if the tab is closed before "See score card" */
+      Q.finished=new Date(); S.lastScore={score:Q.score, attempt:Q.attempt, results:Q.results, finished:Q.finished.toISOString()};
+      S.bestScore=Math.max(S.bestScore==null?-1:S.bestScore, Q.score); save(); }
     if(q.kind==='mc'){ $$('.mcopts button',qin).forEach((b,i)=>{ b.disabled=true; if(i===q.ci) b.classList.add('right'); }); if(!r.ok && btn) btn.classList.add('wrongpick'); }
     else { qin.querySelectorAll('input,button').forEach(x=>x.disabled=true); if(q.kind==='tap'){ markTapWrong(qin,r.wrong); $$('.tapnum .d',qin).forEach(d=>d.onclick=null); } }
     $('#qfb',el).innerHTML=fbHTML(r.ok,(r.ok?'Correct. ':'')+r.msg); $('.qhead span',el).innerHTML=`Score: <b>${Q.score}</b>`; $('#qnext',el).style.display=''; $('#qnext',el).focus(); };
@@ -1392,7 +1395,7 @@ function renderScore(){
   el.innerHTML=`<div class="card"><h2>Score card</h2><div id="sc"></div>
    <div class="row" style="margin-top:10px"><button class="btn" id="dl">Download PNG</button><button class="btn sec" id="cp">Copy image to clipboard</button><button class="btn sec" id="gm">Email via Gmail</button><button class="btn sec" id="rt">Retake quiz</button></div>
    <div id="scmsg"></div><p class="small muted">To turn it in: download the PNG (or copy it), then attach it to your email or assignment.</p></div>`;
-  S.lastScore={score:Q.score, attempt:Q.attempt, results:Q.results, finished:(Q.finished||new Date()).toISOString()}; save();
+  if(!(S.lastScore&&S.lastScore.attempt===Q.attempt)){ S.lastScore={score:Q.score, attempt:Q.attempt, results:Q.results, finished:(Q.finished||new Date()).toISOString()}; S.bestScore=Math.max(S.bestScore==null?-1:S.bestScore, Q.score); save(); }
   const cv=drawScoreCard(); $('#sc',el).appendChild(cv);
   $('#dl',el).onclick=()=>{ try{ const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download='significant-figures-score-card.png'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ $('#scmsg').innerHTML=fbHTML(false,'Download failed — try right-clicking the image and choosing "Save image as".'); } };
   $('#cp',el).onclick=()=>{ try{ cv.toBlob(b=>{ if(navigator.clipboard && window.ClipboardItem){ navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(()=>{ $('#scmsg').innerHTML=fbHTML(true,'Copied! Paste it into your email or assignment.'); }).catch(()=>{ $('#scmsg').innerHTML=fbHTML(false,'Copy was blocked by this browser — use Download PNG instead.'); }); } else $('#scmsg').innerHTML=fbHTML(false,'This browser can\'t copy images — use Download PNG instead.'); }); }catch(e){ $('#scmsg').innerHTML=fbHTML(false,'Copy failed — use Download PNG instead.'); } };

@@ -1095,16 +1095,20 @@ function drawSource(ctx, P, E) {
    APP STATE, TABS, STORAGE
    ===================================================================== */
 const SAVE_KEY = 'chemistryteacher.cloudChamber.v1';
-const App = { tab: 'learn', viewed: [], lab: { src: {}, sh: {}, fp: 0, fn: 0, best: 0, games: 0 }, attempts: 0 };
+const App = { tab: 'learn', viewed: [], lab: { src: {}, sh: {}, fp: 0, fn: 0, best: 0, games: 0 }, attempts: 0, quizLast: null, quizBest: null, quizSaved: null };
 function loadState() {
   const s = store.get(SAVE_KEY, null);
   if (s && typeof s === 'object') {
     if (Array.isArray(s.viewed)) App.viewed = s.viewed.filter(n => Number.isInteger(n));
     if (s.lab) { App.lab.src = s.lab.src || {}; App.lab.sh = s.lab.sh || {}; App.lab.fp = s.lab.fp | 0; App.lab.fn = s.lab.fn | 0; App.lab.best = s.lab.best | 0; App.lab.games = s.lab.games | 0; }
     App.attempts = s.attempts | 0;
+    if (s.quizLast && typeof s.quizLast === 'object') App.quizLast = s.quizLast;
+    if (Number.isInteger(s.quizBest)) App.quizBest = s.quizBest;
+    if (s.quiz && typeof s.quiz === 'object') App.quizSaved = s.quiz;
   }
 }
-function saveState() { store.set(SAVE_KEY, { viewed: App.viewed, lab: App.lab, attempts: App.attempts }); }
+/* the quiz in progress, the last score card and the best score are saved too, so they survive a reload or restart */
+function saveState() { store.set(SAVE_KEY, { viewed: App.viewed, lab: App.lab, attempts: App.attempts, quizLast: App.quizLast, quizBest: App.quizBest, quiz: Quiz.snapshot ? Quiz.snapshot() : null }); }
 
 function labTasks() {
   const L = App.lab;
@@ -1135,7 +1139,7 @@ function updateTabs() {
   const qt = $('#tab-quiz');
   if (quizUnlocked()) {
     qt.classList.remove('locked'); $('#quizLock').innerHTML = '';
-    $('#needQuiz').textContent = App.attempts ? `Attempts: ${App.attempts}` : 'Unlocked';
+    $('#needQuiz').textContent = App.quizBest != null ? `✓ best ${App.quizBest}/10` : App.attempts ? `Attempts: ${App.attempts}` : 'Unlocked';
     qt.setAttribute('aria-label', 'Quiz, unlocked');
   } else {
     qt.classList.add('locked'); $('#quizLock').innerHTML = LOCK_SVG;
@@ -1825,12 +1829,32 @@ function drawCurveQ(ctx, w, h, q, answered, t) {
    ===================================================================== */
 const Quiz = {
   qs: null, i: 0, score: 0, results: [], phase: 'intro', E: null, R: null, t: 0, card: null,
-  init() { this.root = $('#quizRoot'); this.E = new Engine({ cap: 5000 }); Object.assign(this.E.st, { events: false, background: false, labels: false, source: 'bg' }); },
+  init() { this.root = $('#quizRoot'); this.E = new Engine({ cap: 5000 }); Object.assign(this.E.st, { events: false, background: false, labels: false, source: 'bg' }); this.restore(App.quizSaved); },
+  snapshot() {
+    if (!this.qs || this.phase === 'intro') return null;
+    return { phase: this.phase, i: this.i, score: this.score, results: this.results, attempt: this.attempt, finishedAt: this.finishedAt ? +this.finishedAt : null,
+      qs: this.qs.map(o => ({ b: o._b, order: o.order, ans: o.ans, choices: o.choices, cur: o.cur })) };
+  },
+  restore(d) {
+    try {
+      if (!d || !Array.isArray(d.qs) || !d.qs.length) return;
+      const qs = d.qs.map(x => { const src = QBANK[x.b]; if (!src) return null; const o = Object.assign({}, src, { _b: x.b });
+        ['order', 'ans', 'choices', 'cur'].forEach(k => { if (x[k] !== undefined && x[k] !== null) o[k] = x[k]; }); return o; });
+      if (qs.some(o => !o)) return;
+      this.qs = qs; this.results = Array.isArray(d.results) ? d.results : []; this.score = this.results.filter(r => r.ok).length; this.attempt = d.attempt | 0;
+      this.i = Math.max(d.i | 0, this.results.length); this.finishedAt = d.finishedAt ? new Date(d.finishedAt) : null; this.cardFor = this.finishedAt ? this.attempt : null;
+      this.recorded = this.results.length >= qs.length; this.phase = d.phase === 'done' || this.i >= qs.length ? 'done' : 'q'; if (this.i >= qs.length) this.i = qs.length - 1;
+    } catch (e) { this.qs = null; this.phase = 'intro'; }
+  },
+  record() {
+    if (this.recorded || !this.qs || this.results.length < this.qs.length) return; this.recorded = true; this.finishedAt = this.finishedAt || new Date(); this.cardFor = this.attempt;
+    App.quizLast = { score: this.score, attempt: this.attempt, when: +this.finishedAt }; App.quizBest = Math.max(App.quizBest == null ? -1 : App.quizBest, this.score); updateTabs();
+  },
   pick() {
     const by = types => shuffle(QBANK.filter(q => types.includes(q.type)));
     const sel = [...by(['id']).slice(0, 2), ...by(['curve', 'curvemc']).slice(0, 2), ...by(['sort']).slice(0, 1), ...by(['mc']).slice(0, 5)];
     return shuffle(sel).map(q => {
-      const o = Object.assign({}, q);
+      const o = Object.assign({}, q); o._b = QBANK.indexOf(q);
       if (q.type === 'curve') { const idx = shuffle(q.paths.map((p, i) => i)); o.order = idx.map(i => q.paths[i]); o.ans = idx.indexOf(0); o.choices = o.order.map((p, i) => `Path ${String.fromCharCode(65 + i)}: ${(q.desc && q.desc[p]) || PATH_DESC[p]}`); }
       else if (q.type === 'sort') { let ord; do { ord = shuffle(q.items.map((x, i) => i)); } while (ord.every((v, i) => v === i)); o.cur = ord; }
       else { const idx = shuffle(q.c.map((x, i) => i)); o.choices = idx.map(i => q.c[i]); o.ans = idx.indexOf(0); }
@@ -1856,11 +1880,12 @@ const Quiz = {
   renderIntro() {
     this.root.innerHTML = `<div class="card"><h2>Quiz</h2>
       <p>10 questions drawn at random from a bank of ${QBANK.length}: multiple choice, identify-the-track, predict-the-curve and drag-to-sort. You get feedback after each answer. Retake as many times as you like; each attempt draws new questions.</p>
+      ${App.quizLast ? `<p>✓ Last attempt #${App.quizLast.attempt}: <b>${App.quizLast.score}/10</b> (${new Date(App.quizLast.when).toLocaleDateString([], { month: 'short', day: 'numeric' })} ${new Date(App.quizLast.when).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}) · Best: <b>${App.quizBest}/10</b></p>` : ''}
       <p class="small">Attempts so far on this device: ${App.attempts}</p>
       <button class="btn primary" id="qStart">Start attempt #${App.attempts + 1}</button></div>`;
     $('#qStart').onclick = () => this.start();
   },
-  start() { App.attempts++; saveState(); updateTabs(); this.attempt = App.attempts; this.qs = this.pick(); this.i = 0; this.score = 0; this.results = []; this.phase = 'q'; this.renderQ(); },
+  start() { App.attempts++; this.attempt = App.attempts; this.qs = this.pick(); this.i = 0; this.score = 0; this.results = []; this.phase = 'q'; this.recorded = false; this.finishedAt = null; saveState(); updateTabs(); this.renderQ(); },
   renderQ() {
     const q = this.qs[this.i]; this.answered = false; this.t = 0;
     let vis = '';
@@ -1873,7 +1898,7 @@ const Quiz = {
       <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn primary" id="qNext" hidden>${this.i < 9 ? 'Next question →' : 'See my score card →'}</button></div></div>`;
     if (q.type === 'sort') this.buildSort(q);
     else $$('.choice', this.root).forEach(b => b.onclick = () => this.answer(+b.dataset.k));
-    $('#qNext').onclick = () => { if (this.i < 9) { this.i++; this.renderQ(); } else { this.phase = 'done'; this.renderDone(); } };
+    $('#qNext').onclick = () => { if (this.i < 9) { this.i++; saveState(); this.renderQ(); } else { this.phase = 'done'; this.record(); saveState(); this.renderDone(); } };
     if (q.type === 'id') {
       const E = this.E; E.clear(); E.st.field = 0; E.sens = 1; E.aging = 1; E.flowScale = 1; E.time = 0; this.nextSpawn = 0.3; this.P = null;
     }
@@ -1890,7 +1915,7 @@ const Quiz = {
   answer(k) {
     if (this.answered) return; this.answered = true;
     const q = this.qs[this.i], ok = k === q.ans; if (ok) this.score++;
-    this.results.push({ short: q.short, ok });
+    this.results.push({ short: q.short, ok }); this.record(); saveState();
     $$('.choice', this.root).forEach((b, j) => {
       b.disabled = true;
       if (j === q.ans) { b.classList.add('right'); $('.mk', b).textContent = '✓ Correct answer'; }
@@ -1934,7 +1959,7 @@ const Quiz = {
     $('#sortCheck').onclick = () => {
       if (this.answered) return; this.answered = true;
       const ok = q.cur.every((v, i) => v === i); if (ok) this.score++;
-      this.results.push({ short: q.short, ok });
+      this.results.push({ short: q.short, ok }); this.record(); saveState();
       $$('.sortitem', list).forEach((li, pos) => { const right = +li.dataset.it === pos; li.classList.add(right ? 'right' : 'wrong'); $('.pos', li).textContent = (right ? '✓ ' : '✗ ') + (pos + 1) + '.'; $$('button', li).forEach(b => b.disabled = true); });
       $('#sortCheck').disabled = true;
       const correct = q.items.map((x, i) => `${i + 1}. ${x}`).join(' → ');
@@ -2029,8 +2054,8 @@ const Quiz = {
   });
   $('#resetAll').onclick = () => {
     if (!window.confirm('Reset your Learn, Lab and Quiz progress on this device?')) return;
-    store.del(SAVE_KEY); App.viewed = []; App.lab = { src: {}, sh: {}, fp: 0, fn: 0, best: 0, games: 0 }; App.attempts = 0;
-    Quiz.phase = 'intro'; Lab.lastTasks = ''; Lab.renderChecklist(); Learn.started = false; showTab('learn');
+    store.del(SAVE_KEY); App.viewed = []; App.lab = { src: {}, sh: {}, fp: 0, fn: 0, best: 0, games: 0 }; App.attempts = 0; App.quizLast = null; App.quizBest = null;
+    Quiz.phase = 'intro'; Quiz.qs = null; Lab.lastTasks = ''; Lab.renderChecklist(); Learn.started = false; showTab('learn');
   };
   window.addEventListener('beforeunload', saveState);
   document.addEventListener('visibilitychange', () => { if (document.hidden) saveState(); });

@@ -464,6 +464,8 @@ try { var raw = localStorage.getItem(KEY); if (raw){ S = JSON.parse(raw); hadSav
 if (!S || !S.learn || !S.prac || !S.quiz || !S.learn.done || S.learn.done.length !== NL){ S = fresh(); hadSave = false; }
 /* saves from the 4-level version (had a word-equation level): restart Practice only */
 if (!S.prac.done || S.prac.done.length !== NPL){ S.prac = fresh().prac; if (S.quiz.run && !S.quiz.run.done) S.quiz.run = null; }
+/* a quiz whose last question was answered before the tab closed (without pressing Finish) gets its score recorded */
+(function(){ var R = S.quiz && S.quiz.run; if (R && !R.done && !R.rec && R.list && R.ans && R.ans.length >= R.list.length) recordQuiz(R); })();
 var saveT = null;
 function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
@@ -1508,7 +1510,9 @@ function itemOK(it, k){ if (it.type === 'mc') return !!it.opts[k].ok; var t = it
 function quizAnswer(k){
   var R = S.quiz.run, it = qcur(); if (!it || R.answered) return;
   if (it.type === 'demo' && !R.watched[R.i]) return;
-  R.answered = true; R.pick = k; R.ans[R.i] = itemOK(it, k); save(); render();
+  R.answered = true; R.pick = k; R.ans[R.i] = itemOK(it, k);
+  if (R.i === R.list.length - 1) recordQuiz(R); /* score counts even if the tab is closed before Finish */
+  save(); render();
 }
 function quizNext(){
   var R = S.quiz.run; if (!R) return;
@@ -1517,7 +1521,10 @@ function quizNext(){
   save(); render(); LEFT.scrollTop = 0; window.scrollTo(0, 0);
 }
 function finishQuiz(){
-  var R = S.quiz.run; R.done = true;
+  var R = S.quiz.run; recordQuiz(R); R.done = true;
+}
+function recordQuiz(R){
+  if (!R || R.rec) return; R.rec = true;
   var score = cnt(R.ans), d = new Date();
   S.quiz.last = {score:score, attempt:R.attempt, when:d.getTime(), res:R.list.map(function(it, k){ return {s:it.s, ok:!!R.ans[k]}; })};
   S.quiz.best = S.quiz.best === null ? score : Math.max(S.quiz.best, score);

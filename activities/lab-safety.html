@@ -1235,6 +1235,10 @@ if (S.topic !== 'eq') S.topic = 'saf';
 ['saf', 'eq'].forEach(function(k){ var st = S[k].prac.st; Object.keys(st).forEach(function(id){ if (st[id]) st[id].fb = null; }); });
 function syncC(){ C = S[S.topic]; TD = TOPIC[S.topic]; document.body.classList.toggle('tp-saf', S.topic === 'saf'); document.body.classList.toggle('tp-eq', S.topic === 'eq'); }
 syncC();
+/* a quiz whose last question was answered before the tab closed (without pressing the last Next) gets its score recorded */
+['saf', 'eq'].forEach(function(k){ var t = S[k], r = t && t.quiz && t.quiz.run;
+  if (r && !r.rec && r.qs && r.res && r.res.length >= r.qs.length){ r.rec = true;
+    var sc = r.res.filter(function(x){ return x.ok; }).length; t.quiz.done = 1; t.quiz.best = t.quiz.best === null ? sc : Math.max(t.quiz.best, sc); } });
 var saveT = null;
 function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
@@ -1384,6 +1388,11 @@ function pnextRow(s, label){
 /* ===================================================================
    PART 3: QUIZ (periodic-trends.html: 10 random, feedback after each, score card)
    =================================================================== */
+function recordQuiz(r){
+  if (!r || r.rec) return; r.rec = true;
+  var sc = r.res.filter(function(x){ return x.ok; }).length;
+  C.quiz.done = 1; C.quiz.best = C.quiz.best === null ? sc : Math.max(C.quiz.best, sc);
+}
 function bankById(id){ var b = TD.bank; for (var i = 0; i < b.length; i++) if (b[i].id === id) return b[i]; return null; }
 function startQuiz(){
   C.quiz.attempts++;
@@ -1534,15 +1543,14 @@ var ACT = {
   qpick:function(a){ var r = C.quiz.run; if (!r || r.checked) return; r.pick = +a; save(); renderQuiz(); },
   qcheck:function(){
     var r = C.quiz.run; if (!r || r.checked || r.pick === null) return;
-    var it = bankById(r.qs[r.idx]); r.checked = true; r.res.push({id:it.id, short:it.short, ok:r.pick === (it.a || 0)}); save(); renderQuiz();
+    var it = bankById(r.qs[r.idx]); r.checked = true; r.res.push({id:it.id, short:it.short, ok:r.pick === (it.a || 0)});
+    if (r.res.length >= r.qs.length){ recordQuiz(r); save(); render(); return; } /* score counts even if the tab is closed before the last Next */
+    save(); renderQuiz();
   },
   qnext:function(){
     var r = C.quiz.run; if (!r) return;
     r.idx++; r.pick = null; r.checked = false; r.order = null;
-    if (r.idx >= r.qs.length){
-      r.finished = Date.now(); var sc = r.res.filter(function(x){ return x.ok; }).length;
-      C.quiz.done = 1; C.quiz.best = C.quiz.best === null ? sc : Math.max(C.quiz.best, sc);
-    }
+    if (r.idx >= r.qs.length){ r.finished = Date.now(); recordQuiz(r); }
     save(); render(); window.scrollTo(0, 0); LEFT.scrollTop = 0;
   },
   cpng:function(){

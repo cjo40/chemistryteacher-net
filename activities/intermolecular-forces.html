@@ -967,7 +967,7 @@ function renderChecklist() {
 }
 function updateQuizTab() {
   const tab = $('#tab-quiz'), info = $('#quizLockInfo');
-  if (quizUnlocked()) { tab.classList.remove('locked'); $('#quizLockIcon').innerHTML = ''; info.textContent = ''; }
+  if (quizUnlocked()) { tab.classList.remove('locked'); $('#quizLockIcon').innerHTML = ''; info.textContent = S.quizBest != null ? `✓ best ${S.quizBest}/10` : ''; }
   else {
     tab.classList.add('locked'); $('#quizLockIcon').innerHTML = LOCK_SVG;
     const need = [];
@@ -2431,7 +2431,29 @@ function diagSVG(d) {
    QUIZ ENGINE
    ========================================================= */
 const QZ = { list: [], i: 0, results: [], answered: false };
+/* ---- saved quiz: a quiz in progress, the last score card and the best score survive a reload or restart ---- */
+const QKEY = 'imf-quiz-v1';
+function qSave() { try { localStorage.setItem(QKEY, JSON.stringify(QZ.list.length ? { bi: QZ.list.map(q => BANK.indexOf(q)), i: QZ.i, results: QZ.results, attempt: QZ.attempt, started: QZ.started ? +QZ.started : null } : null)); } catch (e) { } }
+function qLoad() {
+  try {
+    const d = JSON.parse(localStorage.getItem(QKEY) || 'null'); if (!d || !Array.isArray(d.bi) || !d.bi.length) return;
+    const list = d.bi.map(i => BANK[i]); if (list.some(q => !q)) return;
+    QZ.list = list; QZ.i = Math.max(0, d.i | 0); QZ.results = Array.isArray(d.results) ? d.results : []; QZ.attempt = d.attempt | 0; QZ.started = d.started ? new Date(d.started) : null;
+    QZ.rec = QZ.results.length >= QZ.list.length;
+  } catch (e) { }
+}
+function qRecord() {
+  if (QZ.rec || QZ.results.length < QZ.list.length) return; QZ.rec = true;
+  const n = QZ.results.filter(r => r.ok).length; S.quizLast = { score: n, attempt: QZ.attempt, when: Date.now() };
+  S.quizBest = Math.max(S.quizBest == null ? -1 : S.quizBest, n); saveState(); updateQuizTab();
+}
+function qSummary() {
+  if (S.quizLast == null) return '';
+  const d = new Date(S.quizLast.when);
+  return `<p>✓ Last attempt #${S.quizLast.attempt}: <b>${S.quizLast.score}/10</b> (${d.toLocaleDateString([], { month: 'short', day: 'numeric' })} ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}) · Best: <b>${S.quizBest}/10</b></p>`;
+}
 function renderQuizHome() {
+  if (!qLoad.done) { qLoad.done = true; qLoad(); }
   const root = $('#quizRoot'); root.innerHTML = '';
   if (!quizUnlocked()) {
     const missingStops = STOPS.map((s, i) => i).filter(i => !S.viewed.includes(i));
@@ -2443,15 +2465,20 @@ function renderQuizHome() {
     missingTasks.forEach(t => { const b = el('button', { class: 'btn sec small' }, `Lab ${t.ltr || t.lab}: ${t.label.replace(/&lt;|&gt;/g, '')} (${t.sub ? t.sub() : Math.min(t.n(), t.of) + '/' + t.of})`); b.addEventListener('click', () => { curLab = t.lab; showTab('lab'); }); ul.append(el('li', {}, b)); });
     p.append(ul); root.append(p); return;
   }
+  if (QZ.list.length) { /* resume the quiz in progress, or show the last score card */
+    if (QZ.results.length > QZ.i) QZ.i = QZ.results.length;
+    if (QZ.i >= QZ.list.length) { qRecord(); showScoreCard(); } else renderQ();
+    return;
+  }
   const p = el('div', { class: 'panel', style: 'text-align:center' });
-  p.innerHTML = `<h2>Quiz: Polarity, IMFs &amp; Like Dissolves Like</h2><p>10 questions drawn at random from a bank of ${BANK.length}. Mixed formats: multiple choice, ranking, sorting, click-the-diagram and predict-the-mixture.</p><p>Unlimited retakes. Attempts so far: <b>${S.attempts}</b></p>`;
+  p.innerHTML = `<h2>Quiz: Polarity, IMFs &amp; Like Dissolves Like</h2><p>10 questions drawn at random from a bank of ${BANK.length}. Mixed formats: multiple choice, ranking, sorting, click-the-diagram and predict-the-mixture.</p>${qSummary()}<p>Unlimited retakes. Attempts so far: <b>${S.attempts}</b></p>`;
   const b = el('button', { class: 'btn' }, S.attempts ? 'Start a new attempt' : 'Start the quiz'); b.addEventListener('click', startQuiz); p.append(b); root.append(p);
 }
 function startQuiz() {
   const by = t => shuffle(BANK.filter(q => q.type === t));
   const pick = [...by('diag').slice(0, 1), ...by('rank').slice(0, 1), ...by('bins').slice(0, 2), ...by('mix').slice(0, 2), ...by('mc').slice(0, 4)];
   QZ.list = shuffle(pick); QZ.i = 0; QZ.results = []; S.attempts++; saveState();
-  QZ.attempt = S.attempts; QZ.started = new Date();
+  QZ.attempt = S.attempts; QZ.started = new Date(); QZ.rec = false; qSave();
   renderQ();
 }
 function renderQ() {
@@ -2499,11 +2526,11 @@ function renderQ() {
     if (QZ.answered) return; QZ.extra = '';
     const ok = grade();
     if (ok === null) { fb.innerHTML = '<div class="feedback info">Answer the question first (for sorting, place every item).</div>'; return; }
-    QZ.answered = true; QZ.results.push({ short: q.short, ok });
+    QZ.answered = true; QZ.results.push({ short: q.short, ok }); qRecord(); qSave();
     fb.innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? '✓ Correct.' : '✗ Not quite.'}</b> ${QZ.extra ? QZ.extra + ' ' : ''}${q.exp}</div>`;
     check.style.display = 'none'; next.style.display = ''; next.focus();
   });
-  next.addEventListener('click', () => { QZ.i++; if (QZ.i >= 10) showScoreCard(); else renderQ(); window.scrollTo(0, 0); });
+  next.addEventListener('click', () => { QZ.i++; qSave(); if (QZ.i >= 10) showScoreCard(); else renderQ(); window.scrollTo(0, 0); });
 }
 function buildBins(q, area) {
   const items = shuffle(q.items.map((it, idx) => ({ id: 'c' + idx, label: it[0], bin: it[1], mol: it[2], at: -1 })));
