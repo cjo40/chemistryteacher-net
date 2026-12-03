@@ -358,7 +358,7 @@ const isBuild = () => S.mode === 'free' || S.level === 3;
 function newSet() {
   const by = t => BANK.filter(b => b.tier === t);
   S.guided.set = [...pickVaried(by('easy'), 4), ...pickVaried(by('medium'), 4), ...pickVaried(by('hard'), 4)];
-  S.guided.qi = 0; S.guided.results = []; S.guided.finished = false;
+  S.guided.qi = 0; S.guided.results = []; S.guided.finished = false; S.guided.recorded = false; S.guided.outcome = null;
   loadQuestion();
 }
 function spTok(s, extra) { return Object.assign({ t:'sp', sym:s.sym, A:String(s.A), Z:String(s.Z), coef: s.coef > 1 ? String(s.coef) : '' }, extra || {}); }
@@ -689,6 +689,7 @@ function checkGuided(r) {
     S.guided.results[S.guided.qi] = { tier: q.item.tier, misses: q.misses, correct: true, pts: q.pts };
     const praise = ['Correct on the first try!', 'Correct!', 'Correct — got it!'][q.misses];
     setFb(q, 'ok', `✔ ${praise} +${q.pts}%`); q.hint = '';
+    finishSetIfDone();
     render(); play(key.left, key.right, cap(TYPE_NAME[q.item.t]));
     return;
   }
@@ -756,6 +757,7 @@ function reveal(q, lastMsg) {
   else q.tokens.forEach(t => { if (t.blank) { t.sym = t.ans.sym; t.A = t.ans.A; t.Z = t.ans.Z; t.revealed = true; } });
   setFb(q, 'rev', `✘ ${lastMsg} Out of tries — the correct answer is shown in orange. Study it, then go on.`);
   q.hint = '';
+  finishSetIfDone();
   render(); play(q.item.eq.left, q.item.eq.right, cap(TYPE_NAME[q.item.t]));
 }
 function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -847,7 +849,7 @@ function saveProgress() {
   try {
     const g = S.guided, q = Object.assign({}, g.q, { item: g.q.item.e });
     localStorage.setItem(PROG_KEY, JSON.stringify({
-      v: 1, when: Date.now(), mode: S.mode, level: S.level, finished: !!g.finished,
+      v: 1, when: Date.now(), mode: S.mode, level: S.level, finished: !!g.finished, recorded: !!g.recorded, outcome: g.outcome || null,
       set: g.set.map(it => it.e), qi: g.qi, results: g.results, q, free: S.free
     }));
   } catch (e) {}
@@ -865,12 +867,12 @@ function restoreProgress() { // returns true if saved progress was loaded
     const ok = !d.finished && d.level === S.level && set.length === SET_SIZE && set.every(Boolean) &&
       Number.isInteger(d.qi) && d.qi >= 0 && d.qi < SET_SIZE && d.q && Array.isArray(d.q.tokens) && d.q.item === d.set[d.qi];
     if (ok) {
-      S.guided.set = set; S.guided.qi = d.qi; S.guided.finished = false;
+      S.guided.set = set; S.guided.qi = d.qi; S.guided.finished = false; S.guided.recorded = !!d.recorded; S.guided.outcome = d.outcome || null;
       S.guided.results = Array.isArray(d.results) ? d.results : [];
       S.guided.q = Object.assign(d.q, { item: set[d.qi], fresh: true });
     }
     restoring = false;
-    if (ok) render(); else newSet(); // a finished or unreadable set starts fresh at the saved level
+    if (ok) { finishSetIfDone(); render(); } else newSet(); // a finished or unreadable set starts fresh at the saved level
     return true;
   } catch (e) { restoring = false; return false; }
 }
@@ -887,6 +889,19 @@ function recordSet(level, first, pct) {
   SCORES[level] = better ? { first, pct, when: Date.now(), sets } : Object.assign({}, prev, { sets });
   saveScores(SCORES);
   return better;
+}
+// Save the set's score as soon as the 12th question is finished, so it counts even if the
+// student closes the tab without pressing "See Results".
+function finishSetIfDone(force) {
+  const g = S.guided;
+  if (g.recorded || !(force || (g.qi === SET_SIZE - 1 && g.q && g.q.done))) return;
+  const r = g.results.filter(Boolean); if (r.length < SET_SIZE) return;
+  const pct = Math.round(r.reduce((a, x) => a + x.pts, 0) / SET_SIZE);
+  const first = r.filter(x => x.correct && x.misses === 0).length;
+  g.outcome = { first, pct, best: recordSet(S.level, first, pct) };
+  g.recorded = true;
+  if (g.q && g.q.fb) g.q.fb.msg += ` Set complete: ${first}/${SET_SIZE} first try, ${pct}% (saved).`;
+  renderScores();
 }
 function whenText(t) {
   const d = new Date(t), now = new Date();
@@ -911,7 +926,8 @@ function showResults() {
   const r = S.guided.results;
   const pct = Math.round(r.reduce((a, x) => a + x.pts, 0) / SET_SIZE);
   const first = r.filter(x => x.correct && x.misses === 0).length;
-  const best = recordSet(S.level, first, pct);
+  if (!S.guided.recorded) finishSetIfDone(true);
+  const best = S.guided.outcome ? S.guided.outcome.best : false;
   S.guided.finished = true; saveProgress();
   renderScores();
   const cells = r.map((x, i) => {
