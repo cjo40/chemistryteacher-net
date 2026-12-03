@@ -358,7 +358,7 @@ const isBuild = () => S.mode === 'free' || S.level === 3;
 function newSet() {
   const by = t => BANK.filter(b => b.tier === t);
   S.guided.set = [...pickVaried(by('easy'), 4), ...pickVaried(by('medium'), 4), ...pickVaried(by('hard'), 4)];
-  S.guided.qi = 0; S.guided.results = [];
+  S.guided.qi = 0; S.guided.results = []; S.guided.finished = false;
   loadQuestion();
 }
 function spTok(s, extra) { return Object.assign({ t:'sp', sym:s.sym, A:String(s.A), Z:String(s.Z), coef: s.coef > 1 ? String(s.coef) : '' }, extra || {}); }
@@ -475,6 +475,7 @@ function render() {
   renderSpecies();
   renderBalance();
   updateAnimIdle();
+  saveProgress();
 }
 function renderWS() {
   const c = cur();
@@ -836,6 +837,44 @@ function onNext() {
   S.guided.qi++; loadQuestion();
 }
 
+/* ================= SAVED PROGRESS (survives reloads and restarts) ================= */
+// Mode, level, the current set of 12, answers so far, the question on screen and the
+// Free Form equation are kept in this browser so a reload, closed tab or restart picks up where the student left off.
+const PROG_KEY = 'nuclear-equations-progress-v1';
+let restoring = false;
+function saveProgress() {
+  if (restoring || !S.guided.q) return;
+  try {
+    const g = S.guided, q = Object.assign({}, g.q, { item: g.q.item.e });
+    localStorage.setItem(PROG_KEY, JSON.stringify({
+      v: 1, when: Date.now(), mode: S.mode, level: S.level, finished: !!g.finished,
+      set: g.set.map(it => it.e), qi: g.qi, results: g.results, q, free: S.free
+    }));
+  } catch (e) {}
+}
+function restoreProgress() { // returns true if saved progress was loaded
+  let d; try { d = JSON.parse(localStorage.getItem(PROG_KEY)); } catch (e) { return false; }
+  if (!d || d.v !== 1) return false;
+  restoring = true;
+  try {
+    S.mode = d.mode === 'free' ? 'free' : 'guided';
+    if (d.free && Array.isArray(d.free.tokens)) Object.assign(S.free, d.free, { fresh: true });
+    S.level = d.level === 2 ? 2 : 1;
+    const byE = e => BANK.find(b => b.e === e);
+    const set = Array.isArray(d.set) ? d.set.map(byE) : [];
+    const ok = !d.finished && d.level === S.level && set.length === SET_SIZE && set.every(Boolean) &&
+      Number.isInteger(d.qi) && d.qi >= 0 && d.qi < SET_SIZE && d.q && Array.isArray(d.q.tokens) && d.q.item === d.set[d.qi];
+    if (ok) {
+      S.guided.set = set; S.guided.qi = d.qi; S.guided.finished = false;
+      S.guided.results = Array.isArray(d.results) ? d.results : [];
+      S.guided.q = Object.assign(d.q, { item: set[d.qi], fresh: true });
+    }
+    restoring = false;
+    if (ok) render(); else newSet(); // a finished or unreadable set starts fresh at the saved level
+    return true;
+  } catch (e) { restoring = false; return false; }
+}
+
 /* ================= SAVED LEVEL SCORES ================= */
 const SCORE_KEY = 'nuclear-equations-scores-v1';
 function loadScores() { try { return JSON.parse(localStorage.getItem(SCORE_KEY)) || {}; } catch (e) { return {}; } }
@@ -873,6 +912,7 @@ function showResults() {
   const pct = Math.round(r.reduce((a, x) => a + x.pts, 0) / SET_SIZE);
   const first = r.filter(x => x.correct && x.misses === 0).length;
   const best = recordSet(S.level, first, pct);
+  S.guided.finished = true; saveProgress();
   renderScores();
   const cells = r.map((x, i) => {
     const cls = !x.correct ? 'rx' : ['r0', 'r1', 'r2'][x.misses];
@@ -1207,7 +1247,10 @@ function selfTest() {
 }
 
 /* ================= INIT ================= */
-buildPeriodicTable(); buildNumpad(); selfTest(); newSet(); renderScores(); resizeCanvas();
+buildPeriodicTable(); buildNumpad(); selfTest();
+if (!restoreProgress()) newSet();
+renderScores(); resizeCanvas();
+if (S.mode === 'guided' && S.guided.q.done) play(S.guided.q.item.eq.left, S.guided.q.item.eq.right, cap(TYPE_NAME[S.guided.q.item.t]));
 window.__NEB = { S, BANK, selfTest, play, l3Hint, showResults }; // for testing
 })();
 </script>
