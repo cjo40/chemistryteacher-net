@@ -361,11 +361,18 @@ def page_shell(cfg, title, description, canonical, body, extra_head="", robots="
 """
 
 
+def file_version(path):
+    """Short fingerprint of a file's contents. Added to worksheet links (?v=...) so a changed
+    worksheet gets a new link and browsers/Cloudflare never serve the old cached copy."""
+    import hashlib
+    return hashlib.md5(path.read_bytes()).hexdigest()[:8]
+
+
 def worksheet_links(a, cls="ws"):
     out = []
     for w in a["worksheets"]:
         kind = "PDF" if w["file"].lower().endswith(".pdf") else "Word"
-        out.append(f'<a class="{cls}" href="/assets/worksheets/{esc(w["file"])}" target="_blank" rel="noopener">&#128196; {esc(w.get("label", "Worksheet"))} ({kind})</a>')
+        out.append(f'<a class="{cls}" href="/assets/worksheets/{esc(w["file"])}?v={file_version(ASSETS / "worksheets" / w["file"])}" target="_blank" rel="noopener">&#128196; {esc(w.get("label", "Worksheet"))} ({kind})</a>')
     return out
 
 
@@ -452,7 +459,9 @@ def build_meta_files(cfg, acts):
     (OUT / "_headers").write_text(
         "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n\n"
-        "/assets/*\n  Cache-Control: public, max-age=604800\n", encoding="utf-8")
+        "/assets/fonts/*\n  Cache-Control: public, max-age=604800\n\n"
+        "/assets/previews/*\n  Cache-Control: public, max-age=86400\n\n"
+        "/assets/worksheets/*\n  Cache-Control: public, max-age=600\n", encoding="utf-8")
 
 
 def main():
