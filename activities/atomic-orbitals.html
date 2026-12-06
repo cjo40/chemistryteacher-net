@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomic Orbital Explorer: 3D Electron Clouds &amp; s, p, d, f Orbital Shapes</title>
+<meta name="description" content="Free interactive 3D atomic orbital simulator: pick any of the 118 elements, tap its electron configuration to see s, p, d and f orbital clouds, slice through the nucleus to find nodes, and identify mystery orbitals.">
+<style>
+:root{--bg:#070a12;--panel:#0f1522;--panel2:#161e30;--line:#26314b;--text:#eef3ff;--muted:#a9b6d3;--accent:#ffd166;--ok:#3ddc84;--bad:#ff8080;--focus:#7cc4ff;
+  --cs:#5ec8ff;--cp:#ffad5c;--cd:#6ee88f;--cf:#d49bff}
+*{box-sizing:border-box}
+html{touch-action:manipulation}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.4}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+sub{font-size:.68em;line-height:0}
+sup{font-size:.68em;line-height:0}
+a{color:var(--focus)}
+[hidden]{display:none!important}
+
+/* ---------- top bar ---------- */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:6px 14px 6px 66px;background:var(--panel);border-bottom:1px solid var(--line);min-height:56px}
+.top h1{font-size:22px;margin:0;font-weight:700;white-space:nowrap}
+.top .spacer{flex:1}
+.seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:8px 18px;border-radius:999px;font-weight:700;font-size:18px;min-height:44px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#1a1300}
+.seg.small button{padding:6px 14px;font-size:16px;min-height:40px}
+.counter{font-size:18px;font-weight:700;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;white-space:nowrap}
+.counter b{color:var(--accent)}
+.donebadge{background:var(--ok);color:#03200f;font-weight:800;font-size:20px;padding:8px 14px;border-radius:10px;white-space:nowrap}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700;color:var(--text)}
+.btn:hover:not(:disabled){border-color:var(--focus)}
+.btn.primary{background:var(--accent);color:#1a1300;border-color:var(--accent)}
+.btn.big{font-size:19px;min-height:52px;padding:10px 18px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,600px);gap:12px;padding:10px 12px;max-width:1800px;margin:0 auto}
+.viewcol{position:sticky;top:10px;align-self:start;min-width:0;display:flex;flex-direction:column;height:calc(100vh - 80px);min-height:470px}
+.side{min-width:0}
+.viewer{position:relative;flex:1;min-height:340px;background:#03050b;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#cv{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+.readout{position:absolute;left:10px;top:10px;right:10px;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.readout .main{background:rgba(15,21,34,.9);border:1px solid var(--line);padding:6px 12px;border-radius:10px;font-size:19px}
+.readout .main.preview{border:2px dashed var(--accent)}
+.readout .note{background:rgba(15,21,34,.9);padding:5px 10px;border-radius:8px;font-size:15px;color:var(--text);max-width:560px}
+.sliceTag{position:absolute;right:10px;top:10px;background:rgba(15,21,34,.9);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:700;pointer-events:none}
+.bottombar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;justify-content:space-between;pointer-events:none}
+.legend{background:rgba(15,21,34,.9);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:16px;max-width:620px}
+.legend .l2{color:var(--muted);font-size:15px;margin-top:2px}
+.keys{display:flex;gap:6px;flex-wrap:wrap;background:rgba(15,21,34,.9);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:15px;align-items:center}
+.keys .k{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.keys .sw{width:14px;height:14px;border-radius:50%;display:inline-block}
+.nodeMsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(15,21,34,.95);border:2px solid var(--accent);border-radius:12px;padding:12px 16px;max-width:360px;text-align:center;pointer-events:none}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:10px}
+.grp{display:flex;gap:6px;align-items:center}
+.grp .lbl{color:var(--muted);font-size:15px;font-weight:700;margin-right:2px}
+.ctrls .btn{min-width:46px;font-size:17px;padding:8px 11px}
+.ctrls .btn[aria-pressed="true"]{background:var(--accent);color:#1a1300;border-color:var(--accent)}
+
+/* ---------- panels ---------- */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.panel h2{font-size:18px;margin:0 0 10px}
+.panel p{margin:6px 0}
+.muted{color:var(--muted)}
+.ptwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,clamp(22px,3.6vh,27px)) 5px repeat(2,clamp(22px,3.6vh,27px));gap:2px 3px;min-width:540px}
+.el{border:1px solid transparent;border-radius:6px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:14px;line-height:1;min-width:0;color:var(--text)}
+.el small{font-size:8px;font-weight:400;color:var(--muted);margin-bottom:1px}
+.el.b0{background:rgba(94,200,255,.17)} .el.b1{background:rgba(255,173,92,.17)} .el.b2{background:rgba(110,232,143,.15)} .el.b3{background:rgba(212,155,255,.17)}
+.el:hover{border-color:var(--focus)}
+.el[aria-pressed="true"]{background:var(--accent);color:#1a1300;border-color:#fff}
+.el[aria-pressed="true"] small{color:#1a1300}
+.ph{display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;background:rgba(212,155,255,.08);text-align:center}
+.blockkey{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:15px;color:var(--muted)}
+.blockkey span{display:inline-flex;align-items:center;gap:5px}
+.blockkey i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.elcard{display:flex;gap:14px;align-items:center}
+.bigsym{width:52px;height:52px;border-radius:12px;border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;background:var(--panel2)}
+.bigsym .z{font-size:12px;color:var(--muted)}
+.bigsym .z{font-size:11px}
+.bigsym b{font-size:23px;line-height:1}
+.elcard h2{font-size:21px;margin:0}
+.elrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.elrow .elcard{flex:none}
+.elrow .tags{flex:1 1 200px;margin:0}
+.cfgbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ag{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:2px 3px;border-radius:8px;border:2px solid transparent}
+.ag.on{border-color:var(--accent);background:#2b2410}
+.abx{display:flex;gap:2px}
+.ab{width:30px;height:32px;border:2px solid #4a5779;background:var(--panel2);border-radius:5px;font-size:17px;font-weight:700;letter-spacing:-3px;padding:0 3px 0 0;color:var(--text);line-height:1}
+.ab.empty{border-style:dashed;border-color:var(--line)}
+.ab:disabled{cursor:default;opacity:.6}
+.ab[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#1a1300;opacity:1}
+.alab{font-size:15px;font-weight:700;background:none;border:0;padding:0 6px;min-height:22px;border-radius:6px}
+.alab.t0{color:var(--cs)} .alab.t1{color:var(--cp)} .alab.t2{color:var(--cd)} .alab.t3{color:var(--cf)}
+.acore{align-self:flex-start;font-size:17px}
+.cfglabel .seg.small button{padding:4px 12px;min-height:36px}
+.cfglabel{font-weight:700;margin:8px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cfgrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#cfg{display:contents}
+.boxhead{font-weight:700;margin:8px 0 5px}
+.boxhead .muted{font-weight:400}
+.pthead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.pthead h2{font-size:16px}
+.pthead h2{margin:0}
+.pthead .blockkey{margin:0}
+.drawer{position:fixed;right:14px;top:70px;width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 84px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;z-index:40;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.drawhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.drawhead h2{margin:0;font-size:20px}
+#pvBoxes{margin-bottom:12px}
+.mswitch{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:44px;font-weight:700;color:var(--muted)}
+.mswitch .knob{flex:none;width:44px;height:26px;border-radius:13px;background:#334063;position:relative}
+.mswitch .knob::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#cfd8ee}
+.mswitch[aria-checked="true"] .knob{background:var(--ok)}
+.mswitch[aria-checked="true"] .knob::after{left:21px;background:#fff}
+.mswitch[aria-checked="false"] .ml[data-side="0"],.mswitch[aria-checked="true"] .ml[data-side="1"]{color:var(--accent)}
+.mswitch:disabled{opacity:.45;cursor:not-allowed}
+.dotsgrp input{width:130px;height:32px;accent-color:var(--accent);cursor:pointer}
+.dotsv{font-weight:800;color:var(--accent);min-width:34px}
+#gearBtn[aria-expanded="true"]{background:var(--accent);color:#1a1300;border-color:var(--accent)}
+.tags{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.tag{border-radius:10px;padding:4px 8px;font-size:14px}
+.tag b{display:inline-block;border-radius:6px;padding:0 7px;margin-right:6px;font-size:13px}
+.tag.exc{background:rgba(255,173,92,.12);border:1px solid rgba(255,173,92,.5)} .tag.exc b{background:var(--cp);color:#2a1400}
+.tag.pred{background:rgba(212,155,255,.12);border:1px solid rgba(212,155,255,.5)} .tag.pred b{background:var(--cf);color:#220c33}
+.cfghead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cfghead h2{margin:0}
+.cfg{display:flex;flex-wrap:wrap;gap:6px}
+.term{min-height:40px;min-width:44px;padding:3px 7px;font-size:17px;font-weight:700;border-radius:10px;background:var(--panel2);border:2px solid var(--line)}
+.term.t0{color:var(--cs)} .term.t1{color:var(--cp)} .term.t2{color:var(--cd)} .term.t3{color:var(--cf)}
+.term.core{color:var(--text);font-weight:700}
+.term[aria-pressed="true"]{border-color:var(--accent);background:#2b2410}
+.allbtn{min-height:40px;font-size:16px;padding:4px 12px}
+.allbtn[aria-pressed="true"]{outline:3px solid #fff;outline-offset:-3px}
+.boxes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:560px}
+.obox{min-width:0;min-height:62px;overflow:hidden;border:2px solid var(--line);background:var(--panel2);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px 3px}
+.obox .olab{font-size:13px;font-weight:700;white-space:nowrap}
+.obox .arr{font-size:21px;font-weight:700;letter-spacing:-2px;min-height:24px;line-height:24px;color:var(--text)}
+.obox .oe{font-size:12px;color:var(--muted)}
+.obox.empty{border-style:dashed;opacity:.85}
+.obox:disabled{opacity:.45;cursor:not-allowed}
+.obox[aria-pressed="true"]{border-color:var(--accent);background:#2b2410;opacity:1}
+.hint{font-size:15px;color:var(--muted);margin-top:8px}
+.tog{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:48px;font-weight:700;margin-bottom:8px}
+.tog .knob{flex:none;width:44px;height:26px;border-radius:13px;background:#334063;position:relative}
+.tog .knob::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#cfd8ee}
+.tog[aria-pressed="true"] .knob{background:var(--ok)}
+.tog[aria-pressed="true"] .knob::after{left:21px;background:#fff}
+.tog:disabled{opacity:.45;cursor:not-allowed}
+.tog .why{font-weight:400;color:var(--muted);font-size:14px}
+.pvrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
+.pvrow .lbl{color:var(--muted);font-weight:700;font-size:15px;min-width:92px}
+.pvrow button{min-width:46px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel2);font-weight:700;font-size:18px}
+.pvrow button[aria-pressed="true"]{border-color:var(--accent);background:#2b2410}
+.pvrow button:disabled{opacity:.3;cursor:not-allowed}
+.qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.panel summary{font-weight:700;font-size:17px;cursor:pointer;min-height:32px}
+details.panel ul{margin:8px 0 0;padding-left:20px}
+details.panel li{margin:5px 0}
+
+/* ---------- mystery ---------- */
+.mdots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.mdots button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);font-weight:800;font-size:17px}
+.mdots button.solved{background:var(--ok);border-color:var(--ok);color:#03200f}
+.mdots button[aria-current="true"]{outline:3px solid var(--accent);outline-offset:2px}
+.qcard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.qcard h3{margin:0 0 10px;font-size:20px}
+.qlabel{font-weight:700;color:var(--muted);margin:10px 0 6px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices button{min-width:70px;min-height:58px;font-size:28px;font-weight:800;border-radius:12px;border:2px solid var(--line);background:var(--panel)}
+.choices button[aria-pressed="true"]{border-color:var(--accent);background:#2b2410;color:var(--accent)}
+.choices button.right{border-color:var(--ok);background:rgba(61,220,132,.2);color:var(--ok)}
+.choices button:disabled{cursor:default}
+.fb{margin-top:12px;font-size:18px;min-height:1.4em}
+.fb.ok{color:var(--ok);font-weight:700}
+.fb.no{color:var(--bad)}
+.donemsg{background:rgba(61,220,132,.14);border:2px solid var(--ok);border-radius:12px;padding:12px;margin-bottom:12px;font-size:19px;font-weight:700}
+.clues ul{padding-left:20px}
+.clues li{margin:6px 0}
+
+/* ---------- notes / footer ---------- */
+.notes{max-width:1800px;margin:0 auto;padding:0 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notes .panel{margin:0}
+footer{max-width:1800px;margin:0 auto;padding:10px 14px 30px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.modal .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;max-width:760px;width:100%;max-height:94vh;overflow:auto}
+.modal canvas{width:100%;height:auto;border-radius:8px;background:#fff;display:block}
+.modal .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cardMsg{margin-top:8px;color:var(--muted);min-height:1.3em}
+
+@media (max-width:1100px){
+  .layout{grid-template-columns:1fr}
+  .viewcol{position:static;height:auto;min-height:0}
+  .viewer{flex:none;height:58vh;min-height:320px}
+  .notes{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .top h1{font-size:19px}
+  .seg button{padding:8px 12px;font-size:16px}
+  .pt{min-width:720px}
+  .viewer{height:62vh}
+  .readout .main{font-size:17px}
+  .legend{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Atomic Orbital Explorer</h1>
+  <div class="seg" role="group" aria-label="Mode">
+    <button id="modeExplore" aria-pressed="true">🔭 Explore</button>
+    <button id="modeMystery" aria-pressed="false">❓ Mystery Orbitals</button>
+  </div>
+  <span class="spacer"></span>
+  <span class="counter" id="counter">Mystery: <b>0</b> / 8</span>
+  <span class="donebadge" id="doneBadge" hidden>✓ Lab complete</span>
+  <button class="btn" id="cardBtn">Score card</button>
+  <button class="btn" id="gearBtn" aria-expanded="false" aria-controls="drawer">⚙ Options</button>
+</header>
+
+<main class="layout">
+  <section class="viewcol" aria-label="3D orbital viewer">
+    <div class="viewer" id="viewer">
+      <canvas id="cv" aria-label="3D electron cloud. Drag to rotate. Pinch or scroll to zoom."></canvas>
+      <div class="readout"><div class="main" id="readMain"></div><div class="note" id="readNote" hidden></div></div>
+      <div class="sliceTag" id="sliceTag" hidden></div>
+      <div class="nodeMsg" id="nodeMsg" hidden></div>
+      <div class="bottombar">
+        <div class="legend"><div>More dots in a region mean a greater chance of finding an electron there.</div><div class="l2" id="legend2" hidden>Empty gaps are <b>nodes</b>: places where the electron is never found.</div></div>
+        <div class="keys" id="keys"></div>
+      </div>
+    </div>
+    <div class="ctrls">
+      <div class="grp" id="rotGrp"><span class="lbl">Rotate</span>
+        <button class="btn" data-rot="left" aria-label="Rotate left">←</button>
+        <button class="btn" data-rot="right" aria-label="Rotate right">→</button>
+        <button class="btn" data-rot="up" aria-label="Rotate up">↑</button>
+        <button class="btn" data-rot="down" aria-label="Rotate down">↓</button>
+      </div>
+      <button class="mswitch" id="motionSw" role="switch" aria-checked="false" aria-label="Static or motion"><span class="ml" data-side="0">Static</span><span class="knob"></span><span class="ml" data-side="1">Motion</span></button>
+      <div class="grp"><button class="btn" id="zoomOut">Zoom −</button><button class="btn" id="zoomIn">Zoom +</button></div>
+      <button class="btn" id="resetView">Reset view</button>
+      <div class="grp dotsgrp"><span class="lbl">Dots</span><input type="range" id="dotsR" min="0" max="3" step="1" value="0" aria-label="Number of dots: 1×, 2×, 5× or 10×"><span class="dotsv" id="dotsV">1×</span></div>
+      <button class="btn" id="sliceBtn" aria-pressed="false">✂ Slice through the nucleus</button>
+      <div class="seg small" id="planeGrp" role="group" aria-label="Slice plane" hidden>
+        <button data-plane="xy" aria-pressed="false">xy</button>
+        <button data-plane="xz" aria-pressed="true">xz</button>
+        <button data-plane="yz" aria-pressed="false">yz</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="side" id="exploreSide" aria-label="Choose an element and orbitals">
+    <div class="panel">
+      <div class="elrow"><div class="elcard" id="elcard"></div><div class="tags" id="tags"></div></div>
+      <div class="cfglabel">
+        <span class="seg small" id="noteSeg" role="group" aria-label="Notation"><button data-note="reg" aria-pressed="true">Electron configuration</button><button data-note="arrow" aria-pressed="false">Arrow notation</button></span>
+        <span class="seg small" id="cfgSeg" role="group" aria-label="Full or noble-gas shorthand"><button data-cfg="full" aria-pressed="true">Full</button><button data-cfg="short" aria-pressed="false">Short</button></span></div>
+      <div class="cfgrow"><button class="btn primary allbtn" id="allBtn" aria-pressed="true">⚛ All occupied orbitals</button><span id="cfg"></span></div>
+      <div class="hint" id="cfgHint" style="margin-top:6px"></div>
+    </div>
+    <div class="panel">
+      <div class="pthead"><h2>Pick an element</h2><div class="blockkey"><span><i style="background:var(--cs)"></i>s</span><span><i style="background:var(--cp)"></i>p</span><span><i style="background:var(--cd)"></i>d</span><span><i style="background:var(--cf)"></i>f</span></div></div>
+      <div class="ptwrap"><div class="pt" id="pt"></div></div>
+    </div>
+  </section>
+
+  <section class="side" id="mysterySide" aria-label="Mystery orbitals" hidden>
+    <div class="donemsg" id="mDone" hidden>✓ Lab complete: all 8 mystery orbitals identified!
+      <div style="margin-top:8px"><button class="btn primary" id="mDoneCard">Open score card</button></div></div>
+    <div class="panel">
+      <h2>Mystery Orbitals</h2>
+      <p>Rotate each mystery cloud and use <b>✂ Slice through the nucleus</b>.</p>
+      <p><b>Unknowns 1–4:</b> pick the shape. <b>Unknowns 5–8:</b> pick the shape and the energy level.</p>
+      <div class="mdots" id="mDots"></div>
+      <div class="qcard">
+        <h3 id="mTitle">Mystery orbital 1 of 8</h3>
+        <div class="qlabel">Shape</div>
+        <div class="choices" id="mShape"><button data-l="0">s</button><button data-l="1">p</button><button data-l="2">d</button><button data-l="3">f</button></div>
+        <div id="mLevelWrap"><div class="qlabel">Energy level (n)</div>
+          <div class="choices" id="mLevel"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div></div>
+        <div class="qrow" style="margin-top:14px"><button class="btn primary big" id="mCheck">Check</button><button class="btn big" id="mNext" hidden>Next mystery orbital →</button></div>
+        <div class="fb" id="mFb" aria-live="polite"></div>
+      </div>
+    </div>
+    <details class="panel clues" open>
+      <summary>Clues</summary>
+      <ul>
+        <li><b>s</b>: one round ball (bigger ones have rings inside).</li>
+        <li><b>p</b>: two lobes, like a dumbbell.</li>
+        <li><b>d</b>: four lobes, or two lobes with a ring around the middle.</li>
+        <li><b>f</b>: six or eight lobes, or two lobes with two rings.</li>
+        <li><b>Energy level:</b> s starts at level 1, p at 2, d at 3, f at 4. In the slice, each empty <b>circle</b> around the nucleus adds 1. Zoom in: some circles near the nucleus are tiny. (Don’t count straight dark lines.)</li>
+      </ul>
+    </details>
+    <div class="panel"><button class="btn" id="mNew">🔀 New unknowns</button>
+      <p class="hint" style="margin-bottom:0">Deals a fresh set of 8. A finished lab stays finished.</p></div>
+  </section>
+</main>
+
+<footer>
+  <span>chemistryteacher.net/atomic-orbitals · No names or personal data collected</span>
+  <button class="btn" id="resetProg">Reset my progress on this device</button>
+</footer>
+
+<aside class="drawer" id="drawer" hidden aria-label="Options">
+  <div class="drawhead"><h2>⚙ Options</h2><button class="btn" id="drawClose">✕ Close</button></div>
+  <div class="panel" id="optExplore">
+      <button class="tog" id="emptyTog" aria-pressed="false"><span class="knob"></span><span>Show empty orbitals</span></button>
+      <div id="pvArea" hidden>
+        <p class="muted" style="margin-top:0">Preview any orbital. It is empty unless this element has electrons in it.</p>
+        <div class="pvrow" id="pvN"><span class="lbl">Level (n)</span></div>
+        <div class="pvrow" id="pvL"><span class="lbl">Shape</span></div>
+        <div class="boxes" id="pvBoxes"></div>
+      </div>
+      <button class="tog" id="phaseTog" aria-pressed="false"><span class="knob"></span><span>Show phase (+/−) <span class="why" id="phaseWhy">· pick one orbital first</span></span></button>
+  </div>
+  <div class="panel">
+      <button class="tog" id="axesTog" aria-pressed="true"><span class="knob"></span><span>Show x, y, z axes</span></button>
+      <div class="pvrow"><span class="lbl">Quality</span>
+        <div class="seg small" id="qSeg" role="group" aria-label="Quality"><button data-q="auto" aria-pressed="true">Auto</button><button data-q="high" aria-pressed="false">High</button><button data-q="medium" aria-pressed="false">Medium</button><button data-q="low" aria-pressed="false">Low</button></div>
+      </div>
+  </div>
+  <details class="panel">
+    <summary>About this model</summary>
+    <ul>
+      <li>The clouds use the exact wave functions for <b>hydrogen</b> (an atom with one electron) to show the shape of each orbital. In bigger atoms, the electrons push and pull on each other, so real orbitals are smaller and a little different, but the s, p, d and f shapes are the same idea.</li>
+      <li>The dots are a map of chance. They are not electrons, and they do not show a path the electron travels.</li>
+      <li>When a view shows several orbitals, an orbital with 2 electrons gets twice as many dots as an orbital with 1 electron.</li>
+      <li>Each view is zoomed to fit the screen, so sizes do not match from one view to the next. Inside one view, higher energy levels are drawn bigger, like in hydrogen.</li>
+      <li>Some elements (like chromium and copper) are <b>exceptions</b>: real atoms do not always follow the filling order exactly.</li>
+      <li>Orbital boxes are filled the usual classroom way: lowest energy first (Aufbau), up to 2 electrons per box with opposite spins ↑↓ (Pauli), and one ↑ in each box of a sublevel before any pairing (Hund).</li>
+      <li>The p, d and f orbitals are the real (not complex) set drawn in chemistry books. The f orbitals use the “general set” of seven.</li>
+    </ul>
+  </details>
+  <details class="panel">
+    <summary>Data sources &amp; notes</summary>
+    <ul>
+      <li><b>Ground-state configurations:</b> NIST Atomic Spectra Database, “Ground Levels and Ionization Energies for the Neutral Atoms” (A. Kramida, Yu. Ralchenko, J. Reader and NIST ASD Team, National Institute of Standards and Technology), physics.nist.gov/asd.</li>
+      <li><b>Lawrencium (103):</b> listed as predicted. A measurement of its first ionization energy supports the 7p¹ configuration: T. K. Sato et al., <i>Nature</i> 520, 209–211 (2015).</li>
+      <li><b>Predicted configurations</b> (mendelevium, 101, and elements 103–118): too few atoms have been made to measure them, so they come from relativistic calculations, e.g. D. C. Hoffman, D. M. Lee &amp; V. Pershina, “Transactinide Elements and Future Elements,” in <i>The Chemistry of the Actinide and Transactinide Elements</i>, 3rd ed. (Springer, 2006).</li>
+      <li><b>Orbital shapes:</b> exact hydrogen-atom solutions (radial part × angular part) with the real s, p, d and f combinations, as in standard physical chemistry texts.</li>
+      <li>Configurations are written in filling order (for example, 4s before 3d). The noble-gas shorthand uses the closest noble gas before the element.</li>
+    </ul>
+  </details>
+</aside>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Score card">
+  <div class="card">
+    <canvas id="cardCv" width="1000" height="600"></canvas>
+    <div class="row">
+      <button class="btn primary" id="dlBtn">Download PNG</button>
+      <button class="btn" id="copyBtn">Copy image</button>
+      <button class="btn" id="mailBtn">Email via Gmail</button>
+      <button class="btn" id="closeBtn">Close</button>
+    </div>
+    <div class="cardMsg" id="cardMsg" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const URL_TXT='chemistryteacher.net/atomic-orbitals';
+const FONT='"Atkinson Hyperlegible",system-ui,sans-serif';
+const STORE='ct-atomic-orbitals-v1';
+const LET='spdf';
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
+
+/* ================= elements ================= */
+const SYM='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+const NAME='Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminum Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Cesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson'.split(' ');
+function pos(Z){
+  if(Z===1)return{r:1,c:1}; if(Z===2)return{r:1,c:18};
+  for(const[a,b,r]of[[3,10,2],[11,18,3]])if(Z>=a&&Z<=b){const i=Z-a;return{r,c:i<2?i+1:i+11};}
+  if(Z<=36)return{r:4,c:Z-18}; if(Z<=54)return{r:5,c:Z-36};
+  for(const[a,r,fr]of[[55,6,9],[87,7,10]])if(Z>=a&&Z<a+32){const i=Z-a;if(i<2)return{r,c:i+1};if(i<17)return{r:fr,c:i+1};return{r,c:i-13};}
+}
+function block(Z){const p=pos(Z);if(p.r>=9)return 3;if(p.c<=2||Z===2)return 0;if(p.c>=13)return 1;return 2;}
+
+/* ================= configurations ================= */
+const ORDER=[[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1],[6,0],[4,3],[5,2],[6,1],[7,0],[5,3],[6,2],[7,1]];
+const key=(n,l)=>n+LET[l];
+function aufbau(Z){const c={};let e=Z;for(const[n,l]of ORDER){if(e<=0)break;const k=Math.min(e,2*(2*l+1));c[key(n,l)]=k;e-=k;}return c;}
+// Exceptions to the filling order (neutral ground states, NIST ASD)
+const EXC={24:{'4s':1,'3d':5},29:{'4s':1,'3d':10},41:{'5s':1,'4d':4},42:{'5s':1,'4d':5},44:{'5s':1,'4d':7},45:{'5s':1,'4d':8},46:{'5s':0,'4d':10},47:{'5s':1,'4d':10},
+  57:{'4f':0,'5d':1},58:{'4f':1,'5d':1},64:{'4f':7,'5d':1},78:{'6s':1,'5d':9},79:{'6s':1,'5d':10},
+  89:{'5f':0,'6d':1},90:{'5f':0,'6d':2},91:{'5f':2,'6d':1},92:{'5f':3,'6d':1},93:{'5f':4,'6d':1},96:{'5f':7,'6d':1},103:{'6d':0,'7p':1}};
+const PRED=new Set([101]);for(let z=103;z<=118;z++)PRED.add(z);
+const CFG=[null];
+for(let Z=1;Z<=118;Z++){const c=aufbau(Z);if(EXC[Z])Object.assign(c,EXC[Z]);for(const k in c)if(!c[k])delete c[k];CFG.push(c);}
+const NOBLE=[2,10,18,36,54,86];
+function terms(Z){return ORDER.filter(([n,l])=>CFG[Z][key(n,l)]).map(([n,l])=>({n,l,e:CFG[Z][key(n,l)]}));}
+function coreOf(Z){let c=0;for(const g of NOBLE)if(g<Z)c=g;return c;}
+function shortTerms(Z){const c=coreOf(Z);if(!c)return terms(Z);return ORDER.filter(([n,l])=>(CFG[Z][key(n,l)]||0)>(CFG[c][key(n,l)]||0)).map(([n,l])=>({n,l,e:CFG[Z][key(n,l)]}));}
+function excNote(Z){
+  const a=aufbau(Z),c=CFG[Z],from=[],to=[];let moved=0;
+  for(const[n,l]of ORDER){const k=key(n,l),d=(c[k]||0)-(a[k]||0);if(d<0){from.push(k);moved-=d;}if(d>0)to.push({k,l,e:c[k]});}
+  let s=`${moved===1?'One':moved} ${from.join(' + ')} electron${moved>1?'s':''} move${moved===1?'s':''} into ${to.map(t=>t.k).join(' and ')}`;
+  const t=to[0],cap=2*(2*t.l+1);
+  if(to.length===1&&t.l>0&&(t.e===cap||t.e===cap/2))s+=`, making ${t.k} ${t.e===cap?'completely filled':'half-filled'}`;
+  return s+'.';
+}
+function hund(e,k){const o=[];for(let i=0;i<k;i++)o.push(e>k+i?2:(e>i?1:0));return o;}
+
+/* ================= orbitals (hydrogen-like) ================= */
+const ANG=[
+  [{s:'',f:()=>1}],
+  [{s:'x',f:(x,y,z)=>x},{s:'y',f:(x,y,z)=>y},{s:'z',f:(x,y,z)=>z}],
+  [{s:'xy',f:(x,y,z)=>x*y},{s:'xz',f:(x,y,z)=>x*z},{s:'yz',f:(x,y,z)=>y*z},{s:'x²−y²',f:(x,y,z)=>x*x-y*y},{s:'z²',f:(x,y,z)=>3*z*z-1}],
+  [{s:'z³',f:(x,y,z)=>z*(5*z*z-3)},{s:'xz²',f:(x,y,z)=>x*(5*z*z-1)},{s:'yz²',f:(x,y,z)=>y*(5*z*z-1)},{s:'xyz',f:(x,y,z)=>x*y*z},
+   {s:'z(x²−y²)',f:(x,y,z)=>z*(x*x-y*y)},{s:'x(x²−3y²)',f:(x,y,z)=>x*(x*x-3*y*y)},{s:'y(3x²−y²)',f:(x,y,z)=>y*(3*x*x-y*y)}]
+];
+const BEST=[['xz'],['xz','yz','xz'],['xy','xz','yz','xy','xz'],['xz','xz','yz','xy','xz','xy','xy']];
+// max and mean of Y² over the sphere (Fibonacci sphere scan)
+(function(){const N=40000,ga=Math.PI*(3-Math.sqrt(5));
+  for(const set of ANG)for(const a of set){let mx=0,sum=0;
+    for(let i=0;i<N;i++){const z=1-2*(i+.5)/N,r=Math.sqrt(1-z*z),t=ga*i,x=r*Math.cos(t),y=r*Math.sin(t),v=a.f(x,y,z);const v2=v*v;sum+=v2;if(v2>mx)mx=v2;}
+    a.max2=mx*1.03;a.ny=4*Math.PI*sum/N;}})();
+function lag(k,a,x){if(k===0)return 1;let L0=1,L1=1+a-x;for(let i=1;i<k;i++){const L2=((2*i+1+a-x)*L1-(i+a)*L0)/(i+1);L0=L1;L1=L2;}return L1;}
+function rad(n,l,r){const rho=2*r/n;return Math.pow(rho,l)*Math.exp(-rho/2)*lag(n-l-1,2*l+1,rho);}
+const RT={};
+function rtab(n,l){const k=key(n,l);if(RT[k])return RT[k];
+  const rmax=3*n*n+14,K=3000,dr=rmax/K,cdf=new Float64Array(K+1);let acc=0,prev=0;
+  for(let i=1;i<=K;i++){const r=i*dr,R=rad(n,l,r),v=r*r*R*R;acc+=(prev+v)/2*dr;cdf[i]=acc;prev=v;}
+  for(let i=0;i<=K;i++)cdf[i]/=acc;return RT[k]={dr,cdf,NR:acc,K};}
+function sampleR(t,u){let lo=0,hi=t.K;while(hi-lo>1){const m=(lo+hi)>>1;if(t.cdf[m]<u)lo=m;else hi=m;}
+  const c0=t.cdf[lo],c1=t.cdf[hi],f=c1>c0?(u-c0)/(c1-c0):0;return (lo+f)*t.dr;}
+function orbHTML(n,l,m){return n+LET[l]+(l?`<sub>${ANG[l][m].s}</sub>`:'');}
+function orbText(n,l,m){return n+LET[l]+(l?' ('+ANG[l][m].s+')':'');}
+
+/* ================= state ================= */
+const S={motion:false,note:'reg',mult:1,mode:'explore',Z:6,cfg:'full',sel:{k:'all'},showEmpty:false,phase:false,axes:true,slice:false,plane:'xz',quality:'auto',pv:{n:2,l:1},myst:null,done:null};
+let zoom=1,M=null;
+function save(){try{localStorage.setItem(STORE,JSON.stringify({motion:S.motion,note:S.note,mode:S.mode,quality:S.quality,mult:S.mult,myst:S.myst,done:S.done}));}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(STORE)||'null');if(!d)return;
+  if(d.mode==='mystery'||d.mode==='explore')S.mode=d.mode;if(d.quality)S.quality=d.quality;if(d.note==='arrow')S.note='arrow';if(d.motion===true)S.motion=true;if([1,2,5,10].includes(d.mult))S.mult=d.mult;
+  if(d.myst&&Array.isArray(d.myst.set)&&d.myst.set.length===8)S.myst=d.myst;if(d.done)S.done=d.done;}catch(e){}}
+
+/* ================= mystery set ================= */
+const ri=n=>Math.floor(Math.random()*n);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function mkU(l,n){return{n,l,m:ri(2*l+1),solved:false,tries:0,pl:null,pn:null};}
+function newSet(){
+  const set=shuffle([0,1,2,3]).map(l=>mkU(l,l+1+ri(4-l)));
+  const used=new Set();const ls=shuffle([0,1,2,[0,1,3][ri(3)]]);
+  for(const l of ls){let n,g=0;do{n=l+1+ri(4-l);g++;}while(used.has(key(n,l))&&g<20);used.add(key(n,l));set.push(mkU(l,n));}
+  S.myst={set,idx:0};save();}
+const curU=()=>S.myst.set[S.myst.idx];
+const solvedCount=()=>S.myst.set.filter(u=>u.solved).length;
+
+/* ================= build orbital list for viewer ================= */
+function orbList(){
+  if(S.mode==='mystery'){const u=curU();return[{n:u.n,l:u.l,m:u.m,occ:1,c:4}];}
+  const Z=S.Z,sel=S.sel,out=[];
+  const addSub=(n,l)=>{const e=CFG[Z][key(n,l)]||0;hund(e,2*l+1).forEach((o,m)=>{if(o)out.push({n,l,m,occ:o,c:l});});};
+  if(sel.k==='all')terms(Z).forEach(t=>addSub(t.n,t.l));
+  else if(sel.k==='sub')addSub(sel.n,sel.l);
+  else{const o=occOf(sel.n,sel.l,sel.m);out.push({n:sel.n,l:sel.l,m:sel.m,occ:Math.max(o,1),c:sel.l,empty:o===0});}
+  return out;}
+function occOf(n,l,m){return hund(CFG[S.Z][key(n,l)]||0,2*l+1)[m]||0;}
+const phaseOn=()=>S.mode==='explore'&&S.sel.k==='orb'&&S.phase;
+
+/* ================= point generation ================= */
+const LEVELS={high:{N:40000,pr:2},medium:{N:24000,pr:1.5},low:{N:9000,pr:1}};
+let autoLvl='medium';
+const lvl=()=>LEVELS[S.quality==='auto'?autoLvl:S.quality];
+let P={n:0,x:null,y:null,z:null,c:null,s:null,R:1,list:[],dim:false};
+function genPoints(){
+  const list=orbList(),N=lvl().N*S.mult,tot=list.reduce((a,o)=>a+o.occ,0);
+  const cnts=list.map(o=>Math.max(40,Math.round(N*o.occ/tot))),n=cnts.reduce((a,b)=>a+b,0);
+  const x=new Float32Array(n),y=new Float32Array(n),z=new Float32Array(n),c=new Uint8Array(n),sg=new Int8Array(n);let i=0;
+  list.forEach((o,k)=>{const t=rtab(o.n,o.l),A=ANG[o.l][o.m],kk=o.n-o.l-1,al=2*o.l+1;
+    for(let j=0;j<cnts[k];j++){
+      let dx,dy,dz,v;
+      for(;;){dz=2*Math.random()-1;const ph=2*Math.PI*Math.random(),rr=Math.sqrt(1-dz*dz);dx=rr*Math.cos(ph);dy=rr*Math.sin(ph);v=A.f(dx,dy,dz);if(Math.random()*A.max2<v*v)break;}
+      const r=sampleR(t,Math.random()),L=lag(kk,al,2*r/o.n);
+      x[i]=r*dx;y[i]=r*dy;z[i]=r*dz;c[i]=o.c;sg[i]=(v>=0)===(L>=0)?1:-1;i++;}});
+  // 97th-percentile radius for fitting the view
+  const smp=[];const step=Math.max(1,Math.floor(n/3000));for(let j=0;j<n;j+=step)smp.push(Math.hypot(x[j],y[j],z[j]));
+  smp.sort((a,b)=>a-b);const R=Math.max(.5,smp[Math.floor(smp.length*.97)]||1);
+  P={n,x,y,z,c:c,s:sg,R,list,dim:list.length===1&&!!list[0].empty};
+  sliceStale=true;renderViewUI();requestDraw();}
+
+/* ================= rendering ================= */
+const viewer=$('viewer'),cv=$('cv'),ctx=cv.getContext('2d');
+let W=1,H=1,PR=1,img=null,u32=null,acc=null,sliceStale=true,sliceBuf=null,sliceEmpty=false;
+const BG=[3,5,11],BGP=(255<<24)|(BG[2]<<16)|(BG[1]<<8)|BG[0];
+const hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+const PAL=['#5ec8ff','#ffad5c','#6ee88f','#d49bff','#e6eeff','#ff7070','#4fd2ff'].map(hex);
+const LUTN=2048,LUTS=256,LUT=new Float32Array(LUTN);for(let i=0;i<LUTN;i++)LUT[i]=1-Math.exp(-(i/LUTS)*1.15);
+function resize(){const r=viewer.getBoundingClientRect();PR=Math.max(1,Math.min(window.devicePixelRatio||1,lvl().pr));
+  W=Math.max(2,Math.round(r.width*PR));H=Math.max(2,Math.round(r.height*PR));cv.width=W;cv.height=H;
+  img=ctx.createImageData(W,H);u32=new Uint32Array(img.data.buffer);acc=new Float32Array(W*H*3);sliceStale=true;requestDraw();}
+function mat(a,b){const o=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)o[i*3+j]=a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j];return o;}
+const Rx=a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,c,-s,0,s,c];};
+const Ry=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,0,s,0,1,0,-s,0,c];};
+const M0=[0,1,0,0,0,1,1,0,0]; // world x→toward viewer, y→right, z→up
+function resetView(){M=mat(Rx(.62),mat(Ry(-.8),M0));zoom=1;sliceStale=true;requestDraw();}
+function rotate(a,b){M=mat(Rx(b),mat(Ry(a),M));requestDraw();}
+const Rz=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,-s,0,s,c,0,0,0,1];};
+function ortho(m){const r0=[m[0],m[1],m[2]],r1=[m[3],m[4],m[5]];const n=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return v.map(q=>q/l);};
+  const a=n(r0),d=a[0]*r1[0]+a[1]*r1[1]+a[2]*r1[2],b=n([r1[0]-d*a[0],r1[1]-d*a[1],r1[2]-d*a[2]]);
+  return[...a,...b,a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+/* ---- Static / Motion: slow tumble around all three axes ---- */
+let animId=null,lastT=0;
+function setMotion(on){S.motion=on;save();renderMotion();if(on)startAnim();}
+function renderMotion(){const b=$('motionSw');b.setAttribute('aria-checked',String(S.motion));b.disabled=S.slice;b.title=S.slice?'Motion is paused while the slice is shown':'';}
+function startAnim(){if(animId)return;lastT=performance.now();animId=requestAnimationFrame(tick);}
+function tick(now){animId=null;if(!S.motion)return;const dt=Math.min(.05,(now-lastT)/1000),t=now/1000;lastT=now;
+  if(!S.slice&&!document.hidden){M=ortho(mat(Rz(dt*.11*Math.cos(t*.17)),mat(Rx(dt*.2*Math.sin(t*.23)),mat(Ry(dt*.3),M))));draw();}
+  animId=requestAnimationFrame(tick);}
+function setZoom(z){zoom=Math.min(8,Math.max(.3,z));sliceStale=true;requestDraw();}
+let drawPending=false;
+function requestDraw(){if(!drawPending){drawPending=true;requestAnimationFrame(draw);}}
+const times=[];
+function draw(){drawPending=false;if(!img)return;const t0=performance.now();
+  if(S.slice)drawSlice();else draw3D();
+  const dt=performance.now()-t0;
+  if(S.quality==='auto'&&!S.slice&&S.mult===1){times.push(dt);if(times.length>12)times.shift();
+    const avg=times.reduce((a,b)=>a+b,0)/times.length;
+    if(times.length>=4&&avg>32&&autoLvl!=='low'){autoLvl=autoLvl==='high'?'medium':'low';times.length=0;resize();}
+    else if(times.length>=10&&avg<5&&autoLvl==='medium'&&(window.devicePixelRatio||1)>1.2){autoLvl='high';times.length=0;resize();}}
+}
+function splat(x,y,sz,r,g,b){
+  for(let yy=y;yy<y+sz;yy++){if(yy<0||yy>=H)continue;let o=(yy*W+x)*3;for(let xx=x;xx<x+sz;xx++,o+=3){if(xx<0||xx>=W)continue;acc[o]+=r;acc[o+1]+=g;acc[o+2]+=b;}}}
+function tonemap(){const d=img.data;u32.fill(BGP);
+  for(let i=0,o=0,p=0;i<W*H;i++,o+=3,p+=4){const r=acc[o],g=acc[o+1],b=acc[o+2];if(r+g+b===0)continue;
+    const tr=LUT[Math.min(LUTN-1,(r*LUTS)|0)],tg=LUT[Math.min(LUTN-1,(g*LUTS)|0)],tb=LUT[Math.min(LUTN-1,(b*LUTS)|0)];
+    d[p]=BG[0]+(255-BG[0])*tr;d[p+1]=BG[1]+(255-BG[1])*tg;d[p+2]=BG[2]+(255-BG[2])*tb;}}
+function draw3D(){
+  acc.fill(0);const m=M,R=P.R,s=.4*Math.min(W,H)*zoom/R,cx=W/2,cy=H/2,Dc=6,sz=Math.max(2,Math.round(PR*1.35));
+  const ph=phaseOn(),dim=P.dim?.7:1,myst=S.mode==='mystery',MS=Math.pow(S.mult,.72);
+  for(let i=0;i<P.n;i++){const x=P.x[i],y=P.y[i],z=P.z[i];
+    const X=m[0]*x+m[1]*y+m[2]*z,Y=m[3]*x+m[4]*y+m[5]*z,Zv=m[6]*x+m[7]*y+m[8]*z,zn=Zv/R,p=Dc/(Dc-zn);
+    const sx=(cx+X*s*p)|0,sy=(cy-Y*s*p)|0;if(sx<-2||sy<-2||sx>=W||sy>=H)continue;
+    let dep=(zn+1.3)/2.6;dep=dep<0?0:dep>1?1:dep;const a=.62*(.38+.62*dep)*dim/MS;
+    const col=PAL[myst?4:ph?(P.s[i]>0?5:6):P.c[i]];splat(sx,sy,sz,col[0]*a,col[1]*a,col[2]*a);}
+  tonemap();ctx.putImageData(img,0,0);
+  if(S.axes)drawAxes3D(s,cx,cy,Dc);
+  nucleus(cx,cy);}
+function proj(v,s,cx,cy,Dc){const m=M,X=m[0]*v[0]+m[1]*v[1]+m[2]*v[2],Y=m[3]*v[0]+m[4]*v[1]+m[5]*v[2],Z=m[6]*v[0]+m[7]*v[1]+m[8]*v[2],p=Dc/(Dc-Z/P.R);return[cx+X*s*p,cy-Y*s*p];}
+function drawAxes3D(s,cx,cy,Dc){const L=P.R*.95;ctx.save();ctx.lineWidth=Math.max(1,PR);ctx.font=`700 ${Math.round(15*PR)}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';
+  [['x',[1,0,0]],['y',[0,1,0]],['z',[0,0,1]]].forEach(([nm,v])=>{const a=proj(v.map(q=>q*L),s,cx,cy,Dc),b=proj(v.map(q=>-q*L),s,cx,cy,Dc),c=proj(v.map(q=>q*L*1.1),s,cx,cy,Dc);
+    ctx.strokeStyle='rgba(169,182,211,.5)';ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(a[0],a[1]);ctx.stroke();
+    ctx.setLineDash([4*PR,4*PR]);ctx.strokeStyle='rgba(169,182,211,.28)';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    ctx.fillStyle='rgba(238,243,255,.85)';ctx.fillText(nm,c[0],c[1]);});ctx.restore();}
+function nucleus(cx,cy){ctx.save();ctx.beginPath();ctx.arc(cx,cy,3.2*PR,0,7);ctx.fillStyle='#ffd166';ctx.fill();ctx.lineWidth=PR;ctx.strokeStyle='#3a2a00';ctx.stroke();ctx.restore();}
+function hsh(a){a|=0;a=Math.imul(a^(a>>>16),0x45d9f3b);a=Math.imul(a^(a>>>16),0x45d9f3b);return((a^(a>>>16))>>>0)/4294967296;}
+function drawSlice(){
+  if(sliceStale||!sliceBuf||sliceBuf.length!==W*H){computeSlice();sliceStale=false;}
+  u32.set(sliceBuf);ctx.putImageData(img,0,0);
+  const cx=W/2,cy=H/2,[hn,vn]=S.plane==='xy'?['x','y']:S.plane==='xz'?['x','z']:['y','z'];
+  if(S.axes){ctx.save();ctx.strokeStyle='rgba(169,182,211,.35)';ctx.lineWidth=Math.max(1,PR);ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+    ctx.fillStyle='rgba(238,243,255,.85)';ctx.font=`700 ${Math.round(16*PR)}px ${FONT}`;ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText(hn+' →',W-10*PR,cy-6*PR);
+    ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('↑ '+vn,cx+8*PR,70*PR);ctx.restore();}
+  nucleus(cx,cy);const nm=$('nodeMsg');nm.hidden=!sliceEmpty;
+  if(sliceEmpty){const o=P.list[0];nm.textContent=(o&&o.l===3&&o.m===3)?'For this orbital, the xy, xz and yz planes are ALL nodes: the electron is never found in any of them. Turn off the slice to see the 3D cloud.':'This whole plane is a node for this orbital: the electron is never found anywhere in it. Try another plane, or turn off the slice.';}}
+function computeSlice(){
+  acc.fill(0);const R=P.R,s=.4*Math.min(W,H)*zoom/R,cx=W/2,cy=H/2,cell=Math.max(2,Math.round(3*PR)),gx=Math.ceil(W/cell),gy=Math.ceil(H/cell);
+  const ph=phaseOn(),myst=S.mode==='mystery',dim=P.dim?.7:1;
+  const groups={};P.list.forEach(o=>{const k=key(o.n,o.l);(groups[k]=groups[k]||{n:o.n,l:o.l,NR:rtab(o.n,o.l).NR,items:[]}).items.push(o);});
+  const G=Object.values(groups),dens=new Float32Array(gx*gy),cr=new Float32Array(gx*gy),cg=new Float32Array(gx*gy),cb=new Float32Array(gx*gy),sg=new Int8Array(gx*gy);
+  for(let j=0;j<gy;j++)for(let i=0;i<gx;i++){
+    const u=((i+.5)*cell-cx)/s,v=(cy-(j+.5)*cell)/s;let x,y,z;
+    if(S.plane==='xy'){x=u;y=v;z=0;}else if(S.plane==='xz'){x=u;y=0;z=v;}else{x=0;y=u;z=v;}
+    const r=Math.hypot(x,y,z),ux=r>1e-9?x/r:0,uy=r>1e-9?y/r:0,uz=r>1e-9?z/r:1;let d=0,R0=0,G0=0,B0=0,sgn=1;
+    for(const g of G){const Rv=rad(g.n,g.l,r),R2=Rv*Rv/g.NR;let a=0;
+      for(const o of g.items){const A=ANG[o.l][o.m],yv=A.f(ux,uy,uz);a+=o.occ*yv*yv/A.ny;if(ph)sgn=(yv>=0)===(Rv>=0)?1:-1;}
+      const w=R2*a;d+=w;const col=PAL[myst?4:g.l];R0+=w*col[0];G0+=w*col[1];B0+=w*col[2];}
+    const k=j*gx+i;dens[k]=d;if(d>0){cr[k]=R0/d;cg[k]=G0/d;cb[k]=B0/d;}sg[k]=sgn;}
+  const smp=[];for(let k=0;k<dens.length;k+=7)if(dens[k]>0)smp.push(dens[k]);smp.sort((a,b)=>a-b);
+  let mx=0;for(let k=0;k<dens.length;k++)if(dens[k]>mx)mx=dens[k];
+  const dref=smp.length?smp[Math.floor(smp.length*.99)]:0;
+  sliceEmpty=!(mx>1e-12*Math.max(1,dref))||dref<=0;
+  if(!sliceEmpty){const sz=Math.max(2,Math.round(PR*1.35));
+    for(let k=0;k<dens.length;k++){const d=dens[k];if(d<=0)continue;const b=Math.pow(Math.min(1,d/dref),.45);
+      const i=k%gx,j=(k/gx)|0;let r=cr[k],g=cg[k],bb=cb[k];if(ph){const c=PAL[sg[k]>0?5:6];r=c[0];g=c[1];bb=c[2];}
+      const K=3*S.mult,MS=Math.pow(S.mult,.72);for(let q=0;q<K;q++){if(hsh(k*7+q*131+1)<b*.85){const px=(i*cell+hsh(k*13+q*17+5)*cell)|0,py=(j*cell+hsh(k*29+q*3+9)*cell)|0;splat(px,py,sz,r*dim/MS,g*dim/MS,bb*dim/MS);}}}}
+  tonemap();if(!sliceBuf||sliceBuf.length!==W*H)sliceBuf=new Uint32Array(W*H);sliceBuf.set(u32);}
+
+/* ================= pointer / touch ================= */
+const ptrs=new Map();let pinch=null;
+cv.addEventListener('pointerdown',e=>{if(S.motion)setMotion(false);cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:zoom};}});
+cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===1){if(!S.slice)rotate(dx*.01,dy*.01);}
+  else if(ptrs.size===2&&pinch){const[a,b]=[...ptrs.values()];setZoom(pinch.z*(Math.hypot(a.x-b.x,a.y-b.y)||1)/pinch.d);}});
+const endPtr=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;};
+cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);cv.addEventListener('lostpointercapture',endPtr);
+cv.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.0015));},{passive:false});
+$('motionSw').addEventListener('click',()=>setMotion(!S.motion));
+document.querySelectorAll('[data-rot]').forEach(b=>b.addEventListener('click',()=>{if(S.motion)setMotion(false);const a=Math.PI/12,d=b.dataset.rot;
+  if(d==='left')rotate(-a,0);else if(d==='right')rotate(a,0);else if(d==='up')rotate(0,-a);else rotate(0,a);}));
+$('zoomIn').addEventListener('click',()=>setZoom(zoom*1.25));
+$('zoomOut').addEventListener('click',()=>setZoom(zoom/1.25));
+$('resetView').addEventListener('click',resetView);
+$('sliceBtn').addEventListener('click',()=>{S.slice=!S.slice;sliceStale=true;renderViewUI();renderMotion();if(!S.slice&&S.motion)startAnim();requestDraw();});
+document.querySelectorAll('[data-plane]').forEach(b=>b.addEventListener('click',()=>{S.plane=b.dataset.plane;sliceStale=true;renderViewUI();requestDraw();}));
+new ResizeObserver(()=>resize()).observe(viewer);
+
+/* ================= UI: periodic table ================= */
+(function buildPT(){const pt=$('pt');let h='';
+  for(let Z=1;Z<=118;Z++){const p=pos(Z);h+=`<button class="el b${block(Z)}" data-z="${Z}" style="grid-row:${p.r};grid-column:${p.c}" aria-label="${NAME[Z-1]}" aria-pressed="false"><small>${Z}</small>${SYM[Z-1]}</button>`;}
+  h+=`<div class="ph" style="grid-row:6;grid-column:3">57–71</div><div class="ph" style="grid-row:7;grid-column:3">89–103</div>`;
+  pt.innerHTML=h;pt.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)selectElement(+b.dataset.z);});})();
+
+/* ================= selections ================= */
+function bestPlane(){if(S.mode==='mystery'){const u=curU();return BEST[u.l][u.m];}return S.sel.k==='orb'?BEST[S.sel.l][S.sel.m]:'xz';}
+function selChanged(){S.plane=bestPlane();renderExplore();renderViewUI();genPoints();}
+function selectElement(Z){S.Z=Z;S.sel={k:'all'};selChanged();}
+function selectAll(){S.sel={k:'all'};selChanged();}
+function selectSub(n,l){S.sel={k:'sub',n,l};selChanged();}
+function selectOrb(n,l,m){S.sel={k:'orb',n,l,m};selChanged();}
+
+/* ================= UI: explore side ================= */
+function termBtn(t,on){return`<button class="term t${t.l}" data-n="${t.n}" data-l="${t.l}" aria-pressed="${on}">${t.n}${LET[t.l]}<sup>${t.e}</sup></button>`;}
+function renderExplore(){
+  const Z=S.Z,sel=S.sel;
+  document.querySelectorAll('#pt .el').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.z===Z)));
+  const bl=block(Z),bc=['--cs','--cp','--cd','--cf'][bl];
+  $('elcard').innerHTML=`<div class="bigsym" style="border-color:var(${bc})"><span class="z">${Z}</span><b>${SYM[Z-1]}</b></div>
+    <div><h2>${NAME[Z-1]}</h2><div style="font-size:16px">Atomic # <b>${Z}</b> · <b>${Z}</b> electron${Z>1?'s':''}</div></div>`;
+  let tg='';if(EXC[Z])tg+=`<div class="tag exc"><b>Exception</b>${excNote(Z)}</div>`;
+  if(PRED.has(Z))tg+=`<div class="tag pred"><b>Predicted</b>Too few atoms have been made to measure this, so it comes from calculations.${Z===103?' A 2015 experiment supports it.':''}</div>`;
+  $('tags').innerHTML=tg;$('tags').hidden=!tg;
+  const canShort=Z>18;if(!canShort&&S.cfg==='short')S.cfg='full';$('cfgSeg').style.visibility=canShort?'visible':'hidden';
+  document.querySelectorAll('[data-cfg]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cfg===S.cfg)));
+  document.querySelectorAll('[data-note]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.note===S.note)));
+  const isOn=t=>sel.k!=='all'&&sel.n===t.n&&sel.l===t.l,short=S.cfg==='short',list=short?shortTerms(Z):terms(Z);
+  let h='';if(short)h+=`<button class="term core" data-core="1" aria-label="Show the full configuration">[${SYM[coreOf(Z)-1]}]</button>`;
+  let anyEmpty=false;
+  if(S.note==='reg')list.forEach(t=>h+=termBtn(t,isOn(t)));
+  else list.forEach(t=>{const occ=hund(t.e,2*t.l+1);if(occ.includes(0))anyEmpty=true;
+    h+=`<span class="ag${isOn(t)&&sel.k==='sub'?' on':''}"><span class="abx">`+occ.map((o,m)=>{const on=sel.k==='orb'&&sel.n===t.n&&sel.l===t.l&&sel.m===m;
+      return`<button class="ab${o?'':' empty'}" data-bn="${t.n}" data-bl="${t.l}" data-bm="${m}" aria-pressed="${on}" aria-label="${orbText(t.n,t.l,m)}: ${o} electron${o===1?'':'s'}" ${(!o&&!S.showEmpty)?'disabled':''}>${o===2?'↑↓':o===1?'↑':''}</button>`;}).join('')+
+      `</span><button class="alab t${t.l}" data-n="${t.n}" data-l="${t.l}" aria-label="Show ${t.n}${LET[t.l]} sublevel">${t.n}${LET[t.l]}</button></span>`;});
+  $('cfg').innerHTML=h;$('allBtn').setAttribute('aria-pressed',String(sel.k==='all'));
+  let hint;
+  if(sel.k==='orb'&&!CFG[Z][key(sel.n,sel.l)])hint=`${NAME[Z-1]} has no electrons in ${sel.n}${LET[sel.l]}, so this is an empty-orbital preview (from ⚙ Options).`;
+  else if(S.note==='reg')hint='Tap a sublevel to see its orbitals. To see one orbital, switch to <b>Arrow notation</b>.';
+  else hint='Tap a box to see one orbital, or a label (like 2p) to see the whole sublevel.'+(anyEmpty&&!S.showEmpty?' Dashed boxes are empty: preview them in ⚙ Options.':'');
+  $('cfgHint').innerHTML=hint;
+  // options
+  $('emptyTog').setAttribute('aria-pressed',String(S.showEmpty));$('pvArea').hidden=!S.showEmpty;
+  const one=sel.k==='orb';$('phaseTog').disabled=!one;$('phaseTog').setAttribute('aria-pressed',String(S.phase&&one));$('phaseWhy').hidden=one;
+  $('axesTog').setAttribute('aria-pressed',String(S.axes));
+  document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q===S.quality)));
+  if(S.showEmpty)renderPreview();}
+function boxBtn(n,l,m,o){const sel=S.sel,on=sel.k==='orb'&&sel.n===n&&sel.l===l&&sel.m===m;
+  return`<button class="obox${o?'':' empty'}" data-bn="${n}" data-bl="${l}" data-bm="${m}" aria-pressed="${on}" ${(!o&&!S.showEmpty)?'disabled':''}>
+    <span class="olab">${orbHTML(n,l,m)}</span><span class="arr">${o===2?'↑↓':o===1?'↑':''}</span><span class="oe">${o} e⁻</span></button>`;}
+function renderPreview(){const{n,l}=S.pv;
+  let h='<span class="lbl">Level (n)</span>';for(let k=1;k<=7;k++)h+=`<button data-pn="${k}" aria-pressed="${k===n}">${k}</button>`;$('pvN').innerHTML=h;
+  h='<span class="lbl">Shape</span>';for(let k=0;k<4;k++)h+=`<button data-pl="${k}" aria-pressed="${k===l}" ${k<n?'':'disabled'}>${LET[k]}</button>`;$('pvL').innerHTML=h;
+  const e=CFG[S.Z][key(n,l)]||0;$('pvBoxes').innerHTML=hund(e,2*l+1).map((o,m)=>boxBtn(n,l,m,o).replace(' disabled','')).join('');}
+$('cfg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.core){S.cfg='full';renderExplore();return;}
+  if(b.dataset.bn){selectOrb(+b.dataset.bn,+b.dataset.bl,+b.dataset.bm);return;}selectSub(+b.dataset.n,+b.dataset.l);});
+document.querySelectorAll('[data-note]').forEach(b=>b.addEventListener('click',()=>{S.note=b.dataset.note;save();renderExplore();}));
+$('allBtn').addEventListener('click',selectAll);
+document.querySelectorAll('[data-cfg]').forEach(b=>b.addEventListener('click',()=>{S.cfg=b.dataset.cfg;renderExplore();}));
+const onBox=e=>{const b=e.target.closest('[data-bn]');if(!b||b.disabled)return;selectOrb(+b.dataset.bn,+b.dataset.bl,+b.dataset.bm);};
+$('pvBoxes').addEventListener('click',onBox);
+$('pvN').addEventListener('click',e=>{const b=e.target.closest('[data-pn]');if(!b)return;S.pv.n=+b.dataset.pn;if(S.pv.l>=S.pv.n)S.pv.l=S.pv.n-1;renderPreview();});
+$('pvL').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b||b.disabled)return;S.pv.l=+b.dataset.pl;renderPreview();});
+$('emptyTog').addEventListener('click',()=>{S.showEmpty=!S.showEmpty;
+  if(!S.showEmpty&&S.sel.k==='orb'&&occOf(S.sel.n,S.sel.l,S.sel.m)===0){selectAll();return;}renderExplore();});
+$('phaseTog').addEventListener('click',()=>{S.phase=!S.phase;sliceStale=true;renderExplore();renderViewUI();requestDraw();});
+$('axesTog').addEventListener('click',()=>{S.axes=!S.axes;renderExplore();requestDraw();});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{S.quality=b.dataset.q;times.length=0;save();renderExplore();resize();genPoints();}));
+
+/* ================= viewer overlays ================= */
+const SUBCOL=['var(--cs)','var(--cp)','var(--cd)','var(--cf)'];
+function renderViewUI(){
+  const rm=$('readMain'),rn=$('readNote');rm.classList.remove('preview');rn.hidden=true;
+  if(S.mode==='mystery'){const u=curU();rm.innerHTML=`<b>Mystery orbital ${S.myst.idx+1} of 8</b>${u.solved?' · '+orbHTML(u.n,u.l,u.m):''}`;}
+  else{const nm=NAME[S.Z-1],sel=S.sel;
+    if(sel.k==='all')rm.innerHTML=`<b>${nm}</b> · All occupied orbitals · ${S.Z} electron${S.Z>1?'s':''}`;
+    else if(sel.k==='sub'){const e=CFG[S.Z][key(sel.n,sel.l)];rm.innerHTML=`<b>${nm}</b> · ${sel.n}${LET[sel.l]} · ${e} electron${e===1?'':'s'}`;}
+    else{const o=occOf(sel.n,sel.l,sel.m);
+      if(o)rm.innerHTML=`<b>${nm}</b> · ${orbHTML(sel.n,sel.l,sel.m)} · ${o} electron${o===1?'':'s'}`;
+      else{rm.innerHTML=`<b>${nm}</b> · ${orbHTML(sel.n,sel.l,sel.m)} · 0 electrons · Orbital preview`;rm.classList.add('preview');
+        rn.hidden=false;rn.textContent='This orbital is empty. The cloud shows where an electron could be found if it were in this orbital.';}}}
+  // keys
+  let k='';
+  if(S.mode==='explore'){if(phaseOn())k=`<span class="k"><span class="sw" style="background:#ff7070"></span>+</span><span class="k"><span class="sw" style="background:#4fd2ff"></span>−</span><span>+ and − are signs of the wave, not electric charges.</span>`;
+    else{const ls=[...new Set(P.list.map(o=>o.l))].sort();k=ls.map(l=>`<span class="k"><span class="sw" style="background:${SUBCOL[l]}"></span>${LET[l]}</span>`).join('');}}
+  $('keys').innerHTML=k;$('keys').hidden=!k;
+  $('sliceBtn').setAttribute('aria-pressed',String(S.slice));$('planeGrp').hidden=!S.slice;$('legend2').hidden=!S.slice;
+  document.querySelectorAll('[data-plane]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plane===S.plane)));
+  document.querySelectorAll('#rotGrp button').forEach(b=>b.disabled=S.slice);
+  $('sliceTag').hidden=!S.slice;$('sliceTag').textContent=`Slice: ${S.plane} plane`;
+  if(!S.slice)$('nodeMsg').hidden=true;}
+
+/* ================= mode + mystery UI ================= */
+function setMode(m){S.mode=m;save();$('optExplore').hidden=m!=='explore';$('exploreSide').hidden=m!=='explore';$('mysterySide').hidden=m!=='mystery';
+  $('modeExplore').setAttribute('aria-pressed',String(m==='explore'));$('modeMystery').setAttribute('aria-pressed',String(m==='mystery'));
+  if(m==='mystery'){resetView();renderMyst();}
+  S.plane=bestPlane();renderViewUI();genPoints();}
+$('modeExplore').addEventListener('click',()=>setMode('explore'));
+const MULTS=[1,2,5,10];
+function renderDots(){$('dotsR').value=MULTS.indexOf(S.mult);$('dotsV').textContent=S.mult+'×';}
+$('dotsR').addEventListener('input',()=>{S.mult=MULTS[+$('dotsR').value]||1;renderDots();save();genPoints();});
+function setDrawer(open){$('drawer').hidden=!open;$('gearBtn').setAttribute('aria-expanded',String(open));}
+$('gearBtn').addEventListener('click',()=>setDrawer($('drawer').hidden));
+$('drawClose').addEventListener('click',()=>setDrawer(false));
+$('modeMystery').addEventListener('click',()=>setMode('mystery'));
+function renderTop(){$('counter').innerHTML=`Mystery: <b>${solvedCount()}</b> / 8`;$('doneBadge').hidden=!S.done;}
+function renderMyst(){
+  const set=S.myst.set,idx=S.myst.idx,u=set[idx],lvlQ=idx>=4;
+  $('mDots').innerHTML=set.map((v,i)=>`<button class="${v.solved?'solved':''}" data-i="${i}" aria-current="${i===idx}" aria-label="Mystery orbital ${i+1}${v.solved?', solved':''}">${v.solved?'✓':i+1}</button>`).join('');
+  $('mTitle').textContent=`Mystery orbital ${idx+1} of 8`+(lvlQ?' · shape + level':' · shape');
+  $('mLevelWrap').hidden=!lvlQ;
+  document.querySelectorAll('#mShape button').forEach(b=>{const l=+b.dataset.l;b.setAttribute('aria-pressed',String(u.pl===l));b.classList.toggle('right',u.solved&&u.l===l);b.disabled=u.solved;});
+  document.querySelectorAll('#mLevel button').forEach(b=>{const n=+b.dataset.n;b.setAttribute('aria-pressed',String(u.pn===n));b.classList.toggle('right',u.solved&&u.n===n);b.disabled=u.solved;});
+  $('mCheck').hidden=u.solved;
+  const next=nextUnsolved();$('mNext').hidden=!(u.solved&&next>=0);
+  const fb=$('mFb');if(u.solved){fb.className='fb ok';fb.innerHTML=`✓ Correct! This is a ${orbHTML(u.n,u.l,u.m)} orbital.`;}
+  $('mDone').hidden=!S.done;renderTop();}
+function nextUnsolved(){const set=S.myst.set;for(let k=1;k<=8;k++){const i=(S.myst.idx+k)%8;if(!set[i].solved)return i;}return -1;}
+function goUnknown(i){S.myst.idx=i;save();$('mFb').textContent='';$('mFb').className='fb';resetView();S.plane=bestPlane();renderMyst();renderViewUI();genPoints();}
+$('mDots').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)goUnknown(+b.dataset.i);});
+$('mShape').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b||b.disabled)return;curU().pl=+b.dataset.l;save();renderMyst();});
+$('mLevel').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||b.disabled)return;curU().pn=+b.dataset.n;save();renderMyst();});
+$('mCheck').addEventListener('click',()=>{const u=curU(),lvlQ=S.myst.idx>=4,fb=$('mFb');
+  if(u.pl==null||(lvlQ&&u.pn==null)){fb.className='fb no';fb.textContent=lvlQ?'Pick a shape and an energy level first.':'Pick a shape first.';return;}
+  u.tries++;const okS=u.pl===u.l,okN=!lvlQ||u.pn===u.n;
+  if(okS&&okN){u.solved=true;
+    if(solvedCount()===8){const ft=S.myst.set.filter(v=>v.tries===1).length;if(!S.done||ft>=S.done.firstTry)S.done={at:Date.now(),firstTry:ft};save();renderMyst();renderViewUI();setTimeout(openCard,700);return;}
+    save();renderMyst();renderViewUI();return;}
+  fb.className='fb no';
+  if(!okS)fb.innerHTML='Not quite. Rotate the cloud and count its lobes and rings. Check the clues below, then try again.';
+  else fb.innerHTML=`The shape is right! Now open the slice and count the empty <b>circles</b> around the nucleus. ${LET[u.l]} starts at level ${u.l+1}, and each empty circle adds 1. Zoom in: some circles near the nucleus are tiny.`;
+  save();renderTop();});
+$('mNext').addEventListener('click',()=>{const i=nextUnsolved();if(i>=0)goUnknown(i);});
+$('mNew').addEventListener('click',()=>{newSet();goUnknown(0);});
+$('mDoneCard').addEventListener('click',()=>openCard());
+
+/* ================= score card ================= */
+function drawCard(){
+  const cv2=$('cardCv'),c=cv2.getContext('2d'),set=S.myst.set,W2=1000,Hh=330+set.length*44;cv2.width=W2;cv2.height=Hh;
+  c.fillStyle='#fff';c.fillRect(0,0,W2,Hh);c.fillStyle='#0f1626';c.fillRect(0,0,W2,118);
+  ['#5ec8ff','#ffad5c','#6ee88f','#d49bff'].forEach((col,i)=>{c.fillStyle=col;c.fillRect(i*W2/4,118,W2/4,10);});
+  c.fillStyle='#fff';c.font='700 38px '+FONT;c.fillText('Atomic Orbital Explorer',36,58);
+  c.fillStyle='#ffd166';c.font='22px '+FONT;c.fillText(URL_TXT,36,96);
+  c.fillStyle='#111';c.font='700 28px '+FONT;c.fillText('Score Card · Mystery Orbitals',36,172);
+  const when=new Date();c.font='20px '+FONT;c.fillStyle='#333';
+  c.fillText(when.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})+' · '+when.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}),36,204);
+  const n=solvedCount(),ft=set.filter(u=>u.solved&&u.tries===1).length;
+  c.textAlign='right';c.fillStyle=S.done?'#127a3e':'#a33';c.font='700 30px '+FONT;c.fillText(S.done?'LAB COMPLETE ✓':'In progress',W2-36,172);
+  c.fillStyle='#111';c.font='700 22px '+FONT;c.fillText(`Identified: ${n} / 8 · First try: ${ft} / 8`,W2-36,206);c.textAlign='left';
+  if(S.done){c.fillStyle='#127a3e';c.font='18px '+FONT;const d=new Date(S.done.at);c.fillText(`Lab completed ${d.toLocaleDateString()} ${d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})} · best first-try score ${S.done.firstTry} / 8`,36,236);}
+  c.strokeStyle='#ddd';c.lineWidth=2;c.beginPath();c.moveTo(36,252);c.lineTo(W2-36,252);c.stroke();
+  set.forEach((u,i)=>{const y=290+i*44;c.fillStyle=u.solved?'#127a3e':'#a33';c.font='700 26px '+FONT;c.fillText(u.solved?'✓':'✗',40,y);
+    c.fillStyle='#111';c.font='700 21px '+FONT;c.fillText(`Mystery ${i+1}`+(i>=4?' (shape + level)':' (shape)'),80,y);
+    c.font='21px '+FONT;c.fillStyle='#333';c.fillText(u.solved?orbText(u.n,u.l,u.m)+' orbital':'not yet identified',420,y);
+    c.textAlign='right';c.fillStyle='#666';c.font='18px '+FONT;c.fillText(u.tries+(u.tries===1?' check':' checks'),W2-36,y);c.textAlign='left';});
+  c.fillStyle='#666';c.font='18px '+FONT;c.fillText('No names or personal data collected.',36,Hh-22);
+  return cv2;}
+function openCard(){drawCard();$('cardMsg').textContent='';$('modal').hidden=false;$('dlBtn').focus();}
+$('cardBtn').addEventListener('click',openCard);
+$('closeBtn').addEventListener('click',()=>{$('modal').hidden=true;});
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').hidden=true;setDrawer(false);}});
+$('dlBtn').addEventListener('click',()=>{const c2=drawCard();c2.toBlob(b=>{if(!b){$('cardMsg').textContent='Could not create the image.';return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='atomic-orbitals-score-card.png';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('cardMsg').textContent='Downloaded atomic-orbitals-score-card.png';},'image/png');});
+$('copyBtn').addEventListener('click',async()=>{const c2=drawCard();
+  try{if(!navigator.clipboard||!window.ClipboardItem)throw 0;
+    await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>c2.toBlob(r,'image/png'))})]);$('cardMsg').textContent='Image copied. Paste it where you need it.';}
+  catch(e){$('cardMsg').textContent='Copy isn’t supported on this device. Use Download PNG instead.';}});
+$('mailBtn').addEventListener('click',()=>{const set=S.myst.set,n=solvedCount();
+  const body=`Atomic Orbital Explorer – Mystery Orbitals\n${URL_TXT}\n${new Date().toLocaleString()}\n\nIdentified: ${n} / 8${S.done?' — LAB COMPLETE':''}\nFirst try: ${set.filter(u=>u.solved&&u.tries===1).length} / 8\n`+
+    set.map((u,i)=>`${u.solved?'✓':'✗'} Mystery ${i+1}: ${u.solved?orbText(u.n,u.l,u.m)+' orbital':'not yet identified'} (${u.tries} checks)`).join('\n')+'\n\n(Score card PNG attached.)';
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to=&su='+encodeURIComponent('Atomic Orbital Explorer – Score Card')+'&body='+encodeURIComponent(body),'_blank','noopener');
+  $('cardMsg').textContent='Gmail opened. Attach the downloaded PNG before sending.';});
+$('resetProg').addEventListener('click',()=>{if(!confirm('Reset your Mystery Orbitals progress on this device?'))return;
+  try{localStorage.removeItem(STORE);}catch(e){}S.done=null;newSet();if(S.mode==='mystery')goUnknown(0);else renderTop();});
+
+/* ================= start ================= */
+load();
+const qp=new URLSearchParams(location.search).get('mode');if(qp==='explore'||qp==='mystery')S.mode=qp;
+if(!S.myst)newSet();
+resetView();renderDots();renderMotion();renderExplore();resize();setMode(S.mode);renderTop();if(S.motion)startAnim();
+window.__orb={S,CFG,terms,shortTerms,excNote,P:()=>P,selectElement,selectSub,selectOrb,setMode,draw3D};
+})();
+</script>
+</body>
+</html>
