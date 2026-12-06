@@ -159,28 +159,31 @@ a{color:var(--focus)}
 .pvrow button:disabled{opacity:.3;cursor:not-allowed}
 .qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 details.panel summary{font-weight:700;font-size:17px;cursor:pointer;min-height:32px}
-details.panel ul{margin:8px 0 0;padding-left:20px}
+details.panel ul{margin:4px 0 0;padding-left:20px}
 details.panel li{margin:5px 0}
 
 /* ---------- mystery ---------- */
-.mdots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.mdots{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
 .mdots button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--panel2);font-weight:800;font-size:17px}
 .mdots button.solved{background:var(--ok);border-color:var(--ok);color:#03200f}
 .mdots button[aria-current="true"]{outline:3px solid var(--accent);outline-offset:2px}
-.qcard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
-.qcard h3{margin:0 0 10px;font-size:20px}
-.qlabel{font-weight:700;color:var(--muted);margin:10px 0 6px}
+.qcard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.qcard h3{margin:0 0 4px;font-size:18px}
+.qlabel{font-weight:700;color:var(--muted);min-width:86px}
+.qgrid{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qline{display:flex;align-items:center;gap:8px;margin:5px 0}
+.qbtns{display:flex;flex-direction:column;gap:6px}
 .choices{display:flex;gap:8px;flex-wrap:wrap}
-.choices button{min-width:70px;min-height:58px;font-size:28px;font-weight:800;border-radius:12px;border:2px solid var(--line);background:var(--panel)}
+.choices button{min-width:56px;min-height:48px;font-size:24px;font-weight:800;border-radius:12px;border:2px solid var(--line);background:var(--panel)}
 .choices button[aria-pressed="true"]{border-color:var(--accent);background:#2b2410;color:var(--accent)}
 .choices button.right{border-color:var(--ok);background:rgba(61,220,132,.2);color:var(--ok)}
 .choices button:disabled{cursor:default}
-.fb{margin-top:12px;font-size:18px;min-height:1.4em}
+.fb{margin-top:6px;font-size:16px;min-height:1.3em}
 .fb.ok{color:var(--ok);font-weight:700}
 .fb.no{color:var(--bad)}
-.donemsg{background:rgba(61,220,132,.14);border:2px solid var(--ok);border-radius:12px;padding:12px;margin-bottom:12px;font-size:19px;font-weight:700}
+.donemsg{background:rgba(61,220,132,.14);border:2px solid var(--ok);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .clues ul{padding-left:20px}
-.clues li{margin:6px 0}
+.clues li{margin:3px 0;font-size:15px}
 
 /* ---------- notes / footer ---------- */
 .notes{max-width:1800px;margin:0 auto;padding:0 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -194,6 +197,29 @@ footer{max-width:1800px;margin:0 auto;padding:10px 14px 30px;color:var(--muted);
 .modal .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .cardMsg{margin-top:8px;color:var(--muted);min-height:1.3em}
 
+@media (min-width:1101px){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  .top{flex:none}
+  .layout{flex:1 1 auto;min-height:0;width:100%;grid-template-rows:minmax(0,1fr)}
+  .viewcol{position:static;height:100%;min-height:0}
+  .viewer{min-height:0}
+  .side{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .side .panel:last-child{margin-bottom:0}
+}
+@media (min-width:1101px) and (max-height:740px){#cfgHint{display:none}}
+@media (min-width:1101px) and (max-height:700px){
+  .top{min-height:50px;padding-top:4px;padding-bottom:4px}
+  .seg button{min-height:40px;padding:6px 16px}
+  .panel{padding:10px;margin-bottom:8px}
+  .bigsym{width:46px;height:46px} .bigsym b{font-size:21px}
+  .ab{width:26px;height:28px;font-size:15px}
+  .alab{font-size:14px;min-height:18px}
+  .term{min-height:36px;font-size:16px}
+  .allbtn{min-height:36px}
+  .cfglabel{margin:6px 0 4px} .tags{margin-top:4px}
+  .choices button{min-height:42px}
+}
 @media (max-width:1100px){
   .layout{grid-template-columns:1fr}
   .viewcol{position:static;height:auto;min-height:0}
@@ -274,20 +300,15 @@ footer{max-width:1800px;margin:0 auto;padding:10px 14px 30px;color:var(--muted);
   </section>
 
   <section class="side" id="mysterySide" aria-label="Mystery orbitals" hidden>
-    <div class="donemsg" id="mDone" hidden>✓ Lab complete: all 8 mystery orbitals identified!
-      <div style="margin-top:8px"><button class="btn primary" id="mDoneCard">Open score card</button></div></div>
     <div class="panel">
-      <h2>Mystery Orbitals</h2>
-      <p>Rotate each mystery cloud and use <b>✂ Slice through the nucleus</b>.</p>
-      <p><b>Unknowns 1–4:</b> pick the shape. <b>Unknowns 5–8:</b> pick the shape and the energy level.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">Mystery Orbitals</h2><span style="flex:1"></span><button class="btn primary" id="mDone" hidden>✓ Complete · score card</button><button class="btn" id="mNew" title="Deals a fresh set of 8. A finished lab stays finished.">🔀 New unknowns</button></div>
       <div class="mdots" id="mDots"></div>
       <div class="qcard">
         <h3 id="mTitle">Mystery orbital 1 of 8</h3>
-        <div class="qlabel">Shape</div>
-        <div class="choices" id="mShape"><button data-l="0">s</button><button data-l="1">p</button><button data-l="2">d</button><button data-l="3">f</button></div>
-        <div id="mLevelWrap"><div class="qlabel">Energy level (n)</div>
-          <div class="choices" id="mLevel"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div></div>
-        <div class="qrow" style="margin-top:14px"><button class="btn primary big" id="mCheck">Check</button><button class="btn big" id="mNext" hidden>Next mystery orbital →</button></div>
+        <div class="qgrid"><div>
+          <div class="qline"><span class="qlabel">Shape</span><div class="choices" id="mShape"><button data-l="0">s</button><button data-l="1">p</button><button data-l="2">d</button><button data-l="3">f</button></div></div>
+          <div class="qline" id="mLevelWrap"><span class="qlabel">Level (n)</span><div class="choices" id="mLevel"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div></div>
+        </div><div class="qbtns"><button class="btn primary big" id="mCheck">Check</button><button class="btn primary big" id="mNext" hidden>Next →</button></div></div>
         <div class="fb" id="mFb" aria-live="polite"></div>
       </div>
     </div>
@@ -298,18 +319,12 @@ footer{max-width:1800px;margin:0 auto;padding:10px 14px 30px;color:var(--muted);
         <li><b>p</b>: two lobes, like a dumbbell.</li>
         <li><b>d</b>: four lobes, or two lobes with a ring around the middle.</li>
         <li><b>f</b>: six or eight lobes, or two lobes with two rings.</li>
-        <li><b>Energy level:</b> s starts at level 1, p at 2, d at 3, f at 4. In the slice, each empty <b>circle</b> around the nucleus adds 1. Zoom in: some circles near the nucleus are tiny. (Don’t count straight dark lines.)</li>
+        <li><b>Level:</b> s starts at 1, p at 2, d at 3, f at 4. Each empty <b>circle</b> in the ✂ Slice adds 1 (zoom in for tiny ones; don’t count straight lines).</li>
       </ul>
     </details>
-    <div class="panel"><button class="btn" id="mNew">🔀 New unknowns</button>
-      <p class="hint" style="margin-bottom:0">Deals a fresh set of 8. A finished lab stays finished.</p></div>
   </section>
 </main>
 
-<footer>
-  <span>chemistryteacher.net/atomic-orbitals · No names or personal data collected</span>
-  <button class="btn" id="resetProg">Reset my progress on this device</button>
-</footer>
 
 <aside class="drawer" id="drawer" hidden aria-label="Options">
   <div class="drawhead"><h2>⚙ Options</h2><button class="btn" id="drawClose">✕ Close</button></div>
@@ -351,6 +366,8 @@ footer{max-width:1800px;margin:0 auto;padding:10px 14px 30px;color:var(--muted);
       <li>Configurations are written in filling order (for example, 4s before 3d). The noble-gas shorthand uses the closest noble gas before the element.</li>
     </ul>
   </details>
+  <div class="panel" style="margin:0"><p class="muted" style="margin-top:0">chemistryteacher.net/atomic-orbitals · No names or personal data collected</p>
+    <button class="btn" id="resetProg">Reset my progress on this device</button></div>
 </aside>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Score card">
@@ -440,7 +457,7 @@ function orbHTML(n,l,m){return n+LET[l]+(l?`<sub>${ANG[l][m].s}</sub>`:'');}
 function orbText(n,l,m){return n+LET[l]+(l?' ('+ANG[l][m].s+')':'');}
 
 /* ================= state ================= */
-const S={motion:false,note:'reg',mult:1,mode:'explore',Z:6,cfg:'full',sel:{k:'all'},showEmpty:false,phase:false,axes:true,slice:false,plane:'xz',quality:'auto',pv:{n:2,l:1},myst:null,done:null};
+const S={cfgUser:false,motion:false,note:'reg',mult:1,mode:'explore',Z:6,cfg:'full',sel:{k:'all'},showEmpty:false,phase:false,axes:true,slice:false,plane:'xz',quality:'auto',pv:{n:2,l:1},myst:null,done:null};
 let zoom=1,M=null;
 function save(){try{localStorage.setItem(STORE,JSON.stringify({motion:S.motion,note:S.note,mode:S.mode,quality:S.quality,mult:S.mult,myst:S.myst,done:S.done}));}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(STORE)||'null');if(!d)return;
@@ -608,6 +625,7 @@ $('resetView').addEventListener('click',resetView);
 $('sliceBtn').addEventListener('click',()=>{S.slice=!S.slice;sliceStale=true;renderViewUI();renderMotion();if(!S.slice&&S.motion)startAnim();requestDraw();});
 document.querySelectorAll('[data-plane]').forEach(b=>b.addEventListener('click',()=>{S.plane=b.dataset.plane;sliceStale=true;renderViewUI();requestDraw();}));
 new ResizeObserver(()=>resize()).observe(viewer);
+let rzT=0;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(S.mode==='explore')renderExplore();},200);});
 
 /* ================= UI: periodic table ================= */
 (function buildPT(){const pt=$('pt');let h='';
@@ -625,7 +643,11 @@ function selectOrb(n,l,m){S.sel={k:'orb',n,l,m};selChanged();}
 
 /* ================= UI: explore side ================= */
 function termBtn(t,on){return`<button class="term t${t.l}" data-n="${t.n}" data-l="${t.l}" aria-pressed="${on}">${t.n}${LET[t.l]}<sup>${t.e}</sup></button>`;}
-function renderExplore(){
+function renderExplore(){renderExplore0();
+  // Fit without scrolling: if the full configuration makes the panel overflow on a big screen, use Short (unless the student picked Full).
+  const side=$('exploreSide');if(!S.cfgUser&&S.cfg==='full'&&S.Z>18&&matchMedia('(min-width:1101px)').matches&&side.scrollHeight>side.clientHeight+1){S.cfg='short';renderExplore0();}
+  else if(!S.cfgUser&&S.cfg==='short'){S.cfg='full';renderExplore0();if(S.Z>18&&matchMedia('(min-width:1101px)').matches&&side.scrollHeight>side.clientHeight+1){S.cfg='short';renderExplore0();}}}
+function renderExplore0(){
   const Z=S.Z,sel=S.sel;
   document.querySelectorAll('#pt .el').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.z===Z)));
   const bl=block(Z),bc=['--cs','--cp','--cd','--cf'][bl];
@@ -664,11 +686,11 @@ function renderPreview(){const{n,l}=S.pv;
   let h='<span class="lbl">Level (n)</span>';for(let k=1;k<=7;k++)h+=`<button data-pn="${k}" aria-pressed="${k===n}">${k}</button>`;$('pvN').innerHTML=h;
   h='<span class="lbl">Shape</span>';for(let k=0;k<4;k++)h+=`<button data-pl="${k}" aria-pressed="${k===l}" ${k<n?'':'disabled'}>${LET[k]}</button>`;$('pvL').innerHTML=h;
   const e=CFG[S.Z][key(n,l)]||0;$('pvBoxes').innerHTML=hund(e,2*l+1).map((o,m)=>boxBtn(n,l,m,o).replace(' disabled','')).join('');}
-$('cfg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.core){S.cfg='full';renderExplore();return;}
+$('cfg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.core){S.cfg='full';S.cfgUser=true;renderExplore();return;}
   if(b.dataset.bn){selectOrb(+b.dataset.bn,+b.dataset.bl,+b.dataset.bm);return;}selectSub(+b.dataset.n,+b.dataset.l);});
 document.querySelectorAll('[data-note]').forEach(b=>b.addEventListener('click',()=>{S.note=b.dataset.note;save();renderExplore();}));
 $('allBtn').addEventListener('click',selectAll);
-document.querySelectorAll('[data-cfg]').forEach(b=>b.addEventListener('click',()=>{S.cfg=b.dataset.cfg;renderExplore();}));
+document.querySelectorAll('[data-cfg]').forEach(b=>b.addEventListener('click',()=>{S.cfg=b.dataset.cfg;S.cfgUser=true;renderExplore();}));
 const onBox=e=>{const b=e.target.closest('[data-bn]');if(!b||b.disabled)return;selectOrb(+b.dataset.bn,+b.dataset.bl,+b.dataset.bm);};
 $('pvBoxes').addEventListener('click',onBox);
 $('pvN').addEventListener('click',e=>{const b=e.target.closest('[data-pn]');if(!b)return;S.pv.n=+b.dataset.pn;if(S.pv.l>=S.pv.n)S.pv.l=S.pv.n-1;renderPreview();});
@@ -739,12 +761,12 @@ $('mCheck').addEventListener('click',()=>{const u=curU(),lvlQ=S.myst.idx>=4,fb=$
     if(solvedCount()===8){const ft=S.myst.set.filter(v=>v.tries===1).length;if(!S.done||ft>=S.done.firstTry)S.done={at:Date.now(),firstTry:ft};save();renderMyst();renderViewUI();setTimeout(openCard,700);return;}
     save();renderMyst();renderViewUI();return;}
   fb.className='fb no';
-  if(!okS)fb.innerHTML='Not quite. Rotate the cloud and count its lobes and rings. Check the clues below, then try again.';
-  else fb.innerHTML=`The shape is right! Now open the slice and count the empty <b>circles</b> around the nucleus. ${LET[u.l]} starts at level ${u.l+1}, and each empty circle adds 1. Zoom in: some circles near the nucleus are tiny.`;
+  if(!okS)fb.innerHTML='Not quite. Rotate it and count the lobes and rings. Check the clues.';
+  else fb.innerHTML=`Shape is right! ${LET[u.l]} starts at level ${u.l+1}; each empty <b>circle</b> in the ✂ Slice adds 1 (zoom in).`;
   save();renderTop();});
 $('mNext').addEventListener('click',()=>{const i=nextUnsolved();if(i>=0)goUnknown(i);});
 $('mNew').addEventListener('click',()=>{newSet();goUnknown(0);});
-$('mDoneCard').addEventListener('click',()=>openCard());
+$('mDone').addEventListener('click',()=>openCard());
 
 /* ================= score card ================= */
 function drawCard(){
