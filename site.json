@@ -383,7 +383,30 @@
     "/chemistry-lab-equipment": "/lab-safety?topic=equipment",
     "/lab-equipment-names": "/lab-safety?topic=equipment",
     "/lab-equipment-quiz": "/lab-safety?topic=equipment",
-    "/lab-tools": "/lab-safety?topic=equipment"
+    "/lab-tools": "/lab-safety?topic=equipment",
+    "/orbitals": "/atomic-orbitals",
+    "/atomic-orbital": "/atomic-orbitals",
+    "/orbital": "/atomic-orbitals",
+    "/orbital-shapes": "/atomic-orbitals",
+    "/orbital-explorer": "/atomic-orbitals",
+    "/atomic-orbital-explorer": "/atomic-orbitals",
+    "/electron-cloud": "/atomic-orbitals",
+    "/electron-cloud-model": "/atomic-orbitals",
+    "/orbital-notation": "/atomic-orbitals",
+    "/orbital-diagram": "/atomic-orbitals",
+    "/orbital-diagrams": "/atomic-orbitals",
+    "/arrow-notation": "/atomic-orbitals",
+    "/spdf": "/atomic-orbitals",
+    "/spdf-orbitals": "/atomic-orbitals",
+    "/s-p-d-f-orbitals": "/atomic-orbitals",
+    "/electron-configuration": "/atomic-orbitals",
+    "/electron-configurations": "/atomic-orbitals",
+    "/quantum-mechanical-model": "/atomic-orbitals",
+    "/hunds-rule": "/atomic-orbitals",
+    "/aufbau-principle": "/atomic-orbitals",
+    "/d-orbitals": "/atomic-orbitals",
+    "/p-orbitals": "/atomic-orbitals",
+    "/f-orbitals": "/atomic-orbitals"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1947,6 +1970,55 @@
         {
           "label": "Lab Equipment Worksheet",
           "file": "lab-safety-equipment-worksheet.docx"
+        }
+      ]
+    },
+    "atomic-orbitals": {
+      "name": "Atomic Orbital Explorer",
+      "title": "Atomic Orbital Explorer: 3D s, p, d & f Orbital Shapes, Electron Configurations & Arrow Notation",
+      "description": "Free interactive 3D atomic orbital simulator: pick any of the 118 elements, see its electron configuration or arrow notation, rotate s, p, d and f electron clouds, slice through the nucleus to find nodes, and identify mystery orbitals.",
+      "unit": "Atomic Structure",
+      "order": 8,
+      "card": "Pick any element and tap its electron configuration or arrow notation to see the 3D electron cloud of each s, p, d and f orbital. Rotate it, slice through the nucleus to find nodes, then identify 8 mystery orbitals.",
+      "topics": [
+        "atomic orbitals",
+        "s, p, d and f orbitals",
+        "orbital shapes",
+        "electron cloud",
+        "electron configuration",
+        "arrow notation",
+        "orbital notation",
+        "orbital diagrams",
+        "noble gas shorthand",
+        "Aufbau principle",
+        "Hund's rule",
+        "Pauli exclusion principle",
+        "exceptions (chromium and copper)",
+        "sublevels",
+        "energy levels",
+        "nodes",
+        "radial nodes",
+        "quantum mechanical model",
+        "probability density"
+      ],
+      "about": "Explore mode shows all 118 elements on a periodic table. Each element's verified ground-state electron configuration (NIST Atomic Spectra Database, with exceptions such as Cr and Cu explained and predicted configurations labeled) can be shown as regular notation or arrow notation, in full or noble-gas shorthand. Tap a sublevel or a single orbital box to see its 3D electron cloud: dots are sampled from hydrogen-atom wave functions (radial × angular part, real p, d and f orbitals), weighted by how many electrons each orbital holds, so more dots mean a greater chance of finding an electron. Students can rotate by drag or touch, pinch or scroll to zoom, switch to slow Motion, add up to 10× the dots, preview empty orbitals, show phase (+/−), and slice through the nucleus to see nodes such as the ring in 2s. Mystery Orbitals mode hides the label: students identify 8 orbitals by shape, and for the last 4 also by energy level, using lobes and the rings in the slice.",
+      "how": [
+        "Pick an element on the periodic table. The viewer opens on all of its occupied orbitals.",
+        "Switch between Electron configuration and Arrow notation. Tap a sublevel (like 2p) to see it, or in Arrow notation tap one box to see a single orbital.",
+        "Drag or use the arrows to rotate, turn on Motion to watch it turn, and use the Dots slider for a denser cloud. Turn on ✂ Slice through the nucleus to see the nodes.",
+        "Open ⚙ Options to preview empty orbitals, show phase colors, or read about the model and data sources.",
+        "Switch to ❓ Mystery Orbitals and identify all 8 to complete the lab, then download, copy or email the score card."
+      ],
+      "classroom": "Use it when teaching orbitals, sublevels and the quantum mechanical model, or as a follow-up to Bohr-model and flame test labs. The worksheet has students sketch the 1s, 2p and 3d orbitals and the 1s to 4s series, and the score card can be turned in through Google Classroom or Gmail. Works on Chromebooks, iPads, phones and classroom touchscreens.",
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "atomic-orbitals-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "atomic-orbitals-worksheet.docx"
         }
       ]
     }

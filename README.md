@@ -6,7 +6,7 @@ Free for classroom use. Please link to ChemistryTeacher.net rather than re-hosti
 
 <!-- ACTIVITIES:START (made by make_readme.py from site.json; edit site.json, not this list) -->
 
-## All activities (36)
+## All activities (37)
 
 Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones) and needs no login. Open them at [chemistryteacher.net](https://chemistryteacher.net).
 
@@ -49,6 +49,7 @@ Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones
 | **[Nuclear Equation Builder](https://chemistryteacher.net/nuclear-equations)** | Balance nuclear equations for alpha, beta, positron and gamma decay by matching mass and atomic numbers. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/nuclear-equations-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/nuclear-equations-worksheet.docx) | nuclear equations, alpha decay, beta decay, positron emission, gamma radiation, nuclear chemistry, radioactive decay |
 | **[Periodic Trends](https://chemistryteacher.net/periodic-trends)** | Learn why atomic radius, ionization energy, electron affinity and electronegativity change across the table, then practice ranking elements by trend. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/periodic-trends-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/periodic-trends-worksheet.docx) | periodic trends, atomic radius, first ionization energy, electron affinity, electronegativity, Pauling scale, nuclear charge, shielding |
 | **[Flame Test & Line Spectra Lab](https://chemistryteacher.net/flame-test)** | Put metal salts in a flame and power up gas tubes, then read their line spectra in a spectroscope and watch the electron jumps that make each color. Identify the unknowns. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/flame-test-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/flame-test-worksheet.docx) | flame test, emission spectrum, line spectra, atomic spectra, Bohr model, energy levels, electron transitions, photon energy |
+| **[Atomic Orbital Explorer](https://chemistryteacher.net/atomic-orbitals)** | Pick any element and tap its electron configuration or arrow notation to see the 3D electron cloud of each s, p, d and f orbital. Rotate it, slice through the nucleus to find nodes, then identify 8 mystery orbitals. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/atomic-orbitals-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/atomic-orbitals-worksheet.docx) | atomic orbitals, s, p, d and f orbitals, orbital shapes, electron cloud, electron configuration, arrow notation, orbital notation, orbital diagrams |
 
 ### Bonding & Naming
 
