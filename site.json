@@ -343,9 +343,9 @@
     "/synthesis-reactions": "/types-of-reactions",
     "/decomposition": "/types-of-reactions",
     "/decomposition-reactions": "/types-of-reactions",
-    "/single-replacement": "/types-of-reactions",
+    "/single-replacement": "/activity-series",
     "/double-replacement": "/solubility-rules",
-    "/single-displacement": "/types-of-reactions",
+    "/single-displacement": "/activity-series",
     "/double-displacement": "/solubility-rules",
     "/combustion": "/types-of-reactions",
     "/combustion-reactions": "/types-of-reactions",
@@ -423,7 +423,16 @@
     "/soluble-insoluble": "/solubility-rules",
     "/soluble-or-insoluble": "/solubility-rules",
     "/spectator-ions": "/solubility-rules",
-    "/aqueous": "/solubility-rules"
+    "/aqueous": "/solubility-rules",
+    "/single-replacement-reactions": "/activity-series",
+    "/single-displacement-reactions": "/activity-series",
+    "/activity-series-of-metals": "/activity-series",
+    "/metal-activity-series": "/activity-series",
+    "/reactivity-series": "/activity-series",
+    "/displacement-reactions": "/activity-series",
+    "/activity-series-lab": "/activity-series",
+    "/unknown-metal": "/activity-series",
+    "/metal-reactivity": "/activity-series"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1883,7 +1892,7 @@
       "title": "Percent Composition, Empirical & Molecular Formulas: Step-by-Step Practice with a Periodic Table & Quiz",
       "description": "Free interactive practice for percent composition, empirical formulas and molecular formulas: checked step boxes, dimensional analysis for grams to moles, named mistakes, an on-screen periodic table and a quiz.",
       "unit": "Matter & Change",
-      "order": 5,
+      "order": 6,
       "card": "Find percent composition from a formula or lab masses, turn percents into an empirical formula (100 g → moles → ÷ smallest → whole numbers), and multiply up to the molecular formula. Every step box is checked, with a 10-question quiz per topic.",
       "topics": [
         "percent composition",
@@ -2080,6 +2089,51 @@
         {
           "label": "Worksheet",
           "file": "solubility-rules-worksheet.docx"
+        }
+      ]
+    },
+    "activity-series": {
+      "name": "Single Replacement & the Activity Series",
+      "title": "Single Replacement Reactions & the Activity Series: Virtual Lab, Unknown Metal & Quiz (Interactive)",
+      "description": "Free interactive activity on single replacement reactions and the activity series: predict reacts or NR, watch labeled beakers and particle animations, see balanced equations, and identify an unknown metal.",
+      "unit": "Matter & Change",
+      "order": 5,
+      "card": "Drop metals into solutions and use the activity series to predict REACTS or NR. Watch coatings, crystals, color changes and H₂ bubbles, zoom in to see electrons move, identify Metal X, then take a quick quiz with a score card.",
+      "topics": [
+        "single replacement reactions",
+        "single displacement",
+        "activity series of metals",
+        "reactivity series",
+        "A + BC → AC + B",
+        "no reaction (NR)",
+        "metal + metal salt",
+        "metal + acid → H₂ gas",
+        "active metals + water",
+        "halogen activity series (Cl₂ > Br₂ > I₂)",
+        "oxidation and electrons (atoms → ions)",
+        "spectator ions",
+        "predicting products",
+        "balanced equations with state symbols",
+        "identifying an unknown metal"
+      ],
+      "about": "An activity for students learning single replacement reactions, built around a virtual lab. Learn has 5 short stops, each with an animation and one easy check question: A + BC → AC + B, a zinc strip in blue copper(II) sulfate (beaker and particle view: Zn atoms become Zn²⁺ ions, Cu²⁺ ions become the red-brown copper coating and the blue fades), the activity series (Li, K, Ba, Ca, Na, Mg, Al, Zn, Fe, Ni, Sn, Pb, (H), Cu, Ag, Au), the rule (a metal only replaces a metal below it; otherwise NR), and what a reaction looks like (coating or crystals, color change, bubbles) compared with no reaction. Guided Practice starts with a worked example one step at a time, then Level 1 (REACTS or NR?) and Level 2 (pick the products), 3 in a row each, with the matching beaker as feedback and hints for common mistakes. In the Lab students pick a metal and a soluble solution; both are highlighted on the activity series with an arrow, and REACT shows the reason in big type, the balanced equation with state symbols (Show how explains charges, crisscross and balancing), a labeled beaker animation (red-brown Cu coatings, gray-black silver crystals, feathery lead and tin crystals, color changes, H₂ bubbles at realistic rates) and a tap-to-zoom particle view with electrons moving and spectator ions. EASY uses metals and metal salt solutions; HARD adds acids (HCl, H₂SO₄), very active metals in water, and halogens with halide salts (Cl₂ > Br₂ > I₂). When the lab goals are done, Metal X unlocks: students test it in salt solutions, log the results and name the metal. The Quiz draws 5 easy questions from a bank of 28 and ends with a score card. Progress saves on the device, a big % complete sits at the top, and no student names are collected.",
+      "how": [
+        "Learn: go through the 5 stops in order. Watch each animation and answer the check question to unlock the next stop.",
+        "Guided Practice: tap Next step through the worked example, then get 3 in a row on Level 1 (REACTS or NR?) and Level 2 (pick the products).",
+        "Lab: pick a metal and a solution, then press REACT. Use Show how and 🔍 Zoom in. Finish the goals to unlock Metal X at the top of the metal list, test it, then pick its name. EASY / HARD changes what you can test.",
+        "Quiz: unlocks after Metal X is identified. Answer 5 questions, then show your teacher the score card.",
+        "Teachers: ?unlock=all opens every part for a demo; ?level=easy or ?level=hard sets the lab slider."
+      ],
+      "classroom": "Project the Lab and have the class find both metals on the activity series and vote \"REACTS or NR?\" before you press REACT. Set ?level=easy for most classes and ?level=hard for a challenge. The % complete badge and the EASY/HARD slider can be read from across the room, and the score card at the end is easy to check while walking around. Use the printable worksheet to have students record their lab tests, one balanced equation and their Metal X reasoning.",
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "activity-series-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "activity-series-worksheet.docx"
         }
       ]
     }
