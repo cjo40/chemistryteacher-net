@@ -530,6 +530,8 @@ function curModel(){ if(S.mode==='free') return S.freeModel; return liveEntryMod
 function guidedType(){ const q=curQ(); return q?q.type:0; }
 function modelHidden(){ return false; }
 function labelHidden(){ return S.mode==='guided' && !S.g.done && guidedType()===3; }
+/* Level 3 shows the particle counts to help; Mixed (Level 5) keeps them hidden */
+function countsHidden(){ return labelHidden() && S.level!==3; }
 function editable(){ if(S.mode==='free') return !S.animating && S.free.input==='build'; return guidedType()===2 && !S.g.done; }
 function lockReason(){
   if(S.mode==='free') return S.animating?'Wait for the build to finish.':'Switch to “Build model” to drag particles.';
@@ -542,6 +544,7 @@ function lockReason(){
 /* =====================================================================
    GUIDED FLOW
    ===================================================================== */
+const MIXED_NAME_MAX_Z=10;
 function newSet(){
   const g=S.g, used=new Set(), qs=[];
   const pick=(pool,diff)=>{
@@ -554,8 +557,12 @@ function newSet(){
   };
   for(let i=0;i<12;i++){
     const diff=i<4?'Easy':i<8?'Medium':'Hard';
-    const item=pick(diff==='Easy'?POOLS.easy:diff==='Medium'?POOLS.medium:POOLS.hard,diff);
-    item.type=S.level===5?1+rand(4):S.level;
+    const type=S.level===5?1+rand(4):S.level;
+    let pool=diff==='Easy'?POOLS.easy:diff==='Medium'?POOLS.medium:POOLS.hard;
+    /* Mixed Name It hides the counts, so keep those atoms small (H–Ne) — moving particles are hard to count */
+    if(S.level===5&&type===3) pool=pool.filter(it=>it.Z<=MIXED_NAME_MAX_Z);
+    const item=pick(pool,diff);
+    item.type=type;
     item.form=Math.random()<0.5?'hyphen':'nuclear';
     item.dir=Math.random()<0.5?'h2n':'n2h';
     qs.push(item);
@@ -1057,6 +1064,8 @@ function renderTask(){
     const nc=parseCharge(g.answers.nCh);
     const mirror=g.answers.nCh?(nc.invalid?'?':(nc.v===0?'0':fmtCharge(nc.v))):'(same as nuclear)';
     prompt=`${tag}<div class="ptext">Write both notations for the model.</div>`;
+    const cm=g.model;
+    if(!countsHidden()) prompt+=`<div class="counts">Model: <b class="cp">${cm.p}</b> p⁺ · <b class="cn">${cm.n}</b> n⁰ · <b class="ce">${cm.e}</b> e⁻</div>`;
     ans=`<div class="ansRow">
       <div class="fieldBox"><span class="fl">Hyphen notation</span>${hyInHTML('hEl','hA',null,mirror)}</div>
       <div class="fieldBox"><span class="fl">Nuclear notation</span>${nucInHTML('nA','nZ','nSym','nCh')}</div></div>`;
@@ -1114,11 +1123,11 @@ function renderLabel(){
 function renderBins(){
   const m=curModel(),ed=editable();
   $('#bins').classList.toggle('disabled',!ed);
-  ['p','n','e'].forEach(t=>$('#cnt-'+t).textContent=labelHidden()?'?':m[t]);
+  ['p','n','e'].forEach(t=>$('#cnt-'+t).textContent=countsHidden()?'?':m[t]);
   document.querySelectorAll('#mult button').forEach(b=>b.classList.toggle('on',+b.dataset.m===S.mult));
   $('#lockTag').style.display=(S.mode==='guided'&&guidedType()===3&&!S.g.done)?'block':'none';
   $('#atomTip').textContent=ed?'Drag or tap a bin to add · double-click a particle or drag it off to remove'
-    :(liveEntryModel()?'Your answer builds this model as you type':S.mode==='free'&&!S.animating?'Switch to “Build model” to drag particles':(S.mode==='guided'&&guidedType()===3&&!S.g.done?'Locked model — count its particles':''));
+    :(liveEntryModel()?'Your answer builds this model as you type':S.mode==='free'&&!S.animating?'Switch to “Build model” to drag particles':(S.mode==='guided'&&guidedType()===3&&!S.g.done?(countsHidden()?'Locked model — count its particles':'Locked model — use the particle counts to write the notations'):''));
 }
 function renderTop(){
   document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
