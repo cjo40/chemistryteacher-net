@@ -432,7 +432,35 @@
     "/displacement-reactions": "/activity-series",
     "/activity-series-lab": "/activity-series",
     "/unknown-metal": "/activity-series",
-    "/metal-reactivity": "/activity-series"
+    "/metal-reactivity": "/activity-series",
+    "/redox": "/electrochemistry",
+    "/redox-reactions": "/electrochemistry",
+    "/oxidation-reduction": "/electrochemistry",
+    "/oxidation-and-reduction": "/electrochemistry",
+    "/oil-rig": "/electrochemistry",
+    "/leo-ger": "/electrochemistry",
+    "/oxidizing-agent": "/electrochemistry",
+    "/reducing-agent": "/electrochemistry",
+    "/anode-cathode": "/electrochemistry",
+    "/anode-and-cathode": "/electrochemistry",
+    "/electrochemical-cell": "/electrochemistry",
+    "/electrochemical-cells": "/electrochemistry",
+    "/voltaic-cell": "/electrochemistry",
+    "/galvanic-cell": "/electrochemistry",
+    "/voltaic-cells": "/electrochemistry",
+    "/galvanic-cells": "/electrochemistry",
+    "/electroplating": "/electrochemistry",
+    "/electrolysis": "/electrochemistry",
+    "/electrolytic-cell": "/electrochemistry",
+    "/batteries": "/electrochemistry",
+    "/battery": "/electrochemistry",
+    "/salt-bridge": "/electrochemistry",
+    "/cell-potential": "/electrochemistry",
+    "/standard-reduction-potential": "/electrochemistry",
+    "/reduction-potentials": "/electrochemistry",
+    "/half-reactions": "/electrochemistry",
+    "/oxidation-numbers": "/electrochemistry",
+    "/electrochem": "/electrochemistry"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1892,7 +1920,7 @@
       "title": "Percent Composition, Empirical & Molecular Formulas: Step-by-Step Practice with a Periodic Table & Quiz",
       "description": "Free interactive practice for percent composition, empirical formulas and molecular formulas: checked step boxes, dimensional analysis for grams to moles, named mistakes, an on-screen periodic table and a quiz.",
       "unit": "Matter & Change",
-      "order": 6,
+      "order": 7,
       "card": "Find percent composition from a formula or lab masses, turn percents into an empirical formula (100 g → moles → ÷ smallest → whole numbers), and multiply up to the molecular formula. Every step box is checked, with a 10-question quiz per topic.",
       "topics": [
         "percent composition",
@@ -2134,6 +2162,50 @@
         {
           "label": "Worksheet",
           "file": "activity-series-worksheet.docx"
+        }
+      ]
+    },
+    "electrochemistry": {
+      "name": "Redox & Electrochemistry",
+      "title": "Redox & Electrochemistry: Batteries, Electroplating & Voltaic Cell Virtual Lab (Interactive)",
+      "description": "Free interactive redox and electrochemistry activity: OIL RIG, anode and cathode, electron flow, the activity series with E° values, a voltaic cell lab that lights a bulb or needs a battery, and an unknown metal.",
+      "unit": "Matter & Change",
+      "order": 6,
+      "card": "Build a cell from two metals and watch electrons flow through the wire. If it gives electricity a bulb lights; if not, a battery must push it (electroplating). Use the activity series and E° values, find Metal X by its voltage, then take a quick quiz with a score card.",
+      "topics": [
+        "oxidation and reduction (redox)",
+        "OIL RIG / LEO GER",
+        "oxidizing agent and reducing agent",
+        "anode and cathode (AN OX, RED CAT)",
+        "electron flow in a voltaic (galvanic) cell",
+        "salt bridge",
+        "anode dissolves, cathode gets plated",
+        "activity series with standard reduction potentials (E°)",
+        "E°cell = E°cathode − E°anode",
+        "batteries (electricity out)",
+        "electroplating and recharging (electricity in)",
+        "electrolytic cells",
+        "half reactions and oxidation numbers (shown)",
+        "identifying an unknown metal by voltage"
+      ],
+      "about": "An activity for students learning redox and electrochemistry, built around a cell-builder virtual lab. Learn has 9 short stops, each with an animation: zinc handing electrons to Cu²⁺ in copper(II) sulfate, OIL RIG (reduced means the charge goes down, not that it got smaller), oxidizing and reducing agents, oxidation numbers and half reactions (shown only), splitting the reaction into two beakers joined by a wire and a salt bridge, AN OX / RED CAT, using the activity series to decide if a bulb lights (Zn → Cu = +1.10 V), flipping it so a battery must push electrons in (electroplating and recharging), and how farther apart on the series means more volts. Guided Practice is just OIL RIG: a worked example, then picking which substance is oxidized or reduced from a reaction and particle picture until 3 are correct. In the Lab students pick the metal that dissolves (left) and the metal that gets plated (right); both are highlighted on the activity series with an arrow, and RUN drops a glowing light bulb (electricity out) or a battery (energy required) into the wire, with electrons moving through the wire, ions drifting in the salt bridge, the anode thinning, the cathode being plated and solution colors changing. A What happened? box explains each run in plain words, Show how gives the E°cell math, and every run goes into a data table. Checkpoints: 3 bulb cells, 3 battery cells and 6 different metals, then students identify mystery Metal X from its voltages. EASY uses Mg, Zn, Fe, Ni, Pb, Cu and Ag; HARD adds Li, Al, Sn, Au, a hydrogen half-cell and halogen half-cells. The Quiz has 5 easy two-choice questions and ends with a score card. Progress saves on the device, a big % complete sits at the top, and no student names are collected.",
+      "how": [
+        "Learn: go through the 9 stops in order. Watch each animation and answer the check question to unlock the next stop.",
+        "Guided Practice: tap through the worked example, then use OIL RIG to get 3 correct (which substance is oxidized or reduced?).",
+        "Lab: pick the metal that DISSOLVES (left) and the metal that gets PLATED (right), then press RUN. Read the What happened? box. Finish the checkpoints (3 bulbs, 3 batteries, 6 metals), then use X to find the mystery metal by its voltage. EASY / HARD changes the metals you can pick.",
+        "Quiz: unlocks after Metal X is identified. Answer 5 questions, then show your teacher the score card.",
+        "Teachers: ?unlock=all opens every part for a demo; ?level=easy or ?level=hard sets the lab slider."
+      ],
+      "classroom": "Project the Lab and have the class find both metals on the activity series and vote \"bulb or battery?\" before you press RUN, then press ⇄ SWAP and vote again. Set ?level=easy for most classes and ?level=hard for a challenge. The % complete badge, the EASY/HARD slider and the checkpoint counts can be read from across the room, and the score card at the end is easy to check while walking around. Use the printable worksheet to have students record their cells in the data table and their Metal X reasoning.",
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "electrochemistry-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "electrochemistry-worksheet.docx"
         }
       ]
     }
