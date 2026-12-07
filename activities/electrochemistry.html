@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redox &amp; Electrochemistry: Batteries and Electroplating</title>
+<meta name="description" content="Interactive redox and electrochemistry activity: oxidation and reduction (OIL RIG), oxidizing and reducing agents, anode and cathode, electron flow, the activity series with standard reduction potentials, a voltaic cell builder that lights a bulb or needs a battery, and an unknown-metal lab.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#eef1f5;color:#15191e;-webkit-tap-highlight-color:transparent;font-size:16px;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+/* header: the top-left ~56px stays clear for the site's menu icon */
+header{display:flex;align-items:center;gap:10px;min-height:56px;padding:5px 10px 5px 64px;background:#1f3a5f;color:#fff;flex-wrap:wrap;flex:none}
+header h1{font-size:1.05rem;margin:0;font-weight:700;line-height:1.15}
+header h1 small{display:block;font-weight:500;font-size:.75rem;opacity:.85}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab{min-height:46px;min-width:96px;padding:3px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#2d4f7c;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.tab small{font-weight:600;font-size:.74rem;opacity:.95;margin-top:2px}
+.tab.on{background:#fff;color:#1f3a5f;border-color:#fff}
+.tab.full{background:#1d7a35;border-color:#9fe0b0;color:#fff}
+.tab.full.on{box-shadow:0 0 0 3px #fff inset}
+.tab.lock{opacity:.62}
+.prog{display:flex;align-items:center;gap:9px;min-height:48px;padding:3px 12px;border-radius:12px;border:3px solid #9aa6b2;background:#e9edf2;color:#1f3a5f;line-height:1.05}
+.prog b{font-size:1.55rem;font-weight:900;letter-spacing:.01em}
+.prog small{display:block;font-size:.74rem;font-weight:800;color:#3b4652}
+.prog .bar{width:80px;height:12px;border-radius:6px;background:#c9d1da;overflow:hidden;border:1px solid #9aa6b2}
+.prog .bar i{display:block;height:100%;background:#1d7a35}
+.prog.full{background:#1d7a35;border-color:#9fe0b0;color:#fff}
+.prog.full small{color:#e6f4ea}
+.prog.full .bar{background:#9fe0b0;border-color:#9fe0b0}
+.prog.full .bar i{background:#fff}
+.rst{min-height:46px;min-width:46px;padding:3px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#2d4f7c;color:#fff;font-weight:700;font-size:.85rem;line-height:1.1}
+.rst span{display:block;font-size:1.15rem}
+/* layout: series | text | visual */
+main{flex:1;min-height:0;display:grid;grid-template-columns:200px minmax(340px,42%) 1fr;gap:12px;padding:10px 12px}
+main.noser{grid-template-columns:minmax(380px,46%) 1fr}
+main.noser #ser{display:none}
+main.lab{grid-template-columns:200px minmax(430px,1.25fr) minmax(300px,1fr)}
+.col{overflow:auto;min-height:0;padding-bottom:6px}
+#ser{overflow:auto;min-height:0}
+.panel{background:#fff;border:1px solid #d5dbe2;border-radius:14px;padding:12px}
+#right>.panel{min-height:100%;display:flex;flex-direction:column;gap:10px}
+.serp{background:#fff;border:1px solid #d5dbe2;border-radius:14px;padding:6px 4px}
+.serp svg{display:block;width:100%;height:auto}
+.serp .sh{font-weight:800;color:#1f3a5f;font-size:.92rem;text-align:center;line-height:1.15;padding:2px 4px 4px}
+.serp .sh small{display:block;font-weight:600;color:#5a6672;font-size:.72rem}
+.serp .note{font-size:.72rem;color:#5a6672;padding:4px 6px 0;line-height:1.25}
+/* pills / streak */
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pills .lbl{font-weight:700;color:#3b4652;margin-right:2px;font-size:.9rem}
+.pill{min-width:44px;min-height:42px;padding:2px 11px;border-radius:21px;border:2px solid #b9c3ce;background:#fff;font-weight:700;color:#3b4652}
+.pill.cur{border-color:#1f3a5f;background:#1f3a5f;color:#fff}
+.pill.done{border-color:#1d7a35;color:#1d7a35;background:#e6f4ea}
+.pill.cur.done{background:#1d7a35;color:#fff}
+.pill:disabled{opacity:.45}
+.streak{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:.85rem;font-weight:700;color:#3b4652}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid #1d7a35;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff}
+.dot.on{background:#1d7a35}
+.dot.bad{background:#b3261e;border-color:#b3261e}
+.mode{display:inline-block;font-size:.75rem;font-weight:900;letter-spacing:.06em;padding:3px 9px;border-radius:8px;color:#fff;background:#6a2fb0;margin-right:6px;vertical-align:2px}
+.mode.ido{background:#2b6cb0}.mode.you{background:#c2410c}.mode.show{background:#5a6672}
+/* text */
+h2.st{margin:0 0 6px;font-size:1.2rem;color:#1f3a5f}
+.teach{font-size:1.03rem;line-height:1.42;margin:0 0 8px}
+.gray{background:#eceff3;border:1px solid #cfd6de;border-radius:10px;padding:8px 12px;color:#26303a;margin-bottom:8px}
+.gray .t{font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#5a6672;text-transform:uppercase;margin-bottom:2px}
+.keybox{border:3px solid #1f3a5f;border-radius:12px;padding:7px 12px;margin-bottom:8px;background:#f4f8fd;font-size:1.02rem;line-height:1.4}
+.mnem{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.mnem div{flex:1;min-width:140px;border-radius:12px;padding:6px 10px;font-weight:800;text-align:center;line-height:1.2}
+.mnem .o{background:#ffedd5;border:2px solid #c2410c;color:#7c2d12}
+.mnem .r{background:#dbeafe;border:2px solid #1d4ed8;color:#1e3a8a}
+.mnem small{display:block;font-weight:600;font-size:.82rem}
+.ox1{color:#c2410c;font-weight:800}.red1{color:#1d4ed8;font-weight:800}
+.big-o{font-size:1.25em;font-weight:900}
+/* question box */
+.qbox{border:5px solid #f29d12;border-radius:14px;background:#fffdf7;overflow:hidden;margin-bottom:8px}
+.qhead{background:#f29d12;color:#2b1a00;font-weight:800;font-size:.85rem;letter-spacing:.04em;padding:4px 10px}
+.qbody{padding:8px 12px 10px}
+.qinfo .gray{background:#fff;border-color:#e3b55c;margin-bottom:6px}
+.qinfo{margin-bottom:2px}
+.qbody .partdone{margin-bottom:5px}
+.qtext{font-size:1.18rem;font-weight:800;line-height:1.3}
+.qhint{font-size:.92rem;color:#4a5560;margin-top:3px}
+.ans{border:2px dashed #9aa6b2;border-radius:10px;padding:5px 8px 7px;margin-top:6px;background:#fff}
+.anslbl{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#6a7682;margin-bottom:5px}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.col1{display:flex;flex-direction:column;gap:7px;align-items:stretch}
+.opt{min-height:50px;padding:6px 14px;border-radius:10px;border:2px solid #9aa6b2;background:#f7f9fb;font-weight:700;font-size:1.04rem;display:inline-flex;align-items:center;gap:8px;text-align:left;line-height:1.25}
+.opt:hover:not(:disabled){border-color:#1f3a5f}
+.opt.right{background:#e6f4ea;border-color:#1d7a35;color:#145a27}
+.opt.wrong{background:#fdecea;border-color:#b3261e;color:#8c1d18}
+.opt:disabled{opacity:.6}
+.opt.right:disabled,.opt.wrong:disabled{opacity:1}
+.opt .ic{font-size:1.35rem;line-height:1}
+.opt small{display:block;font-weight:600;font-size:.78rem;color:#5a6672}
+.opt.sp{min-width:110px;justify-content:center;font-size:1.15rem}
+.big{min-height:52px;padding:6px 22px;border-radius:12px;border:none;background:#1f3a5f;color:#fff;font-weight:800;font-size:1.15rem}
+.big.green{background:#1d7a35}
+.big.ghost{background:#fff;color:#1f3a5f;border:2px solid #1f3a5f}
+.big:disabled{opacity:.45}
+.nextrow{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px;align-items:center}
+.fb{margin-top:8px;border-radius:10px;padding:7px 10px;font-size:.98rem;line-height:1.35}
+.fb.bad{background:#fdecea;border:2px solid #b3261e;color:#6f1510}
+.fb.good{background:#e6f4ea;border:2px solid #1d7a35;color:#0f4720}
+.fb.info{background:#eef5fd;border:2px solid #2b6cb0;color:#123}
+.fb b{display:block}
+.fb .tag{display:inline-block;background:#b3261e;color:#fff;border-radius:6px;padding:0 6px;font-size:.78rem;font-weight:800;margin-bottom:2px}
+.partdone{background:#f4f6f8;border:1px solid #d5dbe2;border-left:6px solid #1d7a35;border-radius:8px;padding:4px 10px;font-size:.95rem;margin-bottom:6px}
+.partdone b{color:#145a27}
+.partdone.miss{border-left-color:#b3261e}
+.glow{animation:glow 1.1s ease-in-out infinite;position:relative;z-index:1}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(242,157,18,.9)}50%{box-shadow:0 0 0 7px rgba(242,157,18,.35)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* equations */
+.eq{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 7px;font-size:1.2rem;font-weight:700;justify-content:center;line-height:1.2}
+.eq .sp{display:inline-flex;flex-direction:column;align-items:center}
+.eq .ox{font-style:normal;font-size:.72em;font-weight:900;color:#7e22ce;min-height:1.15em}
+.eq .ox.up{color:#c2410c}.eq .ox.dn{color:#1d4ed8}
+.eq .op{padding-bottom:1px}
+.eq.sm{font-size:1rem}
+.eq.left{justify-content:flex-start}
+.hl-o{background:#ffedd5;border-radius:6px;padding:0 3px;box-shadow:0 0 0 2px #c2410c inset}
+.hl-r{background:#dbeafe;border-radius:6px;padding:0 3px;box-shadow:0 0 0 2px #1d4ed8 inset}
+.calc{font-size:1.05rem;font-weight:700;line-height:1.5}
+.calc .res{font-size:1.2rem;font-weight:900}
+.pos{color:#15803d}.neg{color:#b3261e}
+.halfs{font-size:.98rem;line-height:1.55}
+.halfs b{display:inline-block;min-width:100px}
+/* visuals */
+.vis{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;width:100%}
+.cv{position:relative;width:100%;max-width:700px}
+.cv canvas{display:block;width:100%;height:auto;border-radius:14px;border:3px solid #33557f;background:#f6fbff;box-shadow:0 4px 14px rgba(15,30,51,.18);touch-action:manipulation}
+.cv.dark canvas{background:#0f1e33}
+.cap{font-weight:700;font-size:.95rem;color:#26303a;line-height:1.3}
+.badge2{display:inline-block;background:#5a6672;color:#fff;border-radius:8px;padding:2px 8px;font-size:.78rem;font-weight:800;letter-spacing:.04em}
+.pic svg{display:block;width:100%;height:auto;max-width:640px}
+.pic{width:100%;display:flex;justify-content:center}
+/* lab */
+#labbar{flex:none;display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 12px 0}
+#labbar.on{display:flex}
+.lvl{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #1f3a5f;border-radius:40px;padding:4px 6px}
+.lvl .nm{font-weight:900;font-size:1.5rem;letter-spacing:.04em;padding:0 6px;color:#8a95a1}
+.lvl .nm.on{color:#1f3a5f}
+.lvl .nm.on.h{color:#b3261e}
+.sw{position:relative;width:96px;height:50px;border-radius:25px;border:none;background:#1d7a35;padding:0}
+.sw.h{background:#b3261e}
+.sw i{position:absolute;top:5px;left:5px;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:left .2s}
+.sw.h i{left:51px}
+.seg{display:inline-flex;border:2px solid #1f3a5f;border-radius:12px;overflow:hidden;background:#fff}
+.seg button{min-height:48px;padding:4px 14px;border:none;border-right:1px solid #c9d3de;background:#fff;font-weight:800;color:#1f3a5f;font-size:1rem}
+.seg button:last-child{border-right:none}
+.seg button.on{background:#1f3a5f;color:#fff}
+.seg button:disabled{opacity:.5}
+.chk{display:flex;gap:6px;flex-wrap:wrap}
+.chk span{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:3px 10px;border-radius:19px;border:2px solid #b9c3ce;background:#fff;font-weight:700;font-size:.88rem;color:#3b4652}
+.chk span.ok{border-color:#1d7a35;background:#e6f4ea;color:#145a27}
+.picks{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;margin-top:8px}
+.pickc{border:3px solid #c2410c;border-radius:12px;padding:6px;background:#fff7ef}
+.pickc.r{border-color:#1d4ed8;background:#f2f7ff}
+.pickc h3{margin:0 0 5px;font-size:.92rem;line-height:1.2;color:#7c2d12}
+.pickc.r h3{color:#1e3a8a}
+.pickc h3 small{display:block;font-weight:600;font-size:.78rem}
+.tiles{display:flex;flex-wrap:wrap;gap:5px}
+.tile{min-width:52px;min-height:50px;padding:2px 6px;border-radius:10px;border:2px solid #9aa6b2;background:#fff;font-weight:900;font-size:1.05rem;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.tile small{font-weight:700;font-size:.66rem;color:#5a6672}
+.tile.on{background:#c2410c;border-color:#c2410c;color:#fff}
+.pickc.r .tile.on{background:#1d4ed8;border-color:#1d4ed8}
+.tile.on small{color:#fff}
+.tile:disabled{opacity:.35}
+.tile.xt{background:#e9dcc0;border-color:#8a6d2c;color:#5b4310}
+.pickc .tile.xt.on,.pickc.r .tile.xt.on{background:#5b4310;border-color:#5b4310;color:#fff}
+.swap{min-width:74px;min-height:74px;border-radius:50%;border:3px solid #1f3a5f;background:#fff;font-size:2rem;font-weight:900;color:#1f3a5f;align-self:center;line-height:1}
+.swap small{display:block;font-size:.7rem;font-weight:800}
+.picks.two{grid-template-columns:1fr auto}
+.mid{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;align-self:center}
+.runb{min-width:96px;min-height:92px;border-radius:18px;font-size:1.35rem;line-height:1.1;padding:6px 10px}
+#labcv{width:auto;max-width:100%;max-height:max(250px,calc(100vh - 390px));margin:0 auto}
+.pickc h3{font-size:.86rem}
+.result{border-radius:14px;padding:10px 14px;text-align:center;border:4px solid #9aa6b2;background:#f4f6f8}
+.result .rl{font-size:1.6rem;font-weight:900;line-height:1.15}
+.result.out{border-color:#1d7a35;background:#e6f4ea;color:#0f4720}
+.result.in{border-color:#b3261e;background:#fdecea;color:#7f1d1d}
+.result.zero{border-color:#5a6672;background:#eceff3;color:#26303a}
+.result small{display:block;font-size:.88rem;font-weight:700;margin-top:3px}
+details.how{border:2px solid #2b6cb0;border-radius:12px;background:#f5f9ff;padding:4px 10px}
+details.how summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:#1f3a5f;cursor:pointer;font-size:1.02rem}
+details.how ol{margin:4px 0 6px;padding-left:22px;line-height:1.5}
+.dtab{border-collapse:collapse;width:100%;font-size:.95rem;margin:6px 0}
+.dtab th,.dtab td{border:1px solid #cfd6de;padding:5px 6px;text-align:center}
+.dtab th{background:#1f3a5f;color:#fff;font-size:.8rem}
+.dtab td.v{font-weight:800}
+.dtab td.wait{color:#8a95a1;font-style:italic}
+.note{font-size:.85rem;color:#4a5560;line-height:1.3}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px}
+.mbox{background:#fff;border-radius:16px;max-width:620px;width:100%;max-height:96vh;overflow:auto;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.mbox h3{margin:0 0 8px;color:#1f3a5f}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f3a5f;color:#fff;padding:10px 18px;border-radius:24px;font-weight:700;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .6s;text-align:center;max-width:92vw}
+/* quiz / score card */
+.qdots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.qdots .dot{width:28px;height:28px;font-size:.8rem;color:#3b4652;border-color:#9aa6b2}
+.qdots .dot.on{color:#fff;border-color:#1d7a35}
+.qdots .dot.bad{color:#fff}
+.qdots .dot.cur{border-color:#f29d12;border-width:3px}
+.scard{text-align:left;border:5px solid #1f3a5f;border-radius:18px;padding:14px 18px;background:#fff;width:100%;max-width:640px}
+.scard h2{margin:0 0 6px;color:#1f3a5f;font-size:1.3rem}
+.scard .score{font-size:4.4rem;font-weight:900;color:#1f3a5f;line-height:1}
+.scard table{border-collapse:collapse;width:100%;font-size:1.3rem;margin-top:8px}
+.scard td{padding:7px 6px;border-bottom:2px solid #e1e6ec}
+.scard td:last-child{text-align:right;font-weight:900}
+.yes{color:#15803d}.no{color:#b3261e}
+.cat{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#5a6672;background:#eceff3;border-radius:6px;padding:1px 7px;margin-bottom:4px}
+@media (max-width:1100px){
+  main,main.lab{grid-template-columns:1fr 1fr}
+  #ser{grid-column:1/-1;overflow:visible}
+  main.lab #left,main.lab #right{grid-column:1/-1}
+}
+@media (max-width:900px){
+  main,main.lab,main.noser{display:block;height:auto}
+  body{display:block;height:auto}
+  .col{overflow:visible}
+  #left,#right{margin-top:10px}
+  .picks{grid-template-columns:1fr}
+  .mid{flex-direction:row}
+  .picks.two{grid-template-columns:1fr}
+}
+@media (max-width:600px){.serp{overflow-x:auto}.serp svg{min-width:720px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Redox &amp; Electrochemistry<small>Batteries and Electroplating</small></h1>
+  <div class="prog" id="prog" role="status"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <button class="rst" data-act="reset" title="Start over: erase progress on this device"><span>↺</span>Reset</button>
+</header>
+<div id="labbar"></div>
+<main id="main">
+  <aside id="ser"></aside>
+  <section class="col" id="left"></section>
+  <section class="col" id="right"></section>
+</main>
+<script>
+/* Redox & Electrochemistry: Batteries and Electroplating
+   chemistryteacher.net/electrochemistry · one self-contained file (no libraries, fonts or images)
+   Learn → Guided Practice → Lab → Quiz.  ?unlock=all  ·  ?level=easy | ?level=hard */
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var UNLOCK = Q.get('unlock') === 'all';
+var LEVELQ = (Q.get('level') || '').toLowerCase();
+var KEY = 'ctn-electrochemistry-v1';
+var LEFT = document.getElementById('left'), RIGHT = document.getElementById('right'), SER = document.getElementById('ser');
+var TABS = document.getElementById('tabs'), PROG = document.getElementById('prog'), MAIN = document.getElementById('main'), LABBAR = document.getElementById('labbar');
+
+/* ---------- small helpers ---------- */
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function clamp(x, a, b){ return x < a ? a : x > b ? b : x; }
+function r2(x){ return Math.round(x * 100) / 100; }
+function narrow(){ return window.innerWidth <= 900; }
+function where(){ return narrow() ? 'below' : 'on the right'; }
+var SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹', SUBD = '₀₁₂₃₄₅₆₇₈₉';
+function subs(f){ return String(f).replace(/[0-9]/g, function(d){ return SUBD[+d]; }); }
+function chg(n){ if (n === 0) return ''; var a = Math.abs(n); return (a === 1 ? '' : SUPD[a]) + (n > 0 ? '⁺' : '⁻'); }
+/* volts: +1.10, −0.76, 0.00 */
+function fmtV(x){ x = r2(x); if (x === 0) return '0.00'; return (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2); }
+function fmtE(x){ x = r2(x); if (x === 0) return '0.00'; return (x < 0 ? '−' : '') + Math.abs(x).toFixed(2); }   /* E° list style (no + sign) */
+function par(x){ x = r2(x); return x < 0 ? '(−' + Math.abs(x).toFixed(2) + ')' : Math.abs(x).toFixed(2); }
+function absV(x){ return Math.abs(r2(x)).toFixed(2); }
+
+/* ===================================================================
+   CHEMISTRY DATA  (standard reduction potentials, 25 °C, 1 M)
+   kind: metal | gas (H₂/H⁺ on Pt) | hal (X₂/X⁻ on graphite)
+   col = colour of the 1 M solution [r,g,b,alpha]  (null = colourless)
+   =================================================================== */
+var EL = {
+  Li:{s:'Li', nm:'lithium',  E:-3.04, kind:'metal', n:1, salt:'LiCl',      col:null, mc:'#c3c8cf'},
+  K: {s:'K',  nm:'potassium',E:-2.93, kind:'metal', n:1, salt:'KNO3',      col:null, mc:'#c8ccd2'},
+  Ba:{s:'Ba', nm:'barium',   E:-2.91, kind:'metal', n:2, salt:'Ba(NO3)2',  col:null, mc:'#c8ccd2'},
+  Ca:{s:'Ca', nm:'calcium',  E:-2.87, kind:'metal', n:2, salt:'Ca(NO3)2',  col:null, mc:'#d6d9dd'},
+  Na:{s:'Na', nm:'sodium',   E:-2.71, kind:'metal', n:1, salt:'NaNO3',     col:null, mc:'#cfd3d8'},
+  Mg:{s:'Mg', nm:'magnesium',E:-2.37, kind:'metal', n:2, salt:'MgSO4',     col:null, mc:'#d7dbe0'},
+  Al:{s:'Al', nm:'aluminum', E:-1.66, kind:'metal', n:3, salt:'Al(NO3)3',  col:null, mc:'#c9ced5'},
+  Zn:{s:'Zn', nm:'zinc',     E:-0.76, kind:'metal', n:2, salt:'ZnSO4',     col:null, mc:'#a7b2bc'},
+  Fe:{s:'Fe', nm:'iron',     E:-0.44, kind:'metal', n:2, salt:'FeSO4',     col:[170,205,150,.38], mc:'#7d838b', lab:'Fe (Fe²⁺)'},
+  Ni:{s:'Ni', nm:'nickel',   E:-0.25, kind:'metal', n:2, salt:'NiSO4',     col:[90,190,110,.55], mc:'#b5b19c'},
+  Sn:{s:'Sn', nm:'tin',      E:-0.14, kind:'metal', n:2, salt:'SnCl2',     col:null, mc:'#c4c7cb'},
+  Pb:{s:'Pb', nm:'lead',     E:-0.13, kind:'metal', n:2, salt:'Pb(NO3)2',  col:null, mc:'#6e7682'},
+  H: {s:'H₂', nm:'hydrogen', E: 0.00, kind:'gas',   n:2, salt:'HCl',       col:null, mc:'#e5e7ea', lab:'H₂'},
+  Cu:{s:'Cu', nm:'copper',   E: 0.34, kind:'metal', n:2, salt:'CuSO4',     col:[40,110,230,.62], mc:'#c8743f', lab:'Cu (Cu²⁺)'},
+  I: {s:'I₂', nm:'iodine',   E: 0.54, kind:'hal',   n:2, salt:'KI',        col:[150,80,20,.62], mc:'#3a3d42', lab:'I₂', st:'s'},
+  Ag:{s:'Ag', nm:'silver',   E: 0.80, kind:'metal', n:1, salt:'AgNO3',     col:null, mc:'#e4e7eb'},
+  Br:{s:'Br₂',nm:'bromine',  E: 1.07, kind:'hal',   n:2, salt:'KBr',       col:[205,95,25,.62], mc:'#3a3d42', lab:'Br₂', st:'l'},
+  Cl:{s:'Cl₂',nm:'chlorine', E: 1.36, kind:'hal',   n:2, salt:'KCl',       col:[195,215,90,.42], mc:'#3a3d42', lab:'Cl₂', st:'g'},
+  Au:{s:'Au', nm:'gold',     E: 1.50, kind:'metal', n:3, salt:'AuCl3',     col:[232,190,50,.5], mc:'#d4af37', lab:'Au (Au³⁺)'}
+};
+var HX = {I:'I', Br:'Br', Cl:'Cl'};                 /* halide symbol */
+var SER_ALL  = ['Li','K','Ba','Ca','Na','Mg','Al','Zn','Fe','Ni','Sn','Pb','H','Cu','Ag','Au'];   /* Learn + Guided panel */
+var EASY = ['Mg','Zn','Fe','Ni','Pb','Cu','Ag'];
+var HARD = ['Li','Mg','Al','Zn','Fe','Ni','Sn','Pb','H','Cu','I','Ag','Br','Cl','Au'];
+function serLabel(k){ return EL[k].lab || EL[k].s; }
+function tileName(k){ return EL[k].s; }
+function isMetal(k){ return EL[k].kind === 'metal'; }
+/* names used in sentences */
+function atom(k){ return EL[k].s; }
+function ionF(k){ var e = EL[k]; if (e.kind === 'gas') return 'H⁺'; if (e.kind === 'hal') return HX[k] + '⁻'; return e.s + chg(e.n); }
+function saltF(k){ return subs(EL[k].salt); }
+function soln(k){ return '1 M ' + saltF(k); }
+
+/* ---------- half reactions ----------
+   role 'ox' (anode) or 'red' (cathode).  Each side: [coef, formula, oxNumber] */
+function half(k, role){
+  var e = EL[k], h;
+  if (e.kind === 'metal') h = {at:[1, e.s + '(s)', 0], io:[1, e.s + chg(e.n) + '(aq)', e.n], e:e.n};
+  else if (e.kind === 'gas') h = {at:[1, 'H₂(g)', 0], io:[2, 'H⁺(aq)', 1], e:2};
+  else h = {at:[1, e.s + '(' + e.st + ')', 0], io:[2, HX[k] + '⁻(aq)', -1], e:2};
+  if (e.kind === 'hal'){
+    /* halogen: reduced form is the ion */
+    return role === 'red' ? {r:[h.at], p:[h.io], e:2, eside:'r'} : {r:[h.io], p:[h.at], e:2, eside:'p'};
+  }
+  return role === 'ox' ? {r:[h.at], p:[h.io], e:h.e, eside:'p'} : {r:[h.io], p:[h.at], e:h.e, eside:'r'};
+}
+function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+function oxs(n){ return n === 0 ? '0' : (n > 0 ? '+' : '−') + Math.abs(n); }
+/* full cell description: a = anode (dissolves / oxidized), c = cathode (plated / reduced) */
+function cell(a, c){
+  var E = r2(EL[c].E - EL[a].E);
+  var ho = half(a, 'ox'), hr = half(c, 'red');
+  var L = ho.e * hr.e / gcd(ho.e, hr.e), ma = L / ho.e, mc = L / hr.e;
+  return {a:a, c:c, E:E, ho:ho, hr:hr, ma:ma, mc:mc, same:a === c};
+}
+function coefStr(n){ return n > 1 ? String(n) : ''; }
+function spHTML(sp, mult, ox, dir, cls){
+  var co = sp[0] * mult;
+  return '<span class="sp' + (cls ? ' ' + cls : '') + '">' + (ox ? '<i class="ox ' + (dir || '') + '">' + oxs(sp[2]) + '</i>' : '') + '<span>' + coefStr(co) + sp[1] + '</span></span>';
+}
+/* overall equation (net ionic) — opts: {ox:bool, hl:bool} */
+function eqHTML(C, o){
+  o = o || {};
+  if (C.same) return '<div class="eq">' + spHTML(C.ho.r[0], 1, o.ox) + '<span class="op">→</span><span class="sp"><span>no change</span></span></div>';
+  var parts = [
+    spHTML(C.ho.r[0], C.ma, o.ox, 'up', o.hl ? 'hl-o' : ''), '<span class="op">+</span>', spHTML(C.hr.r[0], C.mc, o.ox, 'dn', o.hl ? 'hl-r' : ''),
+    '<span class="op">→</span>',
+    spHTML(C.ho.p[0], C.ma, o.ox, 'up'), '<span class="op">+</span>', spHTML(C.hr.p[0], C.mc, o.ox, 'dn')
+  ];
+  return '<div class="eq' + (o.sm ? ' sm' : '') + '">' + parts.join('') + '</div>';
+}
+function halfText(h){
+  function side(arr){ return arr.map(function(s){ return coefStr(s[0]) + s[1]; }).join(' + '); }
+  var e = h.e + 'e⁻';
+  return h.eside === 'p' ? side(h.r) + ' → ' + side(h.p) + ' + ' + e : side(h.r) + ' + ' + e + ' → ' + side(h.p);
+}
+function halvesHTML(C){
+  return '<div class="halfs"><div><b class="ox1">Oxidation (anode):</b> ' + halfText(C.ho) + '</div><div><b class="red1">Reduction (cathode):</b> ' + halfText(C.hr) + '</div></div>';
+}
+function calcHTML(C){
+  var cls = C.E > 0 ? 'pos' : C.E < 0 ? 'neg' : '';
+  return '<div class="calc">E°cell = E°cathode − E°anode<br>= ' + fmtE(EL[C.c].E) + ' − ' + par(EL[C.a].E) + ' = <span class="res ' + cls + '">' + fmtV(C.E) + ' V</span></div>';
+}
+function verdict(C){ return C.E > 0 ? 'out' : C.E < 0 ? 'in' : 'zero'; }
+/* what the electrode does, in words */
+function anodeDoes(k){ var e = EL[k]; return e.kind === 'metal' ? 'dissolves' : e.kind === 'gas' ? 'H₂ gas is used up' : e.s + ' forms'; }
+function cathodeDoes(k){ var e = EL[k]; return e.kind === 'metal' ? 'gets plated' : e.kind === 'gas' ? 'H₂ bubbles form' : e.s + ' is used up'; }
+
+/* ===================================================================
+   STATE  (no names — FERPA; localStorage wrapped in try/catch)
+   =================================================================== */
+var NSTOP = 9, NQ = 5;
+var GPARTS = ['ido1','L1'];
+function fresh(){
+  return {
+    tab:'learn',
+    learn:{cur:0, done:[0,0,0,0,0,0,0,0,0]},
+    guided:{part:'ido1', ido:{ido1:0, ido2:0}, done:{ido1:0, ido2:0, L1:0, L2:0, L3:0, L4:0}, streak:{L1:[], L2:[], L3:[], L4:[]}},
+    lab:{level:'easy', L:null, R:null, chk:{bulb:0, battery:0, swap:0}, runs:[], log:[], x:null, xsolved:0},
+    quiz:{best:null, last:null, run:null}
+  };
+}
+var S = fresh();
+function load(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw){
+      var d = JSON.parse(raw), f = fresh();
+      ['learn','guided','lab','quiz'].forEach(function(k){ if (d[k] && typeof d[k] === 'object') for (var j in d[k]) f[k][j] = d[k][j]; });
+      if (d.tab) f.tab = d.tab;
+      S = f;
+    }
+  } catch(e){ S = fresh(); }
+  if (!S.learn.done || S.learn.done.length !== NSTOP) S.learn.done = fresh().learn.done;
+  if (GPARTS.indexOf(S.guided.part) < 0) S.guided.part = 'L1';
+  if (S.quiz.run && S.quiz.run.qs && S.quiz.run.qs.length !== NQ) S.quiz.run = null;   /* old 10-question attempt */
+  if (LEVELQ === 'easy' || LEVELQ === 'hard') S.lab.level = LEVELQ;
+}
+var saveT = null;
+function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); });
+
+/* ---------- progress ---------- */
+function pct(t){
+  if (t === 'learn') return Math.round(100 * S.learn.done.reduce(function(a, b){ return a + (b ? 1 : 0); }, 0) / NSTOP);
+  if (t === 'guided'){
+    var n = 0; GPARTS.forEach(function(p){ if (S.guided.done[p]) n += 1; else if (p.charAt(0) === 'L') n += Math.min(2, curStreak(p)) / 3; });
+    return Math.min(100, Math.round(100 * n / GPARTS.length));
+  }
+  if (t === 'lab') return labPct();
+  if (t === 'quiz') return S.quiz.best !== null ? 100 : 0;
+  return 0;
+}
+function pctAll(){ return Math.round((pct('learn') + pct('guided') + pct('lab') + pct('quiz')) / 4); }
+/* Guided mastery = 3 correct problems in the level (a miss doesn't erase earlier correct ones) */
+function curStreak(lv){ var a = S.guided.streak[lv] || [], n = 0; for (var i = 0; i < a.length; i++) if (a[i]) n++; return n; }
+function unlocked(t){
+  if (UNLOCK || t === 'learn') return true;
+  if (t === 'guided') return pct('learn') === 100;
+  if (t === 'lab') return pct('guided') === 100;
+  if (t === 'quiz') return !!S.lab.xsolved;
+}
+var TABDEF = [['learn','1 Learn'],['guided','2 Guided'],['lab','3 Lab'],['quiz','4 Quiz']];
+var LOCKMSG = {guided:'Finish Learn', lab:'Finish Guided', quiz:'Finish Lab'};
+function renderTabs(){
+  TABS.innerHTML = TABDEF.map(function(d){
+    var t = d[0], on = S.tab === t, lk = !unlocked(t), p = pct(t);
+    var cls = 'tab' + (on ? ' on' : '') + (p === 100 ? ' full' : '') + (lk ? ' lock' : '');
+    var sub = lk ? '🔒 ' + LOCKMSG[t] : t === 'quiz' ? (S.quiz.best !== null ? 'best ' + S.quiz.best + '%' : S.quiz.run && !S.quiz.run.done ? (S.quiz.run.ans.length) + ' of ' + NQ + ' done' : 'ready') : (p === 100 ? '✓ 100%' : p + '%');
+    return '<button class="' + cls + '" data-act="tab" data-arg="' + t + '"' + (on ? ' aria-current="page"' : '') + '>' + d[1] + '<small>' + sub + '</small></button>';
+  }).join('');
+  var a = pctAll();
+  PROG.className = 'prog' + (a === 100 ? ' full' : '');
+  PROG.innerHTML = '<span><b>' + (a === 100 ? '✓ ' : '') + a + '%</b><small>complete</small></span><span class="bar" aria-hidden="true"><i style="width:' + a + '%"></i></span>';
+  PROG.setAttribute('aria-label', a + '% complete');
+}
+
+/* ---------- UI helpers ---------- */
+function qbox(head, qtext, hint, ansHTML, fbH, pre){
+  return '<div class="qbox"><div class="qhead">❓ ' + head + '</div><div class="qbody">' + (pre || '') + '<div class="qtext">' + qtext + '</div>' +
+    (hint ? '<div class="qhint">' + hint + '</div>' : '') +
+    (ansHTML ? '<div class="ans"><div class="anslbl">✎ TAP YOUR ANSWER</div>' + ansHTML + '</div>' : '') + (fbH || '') + '</div></div>';
+}
+function fbHTML(fb){
+  if (!fb) return '';
+  var cls = fb.info ? 'info' : fb.ok ? 'good' : 'bad', mark = fb.info ? '' : fb.ok ? '✓ ' : '✗ ';
+  return '<div class="fb ' + cls + '" role="status">' + (fb.tag ? '<span class="tag">' + esc(fb.tag) + '</span>' : '') + (fb.title ? '<b>' + mark + fb.title + '</b>' : '') + (fb.why || '') + '</div>';
+}
+function toast(msg){
+  Array.prototype.forEach.call(document.querySelectorAll('.toast'), function(x){ x.remove(); });
+  var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(function(){ t.style.opacity = '0'; }, 3000); setTimeout(function(){ t.remove(); }, 3800);
+}
+var modalEl = null;
+function modal(html){
+  closeModal();
+  modalEl = document.createElement('div'); modalEl.className = 'modal';
+  modalEl.innerHTML = '<div class="mbox" role="dialog" aria-modal="true">' + html + '</div>';
+  modalEl.addEventListener('click', function(e){ if (e.target === modalEl) closeModal(); });
+  document.body.appendChild(modalEl);
+}
+function closeModal(){ if (modalEl){ modalEl.remove(); modalEl = null; } }
+
+/* ===================================================================
+   ACTIVITY SERIES PANEL (SVG)  — vertical, or horizontal on narrow screens
+   o = {keys, a (dissolves), c (plated), arrow:bool, title, note, hide:{} }
+   =================================================================== */
+function seriesHTML(o){
+  var keys = o.keys, horiz = o.horiz || window.innerWidth <= 1100;
+  var ia = o.a ? keys.indexOf(o.a) : -1, ic = o.c ? keys.indexOf(o.c) : -1;
+  var svg = horiz ? serH(keys, ia, ic, o) : serV(keys, ia, ic, o);
+  return '<div class="serp"><div class="sh">Activity Series<small>E° = standard reduction potential (V)</small></div>' + svg +
+    '<div class="note">Higher on the series = more negative E° = more easily <b>oxidized</b>.' + (o.note ? ' ' + o.note : '') + '</div></div>';
+}
+function rowFill(i, ia, ic){ return i === ia && i === ic ? '#ede9fe' : i === ia ? '#ffedd5' : i === ic ? '#dbeafe' : null; }
+function serV(keys, ia, ic, o){
+  var rh = keys.length > 14 ? 25 : 27, top = 26, W = 190, H = top + keys.length * rh + 26;
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Activity series with E° values">';
+  s += '<text x="8" y="16" font-size="11" font-weight="800" fill="#c2410c">▲ most easily oxidized</text>';
+  keys.forEach(function(k, i){
+    var y = top + i * rh, f = rowFill(i, ia, ic), hal = EL[k].kind === 'hal';
+    if (f) s += '<rect x="3" y="' + (y + 1) + '" width="' + (W - 34) + '" height="' + (rh - 2) + '" rx="6" fill="' + f + '" stroke="' + (i === ia ? '#c2410c' : '#1d4ed8') + '" stroke-width="2"/>';
+    else if (i % 2) s += '<rect x="3" y="' + (y + 1) + '" width="' + (W - 34) + '" height="' + (rh - 2) + '" rx="5" fill="#f3f5f8"/>';
+    s += '<text x="10" y="' + (y + rh / 2 + 5) + '" font-size="' + (serLabel(k).length > 4 ? 13 : 15) + '" font-weight="800" fill="' + (hal ? '#7e22ce' : '#15191e') + '">' + esc(serLabel(k)) + '</text>';
+    s += '<text x="' + (W - 40) + '" y="' + (y + rh / 2 + 5) + '" font-size="14" font-weight="700" text-anchor="end" fill="#26303a">' + fmtE(EL[k].E) + '</text>';
+  });
+  s += '<text x="8" y="' + (H - 8) + '" font-size="11" font-weight="800" fill="#1d4ed8">▼ most easily reduced</text>';
+  if (o.arrow && ia >= 0 && ic >= 0 && ia !== ic){
+    var y1 = top + ia * rh + rh / 2, y2 = top + ic * rh + rh / 2, down = ic > ia, col = down ? '#15803d' : '#b3261e', x = W - 17;
+    var d = down ? 1 : -1;
+    s += '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + (y2 - d * 9) + '" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>';
+    s += '<polygon points="' + (x - 8) + ',' + (y2 - d * 11) + ' ' + (x + 8) + ',' + (y2 - d * 11) + ' ' + x + ',' + (y2 + d * 1) + '" fill="' + col + '"/>';
+    s += '<circle cx="' + x + '" cy="' + y1 + '" r="5" fill="' + col + '"/>';
+    var ym = (y1 + y2) / 2;
+    s += '<text x="' + (x + 1) + '" y="' + ym + '" font-size="11" font-weight="900" fill="' + col + '" text-anchor="middle" transform="rotate(90 ' + (x + 1) + ' ' + ym + ')" dy="-9">' + (down ? 'DOWN = OUT' : 'UP = IN') + '</text>';
+  } else if (o.arrow && ia >= 0 && ia === ic){
+    s += '<text x="' + (W - 17) + '" y="' + (top + ia * rh + rh / 2 + 5) + '" font-size="13" font-weight="900" text-anchor="middle" fill="#5a6672">=</text>';
+  }
+  return s + '</svg>';
+}
+function serH(keys, ia, ic, o){
+  var cw = keys.length > 14 ? 50 : 58, left = 6, W = left * 2 + keys.length * cw, H = 92;
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Activity series with E° values" style="max-height:120px">';
+  keys.forEach(function(k, i){
+    var x = left + i * cw, f = rowFill(i, ia, ic), hal = EL[k].kind === 'hal';
+    if (f) s += '<rect x="' + (x + 1) + '" y="18" width="' + (cw - 2) + '" height="46" rx="6" fill="' + f + '" stroke="' + (i === ia ? '#c2410c' : '#1d4ed8') + '" stroke-width="2"/>';
+    var lb = serLabel(k).replace(/ \(.*\)/, '');
+    s += '<text x="' + (x + cw / 2) + '" y="38" font-size="15" font-weight="800" text-anchor="middle" fill="' + (hal ? '#7e22ce' : '#15191e') + '">' + esc(lb) + '</text>';
+    s += '<text x="' + (x + cw / 2) + '" y="56" font-size="12" font-weight="700" text-anchor="middle" fill="#26303a">' + fmtE(EL[k].E) + '</text>';
+  });
+  s += '<text x="' + left + '" y="12" font-size="11" font-weight="800" fill="#c2410c">◀ most easily oxidized</text>';
+  s += '<text x="' + (W - left) + '" y="12" font-size="11" font-weight="800" text-anchor="end" fill="#1d4ed8">most easily reduced ▶</text>';
+  if (o.arrow && ia >= 0 && ic >= 0 && ia !== ic){
+    var x1 = left + ia * cw + cw / 2, x2 = left + ic * cw + cw / 2, down = ic > ia, col = down ? '#15803d' : '#b3261e', y = 76, d = down ? 1 : -1;
+    s += '<line x1="' + x1 + '" y1="' + y + '" x2="' + (x2 - d * 9) + '" y2="' + y + '" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>';
+    s += '<polygon points="' + (x2 - d * 11) + ',' + (y - 8) + ' ' + (x2 - d * 11) + ',' + (y + 8) + ' ' + (x2 + d) + ',' + y + '" fill="' + col + '"/>';
+    s += '<text x="' + ((x1 + x2) / 2) + '" y="' + (y + 15) + '" font-size="11" font-weight="900" text-anchor="middle" fill="' + col + '">' + (down ? 'DOWN the series = electricity OUT' : 'UP the series = electricity IN') + '</text>';
+  }
+  return s + '</svg>';
+}
+
+/* ===================================================================
+   CANVAS + ANIMATION LOOP  (one active canvas at a time; ~30 fps cap)
+   =================================================================== */
+var ANIM = null;   /* {cv, ctx, W, H, draw(ctx,t), t0} */
+function mountCanvas(id, W, H, draw){
+  var cv = document.getElementById(id);
+  if (!cv) { ANIM = null; return; }
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ANIM = {cv:cv, ctx:ctx, W:W, H:H, draw:draw, t0:performance.now(), last:0};
+  if (!loopOn){ loopOn = true; requestAnimationFrame(loop); }
+}
+var loopOn = false;
+function loop(now){
+  if (!ANIM || !document.body.contains(ANIM.cv)){ ANIM = null; loopOn = false; return; }
+  if (now - ANIM.last >= 32){
+    ANIM.last = now;
+    var t = (now - ANIM.t0) / 1000;
+    ANIM.ctx.clearRect(0, 0, ANIM.W, ANIM.H);
+    try { ANIM.draw(ANIM.ctx, t); } catch(e){ if (window.console) console.error(e); ANIM = null; loopOn = false; return; }
+  }
+  requestAnimationFrame(loop);
+}
+/* convert a pointer event to canvas logical coords */
+function cvPoint(cv, e, W, H){
+  var r = cv.getBoundingClientRect();
+  return {x:(e.clientX - r.left) * W / r.width, y:(e.clientY - r.top) * H / r.height};
+}
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+function txt(ctx, s, x, y, size, col, align, weight){
+  ctx.font = (weight || 800) + ' ' + size + 'px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  ctx.fillStyle = col; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function rgba(c, a){ return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function ease(x){ x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); }
+function hash(i){ var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+/* ===================================================================
+   VOLTAIC / ELECTROLYTIC CELL RENDERER (canvas, logical 640 × 440)
+   o = {L, R, anode:'L'|'R'|null, dev:'bulb'|'battery'|'gap'|'none', E, tRun (s) or null,
+        labels:bool|'short', hint:bool, xSide:'L'|'R'|'LR'|null, taps:{arrows}, sel:{arrow}, res:{arrow},
+        hl:'anode'|'cathode'|'flow'|'mass'|'tapelec'|null, prog:number (fixed) }
+   Layers: wall + bench (cached) → wires → beaker backs + liquid → salt bridge → electrodes →
+           liquid tint + ions + bubbles → front glass + labels → electrons → bulb/battery → badges
+   =================================================================== */
+var CW = 640, CH = 440;
+function isXs(o, s){ return !!o.xSide && o.xSide.indexOf(s) >= 0; }
+var G = {L:{b0:40, b1:262, ex:105}, R:{b0:378, b1:600, ex:535}};
+var BT = 180, BB = 380, ST = 212, ET = 96, EB = 352, WY = 62, RY = 9;
+var BRL = 222, BRR = 418, BRT = 140, BRB = 300;
+var BRLEN = (BRB - BRT) * 2 + (BRR - BRL);
+function bridgePt(s){
+  var d = clamp(s, 0, 1) * BRLEN, leg = BRB - BRT;
+  if (d < leg) return {x:BRL, y:BRB - d};
+  if (d < leg + (BRR - BRL)) return {x:BRL + (d - leg), y:BRT};
+  return {x:BRR, y:BRT + (d - leg - (BRR - BRL))};
+}
+function other(s){ return s === 'L' ? 'R' : 'L'; }
+function cellProg(o, t){
+  if (typeof o.prog === 'number') return o.prog;
+  if (o.tRun === null || o.tRun === undefined || !o.E) return 0;
+  return clamp((t - o.tRun - 0.9) / 9, 0, 1);
+}
+function running(o, t){ return o.tRun !== null && o.tRun !== undefined && o.E !== 0 && o.anode && (t - o.tRun) > 0.6; }
+function hasRun(o){ return o.tRun !== null && o.tRun !== undefined; }
+var FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+
+/* ---------- colour helpers ---------- */
+function shade(hex, f){
+  var n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  r = clamp(Math.round(r * f), 0, 255); g = clamp(Math.round(g * f), 0, 255); b = clamp(Math.round(b * f), 0, 255);
+  return 'rgb(' + r + ',' + g + ',' + b + ')';
+}
+function mixc(c, f){ return [clamp(Math.round(c[0] * f), 0, 255), clamp(Math.round(c[1] * f), 0, 255), clamp(Math.round(c[2] * f), 0, 255)]; }
+function glossBall(ctx, x, y, r, base, alpha){
+  var g = ctx.createRadialGradient(x - r * 0.38, y - r * 0.42, r * 0.1, x, y, r);
+  g.addColorStop(0, 'rgba(255,255,255,' + (0.95 * (alpha || 1)) + ')');
+  g.addColorStop(0.3, base); g.addColorStop(1, shade(base.charAt(0) === '#' ? base : '#64748b', 0.55));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+}
+function hexOf(c){ return '#' + ((1 << 24) + (c[0] << 16) + (c[1] << 8) + c[2]).toString(16).slice(1); }
+
+/* ---------- cached background: lab wall + bench ---------- */
+var BGC = null;
+function background(ctx){
+  if (!BGC){
+    BGC = document.createElement('canvas'); BGC.width = CW * 2; BGC.height = CH * 2;
+    var c = BGC.getContext('2d'); c.scale(2, 2);
+    var g = c.createLinearGradient(0, 0, 0, BB);
+    g.addColorStop(0, '#f4f8fd'); g.addColorStop(1, '#dde7f2');
+    c.fillStyle = g; c.fillRect(0, 0, CW, BB);
+    c.strokeStyle = 'rgba(70,100,140,.06)'; c.lineWidth = 1;
+    for (var x = 0; x <= CW; x += 40){ c.beginPath(); c.moveTo(x, 0); c.lineTo(x, BB - 6); c.stroke(); }
+    for (var y = 0; y <= BB; y += 40){ c.beginPath(); c.moveTo(0, y); c.lineTo(CW, y); c.stroke(); }
+    /* bench top + front */
+    var top = c.createLinearGradient(0, BB - 8, 0, BB + 10);
+    top.addColorStop(0, '#d6dee8'); top.addColorStop(1, '#b7c4d3');
+    c.fillStyle = top; c.fillRect(0, BB - 8, CW, 18);
+    var fr = c.createLinearGradient(0, BB + 10, 0, CH);
+    fr.addColorStop(0, '#e9eef4'); fr.addColorStop(1, '#d3dce6');
+    c.fillStyle = fr; c.fillRect(0, BB + 10, CW, CH - BB - 10);
+    c.fillStyle = 'rgba(255,255,255,.7)'; c.fillRect(0, BB - 8, CW, 1.5);
+    c.fillStyle = 'rgba(40,60,90,.18)'; c.fillRect(0, BB + 10, CW, 2);
+    /* soft shadows under the beakers */
+    ['L','R'].forEach(function(s){
+      var cx = (G[s].b0 + G[s].b1) / 2, sg = c.createRadialGradient(cx, BB + 2, 10, cx, BB + 2, 130);
+      sg.addColorStop(0, 'rgba(20,40,70,.28)'); sg.addColorStop(1, 'rgba(20,40,70,0)');
+      c.fillStyle = sg; c.save(); c.translate(cx, BB + 2); c.scale(1, 0.12); c.beginPath(); c.arc(0, 0, 130, 0, Math.PI * 2); c.restore(); c.fill();
+    });
+  }
+  ctx.drawImage(BGC, 0, 0, CW, CH);
+}
+
+function drawCell(ctx, o, t){
+  var p = cellProg(o, t), run = running(o, t);
+  background(ctx);
+  wire(ctx, o, t);
+  ['L','R'].forEach(function(s){ beakerBack(ctx, s, o[s], o, p); });
+  saltBridge(ctx, o, t, run);
+  ['L','R'].forEach(function(s){ electrode(ctx, s, o[s], o, p, t, run); });
+  ['L','R'].forEach(function(s){ liquidFront(ctx, s, o[s], o, p, t, run); });
+  ['L','R'].forEach(function(s){ beakerFront(ctx, s, o[s], o); });
+  if (run) electrons(ctx, o, t);
+  device(ctx, o, t);
+  energyBadge(ctx, o, t);
+  ['L','R'].forEach(function(s){ underLabel(ctx, s, o); });
+  if (o.taps && o.taps.arrows) tapArrows(ctx, o, t);
+  if (o.hl) highlight(ctx, o, t, p);
+}
+
+/* ---------- insulated wires with rounded corners + alligator clips ---------- */
+function wirePathDraw(ctx, x, toX){
+  ctx.beginPath(); ctx.moveTo(x, ET - 12); ctx.lineTo(x, WY + 14);
+  ctx.arcTo(x, WY, x + (toX > x ? 14 : -14), WY, 14); ctx.lineTo(toX, WY);
+}
+function wire(ctx, o){
+  var gap = o.dev && o.dev !== 'none';
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  [['L', gap ? 290 : 320], ['R', gap ? 350 : 320]].forEach(function(w){
+    var x = G[w[0]].ex;
+    wirePathDraw(ctx, x, w[1]); ctx.strokeStyle = '#7a2e0e'; ctx.lineWidth = 9; ctx.stroke();
+    wirePathDraw(ctx, x, w[1]); ctx.strokeStyle = '#c2541c'; ctx.lineWidth = 6; ctx.stroke();
+    ctx.save(); ctx.translate(-1.5, -1.5); wirePathDraw(ctx, x, w[1]); ctx.strokeStyle = 'rgba(255,200,150,.75)'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.restore();
+  });
+  ctx.lineCap = 'butt';
+  ['L','R'].forEach(function(s){ clip(ctx, G[s].ex, ET - 4); });
+}
+function clip(ctx, x, y){
+  /* rubber boot */
+  var g = ctx.createLinearGradient(x - 12, 0, x + 12, 0);
+  g.addColorStop(0, '#2b3340'); g.addColorStop(0.45, '#566174'); g.addColorStop(1, '#1d232c');
+  ctx.fillStyle = g; rr(ctx, x - 10, y - 18, 20, 16, 5); ctx.fill();
+  /* steel jaws */
+  var j = ctx.createLinearGradient(x - 14, 0, x + 14, 0);
+  j.addColorStop(0, '#8b95a3'); j.addColorStop(0.5, '#eef2f6'); j.addColorStop(1, '#7c8696');
+  ctx.fillStyle = j; ctx.beginPath(); ctx.moveTo(x - 14, y - 3); ctx.lineTo(x + 14, y - 3); ctx.lineTo(x + 12, y + 10); ctx.lineTo(x - 12, y + 10); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#5b6573'; for (var i = -10; i <= 8; i += 4){ ctx.beginPath(); ctx.moveTo(x + i, y + 10); ctx.lineTo(x + i + 2, y + 14); ctx.lineTo(x + i + 4, y + 10); ctx.fill(); }
+}
+
+/* ---------- beaker + liquid ---------- */
+function bx(s){ var b0 = G[s].b0, b1 = G[s].b1; return {b0:b0, b1:b1, cx:(b0 + b1) / 2, rx:(b1 - b0) / 2}; }
+function solFactor(s, o, p){
+  if (!o.anode || !o.E) return 1;
+  return s === o.anode ? 1 + 0.5 * p : 1 - 0.65 * p;
+}
+function liquidColor(s, k, o, p){
+  /* returns [rgb, alpha] — water is pale blue; coloured ions tint it */
+  var c = k && EL[k].col && !isXs(o, s) ? EL[k].col : null;
+  if (!c) return [[196, 222, 246], 0.5];
+  var a = clamp(c[3] * solFactor(s, o, p), 0.05, 0.92);
+  var w = [196, 222, 246], m = [Math.round(w[0] + (c[0] - w[0]) * Math.min(1, a * 1.25)), Math.round(w[1] + (c[1] - w[1]) * Math.min(1, a * 1.25)), Math.round(w[2] + (c[2] - w[2]) * Math.min(1, a * 1.25))];
+  return [m, 0.5 + a * 0.45];
+}
+function liquidPath(ctx, s, inset){
+  var B = bx(s), i = inset || 3;
+  ctx.beginPath(); ctx.moveTo(B.b0 + i, ST); ctx.lineTo(B.b0 + i, BB - RY);
+  ctx.ellipse(B.cx, BB - RY, B.rx - i, RY - 1, 0, Math.PI, 0, true);
+  ctx.lineTo(B.b1 - i, ST); ctx.ellipse(B.cx, ST, B.rx - i, RY - 1, 0, 0, Math.PI, true); ctx.closePath();
+}
+function beakerBack(ctx, s, k, o, p){
+  var B = bx(s);
+  /* back glass */
+  ctx.fillStyle = 'rgba(255,255,255,.45)';
+  ctx.beginPath(); ctx.moveTo(B.b0, BT); ctx.lineTo(B.b0, BB - RY); ctx.ellipse(B.cx, BB - RY, B.rx, RY, 0, Math.PI, 0, true); ctx.lineTo(B.b1, BT); ctx.ellipse(B.cx, BT, B.rx, RY, 0, 0, Math.PI, true); ctx.fill();
+  ctx.strokeStyle = 'rgba(95,117,145,.45)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(B.cx, BT, B.rx, RY, 0, Math.PI, 0); ctx.stroke();
+  if (!k) return;
+  var lc = liquidColor(s, k, o, p), c = lc[0], a = lc[1];
+  var g = ctx.createLinearGradient(0, ST, 0, BB);
+  g.addColorStop(0, 'rgba(' + c.join(',') + ',' + (a * 0.75) + ')');
+  g.addColorStop(1, 'rgba(' + mixc(c, 0.82).join(',') + ',' + Math.min(1, a * 1.1) + ')');
+  liquidPath(ctx, s); ctx.fillStyle = g; ctx.fill();
+  /* liquid surface (seen from slightly above) */
+  ctx.fillStyle = 'rgba(' + mixc(c, 1.08).join(',') + ',' + (a * 0.9) + ')';
+  ctx.beginPath(); ctx.ellipse(B.cx, ST, B.rx - 3, RY - 1, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(B.cx, ST, B.rx - 3, RY - 1, 0, Math.PI, 0); ctx.stroke();
+  /* Br₂ / I₂ at the bottom */
+  if (k === 'Br' && !isXs(o, s)){ ctx.fillStyle = 'rgba(110,35,8,.9)'; ctx.beginPath(); ctx.ellipse(B.cx + (s === 'L' ? 20 : -20), BB - RY - 2, 34, 6, 0, 0, Math.PI * 2); ctx.fill(); }
+  if (k === 'I' && !isXs(o, s)){ for (var i = 0; i < 11; i++){ var x = B.cx - 30 + i * 7, y = BB - RY - 3 - (i % 3) * 3; ctx.fillStyle = i % 2 ? '#3b2a4a' : '#5b456e'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 4, y - 5); ctx.lineTo(x + 8, y); ctx.lineTo(x + 4, y + 3); ctx.fill(); } }
+}
+function liquidFront(ctx, s, k, o, p, t, run){
+  if (!k) return;
+  /* a thin tint over whatever is submerged (electrode, bridge leg) so it looks under water */
+  var lc = liquidColor(s, k, o, p);
+  ctx.save(); liquidPath(ctx, s, 4); ctx.clip();
+  ctx.fillStyle = 'rgba(' + lc[0].join(',') + ',' + (0.18 + lc[1] * 0.12) + ')'; ctx.fillRect(G[s].b0, ST, G[s].b1 - G[s].b0, BB - ST);
+  /* caustic shimmer */
+  ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 2;
+  for (var i = 0; i < 3; i++){ var y = ST + 30 + i * 40 + Math.sin(t * 1.2 + i) * 4; ctx.beginPath(); ctx.moveTo(G[s].b0 + 10, y); ctx.bezierCurveTo(G[s].b0 + 70, y - 8, G[s].b1 - 90, y + 8, G[s].b1 - 12, y); ctx.stroke(); }
+  if (run && !isXs(o, s)) ionsMove(ctx, s, k, s === o.anode ? 'an' : 'ca', t);
+  ctx.restore();
+}
+function beakerFront(ctx, s, k, o){
+  var B = bx(s);
+  if (isXs(o, s)) mysterySleeve(ctx, s);
+  /* glass walls */
+  var gl = ctx.createLinearGradient(B.b0, 0, B.b1, 0);
+  gl.addColorStop(0, 'rgba(255,255,255,.55)'); gl.addColorStop(0.08, 'rgba(255,255,255,.12)'); gl.addColorStop(0.85, 'rgba(255,255,255,.05)'); gl.addColorStop(1, 'rgba(255,255,255,.35)');
+  ctx.fillStyle = gl; ctx.beginPath(); ctx.moveTo(B.b0, BT); ctx.lineTo(B.b0, BB - RY); ctx.ellipse(B.cx, BB - RY, B.rx, RY, 0, Math.PI, 0, true); ctx.lineTo(B.b1, BT); ctx.ellipse(B.cx, BT, B.rx, RY, 0, 0, Math.PI); ctx.fill();
+  ctx.strokeStyle = '#5f7591'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(B.b0, BT); ctx.lineTo(B.b0, BB - RY); ctx.ellipse(B.cx, BB - RY, B.rx, RY, 0, Math.PI, 0, true); ctx.lineTo(B.b1, BT); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(B.cx, BT, B.rx, RY, 0, 0, Math.PI); ctx.stroke();
+  /* rim lip + spout */
+  ctx.strokeStyle = 'rgba(95,117,145,.9)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(B.cx, BT, B.rx + 2, RY + 1, 0, 0, Math.PI); ctx.stroke();
+  /* highlights */
+  ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(B.b0 + 9, BT + 18); ctx.lineTo(B.b0 + 9, BB - 30); ctx.stroke();
+  ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(B.b0 + 17, BT + 24); ctx.lineTo(B.b0 + 17, BT + 90); ctx.stroke();
+  ctx.lineCap = 'butt';
+  /* graduation marks */
+  ctx.strokeStyle = 'rgba(70,90,120,.55)'; ctx.lineWidth = 1.2;
+  for (var i = 0; i < 5; i++){ var y = BB - 34 - i * 32; ctx.beginPath(); ctx.moveTo(B.b1 - 8, y); ctx.lineTo(B.b1 - (i % 2 ? 16 : 24), y); ctx.stroke(); }
+  /* stuck-on label */
+  if (k && !isXs(o, s)){
+    var lx = s === 'L' ? B.cx + 38 : s === 'R' ? B.cx - 38 : B.cx + 66, txtS = soln(k);
+    ctx.font = '800 15px ' + FONT; var w = ctx.measureText(txtS).width + 18;
+    ctx.fillStyle = 'rgba(0,0,0,.12)'; rr(ctx, lx - w / 2 + 2, BB - 44, w, 24, 6); ctx.fill();
+    ctx.fillStyle = '#fffdf6'; rr(ctx, lx - w / 2, BB - 46, w, 24, 6); ctx.fill();
+    ctx.strokeStyle = '#c9b98f'; ctx.lineWidth = 1; ctx.stroke();
+    txt(ctx, txtS, lx, BB - 33.5, 15, '#1b2733');
+  }
+  if (!k){
+    txt(ctx, 'pick the metal that', B.cx, ST + 60, 14, '#6a7682', 'center', 700);
+    txt(ctx, s === 'L' ? 'DISSOLVES ↓' : 'gets PLATED ↓', B.cx, ST + 82, 17, s === 'L' ? '#c2410c' : '#1d4ed8');
+  }
+}
+function mysterySleeve(ctx, s){
+  var B = bx(s);
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(B.b0 - 1, ST - 26); ctx.lineTo(B.b0 - 1, BB - RY); ctx.ellipse(B.cx, BB - RY, B.rx + 1, RY, 0, Math.PI, 0, true); ctx.lineTo(B.b1 + 1, ST - 26); ctx.ellipse(B.cx, ST - 26, B.rx + 1, RY, 0, 0, Math.PI); ctx.closePath();
+  var g = ctx.createLinearGradient(B.b0, 0, B.b1, 0);
+  g.addColorStop(0, '#c9ad7a'); g.addColorStop(0.18, '#e8d3a8'); g.addColorStop(0.6, '#e2c995'); g.addColorStop(1, '#b8996a');
+  ctx.fillStyle = g; ctx.fill(); ctx.clip();
+  ctx.strokeStyle = 'rgba(110,80,30,.12)'; ctx.lineWidth = 1;
+  for (var i = 0; i < 26; i++){ var x = B.b0 + hash(i + 70) * (B.b1 - B.b0); ctx.beginPath(); ctx.moveTo(x, ST - 30); ctx.lineTo(x + 6, BB); ctx.stroke(); }
+  ctx.restore();
+  /* tape */
+  ctx.fillStyle = 'rgba(255,255,240,.7)'; ctx.save(); ctx.translate(B.b0 + 30, ST - 18); ctx.rotate(-0.35); ctx.fillRect(-22, -7, 44, 14); ctx.restore();
+  ctx.save(); ctx.translate(B.b1 - 30, ST - 18); ctx.rotate(0.35); ctx.fillRect(-22, -7, 44, 14); ctx.restore();
+  /* big ? */
+  ctx.fillStyle = '#5b4310'; ctx.beginPath(); ctx.arc(B.cx, ST + 46, 30, 0, Math.PI * 2); ctx.fill();
+  txt(ctx, '?', B.cx, ST + 48, 40, '#f5e6c4', 'center', 900);
+  txt(ctx, 'Metal X', B.cx, ST + 100, 24, '#4a360c', 'center', 900);
+  txt(ctx, 'covered — no peeking!', B.cx, ST + 124, 13, '#5b4310', 'center', 700);
+}
+
+/* ---------- glass U-tube salt bridge ---------- */
+function bridgePath(ctx){
+  ctx.beginPath(); ctx.moveTo(BRL, BRB); ctx.lineTo(BRL, BRT + 16); ctx.arcTo(BRL, BRT, BRL + 16, BRT, 16);
+  ctx.lineTo(BRR - 16, BRT); ctx.arcTo(BRR, BRT, BRR, BRT + 16, 16); ctx.lineTo(BRR, BRB);
+}
+function saltBridge(ctx, o, t, run){
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'butt';
+  bridgePath(ctx); ctx.strokeStyle = 'rgba(120,145,175,.95)'; ctx.lineWidth = 30; ctx.stroke();
+  bridgePath(ctx); ctx.strokeStyle = 'rgba(230,238,246,.95)'; ctx.lineWidth = 26; ctx.stroke();
+  bridgePath(ctx); ctx.strokeStyle = '#efe6cc'; ctx.lineWidth = 20; ctx.stroke();
+  ctx.save(); ctx.translate(-6, -6); ctx.beginPath(); ctx.moveTo(BRL, BRB - 20); ctx.lineTo(BRL, BRT + 22); ctx.arcTo(BRL, BRT, BRL + 22, BRT, 10); ctx.lineTo(BRR - 22, BRT); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore();
+  /* cotton plugs */
+  [BRL, BRR].forEach(function(x){ for (var i = 0; i < 7; i++){ ctx.fillStyle = i % 2 ? '#ffffff' : '#f1f3f6'; ctx.beginPath(); ctx.arc(x - 8 + (i % 4) * 5, BRB - 2 + (i > 3 ? 5 : 0), 5, 0, Math.PI * 2); ctx.fill(); } });
+  txt(ctx, 'salt bridge (KNO₃)', (BRL + BRR) / 2, BRT - 22, 13, '#4a5560', 'center', 800);
+  if (run){
+    var toA = o.anode === 'L' ? -1 : 1;
+    for (var i2 = 0; i2 < 10; i2++){
+      var an = i2 % 2 === 0, dir = an ? toA : -toA, base = hash(i2 + 3);
+      var s = ((base + dir * t * 0.045) % 1 + 1) % 1, q = bridgePt(s);
+      glossBall(ctx, q.x, q.y, 7.5, an ? '#dc2626' : '#7c3aed');
+      txt(ctx, an ? '−' : '+', q.x, q.y + 0.5, 11, '#fff');
+    }
+  }
+  ctx.restore();
+}
+
+/* ---------- electrodes ---------- */
+function metalRect(ctx, x, y, w, h, col){
+  if (w < 1) return;
+  var g = ctx.createLinearGradient(x, 0, x + w, 0);
+  g.addColorStop(0, shade(col, 0.7)); g.addColorStop(0.28, shade(col, 1.25)); g.addColorStop(0.55, col); g.addColorStop(0.8, shade(col, 0.88)); g.addColorStop(1, shade(col, 0.55));
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+  /* brushed-metal streaks */
+  ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 1;
+  for (var i = 3; i < w - 2; i += 4){ ctx.beginPath(); ctx.moveTo(x + i, y + 2); ctx.lineTo(x + i, y + h - 2); ctx.stroke(); }
+}
+function electrode(ctx, s, k, o, p, t, run){
+  if (!k) return;
+  var x = G[s].ex, e = EL[k], role = !o.anode || !o.E ? null : (s === o.anode ? 'an' : 'ca');
+  var mystery = isXs(o, s);
+  if (e.kind === 'metal' || mystery){
+    var col = mystery ? '#9aa0a8' : e.mc, w = 30;
+    var wl = role === 'an' ? w - 16 * p : w;
+    metalRect(ctx, x - w / 2, ET, w, ST - ET + 2, col);
+    ctx.fillStyle = shade(col, 1.3); ctx.fillRect(x - w / 2, ET, w, 3);
+    if (role === 'an' && p > 0.02 && !mystery){
+      /* eaten-away, jagged edge */
+      ctx.fillStyle = (function(){ var g = ctx.createLinearGradient(x - wl / 2, 0, x + wl / 2, 0); g.addColorStop(0, shade(col, 0.62)); g.addColorStop(0.35, shade(col, 1.15)); g.addColorStop(1, shade(col, 0.5)); return g; })();
+      ctx.beginPath(); ctx.moveTo(x - w / 2, ST);
+      for (var j = 0; j <= 14; j++){ var yy = ST + j * (EB - ST) / 14, jag = (hash(j + 5) - 0.5) * 6 * p; ctx.lineTo(x - wl / 2 + jag, yy); }
+      for (var j2 = 14; j2 >= 0; j2--){ var y2 = ST + j2 * (EB - ST) / 14, jag2 = (hash(j2 + 25) - 0.5) * 6 * p; ctx.lineTo(x + wl / 2 + jag2, y2); }
+      ctx.lineTo(x + w / 2, ST); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,.22)';
+      for (var i = 0; i < 12; i++){ var py = ST + 12 + i * 11.5, px = x + (hash(i + 40) - 0.5) * (wl - 6); ctx.beginPath(); ctx.arc(px, py, 1.5 + p * 2.2 * hash(i + 9), 0, Math.PI * 2); ctx.fill(); }
+    } else metalRect(ctx, x - wl / 2, ST, wl, EB - ST, col);
+    if (role === 'ca' && p > 0.02){
+      /* crystalline plating: nodules with highlights */
+      var ct = 9 * p, pc = mystery ? '#8d939b' : shade(col, 1.05);
+      ctx.fillStyle = pc; rr(ctx, x - w / 2 - ct * 0.6, ST + 6, w + ct * 1.2, EB - ST - 4, 5); ctx.fill();
+      for (var n = 0; n < 34; n++){
+        var side = n % 2 ? 1 : -1, ny = ST + 10 + (n >> 1) * 8.4, r = 1.8 + ct * 0.5 * (0.5 + hash(n) * 0.8);
+        var nx = x + side * (w / 2 + ct * 0.4) + (hash(n + 3) - 0.5) * 3;
+        glossBall(ctx, nx, ny, r, mystery ? '#8d939b' : col);
+      }
+    }
+    tag(ctx, x, ET + 30, mystery ? 'X' : e.s, mystery);
+  } else if (e.kind === 'gas'){
+    metalRect(ctx, x - 6, ET, 12, EB - ET, '#e3e7ec');
+    gasTube(ctx, x + 32, t, 'rgba(255,255,255,.9)');
+    if (role === 'ca' && run) bubbles(ctx, x, t, 'rgba(255,255,255,.95)', 8);
+    tag(ctx, x, ET + 30, 'Pt', false);
+  } else {
+    metalRect(ctx, x - 11, ET, 22, EB - ET, '#3a3d42');
+    if (k === 'Cl') gasTube(ctx, x + 32, t, 'rgba(205,225,110,.95)');
+    if (role === 'an' && run) bubbles(ctx, x, t, k === 'Cl' ? 'rgba(205,225,110,.95)' : k === 'Br' ? 'rgba(180,70,20,.85)' : 'rgba(90,50,30,.85)', 7);
+    tag(ctx, x, ET + 30, 'C', false);
+  }
+}
+function tag(ctx, x, y, s, mystery){
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(ctx, x - 19, y - 12, 40, 28, 8); ctx.fill();
+  var g = ctx.createLinearGradient(0, y - 14, 0, y + 14);
+  g.addColorStop(0, mystery ? '#7a5c1c' : '#2c5282'); g.addColorStop(1, mystery ? '#4a360c' : '#1a365d');
+  ctx.fillStyle = g; rr(ctx, x - 20, y - 14, 40, 28, 8); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.stroke();
+  txt(ctx, s, x, y + 1, s.length > 2 ? 13 : 17, '#fff');
+}
+function gasTube(ctx, x, t, bc){
+  ctx.strokeStyle = 'rgba(95,117,145,.85)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x, BT - 34); ctx.lineTo(x, EB - 14); ctx.stroke();
+  ctx.strokeStyle = 'rgba(235,242,250,.95)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x, BT - 34); ctx.lineTo(x, EB - 14); ctx.stroke();
+  for (var i = 0; i < 7; i++){
+    var ph = ((t * 0.7 + i / 7) % 1), y = EB - 14 - ph * (EB - ST - 20), xx = x + Math.sin(t * 3 + i) * 5;
+    bubble(ctx, xx, y, 3 + (i % 3), bc);
+  }
+}
+function bubble(ctx, x, y, r, col){
+  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = 'rgba(60,80,100,.45)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(x - r * 0.35, y - r * 0.35, r * 0.35, 0, Math.PI * 2); ctx.fill();
+}
+function bubbles(ctx, x, t, col, n){
+  for (var i = 0; i < n; i++){
+    var ph = ((t * 0.55 + hash(i * 7)) % 1), y = EB - 10 - ph * (EB - ST - 14), xx = x + (i % 2 ? 12 : -12) + Math.sin(t * 4 + i) * 2;
+    bubble(ctx, xx, y, 2.5 + (i % 3), col);
+  }
+}
+function ionLabel(k){ var e = EL[k]; if (e.kind === 'metal') return e.s + chg(e.n); if (e.kind === 'gas') return 'H⁺'; return HX[k] + '⁻'; }
+function ionsMove(ctx, s, k, role, t){
+  var x = G[s].ex, e = EL[k], dir = s === 'L' ? 1 : -1;
+  var leaving = e.kind === 'hal' ? role === 'ca' : role === 'an';
+  var lab = ionLabel(k), c = e.col ? hexOf(mixc(e.col, 0.85)) : (e.kind === 'gas' ? '#e11d48' : '#64748b');
+  for (var i = 0; i < 5; i++){
+    var ph = (t * 0.22 + i / 5) % 1, y = ST + 30 + i * 26;
+    var f = leaving ? ph : 1 - ph, xx = x + dir * (26 + f * 72);
+    var a = leaving ? 1 - ph : Math.min(1, ph * 3) * (1 - Math.max(0, ph - 0.85) * 6);
+    ctx.globalAlpha = clamp(a, 0, 1);
+    glossBall(ctx, xx, y, 14, c);
+    txt(ctx, lab, xx, y + 1, lab.length > 3 ? 10 : 12, '#fff');
+    ctx.globalAlpha = 1;
+  }
+}
+
+/* ---------- electrons ---------- */
+function wirePath(o){
+  var xa = G[o.anode].ex, xc = G[other(o.anode)].ex;
+  return [[xa, ET - 10], [xa, WY], [xc, WY], [xc, ET - 10]];
+}
+function alongPath(pts, s){
+  var segs = [], tot = 0, i;
+  for (i = 1; i < pts.length; i++){ var l = Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]); segs.push(l); tot += l; }
+  var d = s * tot;
+  for (i = 0; i < segs.length; i++){
+    if (d <= segs[i]){ var f = segs[i] ? d / segs[i] : 0; return {x:pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, y:pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f}; }
+    d -= segs[i];
+  }
+  return {x:pts[pts.length - 1][0], y:pts[pts.length - 1][1]};
+}
+function eOrb(ctx, x, y, a){
+  var g = ctx.createRadialGradient(x, y, 1, x, y, 15);
+  g.addColorStop(0, 'rgba(255,240,140,' + (0.6 * a) + ')'); g.addColorStop(1, 'rgba(255,220,60,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fill();
+  var g2 = ctx.createRadialGradient(x - 2.5, y - 2.5, 1, x, y, 8);
+  g2.addColorStop(0, '#fffbe0'); g2.addColorStop(0.45, '#facc15'); g2.addColorStop(1, '#b45309');
+  ctx.globalAlpha = a; ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+  txt(ctx, 'e⁻', x, y + 0.5, 9.5, '#422006'); ctx.globalAlpha = 1;
+}
+function electrons(ctx, o, t){
+  var pts = wirePath(o), sp = 0.07 + 0.025 * Math.min(Math.abs(o.E), 4), n = 11;
+  var on = clamp((t - o.tRun - 0.7) / 0.5, 0, 1);
+  for (var i = 0; i < n; i++){
+    var s = ((i / n) + t * sp) % 1, q = alongPath(pts, s);
+    if (q.x > 250 && q.x < 390 && Math.abs(q.y - WY) < 2) continue;   /* inside the device */
+    for (var k = 3; k >= 1; k--){ var q2 = alongPath(pts, Math.max(0, s - k * 0.006)); ctx.globalAlpha = on * 0.12 * (4 - k); ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(q2.x, q2.y, 6 - k, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    eOrb(ctx, q.x, q.y, on);
+  }
+  var right = o.anode === 'L';
+  arrowLabel(ctx, right ? (G.L.ex + 250) / 2 + 6 : (390 + G.R.ex) / 2 - 6, WY - 22, right ? 1 : -1);
+}
+function arrowLabel(ctx, x, y, dir){
+  ctx.fillStyle = 'rgba(255,251,235,.92)'; rr(ctx, x - 34, y - 11, 68, 22, 11); ctx.fill();
+  ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.5; ctx.stroke();
+  txt(ctx, dir > 0 ? 'e⁻  →' : '←  e⁻', x, y + 1, 14, '#92400e', 'center', 900);
+}
+
+/* ---------- light bulb + battery ---------- */
+function meter(ctx, x, y, s, col){
+  ctx.font = '900 16px ' + FONT; var w = ctx.measureText(s).width + 20;
+  ctx.fillStyle = '#0f1e33'; rr(ctx, x - w / 2, y - 13, w, 26, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 1; ctx.stroke();
+  txt(ctx, s, x, y + 1, 16, col, 'center', 900);
+}
+function bulbShape(ctx, cx, cy){
+  ctx.beginPath(); ctx.arc(cx, cy, 23, Math.PI * 0.78, Math.PI * 2.22);
+  ctx.quadraticCurveTo(cx + 12, cy + 22, cx + 11, cy + 26); ctx.lineTo(cx - 11, cy + 26); ctx.quadraticCurveTo(cx - 12, cy + 22, cx - 16.5, cy + 16);
+  ctx.closePath();
+}
+function drawBulb(ctx, cx, cy, b, t){
+  /* glow + rays */
+  if (b > 0){
+    var R = 36 + 64 * b, flick = 1 + 0.03 * Math.sin(t * 17);
+    var g = ctx.createRadialGradient(cx, cy, 4, cx, cy, R * flick);
+    g.addColorStop(0, 'rgba(255,247,190,' + (0.95 * b) + ')'); g.addColorStop(0.4, 'rgba(255,214,70,' + (0.45 * b) + ')'); g.addColorStop(1, 'rgba(255,214,70,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * flick, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * 0.25);
+    ctx.strokeStyle = 'rgba(255,200,40,' + (0.55 * b) + ')'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (var i = 0; i < 12; i++){ ctx.rotate(Math.PI / 6); if (Math.sin(i) > -0.2 || i % 3){ ctx.beginPath(); ctx.moveTo(30, 0); ctx.lineTo(30 + 18 * b + (i % 2) * 8 * b, 0); ctx.stroke(); } }
+    ctx.restore(); ctx.lineCap = 'butt';
+  }
+  /* glass */
+  var gg = ctx.createRadialGradient(cx - 8, cy - 9, 2, cx, cy, 26);
+  if (b > 0){ gg.addColorStop(0, '#ffffff'); gg.addColorStop(0.5, 'rgba(255,246,190,' + (0.7 + 0.3 * b) + ')'); gg.addColorStop(1, 'rgba(255,214,100,' + (0.5 + 0.4 * b) + ')'); }
+  else { gg.addColorStop(0, 'rgba(255,255,255,.95)'); gg.addColorStop(0.6, 'rgba(225,235,246,.75)'); gg.addColorStop(1, 'rgba(180,196,214,.8)'); }
+  bulbShape(ctx, cx, cy); ctx.fillStyle = gg; ctx.fill(); ctx.strokeStyle = 'rgba(95,117,145,.9)'; ctx.lineWidth = 2; ctx.stroke();
+  /* filament */
+  ctx.strokeStyle = '#6b7280'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(cx - 6, cy + 26); ctx.lineTo(cx - 7, cy + 2); ctx.moveTo(cx + 6, cy + 26); ctx.lineTo(cx + 7, cy + 2); ctx.stroke();
+  ctx.strokeStyle = b > 0 ? '#ff8c00' : '#7a7f86'; ctx.lineWidth = b > 0 ? 2.6 : 1.6;
+  if (b > 0){ ctx.shadowColor = '#ffb703'; ctx.shadowBlur = 10 * b; }
+  ctx.beginPath(); ctx.moveTo(cx - 7, cy + 2);
+  for (var k = 0; k <= 14; k++){ var xx = cx - 7 + k; ctx.lineTo(xx, cy + 2 + (k % 2 ? -4 : 0)); }
+  ctx.stroke(); ctx.shadowBlur = 0;
+  ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.ellipse(cx - 10, cy - 10, 4, 8, -0.6, 0, Math.PI * 2); ctx.fill();
+  /* screw base */
+  for (var j = 0; j < 4; j++){
+    var bg = ctx.createLinearGradient(cx - 12, 0, cx + 12, 0);
+    bg.addColorStop(0, '#7b8492'); bg.addColorStop(0.45, '#e6eaef'); bg.addColorStop(1, '#6b7482');
+    ctx.fillStyle = bg; rr(ctx, cx - 12 + (j % 2), cy + 26 + j * 5, 24 - (j % 2) * 2, 5, 2); ctx.fill();
+  }
+  ctx.fillStyle = '#1f2937'; ctx.beginPath(); ctx.moveTo(cx - 8, cy + 46); ctx.lineTo(cx + 8, cy + 46); ctx.lineTo(cx + 4, cy + 52); ctx.lineTo(cx - 4, cy + 52); ctx.fill();
+}
+function drawBattery(ctx, cx, cy, plusLeft, pulse){
+  /* red glow */
+  var gr = ctx.createRadialGradient(cx, cy, 10, cx, cy, 80);
+  gr.addColorStop(0, 'rgba(239,68,68,' + (0.25 + 0.2 * pulse) + ')'); gr.addColorStop(1, 'rgba(239,68,68,0)');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, 80, 0, Math.PI * 2); ctx.fill();
+  var L = cx - 62, W = 124, H = 42, top = cy - H / 2;
+  /* body (cylinder) */
+  var body = ctx.createLinearGradient(0, top, 0, top + H);
+  body.addColorStop(0, '#4b5563'); body.addColorStop(0.25, '#9ca3af'); body.addColorStop(0.45, '#374151'); body.addColorStop(1, '#111827');
+  ctx.fillStyle = body; rr(ctx, L, top, W, H, 10); ctx.fill();
+  /* + band */
+  var band = ctx.createLinearGradient(0, top, 0, top + H);
+  band.addColorStop(0, '#9a3412'); band.addColorStop(0.25, '#fdba74'); band.addColorStop(0.45, '#ea580c'); band.addColorStop(1, '#7c2d12');
+  ctx.fillStyle = band; rr(ctx, plusLeft ? L : L + W - 38, top, 38, H, 10); ctx.fill();
+  /* metal caps */
+  var cap = ctx.createLinearGradient(0, top, 0, top + H);
+  cap.addColorStop(0, '#9ca3af'); cap.addColorStop(0.3, '#f3f4f6'); cap.addColorStop(1, '#6b7280');
+  ctx.fillStyle = cap;
+  if (plusLeft){ rr(ctx, L - 9, cy - 9, 11, 18, 3); ctx.fill(); rr(ctx, L + W - 3, cy - 17, 5, 34, 2); ctx.fill(); }
+  else { rr(ctx, L + W - 2, cy - 9, 11, 18, 3); ctx.fill(); rr(ctx, L - 2, cy - 17, 5, 34, 2); ctx.fill(); }
+  txt(ctx, '+', plusLeft ? L + 19 : L + W - 19, cy + 1, 28, '#fff', 'center', 900);
+  txt(ctx, '−', plusLeft ? L + W - 15 : L + 15, cy + 1, 30, '#fff', 'center', 900);
+  txt(ctx, 'BATTERY', plusLeft ? L + 70 : L + W - 70, cy + 1, 12, '#fde68a', 'center', 900);
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; rr(ctx, L, top, W, H, 10); ctx.stroke();
+}
+function device(ctx, o, t){
+  var d = o.dev || 'none';
+  if (d === 'none') return;
+  var dropping = hasRun(o) && (d === 'bulb' || d === 'battery');
+  var dy = dropping ? -80 * (1 - ease((t - o.tRun) / 0.6)) : 0;
+  if (d === 'gap'){
+    ctx.setLineDash([6, 5]); ctx.strokeStyle = '#8a95a1'; ctx.lineWidth = 2.5; rr(ctx, 294, WY - 24, 52, 48, 10); ctx.stroke(); ctx.setLineDash([]);
+    ['#5b6470'].forEach(function(c){ ctx.fillStyle = c; ctx.beginPath(); ctx.arc(290, WY, 5, 0, Math.PI * 2); ctx.arc(350, WY, 5, 0, Math.PI * 2); ctx.fill(); });
+    if (hasRun(o) && o.E === 0) meter(ctx, 320, WY, '0.00 V', '#cbd5e1');
+    else txt(ctx, '?', 320, WY + 2, 26, '#8a95a1');
+    return;
+  }
+  ctx.save(); ctx.translate(0, dy);
+  if (d === 'bulb'){
+    var lit = hasRun(o) && o.E > 0 ? clamp((t - o.tRun - 0.7) / 0.6, 0, 1) : 0;
+    var b = lit * clamp(0.3 + o.E / 3.2, 0.3, 1);
+    /* socket */
+    ctx.fillStyle = '#374151'; rr(ctx, 290, WY - 5, 60, 10, 4); ctx.fill();
+    ctx.save(); ctx.translate(320, WY - 4); ctx.scale(0.74, 0.74); drawBulb(ctx, 0, -52, b, t); ctx.restore();
+    if (lit > 0) meter(ctx, 410, WY - 36, fmtV(o.E) + ' V', '#4ade80');
+  } else {
+    drawBattery(ctx, 320, WY, o.anode !== 'R', 0.5 + 0.5 * Math.sin(t * 5));
+    if (hasRun(o)) meter(ctx, 470, WY - 34, 'needs ≥ ' + absV(o.E) + ' V', '#fca5a5');
+  }
+  ctx.restore();
+}
+function bolt(ctx, x, y, s, col){
+  ctx.fillStyle = col; ctx.beginPath();
+  ctx.moveTo(x + 2 * s, y - 7 * s); ctx.lineTo(x - 4 * s, y + 1 * s); ctx.lineTo(x, y + 1 * s); ctx.lineTo(x - 2 * s, y + 7 * s); ctx.lineTo(x + 4 * s, y - 1 * s); ctx.lineTo(x, y - 1 * s); ctx.closePath(); ctx.fill();
+}
+function energyBadge(ctx, o, t){
+  if (!hasRun(o) || !o.E || (t - o.tRun) < 0.6) return;
+  var out = o.E > 0, msg = out ? 'ELECTRICITY OUT' : 'ENERGY REQUIRED (electricity IN)';
+  ctx.font = '900 15px ' + FONT;
+  var w = ctx.measureText(msg).width + 40, y = WY + 22;
+  ctx.fillStyle = 'rgba(0,0,0,.15)'; rr(ctx, 320 - w / 2 + 2, y + 2, w, 26, 13); ctx.fill();
+  var g = ctx.createLinearGradient(0, y, 0, y + 26);
+  g.addColorStop(0, out ? '#22a04b' : '#dc2626'); g.addColorStop(1, out ? '#15803d' : '#991b1b');
+  ctx.fillStyle = g; rr(ctx, 320 - w / 2, y, w, 26, 13); ctx.fill();
+  bolt(ctx, 320 - w / 2 + 15, y + 13, 1.2, '#fde047');
+  txt(ctx, msg, 320 + 9, y + 13.5, 15, '#fff', 'center', 900);
+}
+
+/* ---------- labels under the beakers ---------- */
+function underLabel(ctx, s, o){
+  var k = o[s]; if (!k) return;
+  var cx = (G[s].b0 + G[s].b1) / 2;
+  if (o.labels && o.anode){
+    var an = s === o.anode, word = an ? 'ANODE' : 'CATHODE';
+    ctx.font = '900 18px ' + FONT; var w = ctx.measureText(word).width + 28;
+    var g = ctx.createLinearGradient(0, BB + 12, 0, BB + 38);
+    g.addColorStop(0, an ? '#ea580c' : '#2563eb'); g.addColorStop(1, an ? '#c2410c' : '#1d4ed8');
+    ctx.fillStyle = g; rr(ctx, cx - w / 2, BB + 13, w, 26, 13); ctx.fill();
+    txt(ctx, word, cx, BB + 26.5, 18, '#fff', 'center', 900);
+    if (o.labels === 'short') return;
+    var what = isXs(o, s) ? (an ? 'oxidized' : 'reduced') : an ? 'oxidized · ' + anodeDoes(k) : 'reduced · ' + cathodeDoes(k);
+    txt(ctx, what, cx, BB + 50, 15, '#26303a', 'center', 700);
+  } else if (o.hint){
+    txt(ctx, s === 'L' ? 'LEFT: dissolves' : 'RIGHT: gets plated', cx, BB + 26, 16, s === 'L' ? '#c2410c' : '#1d4ed8', 'center', 800);
+  }
+}
+
+/* ---------- tappable arrows (kept for possible Guided use) ---------- */
+var ARROWS = {wR:{x:198, y:WY, dir:1, br:false}, wL:{x:442, y:WY, dir:-1, br:false}, bR:{x:282, y:BRT, dir:1, br:true}, bL:{x:358, y:BRT, dir:-1, br:true}};
+function tapArrows(ctx, o, t){
+  var pulse = 0.5 + 0.5 * Math.sin(t * 5);
+  Object.keys(ARROWS).forEach(function(id){
+    var A = ARROWS[id], sel = o.sel && o.sel.arrow === id, res = o.res && o.res.arrow && sel ? o.res.arrow : null;
+    ctx.fillStyle = res === 'ok' ? '#dcfce7' : res === 'bad' ? '#fee2e2' : '#fff';
+    ctx.strokeStyle = res === 'ok' ? '#15803d' : res === 'bad' ? '#b3261e' : 'rgba(242,157,18,' + (0.6 + 0.4 * pulse) + ')';
+    ctx.lineWidth = 4; rr(ctx, A.x - 27, A.y - 19, 54, 38, 10); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#1f3a5f'; ctx.fillStyle = '#1f3a5f'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(A.x - 14 * A.dir, A.y); ctx.lineTo(A.x + 6 * A.dir, A.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(A.x + 15 * A.dir, A.y); ctx.lineTo(A.x + 3 * A.dir, A.y - 9); ctx.lineTo(A.x + 3 * A.dir, A.y + 9); ctx.closePath(); ctx.fill();
+    ctx.lineCap = 'butt';
+  });
+}
+function hitArrow(pt){
+  var hit = null;
+  Object.keys(ARROWS).forEach(function(id){ var A = ARROWS[id]; if (Math.abs(pt.x - A.x) <= 34 && Math.abs(pt.y - A.y) <= 26) hit = id; });
+  return hit;
+}
+function hitElectrode(pt){
+  var hit = null;
+  ['L','R'].forEach(function(s){ var x = G[s].ex; if (Math.abs(pt.x - x) <= 52 && pt.y >= ET - 20 && pt.y <= EB + 20) hit = s; if (Math.abs(pt.x - (G[s].b0 + G[s].b1) / 2) <= 110 && pt.y > BB + 2) hit = s; });
+  return hit;
+}
+function elecRing(ctx, s, col, t, dashed){
+  var x = G[s].ex;
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 4; if (dashed) ctx.setLineDash([8, 6]); ctx.lineDashOffset = -t * 20;
+  rr(ctx, x - 40, ET - 22, 80, EB - ET + 38, 16); ctx.stroke(); ctx.restore();
+}
+function highlight(ctx, o, t, p){
+  var pulse = 0.55 + 0.45 * Math.sin(t * 4);
+  if (o.hl === 'tapelec'){ ['L','R'].forEach(function(s){ elecRing(ctx, s, 'rgba(242,157,18,' + pulse + ')', t, true); }); return; }
+  if (!o.anode) return;
+  var a = o.anode, c = other(a);
+  if (o.hl === 'anode' || o.hl === 'both') elecRing(ctx, a, 'rgba(194,65,12,' + pulse + ')', t);
+  if (o.hl === 'cathode' || o.hl === 'both') elecRing(ctx, c, 'rgba(29,78,216,' + pulse + ')', t);
+  if (o.hl === 'mass'){
+    elecRing(ctx, a, 'rgba(194,65,12,' + pulse + ')', t); elecRing(ctx, c, 'rgba(29,78,216,' + pulse + ')', t);
+    calloutTxt(ctx, 'thins ↓', G[a].ex + (a === 'L' ? 66 : -66), ST + 22, '#c2410c');
+    calloutTxt(ctx, 'plated ↑', G[c].ex + (c === 'L' ? 68 : -68), ST + 22, '#1d4ed8');
+  }
+  if (o.hl === 'flow'){
+    ctx.save(); ctx.strokeStyle = 'rgba(250,204,21,' + (0.55 * pulse) + ')'; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    var pts = wirePath(o); ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke(); ctx.restore();
+  }
+}
+function calloutTxt(ctx, s, x, y, col){
+  ctx.font = '900 15px ' + FONT; var w = ctx.measureText(s).width + 16;
+  ctx.fillStyle = 'rgba(255,255,255,.92)'; rr(ctx, x - w / 2, y - 12, w, 24, 12); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+  txt(ctx, s, x, y + 1, 15, col);
+}
+/* a still (non-animated) drawing for small figures */
+function stillCell(id, o){
+  var cv = document.getElementById(id); if (!cv) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  cv.width = CW * dpr; cv.height = CH * dpr;
+  var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawCell(ctx, o, 5);
+}
+
+/* ===================================================================
+   APP SHELL: tabs, render, events
+   =================================================================== */
+var ACT = {};
+var VIEW = {};   /* per-tab renderers */
+function render(){
+  closeModal();
+  if (!unlocked(S.tab)) S.tab = 'learn';
+  renderTabs();
+  MAIN.className = S.tab === 'quiz' ? 'noser' : S.tab === 'lab' ? 'lab' : '';
+  LABBAR.className = S.tab === 'lab' ? 'on' : '';
+  if (S.tab !== 'lab') LABBAR.innerHTML = '';
+  ANIM = null;
+  VIEW[S.tab]();
+}
+function goTab(t){
+  if (!unlocked(t)){ toast('🔒 ' + LOCKMSG[t] + ' first'); return; }
+  S.tab = t; save(); render(); LEFT.scrollTop = 0; RIGHT.scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+ACT.tab = function(a){ goTab(a); };
+ACT.close = function(){ closeModal(); };
+ACT.reset = function(){
+  modal('<h3>↺ Start over?</h3><p>This erases all progress for this activity on this device.</p><div class="mbtns"><button class="big" style="background:#b3261e" data-act="resetyes">Yes, start over</button><button class="big ghost" data-act="close">Cancel</button></div>');
+};
+ACT.resetyes = function(){
+  try { localStorage.removeItem(KEY); } catch(e){}
+  S = fresh(); if (LEVELQ === 'easy' || LEVELQ === 'hard') S.lab.level = LEVELQ;
+  resetViews(); closeModal(); render(); toast('Progress reset');
+};
+var RESETTERS = [];
+function resetViews(){ RESETTERS.forEach(function(f){ f(); }); }
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  var f = ACT[b.getAttribute('data-act')];
+  if (f){ e.preventDefault(); f(b.getAttribute('data-arg'), b); }
+});
+/* canvas taps (Guided cell diagrams) */
+var CVTAP = null;
+document.addEventListener('pointerdown', function(e){
+  if (!CVTAP || !ANIM || e.target !== ANIM.cv) return;
+  var pt = cvPoint(ANIM.cv, e, ANIM.W, ANIM.H);
+  CVTAP(pt);
+});
+var rzT = null, lastW = window.innerWidth;
+window.addEventListener('resize', function(){
+  clearTimeout(rzT);
+  rzT = setTimeout(function(){ var w = window.innerWidth; if ((w <= 1100) !== (lastW <= 1100) || (w <= 900) !== (lastW <= 900)){ lastW = w; render(); } else lastW = w; }, 200);
+});
+
+/* ===================================================================
+   1) LEARN — 9 tap-through stops, each with an animation
+   =================================================================== */
+var ZNCU = cell('Zn','Cu'), CUZN = cell('Cu','Zn');
+var STOPS = [
+  {t:'Redox = electrons move', scene:'transfer', ser:{a:'Zn', c:'Cu'},
+   html:'<p class="teach">You have seen this <b>single replacement</b>: drop a zinc strip into blue copper(II) sulfate and copper metal coats the zinc.</p>' +
+     '<div class="gray"><div class="t">Single replacement</div><div class="eq sm">Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)</div></div>' +
+     '<p class="teach">Zoom in ' + '<span class="where"></span>: each <b>Zn atom hands 2 electrons (e⁻)</b> to a <b>Cu²⁺ ion</b>. The zinc becomes a Zn²⁺ ion and floats away. The Cu²⁺ becomes a copper atom and sticks to the strip. The SO₄²⁻ ions just watch (spectators).</p>' +
+     '<div class="keybox"><b>Redox</b> = a reaction where <b>electrons move</b> from one substance to another.</div>' +
+     '<div class="gray"><div class="t">Without the spectator ions</div>' + eqHTML(ZNCU, {sm:true}) + '</div>',
+   q:{q:'Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)<br>What moves from the zinc atoms to the copper ions?', opts:[
+     {t:'Electrons (e⁻)', ok:1, why:'Redox reactions move electrons from one substance to another.'},
+     {t:'Protons', why:'Protons stay locked in the nucleus. Redox moves <b>electrons</b>.'},
+     {t:'SO₄²⁻ ions', why:'SO₄²⁻ is a spectator — it doesn\'t change. Watch the yellow <b>e⁻</b> dots.'},
+     {t:'Neutrons', why:'Neutrons stay in the nucleus. Redox moves <b>electrons</b>.'}]}},
+  {t:'OIL RIG: oxidized vs reduced', scene:'charge', ser:{a:'Zn', c:'Cu'},
+   html:'<div class="mnem"><div class="o">OIL<small>Oxidation Is Losing e⁻</small></div><div class="r">RIG<small>Reduction Is Gaining e⁻</small></div></div>' +
+     '<p class="teach">Or: <b>LEO</b> the lion says <b>GER</b> (Lose Electrons = Oxidation, Gain Electrons = Reduction).</p>' +
+     '<p class="teach"><span class="ox1">Zn loses 2 e⁻ → Zn is OXIDIZED.</span> Its charge goes <b>UP</b>: 0 → +2.<br><span class="red1">Cu²⁺ gains 2 e⁻ → Cu²⁺ is REDUCED.</span> Its charge goes <b>DOWN</b>: +2 → 0.</p>' +
+     '<div class="keybox">"Reduced" means the <b>CHARGE goes DOWN</b> — not that it got smaller! Electrons are negative, so gaining them lowers the charge. (The Cu atom is actually <i>bigger</i> than the Cu²⁺ ion.)</div>',
+   q:{q:'In the animation, Cu²⁺ gains 2 electrons and becomes Cu. The Cu²⁺ is…', opts:[
+     {t:'Reduced', ok:1, why:'It GAINS electrons (RIG) and its charge goes DOWN: +2 → 0.'},
+     {t:'Oxidized', why:'"Gaining" can sound like oxidizing, but it\'s backwards. <b>OIL RIG</b>: Oxidation Is Losing. Cu²⁺ gains → reduced.'},
+     {t:'Neither', why:'It gained electrons, so something happened: Reduction Is Gaining → <b>reduced</b>.'}]}},
+  {t:'Oxidizing agent vs reducing agent', scene:'agents', ser:{a:'Zn', c:'Cu'},
+   html:'<p class="teach">An <b>agent</b> is the one that <b>causes</b> something to happen to the <i>other</i> substance.</p>' +
+     '<p class="teach">Zn <b>gives</b> its electrons to Cu²⁺, so Zn makes Cu²⁺ get reduced → <b>Zn is the REDUCING agent</b> (and Zn itself is oxidized).</p>' +
+     '<p class="teach">Cu²⁺ <b>takes</b> electrons from Zn, so Cu²⁺ makes Zn get oxidized → <b>Cu²⁺ is the OXIDIZING agent</b> (and Cu²⁺ itself is reduced).</p>' +
+     '<table class="dtab"><tr><th>Substance</th><th>What happens to it</th><th>It is the…</th></tr>' +
+     '<tr><td><b>Zn</b></td><td class="ox1">oxidized (loses e⁻)</td><td><b>reducing agent</b></td></tr>' +
+     '<tr><td><b>Cu²⁺</b></td><td class="red1">reduced (gains e⁻)</td><td><b>oxidizing agent</b></td></tr></table>' +
+     '<div class="keybox">Trick: the agent is the <b>OPPOSITE</b> of what happens to it. Gets reduced → oxidizing agent.</div>',
+   q:{q:'In the animation: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)<br>Which is the OXIDIZING agent?', opts:[
+     {t:'Cu²⁺', ok:1, why:'Cu²⁺ takes Zn\'s electrons (gets reduced), so it is the oxidizing agent.'},
+     {t:'Zn', why:'Swapped! Zn loses electrons (is oxidized), so it is the <b>reducing</b> agent. The oxidizing agent is the one that gets reduced: <b>Cu²⁺</b>.'},
+     {t:'Zn²⁺', why:'Zn²⁺ is a product. Agents are reactants (left of the arrow). Which reactant gets reduced?'},
+     {t:'Cu', why:'Cu is a product. Agents are reactants (left of the arrow). Which reactant gets reduced?'}]}},
+  {t:'Oxidation numbers & half reactions', scene:'oxnum', ser:{a:'Zn', c:'Cu'}, show:true,
+   html:'<p class="teach"><span class="badge2">JUST LOOK — NOT ON THE QUIZ</span></p>' +
+     '<p class="teach">Chemists write a small <b>oxidation number</b> above each atom. An element by itself = <b>0</b>. A simple ion = <b>its charge</b>.</p>' +
+     '<div class="gray">' + eqHTML(ZNCU, {ox:true}) + '<div class="note" style="text-align:center;margin-top:4px"><span class="ox1">Zn: 0 → +2 (up = oxidized)</span> · <span class="red1">Cu: +2 → 0 (down = reduced)</span></div></div>' +
+     '<p class="teach"><b>Half reactions</b> split the reaction into the electron-losing half and the electron-gaining half:</p>' +
+     '<div class="gray">' + halvesHTML(ZNCU) + '</div>' +
+     '<p class="teach">Electrons lost = electrons gained (2 = 2).</p>'},
+  {t:'Two beakers + a wire = electricity', scene:'split', ser:{a:'Zn', c:'Cu'},
+   html:'<p class="teach">In ONE beaker, electrons jump straight from Zn to Cu²⁺. You only get a little heat.</p>' +
+     '<p class="teach">Now <b>split it</b>: Zn in ZnSO₄ in one beaker, Cu in CuSO₄ in another, joined by a <b>wire</b>. The electrons must travel through the wire to reach the Cu²⁺. <b>Moving electrons = electricity!</b></p>' +
+     '<div class="keybox">A cell needs:<br>① two metals, each in a solution of its own salt<br>② a <b>wire</b> — electrons travel here<br>③ a <b>salt bridge</b> — <b>ions</b> move here to keep the charges balanced</div>' +
+     '<p class="teach"><b>Electrons NEVER go through the salt bridge.</b> Only ions do.</p>',
+   q:{q:'A cell has two beakers joined by a wire and a salt bridge. What moves through the <b>salt bridge</b>?', opts:[
+     {t:'Ions', ok:1, why:'The salt bridge carries ions (here K⁺ and NO₃⁻) to keep each beaker\'s charges balanced.'},
+     {t:'Electrons', why:'Electrons only travel through the <b>wire</b>. The salt bridge carries <b>ions</b>.'},
+     {t:'Metal atoms', why:'Metal atoms stay in the electrodes or plate out. The salt bridge carries <b>ions</b>.'},
+     {t:'Nothing', why:'Watch the + and − dots in the bridge: <b>ions</b> move through it.'}]}},
+  {t:'AN OX and RED CAT', scene:'anox', ser:{a:'Zn', c:'Cu'},
+   html:'<div class="mnem"><div class="o">AN OX<small>ANode = OXidation</small></div><div class="r">RED CAT<small>REDuction = CAThode</small></div></div>' +
+     '<p class="teach">Zn is oxidized, so the <b>zinc electrode is the ANODE</b>. Cu²⁺ is reduced on the copper, so the <b>copper electrode is the CATHODE</b>.</p>' +
+     '<p class="teach">Electrons flow through the <b>wire</b> from <b>anode → cathode</b> (A before C, like the alphabet).</p>' +
+     '<div class="keybox"><span class="ox1">The ANODE dissolves</span> — its atoms leave as ions, so it <b>loses mass</b>.<br><span class="red1">The CATHODE gets plated</span> — new metal sticks on, so it <b>gains mass</b>.</div>' +
+     '<p class="teach">Watch the blue fade: Cu²⁺ ions leave the solution as they plate out as copper.</p>',
+   q:{q:'In the zinc–copper cell, Zn is oxidized and Cu²⁺ is reduced.<br>Which electrode gets heavier (plated)?', opts:[
+     {t:'The cathode (Cu)', ok:1, why:'RED CAT: Cu²⁺ is reduced at the cathode and copper plates onto it.'},
+     {t:'The anode (Zn)', why:'Swapped! The anode <b>dissolves</b> (loses mass). The <b>cathode</b> gets plated.'},
+     {t:'Both get heavier', why:'One loses mass and one gains: the anode dissolves, the <b>cathode</b> gets plated.'},
+     {t:'Neither changes', why:'Watch the electrodes: the anode thins and the <b>cathode</b> gets a coating.'}]}},
+  {t:'Use the series: will a bulb light?', scene:'out', ser:{a:'Zn', c:'Cu', arrow:true},
+   html:'<p class="teach">The <b>activity series</b> ' + '<span class="serwhere"></span> lists metals from most easily oxidized (top) to least.</p>' +
+     '<div class="keybox">If the metal that <b>DISSOLVES</b> is <b>HIGHER</b> on the series than the metal that gets <b>PLATED</b>, the reaction <b>GIVES electricity</b> → 💡 a lightbulb lights. (The arrow points <b>DOWN</b> the series.)</div>' +
+     '<p class="teach">How much voltage? Use the E° values:</p><div class="gray">' + calcHTML(ZNCU) + '</div>' +
+     '<p class="teach"><b>Positive</b> = electricity comes <b>OUT</b>. That\'s a battery cell!</p>',
+   q:{q:'In the animation, Zn dissolves and Cu gets plated. Zn is HIGHER on the series. What happens?', opts:[
+     {t:'💡 The bulb lights — it GIVES electricity', ok:1, why:'Dissolving metal is higher → positive voltage. E°cell = 0.34 − (−0.76) = +1.10 V.'},
+     {t:'🔋 It needs a battery to push it', why:'The dissolving metal (Zn) is HIGHER, so the arrow points DOWN the series: positive voltage → it <b>gives</b> electricity.'}]}},
+  {t:'Flip it: it needs electricity in', scene:'in', ser:{a:'Cu', c:'Zn', arrow:true},
+   html:'<p class="teach">Swap them: now <b>Cu dissolves</b> and <b>Zn gets plated</b>.</p><div class="gray">' + calcHTML(CUZN) + '</div>' +
+     '<div class="keybox"><b>Negative</b> = it will NOT happen by itself. A 🔋 battery of <b>at least 1.10 V</b> must push the electrons. (The arrow points <b>UP</b> the series.)</div>' +
+     '<p class="teach">Using a battery to force a metal to plate is <b>electroplating</b>: silver-plated jewelry, shiny chrome, gold-plated connectors. <b>Recharging</b> a battery works the same way — you push electricity back in.</p>' +
+     '<p class="teach">Still AN OX / RED CAT: the Cu anode dissolves and the Zn cathode gets plated.</p>',
+   q:{q:'In the animation, Cu dissolves and Zn gets plated. Cu is LOWER on the series than Zn. What is needed?', opts:[
+     {t:'🔋 A battery to push electricity in', ok:1, why:'Dissolving metal is lower → negative voltage. E°cell = −0.76 − 0.34 = −1.10 V, so it needs at least 1.10 V.'},
+     {t:'💡 Nothing — the bulb lights', why:'Cu is LOWER than Zn, so the arrow points UP the series: negative voltage → it <b>needs</b> a battery.'}]}},
+  {t:'Farther apart = more volts', scene:'bars', ser:{a:'Mg', c:'Ag', arrow:true},
+   html:'<p class="teach">The <b>farther apart</b> two metals are on the series, the <b>bigger the voltage</b>:</p>' +
+     '<div class="keybox">💡 more electricity <b>out</b> (brighter bulb) when the dissolving metal is higher, or<br>🔋 more electricity you must <b>put in</b> when it\'s lower.</div>' +
+     '<p class="teach">Magnesium (near the top) and silver (near the bottom) are far apart: Mg → Ag gives 0.80 − (−2.37) = <b>+3.17 V</b>. Lead and copper are close together: only <b>+0.47 V</b>.</p>',
+   q:{q:'Look at the bars in the animation. Which pair gives the MOST voltage? (first metal dissolves, second gets plated)', opts:[
+     {t:'Mg → Ag', ok:1, why:'They are farthest apart on the series: 0.80 − (−2.37) = +3.17 V.'},
+     {t:'Zn → Cu', why:'Zn and Cu give +1.10 V. Find the pair that is <b>farthest apart</b> on the series.'},
+     {t:'Fe → Ni', why:'Fe and Ni are close together: only +0.19 V. Find the pair <b>farthest apart</b>.'},
+     {t:'Pb → Cu', why:'Pb and Cu give only +0.47 V. Find the pair <b>farthest apart</b>.'}]}}
+];
+var LV = {pick:null, wrong:{}};
+RESETTERS.push(function(){ LV = {pick:null, wrong:{}}; });
+VIEW.learn = function(){
+  renderLearnLeft();
+  var st = STOPS[S.learn.cur];
+  SER.innerHTML = seriesHTML({keys:SER_ALL, a:st.ser.a, c:st.ser.c, arrow:!!st.ser.arrow});
+  RIGHT.innerHTML = '<div class="panel"><div class="vis"><div class="cv"><canvas id="lcv" aria-label="Animation: ' + esc(st.t) + '"></canvas></div><div class="cap" id="lcap"></div></div></div>';
+  mountCanvas('lcv', CW, CH, SCENES[st.scene]);
+  document.getElementById('lcap').innerHTML = CAPS[st.scene] || '';
+};
+function renderLearnLeft(){
+  var i = S.learn.cur, st = STOPS[i];
+  var pills = '<div class="pills"><span class="lbl">Stop</span>' + STOPS.map(function(s, j){
+    var can = UNLOCK || j === 0 || S.learn.done[j - 1] || S.learn.done[j];
+    return '<button class="pill' + (j === i ? ' cur' : '') + (S.learn.done[j] ? ' done' : '') + '" data-act="lstop" data-arg="' + j + '"' + (can ? '' : ' disabled') + '>' + (S.learn.done[j] ? '✓' : j + 1) + '</button>';
+  }).join('') + '</div>';
+  var h = pills + '<h2 class="st">' + (i + 1) + '. ' + st.t + '</h2>' + st.html.replace('<span class="where"></span>', where()).replace('<span class="serwhere"></span>', narrow() || window.innerWidth <= 1100 ? '(above)' : '(left)');
+  if (st.q){
+    var done = S.learn.done[i];
+    var opts = '<div class="col1">' + st.q.opts.map(function(o, j){
+      var cls = 'opt' + ((done && o.ok) || LV.pick === j && o.ok ? ' right' : LV.wrong[j] ? ' wrong' : '');
+      return '<button class="' + cls + '" data-act="lopt" data-arg="' + j + '"' + (done ? ' disabled' : '') + '>' + o.t + '</button>';
+    }).join('') + '</div>';
+    var fb = null;
+    if (done){ var okO = st.q.opts.filter(function(o){ return o.ok; })[0]; fb = {ok:1, title:'Correct!', why:' ' + okO.why}; }
+    else if (LV.last !== undefined && LV.last !== null && LV.wrong[LV.last]) fb = {ok:0, title:'Not quite.', why:' ' + st.q.opts[LV.last].why + ' Try again.'};
+    h += qbox('CHECK YOURSELF', st.q.q, '', opts, fbHTML(fb));
+  } else {
+    h += '<div class="nextrow">' + (S.learn.done[i] ? '<span class="partdone"><b>✓ Done</b></span>' : '<button class="big green" data-act="lgot">✓ Got it</button>') + '</div>';
+  }
+  h += '<div class="nextrow">' + (i > 0 ? '<button class="big ghost" data-act="lstop" data-arg="' + (i - 1) + '">◀ Back</button>' : '') +
+    (i < NSTOP - 1 ? '<button class="big' + (S.learn.done[i] ? ' glow' : '') + '" data-act="lstop" data-arg="' + (i + 1) + '"' + (S.learn.done[i] || UNLOCK ? '' : ' disabled') + '>Next stop ▶</button>'
+      : (pct('learn') === 100 ? '<button class="big green glow" data-act="tab" data-arg="guided">Go to Guided Practice ▶</button>' : '')) + '</div>';
+  LEFT.innerHTML = '<div class="panel">' + h + '</div>';
+}
+ACT.lstop = function(a){ S.learn.cur = +a; LV = {pick:null, wrong:{}}; save(); render(); LEFT.scrollTop = 0; };
+ACT.lopt = function(a){
+  var st = STOPS[S.learn.cur], j = +a, o = st.q.opts[j];
+  LV.last = j;
+  if (o.ok){ LV.pick = j; S.learn.done[S.learn.cur] = 1; save(); if (pct('learn') === 100) toast('🎉 Learn complete! Guided Practice is unlocked.'); }
+  else LV.wrong[j] = 1;
+  renderLearnLeft(); renderTabs();
+};
+ACT.lgot = function(){ S.learn.done[S.learn.cur] = 1; save(); renderLearnLeft(); renderTabs(); };
+
+/* ---------- captions under the Learn animations ---------- */
+var CAPS = {
+  transfer:'Zoomed in: each <b>Zn atom</b> gives <b>2 e⁻</b> to a <b>Cu²⁺ ion</b>. Zn²⁺ floats away; Cu sticks to the strip.',
+  charge:'Zn <b class="ox1">loses</b> 2 e⁻ → charge goes <b>UP</b> (oxidized). Cu²⁺ <b class="red1">gains</b> 2 e⁻ → charge goes <b>DOWN</b> (reduced).',
+  agents:'The <b>reducing agent</b> (Zn) gives the electrons away. The <b>oxidizing agent</b> (Cu²⁺) takes them.',
+  oxnum:'Oxidation numbers up = oxidized · down = reduced. (Display only.)',
+  split:'One beaker → just heat. Two beakers + a wire → the electrons travel through the wire = electricity.',
+  anox:'Electrons: anode → wire → cathode. Ions: through the salt bridge. The anode thins; the cathode gets plated.',
+  out:'Zn dissolves, Cu plates: <b class="pos">+1.10 V</b> → electricity OUT 💡',
+  'in':'Cu dissolves, Zn plates: <b class="neg">−1.10 V</b> → a battery must push at least 1.10 V IN 🔋',
+  bars:'Farther apart on the series = more volts (brighter bulb).'
+};
+
+/* ---------- Learn animations ---------- */
+var SCENES = {};
+function atomBall(ctx, x, y, r, col, label, lc){
+  var g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.15, x, y, r);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(0.25, col); g.addColorStop(1, shade(col.charAt(0) === '#' ? col : '#888888', 0.6));
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  if (label) txt(ctx, label, x, y + 1, r > 28 ? 18 : r > 18 ? 15 : 12, lc || '#111');
+}
+function eDot(ctx, x, y){
+  ctx.save(); ctx.translate(x, y); ctx.scale(1.35, 1.35); eOrb(ctx, 0, 0, 1); ctx.restore();
+}
+function lerp(a, b, f){ return a + (b - a) * f; }
+function transferScene(agents){
+  return function(ctx, t){
+    var D = 3.4, N = 5, T = N * D + 2.5, tt = t % T, RA = 34, RI = 22, slotX = 172;
+    ctx.fillStyle = '#dbe9fb'; ctx.fillRect(0, 0, CW, CH);
+    ctx.fillStyle = 'rgba(60,120,230,.22)'; ctx.fillRect(0, 0, CW, CH);
+    /* zinc lattice */
+    ctx.fillStyle = '#c3cbd3'; ctx.fillRect(0, 0, 138, CH);
+    var slots = [];
+    for (var r = 0; r < 5; r++){
+      var y = 48 + r * 82;
+      atomBall(ctx, 36, y, RA, '#a7b2bc', 'Zn'); atomBall(ctx, 104, y, RA, '#a7b2bc', 'Zn');
+      slots.push(y);
+    }
+    var order = [2, 0, 4, 1, 3];
+    /* spectator sulfate ions */
+    for (var s = 0; s < 3; s++){
+      var sx = 380 + 200 * hash(s + 40) + 18 * Math.sin(t * 0.7 + s), sy = 70 + 300 * hash(s + 50) + 14 * Math.cos(t * 0.6 + s * 2);
+      ctx.fillStyle = '#9f7aea'; ctx.beginPath(); ctx.arc(sx, sy, 21, 0, Math.PI * 2); ctx.fill(); txt(ctx, 'SO₄²⁻', sx, sy + 1, 12, '#fff');
+    }
+    for (var j = 0; j < order.length; j++){
+      var sy0 = slots[order[j]], u = tt - j * D;
+      var fx = 330 + 260 * hash(j + 1) + 10 * Math.sin(t + j), fy = 50 + 330 * hash(j + 11) + 10 * Math.cos(t * 0.8 + j);
+      var ex = 300 + 280 * hash(j + 21), ey = 40 + 340 * hash(j + 31);
+      if (u < 0){
+        atomBall(ctx, slotX, sy0, RA, '#a7b2bc', 'Zn');
+        atomBall(ctx, fx, fy, RI, '#2f6fd6', 'Cu²⁺', '#fff');
+      } else if (u < 1.3){
+        atomBall(ctx, slotX, sy0, RA, '#a7b2bc', 'Zn');
+        var f = ease(u / 1.3); atomBall(ctx, lerp(fx, slotX + 62, f), lerp(fy, sy0, f), RI, '#2f6fd6', 'Cu²⁺', '#fff');
+      } else if (u < 2.2){
+        atomBall(ctx, slotX, sy0, RA, '#a7b2bc', 'Zn');
+        atomBall(ctx, slotX + 62, sy0, RI, '#2f6fd6', 'Cu²⁺', '#fff');
+        for (var k = 0; k < 2; k++){ var f2 = clamp((u - 1.3 - k * 0.25) / 0.55, 0, 1); if (f2 > 0 && f2 < 1) eDot(ctx, lerp(slotX + 10, slotX + 56, f2), sy0 - 16 + k * 32 - Math.sin(f2 * Math.PI) * 20); }
+        if (agents){
+          ctx.fillStyle = 'rgba(255,237,213,.96)'; rr(ctx, slotX - 30, sy0 - 92, 230, 48, 8); ctx.fill(); ctx.strokeStyle = '#c2410c'; ctx.lineWidth = 2; ctx.stroke();
+          txt(ctx, 'Zn = REDUCING agent', slotX + 85, sy0 - 77, 16, '#7c2d12'); txt(ctx, '(gives e⁻, gets oxidized)', slotX + 85, sy0 - 57, 13, '#7c2d12', 'center', 700);
+          ctx.fillStyle = 'rgba(219,234,254,.96)'; rr(ctx, slotX + 10, sy0 + 40, 250, 48, 8); ctx.fill(); ctx.strokeStyle = '#1d4ed8'; ctx.stroke();
+          txt(ctx, 'Cu²⁺ = OXIDIZING agent', slotX + 135, sy0 + 55, 16, '#1e3a8a'); txt(ctx, '(takes e⁻, gets reduced)', slotX + 135, sy0 + 75, 13, '#1e3a8a', 'center', 700);
+        }
+      } else {
+        var f3 = ease((u - 2.2) / 1.1);
+        atomBall(ctx, lerp(slotX + 62, slotX, f3), sy0, lerp(RI, RA, f3), '#c8743f', 'Cu', '#fff');
+        var zx = lerp(slotX, ex, f3), zy = lerp(sy0, ey, f3);
+        if (u > 3.3){ zx += 8 * Math.sin(t * 0.9 + j); zy += 8 * Math.cos(t * 0.7 + j); }
+        atomBall(ctx, zx, zy, lerp(RA, 23, f3), '#cbd5e1', 'Zn²⁺');
+      }
+    }
+    txt(ctx, 'zinc strip', 69, CH - 14, 16, '#1f2937');
+    txt(ctx, 'CuSO₄ solution (blue Cu²⁺ ions)', 440, CH - 14, 16, '#1e3a8a');
+  };
+}
+SCENES.transfer = transferScene(false);
+SCENES.agents = transferScene(true);
+SCENES.charge = function(ctx, t){
+  var T = 7, u = t % T, f = ease((u - 1.2) / 1.6);
+  background(ctx); ctx.fillStyle = 'rgba(255,255,255,.7)'; rr(ctx, 14, 8, CW - 28, CH - 16, 16); ctx.fill();
+  function line(x, title, from, to, col, word){
+    txt(ctx, title, x, 26, 18, col);
+    ctx.strokeStyle = '#9aa6b2'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, 60); ctx.lineTo(x, 380); ctx.stroke();
+    for (var c = -2; c <= 3; c++){ var y = 300 - c * 50; ctx.beginPath(); ctx.moveTo(x - 10, y); ctx.lineTo(x + 10, y); ctx.stroke(); txt(ctx, (c > 0 ? '+' : c < 0 ? '−' : '') + Math.abs(c), x - 30, y, 16, '#3b4652'); }
+    txt(ctx, 'charge', x - 30, 50, 12, '#5a6672', 'center', 700);
+    var cy = 300 - lerp(from, to, f) * 50;
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x + 14, cy); ctx.lineTo(x + 34, cy - 12); ctx.lineTo(x + 34, cy + 12); ctx.closePath(); ctx.fill();
+    if (u > 2.9){ txt(ctx, word, x + 120, 395, 19, col, 'center', 900); }
+  }
+  line(80, 'Zn → Zn²⁺', 0, 2, '#c2410c', 'UP = OXIDIZED');
+  line(380, 'Cu²⁺ → Cu', 2, 0, '#1d4ed8', 'DOWN = REDUCED');
+  /* particles */
+  var zr = lerp(36, 24, f), cr = lerp(24, 36, f);
+  atomBall(ctx, 215, 200, zr, '#a7b2bc', f > 0.5 ? 'Zn²⁺' : 'Zn');
+  atomBall(ctx, 515, 200, cr, f > 0.5 ? '#c8743f' : '#2f6fd6', f > 0.5 ? 'Cu' : 'Cu²⁺', '#fff');
+  for (var k = 0; k < 2; k++){ var g = clamp((u - 1.2 - k * 0.3) / 1.3, 0, 1); if (g > 0 && g < 1) eDot(ctx, lerp(235, 493, g), 200 - 60 * Math.sin(g * Math.PI) + k * 18); }
+  if (u > 2.9){
+    txt(ctx, 'lost 2 e⁻ — it shrank,', 215, 250, 14, '#7c2d12', 'center', 700); txt(ctx, 'but that is NOT "reduced"', 215, 268, 14, '#7c2d12', 'center', 700);
+    txt(ctx, 'gained 2 e⁻ — it grew,', 515, 250, 14, '#1e3a8a', 'center', 700); txt(ctx, 'but its charge went DOWN', 515, 268, 14, '#1e3a8a', 'center', 700);
+  }
+};
+SCENES.oxnum = function(ctx, t){
+  background(ctx); ctx.fillStyle = 'rgba(255,255,255,.8)'; rr(ctx, 14, 8, CW - 28, CH - 16, 16); ctx.fill();
+  var T = 8, u = t % T;
+  var parts = [['Zn(s)', '0', '#c2410c'], [' + ', null], ['Cu²⁺(aq)', '+2', '#1d4ed8'], [' → ', null], ['Zn²⁺(aq)', '+2', '#c2410c'], [' + ', null], ['Cu(s)', '0', '#1d4ed8']];
+  ctx.font = '800 30px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  var widths = parts.map(function(p){ return ctx.measureText(p[0]).width; }), tot = widths.reduce(function(a, b){ return a + b; }, 0);
+  var x = (CW - tot) / 2, centers = [];
+  parts.forEach(function(p, i){ centers.push(x + widths[i] / 2); txt(ctx, p[0], x + widths[i] / 2, 170, 30, '#15191e'); x += widths[i]; });
+  var shown = 0;
+  [0, 2, 4, 6].forEach(function(i, n){
+    var a = clamp((u - 0.4 - n * 0.6) / 0.4, 0, 1); if (a <= 0) return; shown++;
+    ctx.globalAlpha = a; txt(ctx, parts[i][1], centers[i], 125, 26, '#7e22ce', 'center', 900); ctx.globalAlpha = 1;
+  });
+  if (u > 3.2){
+    ctx.strokeStyle = '#c2410c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(centers[0], 105); ctx.quadraticCurveTo((centers[0] + centers[4]) / 2, 40, centers[4], 105); ctx.stroke();
+    txt(ctx, '0 → +2  UP = oxidized', (centers[0] + centers[4]) / 2, 58, 17, '#c2410c');
+    ctx.strokeStyle = '#1d4ed8'; ctx.beginPath(); ctx.moveTo(centers[2], 198); ctx.quadraticCurveTo((centers[2] + centers[6]) / 2, 262, centers[6], 198); ctx.stroke();
+    txt(ctx, '+2 → 0  DOWN = reduced', (centers[2] + centers[6]) / 2, 246, 17, '#1d4ed8');
+  }
+  if (u > 4.4){
+    txt(ctx, 'Half reactions', CW / 2, 300, 16, '#5a6672');
+    txt(ctx, 'Oxidation:   Zn(s) → Zn²⁺(aq) + 2e⁻', CW / 2, 335, 22, '#c2410c');
+    txt(ctx, 'Reduction:   Cu²⁺(aq) + 2e⁻ → Cu(s)', CW / 2, 372, 22, '#1d4ed8');
+  }
+  txt(ctx, 'DISPLAY ONLY — not on the quiz', CW / 2, 418, 13, '#5a6672', 'center', 800);
+};
+var SPLITO = {L:'Zn', R:'Cu', anode:'L', dev:'bulb', E:ZNCU.E, tRun:0, labels:true};
+SCENES.split = function(ctx, t){
+  var T = 12, u = t % T;
+  if (u < 4.5){
+    background(ctx);
+    G.C = {b0:200, b1:440, ex:300};
+    var o1 = {anode:null, E:0};
+    beakerBack(ctx, 'C', 'Cu', o1, 0);
+    electrode(ctx, 'C', 'Zn', o1, 0, u, false);
+    for (var i = 0; i < 14; i++){ var sx = i % 2 ? 1 : -1; glossBall(ctx, 300 + sx * (16 + hash(i) * 2), ST + 14 + (i >> 1) * 19, 2 + u * 0.9 * (0.6 + hash(i + 9) * 0.5), '#c8743f'); }
+    liquidFront(ctx, 'C', 'Cu', o1, 0, u, false);
+    beakerFront(ctx, 'C', 'Cu', o1);
+    for (var k = 0; k < 4; k++){ var ph = (u * 1.3 + k / 4) % 1; eDot(ctx, 320 + ph * 30, ST + 30 + k * 32); }
+    ctx.strokeStyle = 'rgba(220,38,38,.75)'; ctx.lineWidth = 3;
+    for (var h = 0; h < 3; h++){ ctx.beginPath(); for (var y = 0; y < 50; y += 2){ var xx = 360 + h * 22 + 5 * Math.sin(y / 5 + u * 6); if (y === 0) ctx.moveTo(xx, BT - 20 - y); else ctx.lineTo(xx, BT - 20 - y); } ctx.stroke(); }
+    txt(ctx, 'ONE beaker: e⁻ jump straight across', CW / 2, 26, 20, '#1f3a5f');
+    txt(ctx, '→ only a little heat, no electricity', CW / 2, 52, 17, '#b3261e');
+    txt(ctx, 'Zn strip in CuSO₄(aq)', 320, 410, 16, '#1b2733');
+  } else {
+    drawCell(ctx, SPLITO, u - 4.5);
+    txt(ctx, 'TWO beakers + wire = electricity!', 10, 18, 15, '#15803d', 'left', 900);
+    txt(ctx, 'e⁻ only in the WIRE', 450, 96, 14, '#a16207', 'center', 800);
+    txt(ctx, 'ions in the salt bridge', 320, 168, 13, '#7c3aed', 'center', 800);
+  }
+};
+var ANOXO = {L:'Zn', R:'Cu', anode:'L', dev:'bulb', E:ZNCU.E, tRun:0, labels:true, hl:null};
+SCENES.anox = function(ctx, t){
+  var ph = Math.floor((t % 16) / 4);
+  ANOXO.hl = ['anode', 'flow', 'cathode', 'mass'][ph];
+  drawCell(ctx, ANOXO, t);
+  txt(ctx, ['AN OX: anode = oxidation', 'e⁻: anode → cathode (wire)', 'RED CAT: cathode = reduction', 'anode thins · cathode plated'][ph], 10, 18, 15, ['#c2410c', '#a16207', '#1d4ed8', '#1f3a5f'][ph], 'left', 900);
+};
+var OUTO = {L:'Zn', R:'Cu', anode:'L', dev:'bulb', E:ZNCU.E, tRun:0.6, labels:true};
+SCENES.out = function(ctx, t){ drawCell(ctx, OUTO, t); txt(ctx, 'Electricity OUT: +1.10 V', 10, 18, 16, '#15803d', 'left', 900); };
+var INO = {L:'Cu', R:'Zn', anode:'L', dev:'battery', E:CUZN.E, tRun:0.6, labels:true};
+SCENES['in'] = function(ctx, t){ drawCell(ctx, INO, t); txt(ctx, 'Electroplating', 10, 18, 15, '#b3261e', 'left', 900); };
+SCENES.bars = function(ctx, t){
+  background(ctx);
+  var pairs = [['Fe','Ni'], ['Pb','Cu'], ['Zn','Cu'], ['Mg','Cu'], ['Mg','Ag']];
+  ctx.fillStyle = 'rgba(255,255,255,.75)'; rr(ctx, 14, 10, CW - 28, 362, 16); ctx.fill();
+  txt(ctx, 'Voltage OUT (dissolves → gets plated)', CW / 2, 32, 18, '#1f3a5f');
+  pairs.forEach(function(p, i){
+    var C = cell(p[0], p[1]), y = 80 + i * 66, f = ease((t % 9 - 0.3 - i * 0.35) / 1.2), w = 340 * (C.E / 3.4) * f;
+    txt(ctx, EL[p[0]].s + ' → ' + EL[p[1]].s, 70, y, 20, '#15191e');
+    ctx.fillStyle = '#e2e8f0'; rr(ctx, 130, y - 15, 340, 30, 15); ctx.fill();
+    if (w > 4){
+      var g = ctx.createLinearGradient(0, y - 15, 0, y + 15); g.addColorStop(0, '#4ade80'); g.addColorStop(0.5, '#16a34a'); g.addColorStop(1, '#15803d');
+      ctx.fillStyle = g; rr(ctx, 130, y - 15, Math.max(w, 30), 30, 15); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.35)'; rr(ctx, 136, y - 12, Math.max(w, 30) - 12, 8, 4); ctx.fill();
+    }
+    if (f > 0.05) meter(ctx, 130 + Math.max(w, 30) + 46, y, fmtV(C.E * f) + ' V', '#4ade80');
+    var b = clamp(C.E / 3.2, 0.12, 1) * f;
+    ctx.save(); ctx.translate(585, y + 18); ctx.scale(0.5, 0.5); drawBulb(ctx, 0, -52, b, t); ctx.restore();
+  });
+  txt(ctx, 'farther apart on the series → more volts → brighter bulb', CW / 2, 410, 15, '#26303a', 'center', 700);
+};
+
+/* ===================================================================
+   2) GUIDED PRACTICE — OIL RIG only: I do (worked example) → We do (oxidized or reduced?, one tap, hints)
+   Mastery = 3 correct per level (a problem counts only with zero wrong taps; a miss doesn't erase progress)
+   =================================================================== */
+var GM = ['Mg','Al','Zn','Fe','Ni','Pb','Cu','Ag'];
+var LVNAME = {L1:'Use OIL RIG: oxidized or reduced?'};
+var PNAME = {ido1:'I do: worked example', L1:'Practice'};
+function freshGV(){ return {prob:null, part:0, missed:false, wrong:{}, fb:null, hint:false, done:false, step:0, last:'', l1i:Math.floor(Math.random() * 2), l2i:0, l3i:0}; }
+var GV = freshGV();
+RESETTERS.push(function(){ GV = freshGV(); });
+function animNow(){ return ANIM ? (performance.now() - ANIM.t0) / 1000 : 0; }
+function partOpen(p){
+  if (UNLOCK) return true;
+  var i = GPARTS.indexOf(p);
+  return i === 0 || !!S.guided.done[GPARTS[i - 1]] || !!S.guided.done[p];
+}
+function nm(k){ return EL[k].nm; }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function sym(k){ return EL[k].s; }
+
+/* ---------- particle picture (SVG) for a metal + metal-ion reaction ---------- */
+function ball(x, y, r, col, label, lc, ring){
+  var id = 'g' + Math.round(x) + '_' + Math.round(y) + '_' + Math.round(r);
+  return '<defs><radialGradient id="' + id + '" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="' + col + '"/><stop offset="1" stop-color="' + shade(col, 0.6) + '"/></radialGradient></defs>' +
+    '<ellipse cx="' + x + '" cy="' + (y + r + 4) + '" rx="' + (r * 0.8) + '" ry="' + (r * 0.18) + '" fill="rgba(20,40,70,.18)"/>' +
+    (ring ? '<circle cx="' + x + '" cy="' + y + '" r="' + (r + 6) + '" fill="none" stroke="' + ring + '" stroke-width="4"/>' : '') +
+    '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#' + id + ')"/>' +
+    '<text x="' + x + '" y="' + (y + 6) + '" font-size="' + (r > 25 ? 18 : 14) + '" font-weight="800" text-anchor="middle" fill="' + (lc || '#111') + '">' + esc(label) + '</text>';
+}
+function ionCol(k){ var c = EL[k].col; return c ? 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')' : '#94a3b8'; }
+function particlesSVG(C, hl){
+  var a = C.a, c = C.c, na = C.ma, nc = C.mc;
+  var ringA = hl === 'a' || hl === 'both' ? '#c2410c' : null, ringC = hl === 'c' || hl === 'both' ? '#1d4ed8' : null;
+  var s = '<svg viewBox="0 0 640 260" role="img" aria-label="Particle picture of the reaction">';
+  s += '<defs><linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6faff"/><stop offset="1" stop-color="#dbe8f6"/></linearGradient>' +
+    '<radialGradient id="eglow"><stop offset="0" stop-color="#fff3a0" stop-opacity=".9"/><stop offset="1" stop-color="#facc15" stop-opacity="0"/></radialGradient></defs>';
+  s += '<rect x="6" y="28" width="290" height="204" rx="16" fill="url(#pbg)" stroke="#9aa6b2" stroke-width="2"/><rect x="344" y="28" width="290" height="204" rx="16" fill="url(#pbg)" stroke="#9aa6b2" stroke-width="2"/>';
+  s += '<text x="151" y="20" font-size="15" font-weight="900" text-anchor="middle" fill="#3b4652">BEFORE (reactants)</text><text x="489" y="20" font-size="15" font-weight="900" text-anchor="middle" fill="#3b4652">AFTER (products)</text>';
+  s += '<circle cx="320" cy="130" r="18" fill="#1f3a5f"/><text x="320" y="139" font-size="26" font-weight="900" text-anchor="middle" fill="#fff">→</text>';
+  function col(x0, n, y0){ var out = []; for (var i = 0; i < n; i++) out.push([x0, y0 + (i - (n - 1) / 2) * 64]); return out; }
+  var A1 = col(78, na, 132), C1 = col(224, nc, 132), A2 = col(416, na, 132), C2 = col(562, nc, 132);
+  A1.forEach(function(p){ s += ball(p[0], p[1], 30, EL[a].mc, sym(a), '#111', ringA); });
+  C1.forEach(function(p){ s += ball(p[0], p[1], 21, ionCol(c), sym(c) + chg(EL[c].n), '#fff', ringC); });
+  A2.forEach(function(p){ s += ball(p[0], p[1], 21, '#cbd5e1', sym(a) + chg(EL[a].n), '#111', ringA); });
+  C2.forEach(function(p){ s += ball(p[0], p[1], 30, EL[c].mc, sym(c), '#111', ringC); });
+  /* electron arrow */
+  var tot = C.ma * C.ho.e;
+  s += '<path d="M108 66 Q151 26 196 64" fill="none" stroke="#a16207" stroke-width="3" marker-end="url(#ah)"/>';
+  s += '<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a16207"/></marker></defs>';
+  s += '<circle cx="151" cy="48" r="24" fill="url(#eglow)"/><circle cx="151" cy="48" r="13" fill="#facc15" stroke="#a16207" stroke-width="1.5"/><text x="151" y="52" font-size="10" font-weight="800" text-anchor="middle" fill="#422006">e⁻</text>';
+  s += '<text x="151" y="250" font-size="14" font-weight="800" text-anchor="middle" fill="#a16207">' + tot + ' e⁻ move from ' + sym(a) + ' to ' + sym(c) + chg(EL[c].n) + '</text>';
+  s += '<text x="489" y="250" font-size="13" font-weight="700" text-anchor="middle" fill="#3b4652">(ions are drawn smaller than atoms)</text>';
+  return s + '</svg>';
+}
+
+/* ---------- worked examples ---------- */
+var EX1 = cell('Mg','Cu');
+var IDO = {
+  ido1:{title:'Worked example: use OIL RIG', steps:[
+    {h:'Here is a reaction and its particle picture. <b>OIL RIG</b>: Oxidation Is Losing electrons, Reduction Is Gaining electrons. Find who loses and who gains.', hl:null},
+    {h:'<b>Mg → Mg²⁺</b>: magnesium <b>LOST 2 electrons</b>. Its charge went UP (0 → +2). <span class="ox1">OIL → Mg is OXIDIZED.</span>', hl:'a'},
+    {h:'<b>Cu²⁺ → Cu</b>: the copper ion <b>GAINED 2 electrons</b>. Its charge went DOWN (+2 → 0). <span class="red1">RIG → Cu²⁺ is REDUCED.</span> (It didn\'t get smaller — the Cu atom is bigger!)', hl:'c'},
+    {h:'Check: electrons lost (2) = electrons gained (2). Every redox reaction has one substance <b class="ox1">oxidized</b> and one <b class="red1">reduced</b>.', hl:'both'}
+  ]}
+};
+
+/* ---------- problem generators ---------- */
+function pairFrom(list, diffFrom){
+  var a, c, guard = 0;
+  do { a = pick(list); c = pick(list); guard++; } while ((a === c || (diffFrom && diffFrom === a + c)) && guard < 50);
+  return [a, c];
+}
+function genL1(){
+  /* ONE question per problem, two reactant tiles. Alternates: which is OXIDIZED / which is REDUCED (OIL RIG) */
+  var p = pairFrom(GM, GV.last), a = EL[p[0]].E < EL[p[1]].E ? p[0] : p[1], c = a === p[0] ? p[1] : p[0];
+  GV.last = a + c;
+  var C = cell(a, c), t = ['ox','red'][(GV.l1i++) % 2];
+  var A = sym(a), Ci = sym(c) + chg(EL[c].n), Ai = sym(a) + chg(EL[a].n), Cs = sym(c);
+  var opts = shuffle([{id:'a', t:A, s:'loses ' + C.ho.e + ' e⁻'}, {id:'c', t:Ci, s:'gains ' + EL[c].n + ' e⁻'}]);
+  var part;
+  if (t === 'ox') part = {kind:'tile', q:'Which substance is <b>OXIDIZED</b>?', opts:opts, ans:'a', hint:'OIL: Oxidation Is Losing electrons.',
+      diag:{c:{tag:'Mixed up oxidation and reduction', why:Ci + ' <b>gains</b> electrons — "gaining" can sound like oxidizing, but it\'s backwards. <b>OIL RIG</b>: Oxidation Is Losing. ' + A + ' loses electrons, so ' + A + ' is oxidized.'}}};
+  else if (t === 'red') part = {kind:'tile', q:'Which substance is <b>REDUCED</b>?', opts:opts, ans:'c', hint:'RIG: Reduction Is Gaining electrons (the charge goes DOWN).',
+      diag:{a:{tag:'Thought "reduced" means it got smaller', why:A + ' did shrink (' + Ai + ' is smaller than the ' + A + ' atom) — but that is because it LOST electrons. "Reduced" means the <b>CHARGE goes DOWN</b>: ' + Ci + ' → ' + Cs + '. So ' + Ci + ' is reduced.'}}};
+  else if (t === 'oa') part = {kind:'tile', q:'Which substance is the <b>OXIDIZING AGENT</b>?', opts:opts, ans:'c', hint:'The agent is the OPPOSITE: the oxidizing agent is the one that gets REDUCED (gains e⁻).',
+      diag:{a:{tag:'Swapped the oxidizing and reducing agents', why:A + ' is oxidized, so it is the <b>reducing</b> agent. The oxidizing agent is the one that gets reduced: <b>' + Ci + '</b>.'}}};
+  else part = {kind:'tile', q:'Which substance is the <b>REDUCING AGENT</b>?', opts:opts, ans:'a', hint:'The agent is the OPPOSITE: the reducing agent is the one that gets OXIDIZED (loses e⁻).',
+      diag:{c:{tag:'Swapped the oxidizing and reducing agents', why:Ci + ' is reduced, so it is the <b>oxidizing</b> agent. The reducing agent is the one that gets oxidized: <b>' + A + '</b>.'}}};
+  var info = '<div class="gray"><div class="t">Reaction</div>' + eqHTML(C) + '</div>';
+  return {type:'L1', C:C, vis:'particles', info:info, parts:[part]};
+}
+function newProblem(lv){
+  GV.prob = genL1();
+  GV.part = 0; GV.missed = false; GV.wrong = {}; GV.fb = null; GV.hint = false; GV.done = false;
+}
+
+/* ---------- render ---------- */
+VIEW.guided = function(){
+  var p = S.guided.part;
+  if (p.charAt(0) === 'L' && (!GV.prob || GV.lv !== p)){ GV.lv = p; newProblem(p); }
+  if (p.charAt(0) === 'i'){ GV.lv = p; }
+  renderGuidedLeft(); renderGuidedRight(); renderGuidedSer();
+};
+function guidedPills(){
+  var lv = S.guided.part;
+  var h = '<div class="pills">' + GPARTS.map(function(q){
+    var d = S.guided.done[q];
+    return '<button class="pill' + (q === lv ? ' cur' : '') + (d ? ' done' : '') + '" data-act="gpart" data-arg="' + q + '"' + (partOpen(q) ? '' : ' disabled') + '>' + (d ? '✓ ' : '') + PNAME[q] + '</button>';
+  }).join('');
+  if (lv.charAt(0) === 'L'){
+    var st = curStreak(lv);
+    h += '<span class="streak">' + (S.guided.done[lv] ? 'mastered ✓' : 'correct') + ' ' + [0, 1, 2].map(function(i){ return '<span class="dot' + (S.guided.done[lv] || i < st ? ' on' : '') + '">' + (S.guided.done[lv] || i < st ? '✓' : '') + '</span>'; }).join('') + '</span>';
+  }
+  return h + '</div>';
+}
+function renderGuidedLeft(){
+  var lv = S.guided.part, h = guidedPills();
+  if (lv === 'ido1'){
+    var ex = IDO[lv], n = S.guided.ido[lv] || 0, last = ex.steps.length - 1;
+    h += '<h2 class="st"><span class="mode ido">I DO</span>' + ex.title + '</h2>';
+    if (lv === 'ido1') h += '<div class="gray"><div class="t">Reaction</div>' + eqHTML(EX1) + '</div>';
+    for (var i = 0; i <= n; i++) h += '<div class="partdone"' + (i === n ? ' style="border-left-color:#f29d12;background:#fffdf7"' : '') + '><b>Step ' + (i + 1) + '.</b> ' + ex.steps[i].h + '</div>';
+    if (n === last && lv === 'ido1') h += '<div class="gray"><div class="t">Half reactions (display only)</div>' + halvesHTML(EX1) + '</div>';
+    h += '<div class="nextrow">' + (n > 0 ? '<button class="big ghost" data-act="istep" data-arg="-1">◀ Back</button>' : '') +
+      (n < last ? '<button class="big glow" data-act="istep" data-arg="1">Next step ▶ <small style="font-size:.8rem;opacity:.85">(' + (n + 1) + ' of ' + (last + 1) + ')</small></button>'
+        : (S.guided.done[lv] ? '<button class="big green glow" data-act="gpart" data-arg="' + GPARTS[GPARTS.indexOf(lv) + 1] + '">Continue ▶</button>' : '<button class="big green glow" data-act="idone">✓ Got it — next</button>')) + '</div>';
+    LEFT.innerHTML = '<div class="panel">' + h + '</div>';
+    return;
+  }
+  var P = GV.prob, we = true;
+  h += '<h2 class="st"><span class="mode' + (we ? '' : ' you') + '">' + (we ? 'WE DO' : 'YOU DO') + '</span>' + LVNAME[lv] + '</h2>';
+  if (S.guided.done[lv] && !GV.done && GV.part === 0) h += '<div class="partdone"><b>✓ Level mastered.</b> Keep practicing, or move on.</div>';
+  /* key info + finished parts live INSIDE the question box */
+  var pre = '<div class="qinfo">' + P.info + '</div>';
+  for (var j = 0; j < GV.part && j < P.parts.length; j++){
+    var pp = P.parts[j];
+    pre += '<div class="partdone"><b>✓</b> ' + pp.q.replace(/<[^>]+>/g, '') + ' → <b>' + esc(ansLabel(pp)) + '</b></div>';
+  }
+  if (!GV.done){
+    var cur = P.parts[GV.part], body = '';
+    if (cur.kind === 'tile'){
+      body = '<div class="row">' + cur.opts.map(function(o){
+        var w = GV.wrong[o.id];
+        return '<button class="opt sp' + (w ? ' wrong' : '') + '" data-act="gans" data-arg="' + esc(o.id) + '"' + (w ? ' disabled' : '') + '>' + esc(o.t) + (o.s ? '<small>' + esc(o.s) + '</small>' : '') + '</button>';
+      }).join('') + '</div>';
+    } else {
+      body = '<div class="note" style="font-size:1rem;font-weight:700">👉 Tap ' + (cur.kind === 'elec' ? 'an electrode (the metal strip) ' : 'one of the glowing arrows ') + 'on the diagram ' + where() + '.</div>';
+    }
+    var hintBtn = we ? '<div class="nextrow"><button class="big ghost" data-act="ghint">💡 Hint</button></div>' + (GV.hint ? '<div class="fb info"><b>Hint</b>' + cur.hint + '</div>' : '') : '';
+    h += qbox(P.parts.length > 1 ? 'PART ' + (GV.part + 1) + ' OF ' + P.parts.length : 'QUESTION', cur.q, '', body, fbHTML(GV.fb), pre) + hintBtn;
+  } else {
+    var ok = !GV.missed;
+    h += '<div class="qbox" style="border-color:#1d7a35"><div class="qhead" style="background:#1d7a35;color:#fff">✓ PROBLEM COMPLETE</div><div class="qbody">' + pre + '</div></div>';
+    h += fbHTML({ok:ok, title:ok ? 'Correct! +1' : 'Got it now — this one didn\'t count, but you keep your earlier ✓s.', why:''});
+    var Pa = sym(P.C.a), Pc = sym(P.C.c) + chg(EL[P.C.c].n);
+    h += '<div class="fb info"><b>OIL RIG</b><span class="ox1">' + Pa + ' loses electrons → OXIDIZED</span> · <span class="red1">' + Pc + ' gains electrons → REDUCED</span>' +
+      '<div style="margin-top:6px"><span class="badge2">DISPLAY ONLY</span> ' + halvesHTML(P.C) + '</div></div>';
+    var mastered = S.guided.done[lv], nextP = GPARTS[GPARTS.indexOf(lv) + 1];
+    h += '<div class="nextrow">';
+    if (mastered && GV.justMastered){
+      h += nextP ? '<button class="big green glow" data-act="gpart" data-arg="' + nextP + '">Level up ▶ ' + PNAME[nextP] + '</button>' : '<button class="big green glow" data-act="tab" data-arg="lab">Guided complete! Go to the Lab ▶</button>';
+      h += '<button class="big ghost" data-act="gnext">More practice</button>';
+    } else h += '<button class="big glow" data-act="gnext">Next problem ▶</button>';
+    h += '</div>';
+  }
+  LEFT.innerHTML = '<div class="panel">' + h + '</div>';
+}
+function ansLabel(pp){
+  if (pp.kind === 'tile'){ var o = pp.opts.filter(function(x){ return x.id === pp.ans; })[0]; return o ? o.t : ''; }
+  if (pp.kind === 'elec'){ var k = GV.prob.o[pp.ans]; return sym(k) + ' electrode'; }
+  if (pp.kind === 'arrow'){ var P = GV.prob; return 'through the wire, ' + sym(P.C.a) + ' → ' + sym(P.C.c); }
+  return '';
+}
+function renderGuidedRight(){
+  var lv = S.guided.part;
+  CVTAP = null;
+  if (lv === 'ido1'){
+    var st = IDO.ido1.steps[S.guided.ido.ido1 || 0];
+    RIGHT.innerHTML = '<div class="panel"><div class="vis"><div class="pic">' + particlesSVG(EX1, st.hl) + '</div><div class="cap">Gray = metal atoms · colored small = ions · yellow = electrons</div></div></div>';
+    return;
+  }
+  var P = GV.prob;
+  if (P.vis === 'particles'){
+    RIGHT.innerHTML = '<div class="panel"><div class="vis"><div class="pic">' + particlesSVG(P.C, GV.done ? 'both' : null) + '</div><div class="cap">Particle picture: who loses electrons, who gains them?</div></div></div>';
+    return;
+  }
+  RIGHT.innerHTML = '<div class="panel"><div class="vis"><div class="cv"><canvas id="gcv" aria-label="Cell diagram"></canvas></div><div class="cap" id="gcap"></div></div></div>';
+  var o = P.o;
+  mountCanvas('gcv', CW, CH, function(ctx, t){ drawCell(ctx, o, t); });
+  CVTAP = guidedTap;
+  updGuidedCap();
+}
+function updGuidedCap(){
+  var c = document.getElementById('gcap'); if (!c || !GV.prob) return;
+  var P = GV.prob;
+  if (P.type === 'L3') c.innerHTML = GV.done ? (P.C.E > 0 ? '💡 Electricity OUT: <b class="pos">' + fmtV(P.C.E) + ' V</b>' : '🔋 Electricity IN: needs at least <b class="neg">' + absV(P.C.E) + ' V</b>') : 'Left beaker dissolves · right beaker gets plated. What goes in the empty spot?';
+  else c.innerHTML = GV.done ? 'Electrons: anode → wire → cathode. Ions: salt bridge.' : '👆 Tap the diagram to answer.';
+}
+function renderGuidedSer(){
+  var lv = S.guided.part, o = {keys:SER_ALL};
+  if (lv === 'ido1'){ if (IDO.ido1.steps[S.guided.ido.ido1 || 0].ser){ o.a = 'Mg'; o.c = 'Cu'; o.arrow = true; } }
+  SER.innerHTML = seriesHTML(o);
+}
+ACT.gpart = function(a){
+  if (!partOpen(a)) return;
+  S.guided.part = a; save();
+  GV.prob = null; GV.justMastered = false;
+  render(); LEFT.scrollTop = 0;
+};
+ACT.istep = function(a){
+  var lv = S.guided.part, n = (S.guided.ido[lv] || 0) + (+a), last = IDO[lv].steps.length - 1;
+  S.guided.ido[lv] = clamp(n, 0, last); save();
+  renderGuidedRight();
+  renderGuidedLeft(); renderGuidedSer();
+};
+ACT.idone = function(){
+  var lv = S.guided.part; S.guided.done[lv] = 1; save();
+  var nx = GPARTS[GPARTS.indexOf(lv) + 1];
+  toast('✓ ' + PNAME[lv] + ' done');
+  S.guided.part = nx; GV.prob = null; save(); render();
+};
+ACT.ghint = function(){ GV.hint = true; renderGuidedLeft(); };
+ACT.gans = function(a){ gAnswer(a); };
+function guidedTap(pt){
+  if (!GV.prob || GV.done) return;
+  var cur = GV.prob.parts[GV.part];
+  if (cur.kind === 'elec'){ var s = hitElectrode(pt); if (s) gAnswer(s); }
+  else if (cur.kind === 'arrow'){ var id = hitArrow(pt); if (id) gAnswer(id); }
+}
+function gAnswer(id){
+  var P = GV.prob; if (!P || GV.done) return;
+  var cur = P.parts[GV.part];
+  if (GV.wrong[id]) return;
+  if (id === cur.ans){
+    GV.fb = null; GV.hint = false; GV.wrong = {};
+    GV.part++;
+    if (GV.part >= P.parts.length) finishProblem();
+  } else {
+    GV.missed = true; GV.wrong[id] = 1;
+    var d = cur.diag[id] || cur.diag._ || {tag:'Not quite', why:'Try again.'};
+    GV.fb = {ok:0, tag:d.tag, title:'Not quite.', why:' ' + d.why + ' Try again.'};
+    if (P.vis === 'cell' && cur.kind === 'arrow'){ P.o.sel = {arrow:id}; P.o.res = {arrow:'bad'}; }
+    if (P.vis === 'cell' && cur.kind === 'elec'){ var c = document.querySelector('.cv'); if (c){ c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); } }
+  }
+  renderGuidedLeft(); updGuidedCap();
+}
+function finishProblem(){
+  var P = GV.prob, lv = S.guided.part;
+  GV.done = true;
+  var arr = S.guided.streak[lv] || (S.guided.streak[lv] = []);
+  arr.push(GV.missed ? 0 : 1); if (arr.length > 30) arr.splice(0, arr.length - 30);
+  GV.justMastered = false;
+  if (!S.guided.done[lv] && curStreak(lv) >= 3){
+    S.guided.done[lv] = 1; GV.justMastered = true;
+    toast('🎉 Guided Practice complete! The Lab is unlocked.');
+  }
+  save();
+  if (P.vis === 'cell'){
+    var o = P.o; o.hl = null; o.taps = {arrows:false}; o.sel = {}; o.res = {};
+    if (P.type === 'L3'){ o.dev = P.C.E > 0 ? 'bulb' : 'battery'; o.hint = false; }
+    o.labels = true; o.tRun = animNow();
+  } else renderGuidedRight();
+  renderGuidedSer(); renderTabs();
+}
+ACT.gnext = function(){ GV.justMastered = false; newProblem(S.guided.part); renderGuidedLeft(); renderGuidedRight(); renderGuidedSer(); LEFT.scrollTop = 0; };
+
+/* ===================================================================
+   3) LAB — Cell Builder with Metal X as one of the picks
+   LEFT beaker = metal that DISSOLVES (anode) · RIGHT beaker = metal that gets PLATED (cathode)
+   Finish: identify Metal X (one of the Easy metals) from the voltages → Quiz unlocks
+   =================================================================== */
+var LABO = {L:null, R:null, anode:'L', dev:'gap', E:0, tRun:null, labels:false, hint:true, xSide:null};
+var LR = null;   /* last run {C, l, r} */
+var LR_repeat = false;   /* this pair was already run (doesn't count again) */
+RESETTERS.push(function(){ LR = null; resetLabo(); });
+function resetLabo(){ LABO.dev = 'gap'; LABO.E = 0; LABO.tRun = null; LABO.labels = false; LABO.hint = true; }
+function labKeys(){ return S.lab.level === 'hard' ? HARD : EASY; }
+/* checkpoints: 3 different bulb cells, 3 different battery cells, 6 different metals (Metal X runs don't count) */
+var NEED = {b:3, bt:3, m:6};
+function labCounts(){
+  var b = 0, bt = 0, ms = {};
+  (S.lab.runs || []).forEach(function(key){
+    var p = key.split('>'); if (!EL[p[0]] || !EL[p[1]]) return;
+    var E = cell(p[0], p[1]).E;
+    if (E > 0) b++; else if (E < 0) bt++;
+    p.forEach(function(k){ if (isMetal(k)) ms[k] = 1; });
+  });
+  return {b:b, bt:bt, m:Object.keys(ms).length};
+}
+function labChkDone(){ var n = labCounts(); return n.b >= NEED.b && n.bt >= NEED.bt && n.m >= NEED.m; }
+function labPct(){
+  var n = labCounts();
+  return Math.round(100 * (Math.min(n.b, NEED.b) / NEED.b + Math.min(n.bt, NEED.bt) / NEED.bt + Math.min(n.m, NEED.m) / NEED.m + (S.lab.xsolved ? 2 : 0)) / 5);
+}
+function ensureX(){
+  if (!S.lab.x || !S.lab.x.m) S.lab.x = {m:pick(EASY), tests:0, lock:0, hint:'', guesses:0};
+  if (typeof S.lab.x.tests !== 'number') S.lab.x.tests = (S.lab.x.tests && S.lab.x.tests.length) || 0;
+  if (!S.lab.log) S.lab.log = [];
+}
+function real(k){ return k === 'X' ? S.lab.x.m : k; }
+function lbl(k){ return k === 'X' ? 'X' : tileName(k); }
+function syncLabo(){
+  ensureX();
+  LABO.L = S.lab.L ? real(S.lab.L) : null; LABO.R = S.lab.R ? real(S.lab.R) : null;
+  LABO.xSide = (S.lab.L === 'X' ? 'L' : '') + (S.lab.R === 'X' ? 'R' : '') || null;
+}
+VIEW.lab = function(){ syncLabo(); renderLabBar(); renderLabSer(); renderLabCenter(); renderLabRight(); };
+function renderLabBar(){
+  var h = S.lab.level === 'hard', n = labCounts();
+  function chip(ok, txt){ return '<span class="' + (ok ? 'ok' : '') + '">' + (ok ? '✓' : '○') + ' ' + txt + '</span>'; }
+  LABBAR.innerHTML = '<div class="lvl" role="group" aria-label="Lab level"><button class="nm' + (h ? '' : ' on') + '" style="border:none;background:none;min-height:48px" data-act="lvlset" data-arg="easy">EASY</button>' +
+    '<button class="sw' + (h ? ' h' : '') + '" data-act="lvl" aria-label="Switch Easy / Hard"><i></i></button>' +
+    '<button class="nm' + (h ? ' on h' : '') + '" style="border:none;background:none;min-height:48px" data-act="lvlset" data-arg="hard">HARD</button></div>' +
+    '<div class="chk">' + chip(n.b >= NEED.b, '💡 Light a bulb <b>' + Math.min(n.b, NEED.b) + '/' + NEED.b + '</b>') + chip(n.bt >= NEED.bt, '🔋 Need a battery <b>' + Math.min(n.bt, NEED.bt) + '/' + NEED.bt + '</b>') +
+    chip(n.m >= NEED.m, '🧪 Try different metals <b>' + Math.min(n.m, NEED.m) + '/' + NEED.m + '</b>') + chip(S.lab.xsolved, (labChkDone() || UNLOCK ? '' : '🔒 ') + '❓ Identify Metal X') + '</div>';
+}
+function renderLabSer(){
+  var o = {keys:labKeys()}, L = S.lab.L, R = S.lab.R;
+  if (L && L !== 'X') o.a = L;
+  if (R && R !== 'X') o.c = R;
+  o.arrow = !!(o.a && o.c);
+  if (labKeys().indexOf('Li') >= 0) o.note = '<br><b>Note:</b> real lithium batteries don\'t use water — lithium metal reacts with water.';
+  SER.innerHTML = seriesHTML(o);
+}
+function tileHTML(k, on, act){
+  if (k === 'X') return '<button class="tile xt' + (on ? ' on' : '') + '" data-act="' + act + '" data-arg="X" aria-pressed="' + (on ? 'true' : 'false') + '" title="Mystery Metal X">X<small>mystery</small></button>';
+  var e = EL[k];
+  return '<button class="tile' + (on ? ' on' : '') + '" data-act="' + act + '" data-arg="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(e.nm) + '">' + esc(tileName(k)) + '<small>' + fmtE(e.E) + '</small></button>';
+}
+function logTable(){
+  var log = S.lab.log || [];
+  var h = '<div class="gray" style="margin-top:10px;background:#fff"><div class="t" style="display:flex;align-items:center;gap:8px">📋 Data table — every run' + (log.length ? '<button class="big ghost" style="min-height:36px;padding:2px 10px;font-size:.8rem;margin-left:auto" data-act="clearlog">Clear table</button>' : '') + '</div>' +
+    '<table class="dtab"><tr><th>#</th><th>LEFT dissolves</th><th>RIGHT plated</th><th>Result</th><th>Voltage</th></tr>';
+  if (!log.length) h += '<tr><td colspan="5" class="wait">No runs yet — pick two and tap RUN.</td></tr>';
+  else log.slice().reverse().forEach(function(r, i){
+    var n = log.length - i;
+    h += '<tr' + (i === 0 ? ' style="background:#fffbea"' : '') + '><td>' + n + '</td><td><b>' + esc(r.l) + '</b></td><td><b>' + esc(r.r) + '</b></td><td>' +
+      (r.E > 0 ? '💡 bulb — electricity OUT' : r.E < 0 ? '🔋 battery — energy required' : '— nothing') + '</td><td class="v ' + (r.E > 0 ? 'pos' : r.E < 0 ? 'neg' : '') + '">' + fmtV(r.E) + ' V</td></tr>';
+  });
+  return h + '</table></div>';
+}
+function renderLabCenter(){
+  var keys = labKeys().concat(['X']), h = '<div class="panel">';
+  h += '<div class="cv"><canvas id="labcv" aria-label="Cell builder: two beakers, a wire and a salt bridge"></canvas></div>';
+  var ready = !!(S.lab.L && S.lab.R);
+  h += '<div class="picks"><div class="pickc"><h3>⬅ LEFT: Metal that DISSOLVES<small>gives up electrons → ANODE</small></h3><div class="tiles">' + keys.map(function(k){ return tileHTML(k, S.lab.L === k, 'pickL'); }).join('') + '</div></div>' +
+    '<div class="mid"><button class="swap" data-act="lswap" aria-label="Swap left and right">⇄<small>SWAP</small></button>' +
+    '<button class="big green runb' + (ready && !LABO.tRun ? ' glow' : '') + '" data-act="lrun"' + (ready ? '' : ' disabled') + '>▶<br>RUN</button></div>' +
+    '<div class="pickc r"><h3>RIGHT: Metal that gets PLATED ➡<small>gains electrons → CATHODE</small></h3><div class="tiles">' + keys.map(function(k){ return tileHTML(k, S.lab.R === k, 'pickR'); }).join('') + '</div></div></div>';
+  h += '<div class="note" style="margin-top:6px"><b>X</b> = mystery Metal X (one of the Easy metals). Its beaker is covered.' + (S.lab.level === 'hard' ? ' Hard extras: <b>H₂</b> = Pt electrode in 1 M HCl with H₂ bubbling; <b>Cl₂, Br₂, I₂</b> = halogen half-cells on graphite — these electrodes don\'t dissolve or get plated; a gas or halogen is made or used up instead.' : '') + '</div>';
+  h += logTable();
+  LEFT.innerHTML = h + '</div>';
+  mountCanvas('labcv', CW, CH, function(ctx, t){ drawCell(ctx, LABO, t); });
+}
+function resultBox(C){
+  var v = verdict(C);
+  if (v === 'out') return '<div class="result out"><div class="rl">💡 Electricity OUT: ' + fmtV(C.E) + ' V</div><small>Positive voltage — the reaction gives electricity, so the bulb lights' + (C.E >= 2 ? ' (bright!)' : '') + '.</small></div>';
+  if (v === 'in') return '<div class="result in"><div class="rl">🔋 BATTERY NEEDED</div><div style="font-size:1.25rem;font-weight:900;margin-top:2px">⚡ Energy required: at least ' + absV(C.E) + ' V must be put IN</div><small>Negative voltage — it won\'t happen by itself. The battery in the wire pushes the electrons (real cells need a little more). This is electroplating / recharging.</small></div>';
+  return '<div class="result zero"><div class="rl">0.00 V — nothing happens</div><small>Same on both sides: no difference = no electricity.</small></div>';
+}
+/* plain-words explanation of a run: carries every "expected" idea */
+var COLN = {Cu:'blue', Ni:'green', Fe:'pale green', Au:'yellow', Cl:'yellow-green', Br:'orange-brown', I:'brown'};
+function oxSp(k){ var e = EL[k]; return e.kind === 'metal' ? e.s : e.kind === 'gas' ? 'H₂' : HX[k] + '⁻'; }
+function redSp(k){ var e = EL[k]; return e.kind === 'metal' ? e.s + chg(e.n) : e.kind === 'gas' ? 'H⁺' : e.s; }
+function oxChg(k){ var e = EL[k]; return e.kind === 'metal' ? '0 → +' + e.n : e.kind === 'gas' ? '0 → +1' : '−1 → 0'; }
+function redChg(k){ var e = EL[k]; return e.kind === 'metal' ? '+' + e.n + ' → 0' : e.kind === 'gas' ? '+1 → 0' : '0 → −1'; }
+function whatHappened(C){
+  var a = C.a, c = C.c, out = C.E > 0, A = serLabel(a).replace(/ \(.*\)/, ''), Cc = serLabel(c).replace(/ \(.*\)/, '');
+  var li = [];
+  li.push(out ? '📊 <b>' + A + '</b> is <b>HIGHER</b> on the series than <b>' + Cc + '</b>, so the arrow points <b class="pos">DOWN</b> → <b class="pos">' + fmtV(C.E) + ' V</b> → it <b>gives electricity</b> and the 💡 bulb lights. This is how a battery works.'
+    : '📊 <b>' + A + '</b> is <b>LOWER</b> on the series than <b>' + Cc + '</b>, so the arrow points <b class="neg">UP</b> → <b class="neg">' + fmtV(C.E) + ' V</b> → it will NOT happen by itself. The 🔋 battery must push at least ' + absV(C.E) + ' V in. That\'s <b>electroplating</b> (and how recharging works).');
+  li.push('<span class="ox1"><b>' + oxSp(a) + ' loses electrons → OXIDIZED</b></span> (charge ' + oxChg(a) + '). It\'s at the <b class="ox1">ANODE</b>' + (isMetal(a) ? ', so the ' + A + ' electrode <b>dissolves</b> and gets thinner.' : ' (' + anodeDoes(a) + ').'));
+  li.push('<span class="red1"><b>' + redSp(c) + ' gains electrons → REDUCED</b></span> (charge ' + redChg(c) + ' — down!). It\'s at the <b class="red1">CATHODE</b>' + (isMetal(c) ? ', so ' + nm(c) + ' metal <b>gets plated</b> on and the electrode gets thicker.' : ' (' + cathodeDoes(c) + ').'));
+  li.push('⚡ <b>Electrons</b> go through the <b>wire</b> from the anode (' + A + ') to the cathode (' + Cc + '). <b>Ions</b> go through the <b>salt bridge</b> — never electrons.');
+  li.push('🧪 ' + oxSp(a) + ' is the <b>reducing agent</b> (it gets oxidized). ' + redSp(c) + ' is the <b>oxidizing agent</b> (it gets reduced).');
+  if (COLN[c]) li.push('🎨 The ' + COLN[c] + ' color in the right beaker <b>fades</b>: ' + redSp(c) + ' is being used up.');
+  if (COLN[a]) li.push('🎨 The ' + COLN[a] + ' color in the left beaker gets <b>darker</b>: more ' + (EL[a].kind === 'hal' ? EL[a].s : ionF(a)) + ' is being made.');
+  return '<div class="keybox" style="border-color:#6a2fb0;background:#faf5ff"><div style="font-weight:900;color:#3b1670;margin-bottom:3px">🔎 What happened?</div><ul style="margin:0;padding-left:20px;line-height:1.45">' + li.map(function(x){ return '<li style="margin-bottom:3px">' + x + '</li>'; }).join('') + '</ul></div>';
+}
+function xMeaning(r){
+  if (r.l === 'X' && r.r === 'X') return '🔎 X on both sides: same metal, so 0.00 V. Pair X with a <b>known</b> metal to find it.';
+  var xLeft = r.l === 'X', P = xLeft ? r.r : r.l;
+  if (r.E === 0) return '🔎 <b>0.00 V</b>: no difference — Metal X is the <b>same metal</b> as ' + P + '!';
+  var above = xLeft === (r.E > 0);
+  return '🔎 ' + (r.E > 0 ? '💡 bulb' : '🔋 battery') + ' with X on the <b>' + (xLeft ? 'LEFT' : 'RIGHT') + '</b> → Metal X is <b>' + (above ? 'ABOVE' : 'BELOW') + ' ' + P + '</b> on the series, by <b>' + absV(r.E) + ' V</b>. Find that spot on the series!';
+}
+function showHow(C, hidden){
+  var a = C.a, c = C.c, v = verdict(C);
+  var nmA = hidden === 'a' ? 'X' : serLabel(a), nmC = hidden === 'c' ? 'X' : serLabel(c);
+  var eA = hidden === 'a' ? '?' : fmtE(EL[a].E), eC = hidden === 'c' ? '?' : fmtE(EL[c].E);
+  var h = '<details class="how"><summary>📐 Show how (the math)</summary><ol>' +
+    '<li>Find both E° values: anode (left, dissolves) <b>' + esc(nmA) + ' = ' + eA + ' V</b> · cathode (right, plated) <b>' + esc(nmC) + ' = ' + eC + ' V</b></li>' +
+    '<li>E°cell = E°cathode − E°anode = ' + (hidden ? (hidden === 'a' ? fmtE(EL[c].E) + ' − E°(X)' : 'E°(X) − ' + par(EL[a].E)) + ' = <b>' + fmtV(C.E) + ' V</b> (measured)' : eC + ' − ' + par(EL[a].E) + ' = <b class="' + (C.E > 0 ? 'pos' : C.E < 0 ? 'neg' : '') + '">' + fmtV(C.E) + ' V</b>') + '</li>' +
+    '<li>' + (v === 'out' ? '<b class="pos">Positive</b> → 💡 lightbulb (electricity OUT)' : v === 'in' ? '<b class="neg">Negative</b> → 🔋 battery (electricity IN)' : 'Zero → no difference, no electricity') + '</li></ol>';
+  if (!hidden && !C.same){
+    h += '<div class="gray" style="margin-top:4px"><div class="t">Display only: oxidation numbers & half reactions</div>' + eqHTML(C, {ox:true, sm:true}) + '<div style="margin-top:6px">' + halvesHTML(C) + '</div></div>';
+  }
+  return h + '</details>';
+}
+function identifyBox(){
+  var x = S.lab.x;
+  if (S.lab.xsolved){
+    return '<div class="result out"><div class="rl">✓ Metal X is ' + esc(cap(nm(x.m))) + ' (' + sym(x.m) + ')!</div><small>E° = ' + fmtE(EL[x.m].E) + ' V. Lab complete — the Quiz is unlocked.</small></div>' +
+      '<div class="nextrow"><button class="big green glow" data-act="tab" data-arg="quiz">Go to the Quiz ▶</button><button class="big ghost" data-act="newx">Try a new Metal X</button></div>';
+  }
+  if (!labChkDone() && !UNLOCK){
+    var n = labCounts();
+    return '<div class="gray" style="border:3px dashed #8a6d2c;background:#fbf6ea"><div class="t">🔒 Identify Metal X — finish the checkpoints first</div>' +
+      (n.b >= NEED.b ? '✓' : '○') + ' 💡 3 different cells that light a bulb (' + Math.min(n.b, NEED.b) + '/3)<br>' +
+      (n.bt >= NEED.bt ? '✓' : '○') + ' 🔋 3 different cells that need a battery (' + Math.min(n.bt, NEED.bt) + '/3)<br>' +
+      (n.m >= NEED.m ? '✓' : '○') + ' 🧪 Use 6 different metals (' + Math.min(n.m, NEED.m) + '/6)<br>' +
+      '<span class="note">Tip: ⇄ SWAP turns a bulb cell into a battery cell. You can already test X — its runs go in the data table.</span></div>';
+  }
+  var can = x.tests > 0 && !x.lock;
+  var pre = '<div class="qinfo"><div class="gray">Pick <b>X</b> in one beaker and a known metal in the other, then RUN. Your results go in the data table. Metal X is one of: Mg, Zn, Fe, Ni, Pb, Cu, Ag.</div></div>';
+  return qbox('IDENTIFY METAL X', 'Use your voltages and the series: Metal X is…', !x.tests ? 'Run at least one test with X first.' : x.lock ? 'Run another test with X before guessing again.' : '',
+    '<div class="tiles">' + EASY.map(function(k){ return '<button class="tile" style="min-width:74px" data-act="guessX" data-arg="' + k + '"' + (can ? '' : ' disabled') + '>' + sym(k) + '<small>' + nm(k) + '</small></button>'; }).join('') + '</div>',
+    x.hint ? '<div class="fb bad"><b>✗ Not ' + esc(x.hintFor) + '.</b>' + x.hint + '</div>' : '', pre);
+}
+function renderLabRight(){
+  var h = '<div class="panel">';
+  if (!LR){
+    h += '<h2 class="st">Build a cell</h2><p class="teach">① Pick the metal that <b class="ox1">DISSOLVES</b> (left) and the metal that gets <b class="red1">PLATED</b> (right).<br>② Look at the arrow on the series: <b class="pos">DOWN</b> = electricity out 💡, <b class="neg">UP</b> = energy required 🔋.<br>③ Tap <b>RUN</b>.<br>Checkpoints: 💡 3 different bulb cells · 🔋 3 different battery cells · 🧪 6 different metals → then identify mystery Metal <b>X</b>.</p>';
+    if (S.lab.L && S.lab.R && S.lab.L !== 'X' && S.lab.R !== 'X'){
+      var C0 = cell(S.lab.L, S.lab.R);
+      h += '<div class="keybox">' + (C0.same ? 'Same metal on both sides. Predict: what happens?' : 'The arrow points <b class="' + (C0.E > 0 ? 'pos">DOWN' : 'neg">UP') + '</b> the series. Predict: 💡 bulb or 🔋 battery? Then tap RUN!') + '</div>';
+    }
+  } else {
+    var C = LR.C, hasX = LR.l === 'X' || LR.r === 'X';
+    h += resultBox(C);
+    if (LR_repeat) h += '<div class="note" style="font-weight:700">You already ran this exact cell — try a new pair to count toward a checkpoint.</div>';
+    if (hasX) h += '<div class="keybox" style="border-color:#6a2fb0;background:#faf5ff">' + xMeaning(LR) + '</div>';
+    else if (!C.same) h += whatHappened(C);
+  }
+  h += identifyBox();
+  if (LR){
+    var C2 = LR.C, hx = LR.l === 'X' && LR.r === 'X' ? null : LR.l === 'X' ? 'a' : LR.r === 'X' ? 'c' : null;
+    if (!(LR.l === 'X' || LR.r === 'X') && !C2.same) h += '<div class="gray"><div class="t">Overall equation (net ionic, with states)</div>' + eqHTML(C2) + '<div class="note" style="text-align:center">Spectator ions (ions that don\'t change) are left out.' + (C2.E < 0 ? ' This only happens while the battery pushes.' : '') + '</div></div>';
+    if (!(LR.l === 'X' && LR.r === 'X')) h += showHow(C2, hx);
+    if (C2.E < 0 && !hx && (C2.c === 'Li' || C2.c === 'Mg' || C2.c === 'Al')) h += '<div class="note"><b>Real-life note:</b> in a real water solution, ' + nm(C2.c) + ' is too active to plate out — the battery would split water into H₂ gas at the cathode instead. ' + cap(nm(C2.c)) + ' metal is made from melted salts with no water.</div>';
+    if (!hx && (C2.a === 'Li' || C2.c === 'Li')) h += '<div class="note">Real lithium batteries don\'t use water — lithium metal reacts with water. They use special non-water electrolytes.</div>';
+  }
+  RIGHT.innerHTML = h + '</div>';
+}
+function clearRun(){ LR = null; resetLabo(); }
+function refreshLab(){ syncLabo(); renderLabBar(); renderLabSer(); renderLabCenter(); renderLabRight(); }
+ACT.lvl = function(){ ACT.lvlset(S.lab.level === 'hard' ? 'easy' : 'hard'); };
+ACT.lvlset = function(a){
+  if (S.lab.level === a) return;
+  S.lab.level = a;
+  var keys = labKeys().concat(['X']);
+  if (S.lab.L && keys.indexOf(S.lab.L) < 0) S.lab.L = null;
+  if (S.lab.R && keys.indexOf(S.lab.R) < 0) S.lab.R = null;
+  clearRun(); save(); render();
+};
+ACT.pickL = function(k){ S.lab.L = k; clearRun(); save(); refreshLab(); };
+ACT.pickR = function(k){ S.lab.R = k; clearRun(); save(); refreshLab(); };
+ACT.lswap = function(){ var t = S.lab.L; S.lab.L = S.lab.R; S.lab.R = t; clearRun(); save(); refreshLab(); };
+ACT.clearlog = function(){ S.lab.log = []; save(); renderLabCenter(); };
+ACT.lrun = function(){
+  if (!S.lab.L || !S.lab.R) return;
+  ensureX(); LR_repeat = false;
+  var Lk = S.lab.L, Rk = S.lab.R, C = cell(real(Lk), real(Rk)), hasX = Lk === 'X' || Rk === 'X';
+  if (!hasX){
+    var key = Lk + '>' + Rk, before = labCounts(), wasDone = labChkDone(), existed = S.lab.runs.indexOf(key) >= 0;
+    LR_repeat = existed && !C.same;
+    if (!existed){ S.lab.runs.push(key); if (S.lab.runs.length > 200) S.lab.runs.shift(); }
+    var now = labCounts();
+    if (!wasDone && labChkDone()) toast('✓ All checkpoints done! Now identify Metal X.');
+    else if (before.b < NEED.b && now.b >= NEED.b) toast('✓ 3 different bulb cells!');
+    else if (before.bt < NEED.bt && now.bt >= NEED.bt) toast('✓ 3 different battery cells!');
+    else if (before.m < NEED.m && now.m >= NEED.m) toast('✓ 6 different metals tried!');
+  } else if (!(Lk === 'X' && Rk === 'X')){ S.lab.x.tests++; S.lab.x.lock = 0; }
+  var r = {l:lbl(Lk), r:lbl(Rk), E:C.E};
+  S.lab.log.push(r); if (S.lab.log.length > 40) S.lab.log.shift();
+  LR = {C:C, l:r.l, r:r.r, E:C.E};
+  syncLabo();
+  LABO.E = C.E; LABO.anode = C.same ? null : 'L';
+  LABO.dev = C.E > 0 ? 'bulb' : C.E < 0 ? 'battery' : 'gap';
+  LABO.tRun = animNow(); LABO.labels = !C.same; LABO.hint = C.same;
+  save(); renderLabBar(); renderLabCenter(); renderLabRight(); renderTabs();
+  var b = LEFT.querySelector('.runb'); if (b) b.classList.remove('glow');
+  if (narrow()){ var cv = document.getElementById('labcv'); if (cv) cv.scrollIntoView({behavior:'smooth', block:'center'}); }
+};
+ACT.guessX = function(k){
+  var x = S.lab.x; if (!x || !x.tests || x.lock || (!labChkDone() && !UNLOCK)) return;
+  if (k === x.m){
+    S.lab.xsolved = 1; x.hint = ''; save();
+    toast('🎉 Correct! Metal X is ' + nm(k) + '. The Quiz is unlocked.');
+  } else {
+    x.guesses++; x.lock = 1; x.hintFor = nm(k);
+    var used = (S.lab.log || []).filter(function(r){ return r.l === 'X'; }).map(function(r){ return r.r; });
+    var cand = ['Cu','Ag','Zn','Mg','Pb','Ni','Fe'].filter(function(p){ return p !== k && used.indexOf(tileName(p)) < 0; });
+    var P = cand[0] || (k === 'Cu' ? 'Ag' : 'Cu');
+    x.hint = ' Try <b>X in the LEFT beaker</b> (dissolves) and <b>' + sym(P) + ' in the RIGHT beaker</b> (gets plated). If X were ' + nm(k) + ', that test would give <b>' + fmtV(cell(k, P).E) + ' V</b>. Compare it with what you measure.';
+    save();
+  }
+  renderLabBar(); renderLabRight(); renderTabs();
+};
+ACT.newx = function(){
+  var old = S.lab.x ? S.lab.x.m : null, m;
+  do { m = pick(EASY); } while (m === old);
+  S.lab.x = {m:m, tests:0, lock:0, hint:'', guesses:0};
+  if (S.lab.L === 'X' || S.lab.R === 'X'){ clearRun(); }
+  save(); refreshLab();
+};
+
+/* ===================================================================
+   4) QUIZ — 5 questions per attempt (one per core idea), 2 choices each
+   First option listed is the correct one (shuffled when shown).
+   =================================================================== */
+var BANK = [
+  /* oxidized / reduced */
+  {c:'ox', q:'An atom <b>loses</b> electrons. The atom is…', o:['Oxidized','Reduced','Plated'], why:'OIL RIG: Oxidation Is Losing electrons.'},
+  {c:'ox', q:'An ion <b>gains</b> electrons. The ion is…', o:['Reduced','Oxidized','Dissolved'], why:'OIL RIG: Reduction Is Gaining electrons.'},
+  {c:'ox', q:'Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)<br>Zinc <b>loses</b> 2 electrons. Which substance is <b>oxidized</b>?', o:['Zn','Cu²⁺'], why:'Zn loses electrons, so zinc is oxidized (OIL).'},
+  {c:'ox', q:'Mg(s) + Cu²⁺(aq) → Mg²⁺(aq) + Cu(s)<br>Cu²⁺ <b>gains</b> 2 electrons. Which substance is <b>reduced</b>?', o:['Cu²⁺','Mg'], why:'Cu²⁺ gains electrons, so it is reduced (RIG).'},
+  {c:'ox', q:'A Ni²⁺ ion gains 2 electrons and becomes Ni metal. Its charge goes from +2 to 0. The Ni²⁺ is…', o:['Reduced','Oxidized','Unchanged'], why:'It gains electrons and its charge goes DOWN: reduced.'},
+  {c:'ox', q:'In chemistry, "<b>reduced</b>" means…', o:['It gained electrons, so its charge went DOWN','It got smaller','It lost electrons'], why:'Reduced = gained electrons. It does NOT mean "got smaller."'},
+  {c:'ox', q:'Which memory trick is correct?', o:['OIL RIG: Oxidation Is Losing, Reduction Is Gaining','OIG RIL: Oxidation Is Gaining, Reduction Is Losing','Reduction means getting smaller'], why:'OIL RIG (or LEO the lion says GER).'},
+  /* agents */
+  {c:'ag', q:'The <b>oxidizing agent</b> is the substance that…', o:['Gets reduced (gains electrons)','Gets oxidized (loses electrons)','Is the salt bridge'], why:'The agent is the opposite of what happens to it: the oxidizing agent gets reduced.'},
+  {c:'ag', q:'The <b>reducing agent</b> is the substance that…', o:['Gets oxidized (loses electrons)','Gets reduced (gains electrons)','Is the cathode'], why:'The reducing agent gives its electrons away, so it gets oxidized.'},
+  {c:'ag', q:'Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)<br>Cu²⁺ is reduced. Which is the <b>oxidizing agent</b>?', o:['Cu²⁺','Zn'], why:'Whatever gets reduced is the oxidizing agent: Cu²⁺.'},
+  {c:'ag', q:'Mg(s) + Zn²⁺(aq) → Mg²⁺(aq) + Zn(s)<br>Mg is oxidized. Which is the <b>reducing agent</b>?', o:['Mg','Zn²⁺'], why:'Whatever gets oxidized is the reducing agent: Mg.'},
+  {c:'ag', q:'In a reaction, iron is <b>oxidized</b>. Iron is the…', o:['Reducing agent','Oxidizing agent','Cathode'], why:'Whatever gets oxidized is the reducing agent.'},
+  /* anode / cathode */
+  {c:'ac', q:'In a cell, where does <b>oxidation</b> happen?', o:['At the anode','At the cathode','In the salt bridge'], why:'AN OX: ANode = OXidation.'},
+  {c:'ac', q:'In a cell, where does <b>reduction</b> happen?', o:['At the cathode','At the anode','In the wire'], why:'RED CAT: REDuction = CAThode.'},
+  {c:'ac', q:'In the lab, zinc dissolves (is oxidized). The zinc electrode is the…', o:['Anode','Cathode'], why:'Oxidation happens at the anode (AN OX).'},
+  {c:'ac', q:'In the lab, copper gets plated (Cu²⁺ is reduced). The copper electrode is the…', o:['Cathode','Anode'], why:'Reduction happens at the cathode (RED CAT).'},
+  {c:'ac', q:'Which memory trick matches a cell?', o:['AN OX and RED CAT','AN RED and OX CAT','CAT OX and AN RED'], why:'ANode = OXidation, REDuction = CAThode.'},
+  /* electron flow */
+  {c:'fl', q:'In the lab, electrons flow through the wire…', o:['From the anode to the cathode','From the cathode to the anode','Through the salt bridge'], why:'Electrons leave the anode (where they are lost) and travel to the cathode.', fig:{L:'Zn', R:'Cu', anode:'L', dev:'bulb', E:1.10}},
+  {c:'fl', q:'Zinc dissolves and copper gets plated. Which way do the electrons move?', o:['From Zn to Cu through the wire','From Cu to Zn through the wire','From Zn to Cu through the salt bridge'], why:'Zn is the anode, Cu is the cathode: anode → cathode through the wire.'},
+  {c:'fl', q:'What moves through the <b>salt bridge</b>?', o:['Ions','Electrons','Metal atoms'], why:'The salt bridge carries ions. Electrons only go through the wire.'},
+  {c:'fl', q:'In the lab, the yellow e⁻ dots moved through the…', o:['Wire','Salt bridge','Solution'], why:'Electrons travel only through the wire (and the bulb or battery in it).'},
+  {c:'fl', q:'Mg is the anode and Ag is the cathode. Electrons flow…', o:['From Mg to Ag through the wire','From Ag to Mg through the wire','Through the salt bridge'], why:'Anode → cathode, through the wire.', fig:{L:'Mg', R:'Ag', anode:'L', dev:'bulb', E:3.17}},
+  /* dissolve / plated */
+  {c:'dp', q:'Which electrode <b>dissolves</b> (gets thinner)?', o:['The anode','The cathode','Both'], why:'At the anode, metal atoms are oxidized and leave as ions.'},
+  {c:'dp', q:'Which electrode gets <b>plated</b> (gets thicker)?', o:['The cathode','The anode','Neither'], why:'At the cathode, ions are reduced and stick on as metal.'},
+  {c:'dp', q:'In the lab, the zinc anode got thinner. Why?', o:['Zinc atoms lost electrons and left as Zn²⁺ ions','Copper plated onto it','Electrons piled up on it'], why:'The anode dissolves: Zn(s) → Zn²⁺(aq) + 2e⁻.'},
+  {c:'dp', q:'In silver plating, a spoon gets coated with silver. The spoon is the…', o:['Cathode','Anode'], why:'Ag⁺ ions are reduced onto the spoon: the cathode gets plated.'},
+  {c:'dp', q:'In the lab, the blue CuSO₄ solution faded as copper plated out. Why?', o:['Blue Cu²⁺ ions left the solution to become copper metal','The salt bridge soaked up the blue','Zinc ions are blue'], why:'The blue color comes from Cu²⁺. As it plates out at the cathode, there is less of it.'},
+  /* lightbulb or battery */
+  {c:'bb', q:'The lab shows <b>+1.10 V</b>. What goes in the wire?', o:['💡 A lightbulb — it gives electricity','🔋 A battery — it needs electricity in'], why:'Positive voltage = electricity OUT.'},
+  {c:'bb', q:'The lab shows <b>−1.10 V</b>. What goes in the wire?', o:['🔋 A battery — it needs electricity in','💡 A lightbulb — it gives electricity'], why:'Negative voltage = a battery must push electricity IN.'},
+  {c:'bb', q:'The dissolving metal is <b>HIGHER</b> on the series than the plating metal. What happens?', o:['💡 The bulb lights — it gives electricity','🔋 It needs a battery'], why:'Higher dissolving metal → arrow points DOWN → positive voltage → electricity out.'},
+  {c:'bb', q:'The dissolving metal is <b>LOWER</b> on the series than the plating metal. What happens?', o:['🔋 It needs a battery to push it','💡 The bulb lights'], why:'Lower dissolving metal → arrow points UP → negative voltage → electricity in.'},
+  {c:'bb', q:'Magnesium dissolves and copper gets plated. Mg is HIGHER on the series. What happens?', o:['💡 The bulb lights','🔋 It needs a battery'], why:'0.34 − (−2.37) = +2.71 V → electricity out.'},
+  {c:'bb', q:'Silver dissolves and zinc gets plated. Ag is LOWER on the series. What happens?', o:['🔋 It needs a battery','💡 The bulb lights'], why:'−0.76 − 0.80 = −1.56 V → a battery must push it.'},
+  {c:'bb', q:'Silver-plating jewelry and recharging a phone both…', o:['Use electricity put IN','Give electricity out','Need no electricity'], why:'Both are "electricity in" reactions — a power source pushes the electrons.'},
+  /* most voltage */
+  {c:'mv', q:'Farther apart on the activity series means…', o:['More voltage','Less voltage','No change in voltage'], why:'Farther apart = bigger voltage (a brighter bulb, or a bigger battery needed).'},
+  {c:'mv', q:'Which pair gives the <b>MOST</b> voltage? (first dissolves, second gets plated)', o:['Mg → Ag','Pb → Cu','Fe → Ni'], why:'Mg and Ag are farthest apart: +3.17 V.'},
+  {c:'mv', q:'Which pair gives the <b>MOST</b> voltage? (first dissolves, second gets plated)', o:['Mg → Cu','Zn → Cu','Pb → Cu'], why:'Mg is farthest above Cu: +2.71 V.'},
+  {c:'mv', q:'Which cell makes the <b>brightest</b> bulb? (first dissolves, second gets plated)', o:['Mg → Ag (far apart)','Ni → Cu (close together)','Fe → Ni (very close)'], why:'Farthest apart = most voltage = brightest bulb.'},
+  {c:'mv', q:'Fe and Ni are right next to each other on the series. A Fe → Ni cell gives…', o:['A small voltage (+0.19 V)','A huge voltage','Exactly 0 V'], why:'Close together on the series = small voltage.'},
+  /* interpret a lab result */
+  {c:'lab', q:'A cell reads <b>0.00 V</b> and nothing happens. What is most likely true?', o:['Both beakers have the same metal','The metals are far apart','The bulb is broken'], why:'No difference between the two sides = no electricity.'},
+  {c:'lab', q:'The lab shows "💡 Electricity OUT: +2.71 V". This reaction…', o:['Gives electricity — it could be a battery','Needs a battery to push it','Does nothing'], why:'Positive voltage = it gives electricity, like a battery cell.'},
+  {c:'lab', q:'The lab shows "🔋 BATTERY NEEDED — energy required: at least 0.78 V". This means…', o:['A battery must push the electrons — like electroplating','The cell lights a bulb','Nothing can make it happen'], why:'Negative voltage = it needs electricity pushed in.'},
+  {c:'lab', q:'During a lab run, the right electrode gets thicker. The right electrode is…', o:['The cathode (getting plated)','The anode (dissolving)','The salt bridge'], why:'The cathode gets plated.'},
+  {c:'lab', q:'You pressed ⇄ SWAP on a cell that gave <b>+1.10 V</b>. Now the voltage is…', o:['−1.10 V (needs a battery)','+1.10 V (same)','0.00 V'], why:'Swapping flips the sign: the arrow now points UP the series.'},
+  {c:'lab', q:'Metal X (LEFT, dissolves) with Cu (RIGHT, plated) lights the bulb. So on the series, Metal X is…', o:['ABOVE copper','BELOW copper','The same as copper'], why:'A bulb lights when the dissolving metal is higher on the series.'},
+  {c:'lab', q:'Metal X with Cu gives <b>0.00 V</b>. Metal X is…', o:['Copper','Silver','Zinc'], why:'0 V means no difference — X is the same metal.'}
+];
+var QCATS = ['ox','ag','ac','fl','dp','bb','mv','lab'];
+var CATN = {ox:'Oxidized / reduced', ag:'Oxidizing / reducing agent', ac:'Anode / cathode', fl:'Electron flow', dp:'Dissolves / plated', bb:'Lightbulb or battery', mv:'Most voltage', lab:'Lab result'};
+var QV = {pick:null};
+RESETTERS.push(function(){ QV = {pick:null}; });
+/* 5 questions, one per core idea, 2 choices each (correct + the most common wrong answer) */
+var QSLOTS = [['ox'], ['ac','dp'], ['fl'], ['bb'], ['lab']];
+function newQuiz(){
+  var chosen = QSLOTS.map(function(cats){
+    var ids = []; BANK.forEach(function(q, i){ if (cats.indexOf(q.c) >= 0) ids.push(i); });
+    return pick(ids);
+  });
+  S.quiz.run = {qs:chosen, ord:chosen.map(function(i){ return shuffle([0, 1]); }), i:0, ans:[], done:false};
+  QV = {pick:null}; save();
+}
+VIEW.quiz = function(){
+  if (!S.quiz.run) newQuiz();
+  renderQuizLeft(); renderQuizRight();
+};
+function quizScore(run){ return run.ans.filter(function(a){ return a.ok; }).length; }
+function renderQuizLeft(){
+  var R = S.quiz.run, h = '<div class="panel">';
+  if (R.done){
+    var sc = quizScore(R);
+    h += '<h2 class="st">Quiz finished: ' + sc + ' / ' + NQ + '</h2><p class="teach">Your score card is ' + where() + '. Review your answers:</p>';
+    R.qs.forEach(function(qi, n){
+      var q = BANK[qi], a = R.ans[n];
+      h += '<div class="partdone' + (a.ok ? '' : ' miss') + '"><b>' + (a.ok ? '✓' : '✗') + ' ' + (n + 1) + '.</b> ' + q.q.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '') + '<br><span class="note">Answer: <b>' + q.o[0] + '</b>' + (a.ok ? '' : ' · you chose: ' + q.o[a.pick]) + '</span></div>';
+    });
+    h += '<div class="nextrow"><button class="big green" data-act="qretake">↻ Retake quiz (new questions)</button></div>';
+    LEFT.innerHTML = h + '</div>'; return;
+  }
+  var qi = R.qs[R.i], q = BANK[qi], ord = R.ord[R.i], ans = R.ans[R.i];
+  h += '<div class="qdots">' + R.qs.map(function(x, n){ var a = R.ans[n]; return '<span class="dot' + (a ? (a.ok ? ' on' : ' bad') : '') + (n === R.i ? ' cur' : '') + '">' + (a ? (a.ok ? '✓' : '✗') : n + 1) + '</span>'; }).join('') + '</div>';
+  h += '<div style="margin-top:8px"><span class="cat">' + CATN[q.c] + '</span></div>';
+  var opts = '<div class="col1">' + ord.map(function(j){
+    var cls = 'opt';
+    if (ans){ if (j === 0) cls += ' right'; else if (j === ans.pick) cls += ' wrong'; }
+    return '<button class="' + cls + '" data-act="qans" data-arg="' + j + '"' + (ans ? ' disabled' : '') + '>' + q.o[j] + '</button>';
+  }).join('') + '</div>';
+  var fb = ans ? (ans.ok ? {ok:1, title:'Correct!', why:' ' + q.why} : {ok:0, title:'Not quite.', why:' The answer is <b>' + q.o[0] + '</b>. ' + q.why}) : null;
+  var needSer = q.c === 'mv' || (q.c === 'bb' && /series/i.test(q.q)) || (q.c === 'lab' && /What is (Metal )?X/.test(q.q));
+  h += qbox('QUESTION ' + (R.i + 1) + ' OF ' + NQ, q.q, needSer ? '📊 Use the activity series (E° values) ' + where() + '.' : '', opts, fbHTML(fb));
+  if (ans) h += '<div class="nextrow"><button class="big glow" data-act="qnext">' + (R.i < NQ - 1 ? 'Next question ▶' : 'See my score card ▶') + '</button></div>';
+  LEFT.innerHTML = h + '</div>';
+}
+function renderQuizRight(){
+  var R = S.quiz.run, h = '<div class="panel"><div class="vis">';
+  if (R.done){ RIGHT.innerHTML = h + scoreCard() + '</div></div>'; return; }
+  var q = BANK[R.qs[R.i]];
+  if (q.fig) h += '<div class="cv"><canvas id="qcv" aria-label="Cell diagram for this question"></canvas></div>';
+  h += '<div class="cap" style="font-size:1.4rem">' + (R.ans.length ? 'Score so far: ' + quizScore(R) + ' / ' + R.ans.length : 'Use the activity series if you need it.') + '</div>';
+  h += '<div style="max-width:680px;width:100%">' + seriesHTML({keys:SER_ALL, horiz:true}) + '</div>';
+  RIGHT.innerHTML = h + '</div></div>';
+  if (q.fig){ var f = q.fig; stillCell('qcv', {L:f.L, R:f.R, anode:f.anode, dev:f.dev, E:f.E, tRun:null, labels:!f.nolab, prog:0}); }
+}
+function scoreCard(){
+  var R = S.quiz.run, sc = quizScore(R), p = Math.round(100 * sc / NQ);
+  var lv = ['L1','L2','L3'].filter(function(l){ return S.guided.done[l]; }).length;
+  var d = S.quiz.last && S.quiz.last.date ? new Date(S.quiz.last.date) : new Date();
+  var ds = d.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric', year:'numeric'}) + ' · ' + d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'});
+  return '<div class="scard"><h2>⚡ Redox & Electrochemistry — Score Card</h2>' +
+    '<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="score">' + p + '%</span><span style="font-size:1.4rem;font-weight:800;color:#3b4652">Quiz: ' + sc + ' / ' + NQ + '</span></div>' +
+    '<table><tr><td>Learn stops</td><td class="' + (pct('learn') === 100 ? 'yes' : 'no') + '">' + S.learn.done.filter(function(x){ return x; }).length + ' / ' + NSTOP + '</td></tr>' +
+    '<tr><td>Guided (OIL RIG)</td><td class="' + (pct('guided') === 100 ? 'yes' : 'no') + '">' + (pct('guided') === 100 ? '✓ complete' : pct('guided') + '%') + '</td></tr>' +
+    '<tr><td>Lab cells + Metal X</td><td class="' + (S.lab.xsolved ? 'yes' : 'no') + '">' + (S.lab.xsolved ? '✓ complete' : '✗ not done') + '</td></tr>' +
+    '<tr><td>Best quiz score</td><td>' + (S.quiz.best !== null ? S.quiz.best + '%' : '—') + '</td></tr>' +
+    '<tr><td>Date / time</td><td style="font-size:1.05rem">' + esc(ds) + '</td></tr></table>' +
+    '<div class="mbtns"><button class="big green" data-act="qretake">↻ Retake quiz</button></div></div>';
+}
+ACT.qans = function(a){
+  var R = S.quiz.run; if (!R || R.done || R.ans[R.i]) return;
+  var j = +a; R.ans[R.i] = {pick:j, ok:j === 0}; save();
+  renderQuizLeft(); renderQuizRight(); renderTabs();
+};
+ACT.qnext = function(){
+  var R = S.quiz.run; if (!R.ans[R.i]) return;
+  if (R.i < NQ - 1){ R.i++; }
+  else {
+    R.done = true;
+    var p = Math.round(100 * quizScore(R) / NQ);
+    S.quiz.best = S.quiz.best === null ? p : Math.max(S.quiz.best, p);
+    S.quiz.last = {pct:p, date:new Date().toISOString()};
+    toast('Quiz done: ' + p + '%');
+  }
+  save(); renderQuizLeft(); renderQuizRight(); renderTabs(); LEFT.scrollTop = 0;
+};
+ACT.qretake = function(){ newQuiz(); render(); LEFT.scrollTop = 0; };
+
+/* ===================================================================
+   START
+   =================================================================== */
+load();
+render();
+})();
+</script>
+</body>
+</html>
