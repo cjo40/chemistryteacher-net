@@ -344,16 +344,16 @@
     "/decomposition": "/types-of-reactions",
     "/decomposition-reactions": "/types-of-reactions",
     "/single-replacement": "/types-of-reactions",
-    "/double-replacement": "/types-of-reactions",
+    "/double-replacement": "/solubility-rules",
     "/single-displacement": "/types-of-reactions",
-    "/double-displacement": "/types-of-reactions",
+    "/double-displacement": "/solubility-rules",
     "/combustion": "/types-of-reactions",
     "/combustion-reactions": "/types-of-reactions",
     "/state-symbols": "/types-of-reactions",
     "/evidence-of-a-chemical-reaction": "/types-of-reactions",
     "/evidence-of-chemical-reactions": "/types-of-reactions",
     "/reactants-and-products": "/types-of-reactions",
-    "/precipitate": "/types-of-reactions",
+    "/precipitate": "/solubility-rules",
     "/percent-composition-calculator": "/percent-composition",
     "/percent-by-mass": "/percent-composition",
     "/percent-composition-practice": "/percent-composition",
@@ -406,7 +406,24 @@
     "/aufbau-principle": "/atomic-orbitals",
     "/d-orbitals": "/atomic-orbitals",
     "/p-orbitals": "/atomic-orbitals",
-    "/f-orbitals": "/atomic-orbitals"
+    "/f-orbitals": "/atomic-orbitals",
+    "/solubility": "/solubility-rules",
+    "/solubility-rules-lab": "/solubility-rules",
+    "/solubility-table": "/solubility-rules",
+    "/solubility-chart": "/solubility-rules",
+    "/solubility-rules-chart": "/solubility-rules",
+    "/double-replacement-reactions": "/solubility-rules",
+    "/double-replacement-lab": "/solubility-rules",
+    "/double-displacement-reactions": "/solubility-rules",
+    "/precipitate-lab": "/solubility-rules",
+    "/precipitates": "/solubility-rules",
+    "/precipitation": "/solubility-rules",
+    "/precipitation-reactions": "/solubility-rules",
+    "/predicting-precipitates": "/solubility-rules",
+    "/soluble-insoluble": "/solubility-rules",
+    "/soluble-or-insoluble": "/solubility-rules",
+    "/spectator-ions": "/solubility-rules",
+    "/aqueous": "/solubility-rules"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1866,7 +1883,7 @@
       "title": "Percent Composition, Empirical & Molecular Formulas: Step-by-Step Practice with a Periodic Table & Quiz",
       "description": "Free interactive practice for percent composition, empirical formulas and molecular formulas: checked step boxes, dimensional analysis for grams to moles, named mistakes, an on-screen periodic table and a quiz.",
       "unit": "Matter & Change",
-      "order": 4,
+      "order": 5,
       "card": "Find percent composition from a formula or lab masses, turn percents into an empirical formula (100 g → moles → ÷ smallest → whole numbers), and multiply up to the molecular formula. Every step box is checked, with a 10-question quiz per topic.",
       "topics": [
         "percent composition",
@@ -2019,6 +2036,50 @@
         {
           "label": "Worksheet",
           "file": "atomic-orbitals-worksheet.docx"
+        }
+      ]
+    },
+    "solubility-rules": {
+      "name": "Double Replacement & Solubility Rules",
+      "title": "Double Replacement Reactions & Solubility Rules: Precipitates, NR & Real Lab Videos (Interactive Lab & Quiz)",
+      "description": "Free interactive activity on double replacement reactions and the solubility rules: predict precipitates, aqueous products and NR, mix 50+ solutions in a virtual lab with real lab videos, identify an unknown, and take a quiz.",
+      "unit": "Matter & Change",
+      "order": 4,
+      "card": "Use a simple solubility table (rules A–G) to predict whether a double replacement makes a precipitate or NR. Mix real solutions in a virtual lab with lab videos, identify a mystery Unknown, then take a quick quiz with a score card.",
+      "topics": [
+        "double replacement reactions",
+        "solubility rules",
+        "soluble vs insoluble",
+        "precipitate (s)",
+        "aqueous (aq)",
+        "no reaction (NR)",
+        "ions in solution",
+        "spectator ions",
+        "writing product formulas from charges",
+        "predicting products",
+        "precipitation reactions",
+        "acid + base → water",
+        "carbonate + acid → CO₂ gas",
+        "identifying an unknown solution"
+      ],
+      "about": "An activity for students learning double replacement (precipitation) reactions. Learn has 5 short stops, each with an animation and a check question: salts dissolve into ions, AB + CD → AD + CB (the ions swap partners), a reaction only happens when something leaves the solution — a precipitate (s), water (l) or a gas (g) — otherwise NR, spectator ions vs the ions that lock together, and writing product formulas from charges. Every result uses one simple solubility table (rules A–G: always soluble Group 1, NH₄⁺, NO₃⁻, C₂H₃O₂⁻; usually soluble Cl⁻, Br⁻, I⁻ and SO₄²⁻ with their exceptions; usually insoluble CO₃²⁻, PO₄³⁻, OH⁻, S²⁻), which pops up from every section. Guided Practice starts with a worked example one step at a time, then Level 1 (soluble or insoluble, and which rule) and Level 2 (precipitate or NR). In the Lab students pick Solution A and Solution B from 50+ salts and press MIX: real lab videos show white, cream, yellow, light blue, blue-green, pale green, rusty brown and black precipitates, blue and green solutions that stay clear (NR), and white solids in blue or green liquid, with the formula of the product labeled on screen. EASY mode uses soluble salts, carbonates and hydroxides; HARD mode adds acids and ammonium (water and gas products). The lab checklist asks for a precipitate, an NR and 4 different mixes, then students identify a mystery Unknown by mixing it with known solutions. The Quiz ends with a score card. Progress saves on the device, a big % complete sits at the top, and no student names are collected.",
+      "how": [
+        "Learn: go through the 5 stops in order. Watch each animation and answer the check question to unlock the next stop.",
+        "Guided Practice: tap Next step through the worked example, then finish Level 1 (soluble or insoluble?) and Level 2 (precipitate or NR?). The 📋 Solubility Rules button opens the table any time.",
+        "Lab: pick Solution A and Solution B, then press MIX and watch the video. Complete the checklist (a precipitate, an NR, 4 different mixes), then identify the 🧪 Unknown. EASY / HARD switches the salts you can use.",
+        "Quiz: unlocks after the Lab. Answer the questions, then show your teacher the score card.",
+        "Teachers: ?unlock=all opens every part for a demo."
+      ],
+      "classroom": "Project the Lab and let the class vote \"precipitate or NR?\" before you press MIX, then have students do Guided Practice and the Lab on their own. The % complete badge can be read from across the room, and the score card at the end is easy to check while walking around. Use the printable worksheet to have students record 4 lab mixes, one balanced equation and their reasoning for the Unknown.",
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "solubility-rules-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "solubility-rules-worksheet.docx"
         }
       ]
     }
