@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single Replacement Reactions &amp; the Activity Series</title>
+<meta name="description" content="Interactive single replacement reactions and activity series lab: predict reacts or NR, watch beakers and particles, balance equations, and identify an unknown metal.">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#eef1f5;color:#15191e;-webkit-tap-highlight-color:transparent;font-size:16px;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+sub,sup{line-height:0}
+/* ---------- header (top-left 64px kept clear for the site menu icon) ---------- */
+header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;min-height:56px;padding:5px 10px 5px 64px;background:#1f3a5f;color:#fff}
+header h1{font-size:1.05rem;margin:0;font-weight:700;line-height:1.15}
+header h1 small{display:block;font-weight:500;font-size:.75rem;opacity:.85}
+.prog{display:flex;align-items:center;gap:9px;min-height:48px;padding:3px 12px;border-radius:12px;border:3px solid #9aa6b2;background:#e9edf2;color:#1f3a5f;line-height:1.05}
+.prog b{font-size:1.55rem;font-weight:900}
+.prog small{display:block;font-size:.74rem;font-weight:800;color:#3b4652}
+.prog .bar{width:80px;height:12px;border-radius:6px;background:#c9d1da;overflow:hidden;border:1px solid #9aa6b2}
+.prog .bar i{display:block;height:100%;background:#1d7a35}
+.prog.full{background:#1d7a35;border-color:#9fe0b0;color:#fff}
+.prog.full small{color:#e6f4ea}
+.prog.full .bar{background:#9fe0b0;border-color:#9fe0b0}
+.prog.full .bar i{background:#fff}
+.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tab{min-height:46px;min-width:92px;padding:3px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#2d4f7c;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.tab small{font-weight:600;font-size:.72rem;opacity:.95;margin-top:2px}
+.tab.on{background:#fff;color:#1f3a5f;border-color:#fff}
+.tab.full{background:#1d7a35;border-color:#9fe0b0;color:#fff}
+.tab.full.on{box-shadow:0 0 0 3px #fff inset}
+.tab.lock{opacity:.6}
+.rst{min-height:46px;min-width:46px;padding:3px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#2d4f7c;color:#fff;font-weight:700;font-size:.8rem;line-height:1.1}
+.rst span{display:block;font-size:1.1rem}
+main{flex:1;min-height:0;overflow:auto;padding:10px 12px 16px}
+.wrap{max-width:1180px;margin:0 auto}
+/* ---------- shared pieces ---------- */
+.panel{background:#fff;border:1px solid #d5dbe2;border-radius:14px;padding:12px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.pills .lbl{font-weight:800;color:#3b4652;margin-right:2px;font-size:.9rem}
+.pill{min-width:46px;min-height:44px;padding:2px 12px;border-radius:22px;border:2px solid #b9c3ce;background:#fff;font-weight:700;color:#3b4652}
+.pill.cur{border-color:#1f3a5f;background:#1f3a5f;color:#fff}
+.pill.done{border-color:#1d7a35;color:#1d7a35;background:#e6f4ea}
+.pill.cur.done{background:#1d7a35;color:#fff}
+.pill:disabled{opacity:.45}
+.streak{margin-left:auto;display:flex;gap:5px;align-items:center;font-size:.9rem;font-weight:800;color:#3b4652}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid #1d7a35;background:#fff}
+.dot.on{background:#1d7a35}
+.qbox{border:5px solid #f29d12;border-radius:14px;background:#fffdf7;overflow:hidden}
+.qhead{background:#f29d12;color:#2b1a00;font-weight:800;font-size:.85rem;letter-spacing:.04em;padding:5px 10px;text-transform:uppercase}
+.qbody{padding:10px 12px 12px}
+.qtext{font-size:1.3rem;font-weight:800;line-height:1.3;margin:6px 0}
+.react{font-size:1.65rem;font-weight:800;line-height:1.25;color:#15191e}
+.react .nm{display:block;font-size:.95rem;font-weight:600;color:#4a5560}
+.teach{font-size:1.15rem;line-height:1.45;margin:0 0 8px}
+.teach b{color:#1f3a5f}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{min-height:56px;min-width:120px;padding:6px 16px;border-radius:12px;border:2px solid #9aa6b2;background:#f7f9fb;font-weight:800;font-size:1.2rem;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.opt:hover:not(:disabled){border-color:#1f3a5f}
+.opt.right{background:#e6f4ea;border-color:#1d7a35;color:#145a27}
+.opt.wrong{background:#fdecea;border-color:#b3261e;color:#8c1d18}
+.opt.big2{min-width:170px;min-height:70px;font-size:1.5rem}
+.opt.yes{border-color:#1d7a35}
+.opt.no{border-color:#6a7682}
+.optcol{display:flex;flex-direction:column;gap:8px}
+.optcol .opt{justify-content:flex-start;text-align:left}
+.big{min-height:54px;padding:6px 22px;border-radius:12px;border:none;background:#1f3a5f;color:#fff;font-weight:800;font-size:1.15rem}
+.big.green{background:#1d7a35}
+.big.orange{background:#d9480f}
+.big.ghost{background:#fff;color:#1f3a5f;border:2px solid #1f3a5f}
+.big:disabled{opacity:.45}
+.fb{margin-top:10px;border-radius:10px;padding:8px 12px;font-size:1.05rem;line-height:1.38}
+.fb.bad{background:#fdecea;border:2px solid #b3261e;color:#6f1510}
+.fb.good{background:#e6f4ea;border:2px solid #1d7a35;color:#0f4720}
+.fb.info{background:#eef5fd;border:2px solid #2b6cb0;color:#123a66}
+.fb b{display:block;font-size:1.12rem}
+.glow{animation:glow 1.1s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(242,157,18,.9)}50%{box-shadow:0 0 0 7px rgba(242,157,18,.35)}}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.f{white-space:nowrap}
+.st{font-size:.7em;color:#4a5560;font-weight:700}
+.co{color:#1f3a5f}
+.eq{font-size:1.5rem;font-weight:800;line-height:1.35;text-align:center}
+.eq .ar{color:#1f3a5f;padding:0 .25em}
+.nr{color:#b3261e;font-weight:900}
+.mtag{display:inline-block;border-radius:7px;padding:0 7px;font-weight:900;color:#fff}
+.mtag.a{background:#d9480f}
+.mtag.b{background:#2b6cb0}
+.mtag.h{background:#7e22ce}
+/* canvases */
+.cv{display:block;box-shadow:0 2px 10px rgba(20,40,70,.12);width:min(100%, 600px, calc((100vh - 270px) * 1.3));min-width:min(100%, 260px);height:auto;margin:0 auto;border-radius:12px;background:#fff;touch-action:manipulation}
+.cv.pcv{width:min(100%, calc((100vh - 330px) * 1.8));min-width:min(100%, 300px)}
+.rl4 .cv{width:100%}
+.trow{display:flex;align-items:center;justify-content:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:6px}
+.trow .react{text-align:center}
+.cvwrap{position:relative}
+.zoombtn{position:absolute;right:8px;bottom:8px;z-index:2;min-height:46px;padding:4px 12px;border-radius:12px;border:2px solid #1f3a5f;background:#fff;font-weight:800;color:#1f3a5f;box-shadow:0 2px 0 #1f3a5f}
+/* ---------- activity series ladder ---------- */
+.ser{position:relative;background:linear-gradient(#ffffff,#f6f8fb);box-shadow:0 2px 8px rgba(20,40,70,.08);border:2px solid #1f3a5f;border-radius:14px;padding:6px 6px 6px;user-select:none;-webkit-user-select:none}
+.ser h3{margin:0 0 2px;font-size:.95rem;text-align:center;color:#1f3a5f}
+.ser .end{font-size:.78rem;font-weight:900;text-align:center;color:#1d7a35;letter-spacing:.03em}
+.ser .end.lo{color:#8c1d18}
+.srows{position:relative;padding-right:34px}
+.srow{display:flex;align-items:center;gap:6px;min-height:31px;padding:1px 6px;border-radius:8px;border:2px solid transparent;margin:1px 0;position:relative}
+.srow b{font-size:1.15rem;min-width:38px;font-weight:900}
+.srow small{font-size:.8rem;color:#4a5560;font-weight:600}
+.srow.hyd{border:2px dashed #7e22ce;background:#f7f0fd}
+.srow.hyd b{color:#7e22ce}
+.srow.cold{background:#eef6fd}
+.srow.hlA{border-color:#d9480f;background:linear-gradient(90deg,#ffe2c7,#fff3e6);box-shadow:0 2px 6px rgba(217,72,15,.25)}
+.srow.hlB{border-color:#2b6cb0;background:linear-gradient(90deg,#cfe2fb,#eef5fe);box-shadow:0 2px 6px rgba(43,108,176,.25)}
+.srow.hlA small,.srow.hlB small{display:none}
+.srow .tg{margin-left:auto;font-size:.66rem;font-weight:900;color:#fff;border-radius:6px;padding:1px 5px;white-space:nowrap}
+.srow.hlA .tg{background:#d9480f}
+.srow.hlB .tg{background:#2b6cb0}
+.srow .mk{margin-left:auto;font-size:.72rem;font-weight:900;border-radius:6px;padding:1px 5px;white-space:nowrap}
+.srow .mk.y{background:#1d7a35;color:#fff}
+.srow .mk.n{background:#6a7682;color:#fff}
+.wline{font-size:.68rem;font-weight:900;color:#1d5c9e;text-align:center;border-top:3px dashed #2b6cb0;margin:3px 0 2px;padding-top:1px;line-height:1.1}
+.sarrow{position:absolute;right:0;top:0;width:34px;pointer-events:none;overflow:visible}
+.hal{margin-top:8px;border-top:2px solid #cfd6de;padding-top:6px}
+.srow.halr b{color:#6b5a00}
+.ser.compact .srow{min-height:26px}
+.ser.compact .srow b{font-size:1rem}
+/* ---------- LEARN ---------- */
+.lgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
+.lgrid.w3{grid-template-columns:minmax(0,1fr) 210px}
+.stoph{font-size:1.4rem;margin:0 0 6px;color:#1f3a5f}
+.abox{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:2rem;font-weight:900;padding:14px 6px;background:#fbfcfe;border:2px solid #e1e6ec;border-radius:14px;min-height:150px}
+.blk{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:64px;border-radius:14px;color:#fff;font-size:2rem;font-weight:900;padding:0 10px;transition:transform .7s ease,opacity .7s}
+.blk{box-shadow:0 4px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.blk.A{background:linear-gradient(#f2702f,#c13d08)}.blk.B{background:linear-gradient(#4a8ad4,#22599a)}.blk.C{background:linear-gradient(#8a919b,#5b626c)}
+.pair{display:inline-flex;gap:3px;padding:4px;border-radius:16px;border:3px dashed #9aa6b2}
+.cap{text-align:center;font-weight:800;font-size:1.05rem;color:#3b4652;margin-top:6px}
+.ladderbig .srow{min-height:36px}
+.ladderbig .srow b{font-size:1.3rem}
+.rl4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rl4 figure{margin:0;border:2px solid #d5dbe2;border-radius:12px;padding:4px;background:#fff}
+.rl4 figcaption{font-weight:900;text-align:center;font-size:1rem;padding:2px}
+.rl4 figure.nrf{border-color:#9aa6b2;background:#f4f6f8}
+.cmp{display:flex;flex-direction:column;gap:8px}
+.cmpc{border:3px solid #cfd6de;border-radius:12px;padding:8px 10px;font-size:1.25rem;font-weight:800;transition:all .4s}
+.cmpc.on{border-color:#1d7a35;background:#e6f4ea}
+.cmpc.off{border-color:#b3261e;background:#fdecea}
+.cmpc small{display:block;font-size:.95rem;font-weight:700;color:#3b4652}
+/* ---------- GUIDED ---------- */
+.ggrid{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;align-items:start}
+.qin{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.stepc{border-left:6px solid #1f3a5f;background:#eef5fd;border-radius:8px;padding:6px 10px;font-size:1.1rem;font-weight:700;animation:pop .35s}
+.stepc.done{border-left-color:#1d7a35;background:#e6f4ea}
+@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+.hintb{min-height:44px;padding:4px 12px;border-radius:10px;border:2px solid #6a7682;background:#fff;font-weight:700}
+.lvdone{background:#e6f4ea;border:2px solid #1d7a35;border-radius:12px;padding:10px 12px;font-weight:800;color:#0f4720;font-size:1.1rem}
+/* ---------- LAB ---------- */
+.labtop{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.lvl{display:inline-flex;border-radius:40px;border:4px solid #1f3a5f;background:#fff;padding:4px;position:relative;min-height:70px}
+.lvl button{position:relative;z-index:1;min-width:150px;min-height:56px;border:none;background:transparent;font-size:1.9rem;font-weight:900;letter-spacing:.05em;color:#1f3a5f;border-radius:30px}
+.lvl .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:30px;background:#1d7a35;transition:left .25s,background .25s}
+.lvl.hard .knob{left:50%;background:#b3261e}
+.lvl button.on{color:#fff}
+.lvlnote{font-size:.95rem;font-weight:700;color:#3b4652;max-width:330px;line-height:1.3}
+.parts{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.part{min-height:54px;padding:4px 14px;border-radius:12px;border:3px solid #1f3a5f;background:#fff;font-weight:900;font-size:1.05rem;color:#1f3a5f;line-height:1.1}
+.part small{display:block;font-size:.75rem;font-weight:700}
+.part.on{background:#1f3a5f;color:#fff}
+.part.done{border-color:#1d7a35}
+.part.done.on{background:#1d7a35}
+.part:disabled{opacity:.5}
+.goals{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.goals .gl{font-weight:900;color:#3b4652;font-size:.9rem}
+.goal{border:2px solid #cfd6de;border-radius:20px;padding:4px 10px;font-weight:700;font-size:.88rem;background:#fff;color:#4a5560}
+.goal.ok{border-color:#1d7a35;background:#e6f4ea;color:#145a27}
+.labgrid{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) 205px;gap:10px;align-items:start}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.plist{background:#fff;border:2px solid #d5dbe2;border-radius:12px;padding:5px;max-height:calc(100vh - 230px);min-height:300px;overflow:auto;-webkit-overflow-scrolling:touch}
+.plist h4{margin:0;position:sticky;top:-5px;background:#1f3a5f;color:#fff;font-size:.85rem;padding:5px 6px;border-radius:8px;z-index:2;text-align:center}
+.plist h5{margin:8px 2px 3px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#5a6672}
+.pi{display:flex;align-items:center;gap:6px;width:100%;min-height:52px;margin:3px 0;padding:3px 6px;border-radius:10px;border:2px solid #cfd6de;background:#f7f9fb;text-align:left;line-height:1.1}
+.pi .sw{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid #6a7682;box-shadow:inset -3px -3px 5px rgba(0,0,0,.25),inset 3px 3px 5px rgba(255,255,255,.6)}
+.pi .tx{display:flex;flex-direction:column;min-width:0}
+.pi b{font-size:1.15rem;font-weight:900}
+.pi small{font-size:.74rem;color:#4a5560;font-weight:600;overflow-wrap:anywhere}
+.pi.sel{border-color:#d9480f;background:#ffedd5;box-shadow:inset 0 0 0 2px #d9480f}
+.pi.selb{border-color:#2b6cb0;background:#dbeafe;box-shadow:inset 0 0 0 2px #2b6cb0}
+.pi:disabled{opacity:.55;background:#eef0f2}
+.pi:disabled small.why{color:#8c1d18;font-weight:800}
+.center{display:flex;flex-direction:column;gap:8px;min-width:0}
+.testbox .react{font-size:1.5rem}
+.reason{font-size:1.55rem;font-weight:900;text-align:center;line-height:1.25;padding:8px;border-radius:12px}
+.reason.y{background:#e6f4ea;border:3px solid #1d7a35;color:#0f4720}
+.reason.n{background:#f1f3f5;border:3px solid #6a7682;color:#26303a}
+.reason small{display:block;font-size:1rem;font-weight:700;margin-top:3px}
+.eqbox{background:#fff;border:2px solid #d5dbe2;border-radius:12px;padding:8px;overflow-x:auto}
+.eqbox .lab{font-size:.72rem;font-weight:900;letter-spacing:.06em;color:#5a6672;text-transform:uppercase}
+.how{margin-top:6px;border-top:2px dashed #cfd6de;padding-top:6px;font-size:1.02rem;line-height:1.4}
+.how h5{margin:8px 0 3px;font-size:.95rem;color:#1f3a5f}
+.how table{border-collapse:collapse;margin-top:4px}
+.how td,.how th{border:1px solid #cfd6de;padding:3px 10px;text-align:center;font-size:1rem}
+.how th{background:#eceff3}
+.cc{display:inline-flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:800;background:#fbfcfe;border:2px solid #e1e6ec;border-radius:10px;padding:4px 10px;flex-wrap:wrap}
+.note{font-size:.92rem;color:#4a5560;font-weight:600;line-height:1.35}
+.note.warn{color:#8a4b00;background:#fff6e5;border:1px solid #f2c27a;border-radius:8px;padding:4px 8px}
+.log{width:100%;border-collapse:collapse;font-size:1.05rem;background:#fff}
+.log caption{text-align:left;font-weight:900;color:#1f3a5f;padding:4px 0;font-size:1.05rem}
+.log th,.log td{border:2px solid #cfd6de;padding:5px 8px;text-align:left}
+.log th{background:#1f3a5f;color:#fff;font-size:.9rem}
+.log td.y{color:#145a27;font-weight:900;background:#e6f4ea}
+.log td.n{color:#3b4652;font-weight:900;background:#f1f3f5}
+.idgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.idgrid .opt{min-width:0;padding:4px;flex-direction:column;gap:0;line-height:1.1}
+.idgrid .opt small{font-size:.75rem;font-weight:600}
+/* ---------- QUIZ / SCORE ---------- */
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:12px;align-items:start}
+.score{max-width:760px;margin:0 auto;text-align:center}
+.score .big1{font-size:5rem;font-weight:900;line-height:1;color:#1f3a5f}
+.score table{width:100%;border-collapse:collapse;font-size:1.4rem;margin:12px 0}
+.score td{border:2px solid #cfd6de;padding:10px;font-weight:800;text-align:left}
+.score td.v{text-align:center;width:40%}
+.score td.ok{background:#e6f4ea;color:#145a27}
+.score td.no{background:#fdecea;color:#8c1d18}
+.qtrack{display:flex;gap:6px;margin-bottom:8px;align-items:center;flex-wrap:wrap}
+.qd{width:36px;height:36px;border-radius:50%;border:2px solid #9aa6b2;display:flex;align-items:center;justify-content:center;font-weight:900;background:#fff}
+.qd.r{background:#1d7a35;border-color:#1d7a35;color:#fff}
+.qd.w{background:#b3261e;border-color:#b3261e;color:#fff}
+.qd.c{border-color:#f29d12;box-shadow:0 0 0 3px #fbd38d}
+.lockbox{max-width:620px;margin:40px auto;text-align:center;font-size:1.3rem;font-weight:800;color:#3b4652}
+/* ---------- modal / toast ---------- */
+.modal{position:fixed;inset:0;background:rgba(15,25,40,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px}
+.mcard{background:#fff;border-radius:16px;max-width:900px;width:100%;max-height:96vh;overflow:auto;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.mcard h2{margin:0 0 6px;color:#1f3a5f;font-size:1.3rem}
+.mbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
+.zcaps{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.zcap{font-size:1.05rem;font-weight:700;color:#6a7682;border-left:5px solid #cfd6de;padding:3px 8px;border-radius:4px}
+.zcap.on{color:#15191e;border-left-color:#f29d12;background:#fff6e5}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1f3a5f;color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;z-index:60;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+/* ---------- narrow screens ---------- */
+@media (max-width:1100px){
+  .labgrid{grid-template-columns:minmax(230px,270px) minmax(0,1fr) 180px}
+}
+@media (max-width:960px){
+  .labgrid{grid-template-columns:minmax(0,1fr) 180px}
+  .labgrid .picks{grid-column:1 / -1}
+  .plist{max-height:300px;min-height:0}
+  .qin{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  header{padding-left:64px}
+  .lgrid,.lgrid.w3,.ggrid,.qgrid{grid-template-columns:1fr}
+  .labgrid{grid-template-columns:1fr}
+  .lvl button{min-width:110px;font-size:1.5rem}
+  .idgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.glow,.shake,.stepc{animation:none}}
+.wline.hlB{background:#dbeafe;border-radius:6px;color:#123a66;padding:3px 2px;min-height:24px}
+.labgrid .cv{width:min(100%, 600px, calc((100vh - 350px) * 1.3))}
+.goal.xgoal{border-style:dashed;border-color:#9aa6b2}
+.goal.xgoal.open{border-style:solid;border-color:#d9480f;background:#ffedd5;color:#8a2b06}
+.pi.xpi{border-color:#6a7682;border-style:dashed}
+.pi.xpi.sel{border-style:solid}
+.xlock{opacity:.85}
+.xlock .qhead{background:#9aa6b2;color:#fff}
+.xlock{border-color:#9aa6b2}
+</style>
+</head>
+<body>
+<header>
+  <h1>Single Replacement Reactions<small>&amp; the Activity Series</small></h1>
+  <div class="prog" id="prog" role="status"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <button class="rst" data-act="reset" title="Start over: erase progress on this device"><span>↺</span>Reset</button>
+</header>
+<main id="main"></main>
+<script>
+/* Single Replacement Reactions & the Activity Series
+   chemistryteacher.net/activity-series · one self-contained file (no libraries, fonts or images) */
+(function(){
+'use strict';
+var Q = new URLSearchParams(location.search);
+var UNLOCK = Q.get('unlock') === 'all';
+var QLEVEL = (Q.get('level') || '').toLowerCase();
+var KEY = 'ctn-activity-series-v1';
+var MAIN = document.getElementById('main'), TABS = document.getElementById('tabs'), PROG = document.getElementById('prog');
+
+/* ---------- tiny helpers ---------- */
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function cnt(a){ var n = 0; for (var k in a) if (a[k]) n++; return n; }
+var SUBD = '₀₁₂₃₄₅₆₇₈₉', SUPD = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻'};
+function subs(f){ return String(f).replace(/[0-9]/g, function(d){ return SUBD[+d]; }); }
+function chg(q){ return q === 1 ? '⁺' : q === -1 ? '⁻' : (Math.abs(q) + '').split('').map(function(d){ return SUPD[d]; }).join('') + (q > 0 ? '⁺' : '⁻'); }
+function ion(sym, q){ return sym + chg(q); }
+function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+
+/* ===================================================================
+   CHEMISTRY DATA
+   =================================================================== */
+/* activity series, most active first. H is the (H) line. */
+var SERIES = ['Li','K','Ba','Ca','Na','Mg','Al','Zn','Fe','Ni','Sn','Pb','H','Cu','Ag','Au'];
+var RANK = {}; SERIES.forEach(function(s, i){ RANK[s] = i; });
+var VERY = {Li:1, K:1, Ba:1, Ca:1, Na:1};      /* react with cold water */
+var EL = {
+  Li:{n:'lithium',  q:1, why:'Group 1 → 1+', col:'#c6cace'},
+  K: {n:'potassium',q:1, why:'Group 1 → 1+', col:'#c9cdd2'},
+  Ba:{n:'barium',   q:2, why:'Group 2 → 2+', col:'#bfc4c8'},
+  Ca:{n:'calcium',  q:2, why:'Group 2 → 2+', col:'#c4c8cc'},
+  Na:{n:'sodium',   q:1, why:'Group 1 → 1+', col:'#cfd3d6'},
+  Mg:{n:'magnesium',q:2, why:'Group 2 → 2+', col:'#d6dade'},
+  Al:{n:'aluminum', q:3, why:'Group 13 → 3+', col:'#c3cad1'},
+  Zn:{n:'zinc',     q:2, why:'zinc always makes Zn²⁺', col:'#a5b0ba'},
+  Fe:{n:'iron',     q:2, why:'iron makes Fe²⁺ in this lab', col:'#7b8086', rn:'iron(II)'},
+  Ni:{n:'nickel',   q:2, why:'nickel makes Ni²⁺', col:'#b4b6ad', rn:'nickel(II)'},
+  Sn:{n:'tin',      q:2, why:'tin makes Sn²⁺ in this lab', col:'#cdd1d4', rn:'tin(II)'},
+  Pb:{n:'lead',     q:2, why:'lead makes Pb²⁺', col:'#7d8894', rn:'lead(II)'},
+  H: {n:'hydrogen', q:1, why:'H⁺ in acids', col:'#ffffff'},
+  Cu:{n:'copper',   q:2, why:'copper makes Cu²⁺ in this lab', col:'#c4682f', rn:'copper(II)'},
+  Ag:{n:'silver',   q:1, why:'silver always makes Ag⁺', col:'#e4e7ea'},
+  Au:{n:'gold',     q:3, why:'gold', col:'#e2b33c'}
+};
+/* what the displaced metal looks like when it comes out of solution */
+var DEPO = {
+  Cu:{col:'#9c4a22', hi:'#c7683a', style:'coat',  lab:'Cu coating', sub:'red-brown'},
+  Ag:{col:'#3e4146', hi:'#9da3a9', style:'fuzzy', lab:'Ag crystals', sub:'gray-black, fuzzy'},
+  Pb:{col:'#59626c', hi:'#a9b2bb', style:'tree',  lab:'Pb crystals', sub:'dark gray, feathery'},
+  Sn:{col:'#7d858c', hi:'#cfd4d8', style:'tree',  lab:'Sn crystals', sub:'gray, sparkly'},
+  Ni:{col:'#2f3134', hi:'#6c7075', style:'coat',  lab:'Ni coating', sub:'black'},
+  Fe:{col:'#2b2c2e', hi:'#5b5e62', style:'coat',  lab:'Fe coating', sub:'black'},
+  Zn:{col:'#4c535a', hi:'#8f98a1', style:'coat',  lab:'Zn coating', sub:'dark gray'},
+  Al:{col:'#5c636a', hi:'#9aa2aa', style:'coat',  lab:'Al coating', sub:'gray'}
+};
+/* ion colours in water: [r,g,b,alpha] and a word */
+var CLEAR = [205,228,246,.32];
+var ICOL = {
+  Cu:{c:[38,112,222,.78], w:'blue'},
+  Ni:{c:[52,170,92,.66], w:'green'},
+  Fe:{c:[156,204,118,.52], w:'pale green'}
+};
+var CUCL_COL = {c:[36,150,168,.74], w:'blue-green'};
+var ANION = {
+  Cl:{f:'Cl', q:-1, n:'chloride', poly:false},
+  Br:{f:'Br', q:-1, n:'bromide', poly:false},
+  I: {f:'I',  q:-1, n:'iodide', poly:false},
+  NO3:{f:'NO3', q:-1, n:'nitrate', poly:true},
+  SO4:{f:'SO4', q:-2, n:'sulfate', poly:true},
+  OH:{f:'OH', q:-1, n:'hydroxide', poly:true}
+};
+/* hydroxide solids made when a very active metal hits a salt solution */
+var PPT = {
+  Mg:{f:'Mg(OH)2', c:'#f3f4f5', w:'white'}, Al:{f:'Al(OH)3', c:'#f3f4f5', w:'white'}, Zn:{f:'Zn(OH)2', c:'#f3f4f5', w:'white'},
+  Fe:{f:'Fe(OH)2', c:'#7f9a5a', w:'dark green'}, Ni:{f:'Ni(OH)2', c:'#93cf8e', w:'light green'}, Sn:{f:'Sn(OH)2', c:'#f3f4f5', w:'white'},
+  Pb:{f:'Pb(OH)2', c:'#f3f4f5', w:'white'}, Cu:{f:'Cu(OH)2', c:'#5aa3e6', w:'light blue'}, Ag:{f:'Ag2O', c:'#6b4a2e', w:'brown'}
+};
+var HAL = ['Cl','Br','I'];
+var HALD = {
+  Cl:{f:'Cl2', n:'chlorine water', mol:'Cl₂', c:[196,222,112,.42], w:'pale yellow-green'},
+  Br:{f:'Br2', n:'bromine water', mol:'Br₂', c:[206,104,28,.68], w:'orange-brown'},
+  I: {f:'I2',  n:'iodine solution', mol:'I₂', c:[122,62,18,.78], w:'brown'}
+};
+
+/* formula from ions (crisscross, reduce) */
+function saltF(cat, an){
+  var cq = cat === 'H' ? 1 : EL[cat].q, A = ANION[an], aq = -A.q, g = gcd(cq, aq);
+  var nc = aq / g, na = cq / g;
+  var s = cat + (nc > 1 ? nc : '');
+  s += (na > 1 ? (A.poly ? '(' + A.f + ')' + na : A.f + na) : A.f);
+  return s;
+}
+function saltName(cat, an){ return (EL[cat].rn || EL[cat].n) + ' ' + ANION[an].n; }
+
+/* ---------- solutions (soluble only) ---------- */
+var SOLS = [], SOLD = {};
+function addSol(o){ SOLS.push(o); SOLD[o.id] = o; }
+function addSalt(cat, an, grp, lvl){
+  var f = saltF(cat, an), col = CLEAR.slice(), w = 'colorless';
+  if (ICOL[cat]){ col = ICOL[cat].c; w = ICOL[cat].w; }
+  if (cat === 'Cu' && an === 'Cl'){ col = CUCL_COL.c; w = CUCL_COL.w; }
+  addSol({id:f, f:f, n:saltName(cat, an), kind:grp, cat:cat, an:an, col:col, w:w, lvl:lvl});
+}
+[['Mg',['NO3','SO4','Cl']],['Al',['NO3','SO4','Cl']],['Zn',['NO3','SO4','Cl']],['Fe',['NO3','SO4','Cl']],['Ni',['NO3','SO4','Cl']],
+ ['Sn',['SO4','Cl']],['Pb',['NO3']],['Cu',['NO3','SO4','Cl']],['Ag',['NO3']]].forEach(function(p){
+  p[1].forEach(function(a){ addSalt(p[0], a, 'salt', 'easy'); });
+});
+[['Na',['NO3','SO4']],['K',['NO3','SO4']],['Ca',['NO3','Cl']],['Li',['NO3']],['Ba',['NO3','Cl']]].forEach(function(p){
+  p[1].forEach(function(a){ addSalt(p[0], a, 'salt2', 'hard'); });
+});
+[['Na','Cl'],['K','Cl'],['Na','Br'],['K','Br'],['Na','I'],['K','I']].forEach(function(p){ addSalt(p[0], p[1], 'halide', 'hard'); });
+addSol({id:'HCl', f:'HCl', n:'hydrochloric acid', kind:'acid', cat:'H', an:'Cl', col:CLEAR.slice(), w:'colorless', lvl:'hard'});
+addSol({id:'H2SO4', f:'H2SO4', n:'sulfuric acid', kind:'acid', cat:'H', an:'SO4', col:CLEAR.slice(), w:'colorless', lvl:'hard'});
+addSol({id:'H2O', f:'H2O', n:'water', kind:'water', col:CLEAR.slice(), w:'colorless', lvl:'hard', st:'l'});
+var SOLGROUPS = [['salt','Metal salts'],['salt2','More metal salts'],['halide','Halide salts'],['acid','Acids'],['water','Water']];
+
+/* ---------- lone elements ---------- */
+var EASY_M = ['Mg','Al','Zn','Fe','Ni','Sn','Pb','Cu','Ag','Au'];
+var HARD_M = ['Li','K','Ba','Ca','Na'].concat(EASY_M);
+var UNK_CHOICES = ['Mg','Zn','Fe','Ni','Sn','Pb','Cu','Ag'];
+
+/* ===================================================================
+   FORMULAS, COUNTING, BALANCING
+   =================================================================== */
+var POLY = ['SO4','NO3','OH'];
+/* count by units: polyatomic groups as units when asked */
+function units(f, keepPoly){
+  var out = {}, i = 0;
+  function add(k, n){ out[k] = (out[k] || 0) + n; }
+  function parse(str, mult){
+    var j = 0;
+    while (j < str.length){
+      var ch = str[j];
+      if (ch === '('){
+        var depth = 1, k = j + 1;
+        while (depth){ if (str[k] === '(') depth++; if (str[k] === ')') depth--; k++; }
+        var inner = str.slice(j + 1, k - 1), m = str.slice(k).match(/^\d+/), n = m ? +m[0] : 1;
+        if (keepPoly && POLY.indexOf(inner) >= 0) add(inner, n * mult); else parse(inner, n * mult);
+        j = k + (m ? m[0].length : 0);
+        continue;
+      }
+      if (keepPoly){
+        var hit = null;
+        for (var p = 0; p < POLY.length; p++){ if (str.substr(j, POLY[p].length) === POLY[p]){ hit = POLY[p]; break; } }
+        /* "OH" only counts as hydroxide at the end of a formula like NaOH */
+        if (hit === 'OH' && str.slice(j) !== 'OH') hit = null;
+        if (hit){ var mm = str.slice(j + hit.length).match(/^\d+/); add(hit, (mm ? +mm[0] : 1) * mult); j += hit.length + (mm ? mm[0].length : 0); continue; }
+      }
+      var em = str.slice(j).match(/^([A-Z][a-z]?)(\d*)/);
+      add(em[1], (em[2] ? +em[2] : 1) * mult);
+      j += em[0].length;
+    }
+  }
+  parse(f, 1);
+  return out;
+}
+function balance(R, P){
+  /* R, P: arrays of formula strings; returns coefficients (smallest whole numbers) */
+  var all = R.concat(P), cs = all.map(function(f){ return units(f, false); });
+  var els = {}; cs.forEach(function(c){ for (var k in c) els[k] = 1; });
+  var n = all.length, co = [], best = null;
+  function ok(){
+    for (var e in els){
+      var l = 0, r = 0;
+      for (var i = 0; i < n; i++){ var v = (cs[i][e] || 0) * co[i]; if (i < R.length) l += v; else r += v; }
+      if (l !== r) return false;
+    }
+    return true;
+  }
+  function rec(i){
+    if (best) return;
+    if (i === n){ if (ok()) best = co.slice(); return; }
+    for (var c = 1; c <= 8 && !best; c++){ co[i] = c; rec(i + 1); }
+  }
+  rec(0);
+  return best;
+}
+/* species -> HTML */
+function fH(f){ return '<span class="f">' + esc(subs(f)) + '</span>'; }
+function spH(s){ return '<span class="f">' + (s.co > 1 ? '<span class="co">' + s.co + '</span>' : '') + esc(subs(s.f)) + '<span class="st">(' + s.st + ')</span></span>'; }
+function eqH(eq){
+  if (!eq) return '';
+  return eq.R.map(spH).join(' + ') + ' <span class="ar">→</span> ' + eq.P.map(spH).join(' + ');
+}
+function eqText(eq){
+  function t(s){ return (s.co > 1 ? s.co : '') + subs(s.f) + '(' + s.st + ')'; }
+  return eq.R.map(t).join(' + ') + ' → ' + eq.P.map(t).join(' + ');
+}
+function mkEq(R, P){
+  var co = balance(R.map(function(s){ return s[0]; }), P.map(function(s){ return s[0]; }));
+  var i = 0;
+  return {
+    R:R.map(function(s){ return {f:s[0], st:s[1], co:co[i++]}; }),
+    P:P.map(function(s){ return {f:s[0], st:s[1], co:co[i++]}; })
+  };
+}
+
+/* ===================================================================
+   THE REACTION ENGINE
+   el: 'Zn' | 'X:Fe' (hidden unknown) | 'Cl2','Br2','I2'
+   =================================================================== */
+function isHal(el){ return el === 'Cl2' || el === 'Br2' || el === 'I2'; }
+function halOf(el){ return el.charAt(0) === 'C' ? 'Cl' : el.charAt(0) === 'B' ? 'Br' : 'I'; }
+function elLabel(el){ return isHal(el) ? subs(el) : el; }
+function elName(el){ return isHal(el) ? HALD[halOf(el)].n : EL[el].n; }
+
+/* is a pair blocked in the lab? returns a short reason or '' */
+function blocked(el, sol){
+  var S = SOLD[sol];
+  if (isHal(el)) return S.kind === 'halide' ? '' : 'use a halide salt';
+  if (S.kind === 'acid'){
+    if (el === 'Pb') return 'Pb + acid is left out';
+    if (VERY[el]) return 'too violent for class';
+  }
+  return '';
+}
+
+function react(el, sol){
+  var S = SOLD[sol], r = {el:el, sol:sol, S:S};
+  if (isHal(el)){
+    var h = halOf(el), x = S.an, hd = HALD[h], xd = HALD[x];
+    r.kind = 'halogen'; r.A = h; r.B = x;
+    r.anions = true;
+    if (h === x){
+      r.reacts = false; r.same = true;
+      r.reason = hd.mol + ' and ' + ion(x, -1) + ' are the SAME element → No Reaction';
+      r.short = 'Same element → NR';
+    } else if (HAL.indexOf(h) < HAL.indexOf(x)){
+      r.reacts = true;
+      r.reason = hd.mol + ' is ABOVE ' + xd.mol + ' → ' + hd.mol + ' replaces ' + x;
+      r.short = h + ' above ' + x + ' → reacts';
+      r.eq = mkEq([[hd.f,'aq'],[S.f,'aq']], [[saltF(S.cat, h),'aq'],[xd.f,'aq']]);
+    } else {
+      r.reacts = false;
+      r.reason = hd.mol + ' is BELOW ' + xd.mol + ' → No Reaction';
+      r.short = h + ' below ' + x + ' → NR';
+    }
+    return r;
+  }
+  var unk = el.indexOf('X:') === 0, m = unk ? el.slice(2) : el, show = unk ? 'Metal X' : m;
+  r.m = m; r.unk = unk; r.A = m;
+  if (S.kind === 'water'){
+    r.kind = 'water'; r.B = 'water';
+    if (VERY[m]){
+      r.reacts = true;
+      r.reason = show + ' is ABOVE the cold-water line → ' + show + ' reacts with water';
+      r.short = 'above water line → reacts';
+      r.eq = mkEq([[m,'s'],['H2O','l']], [[saltF(m,'OH'),'aq'],['H2','g']]);
+    } else {
+      r.reacts = false;
+      r.reason = show + ' is BELOW the cold-water line → No Reaction';
+      r.short = 'below water line → NR';
+    }
+    return r;
+  }
+  if (S.kind === 'acid'){
+    r.kind = 'acid'; r.B = 'H';
+    if (RANK[m] < RANK.H){
+      r.reacts = true;
+      r.reason = show + ' is ABOVE (H) → ' + show + ' replaces H';
+      r.short = 'above H → reacts';
+      r.eq = mkEq([[m,'s'],[S.f,'aq']], [[saltF(m, S.an),'aq'],['H2','g']]);
+    } else {
+      r.reacts = false;
+      r.reason = show + ' is BELOW (H) → No Reaction';
+      r.short = 'below H → NR';
+    }
+    return r;
+  }
+  /* metal + metal salt */
+  r.B = S.cat;
+  if (VERY[m]){
+    r.kind = 'activeWater'; r.reacts = true;
+    r.reason = show + ' is so active it reacts with the WATER first';
+    r.short = 'reacts with the water';
+    r.eq = mkEq([[m,'s'],['H2O','l']], [[saltF(m,'OH'),'aq'],['H2','g']]);
+    if (PPT[S.cat]) r.ppt = PPT[S.cat];
+    if (m === 'Ba' && S.an === 'SO4') r.ppt = {f:'BaSO4', c:'#f3f4f5', w:'white'};
+    return r;
+  }
+  r.kind = 'metal';
+  if (m === S.cat){
+    r.reacts = false; r.same = true;
+    r.reason = show + ' and ' + ion(S.cat, EL[S.cat].q) + ' are the SAME metal → No Reaction';
+    r.short = 'same metal → NR';
+    return r;
+  }
+  if (RANK[m] < RANK[S.cat]){
+    r.reacts = true;
+    r.reason = show + ' is ABOVE ' + S.cat + ' → ' + show + ' replaces ' + S.cat;
+    r.short = 'above ' + S.cat + ' → reacts';
+    r.eq = mkEq([[m,'s'],[S.f,'aq']], [[saltF(m, S.an),'aq'],[S.cat,'s']]);
+  } else {
+    r.reacts = false;
+    r.reason = show + ' is BELOW ' + S.cat + ' → No Reaction';
+    r.short = 'below ' + S.cat + ' → NR';
+  }
+  return r;
+}
+
+/* ---------- the "Show how" panel ---------- */
+function chargeLine(sym){
+  var e = EL[sym];
+  return '<b>' + sym + '</b> → <b>' + ion(sym, e.q) + '</b> <span class="note">(' + esc(e.why) + ')</span>';
+}
+function crissH(cat, an){
+  var cq = EL[cat].q, A = ANION[an];
+  return '<span class="cc">' + ion(cat, cq) + ' &nbsp;+&nbsp; ' + esc(subs(A.f)) + chg(A.q) + ' <span class="ar">→</span> ' + fH(saltF(cat, an)) + '</span>' +
+    '<div class="note">' + (cq === -A.q ? 'Charges are equal and opposite → one of each.' : 'Cross the charge numbers to get the small numbers, then reduce.') + '</div>';
+}
+function countTable(eq){
+  var all = eq.R.concat(eq.P), keep = true;
+  /* count polyatomic ions as one unit only if every one stays together */
+  var withP = all.map(function(s){ return units(s.f, true); });
+  var plain = all.map(function(s){ return units(s.f, false); });
+  POLY.forEach(function(p){
+    var l = 0, r = 0;
+    withP.forEach(function(u, i){ var v = (u[p] || 0) * all[i].co; if (i < eq.R.length) l += v; else r += v; });
+    if ((l || r) && l !== r) keep = false;
+  });
+  var use = keep ? withP : plain, keys = [];
+  use.forEach(function(u){ for (var k in u) if (keys.indexOf(k) < 0) keys.push(k); });
+  var rows = keys.map(function(k){
+    var l = 0, r = 0;
+    use.forEach(function(u, i){ var v = (u[k] || 0) * all[i].co; if (i < eq.R.length) l += v; else r += v; });
+    return '<tr><td><b>' + esc(subs(k)) + '</b></td><td>' + l + '</td><td>' + r + '</td><td>' + (l === r ? '✓' : '✗') + '</td></tr>';
+  }).join('');
+  return '<table><tr><th>' + (keep ? 'Atom / group' : 'Atom') + '</th><th>Left</th><th>Right</th><th></th></tr>' + rows + '</table>' +
+    (keep && withP.some(function(u){ return u.SO4 || u.NO3; }) ? '<div class="note">SO₄ and NO₃ stay together, so count each as one group.</div>' : '');
+}
+function howH(r){
+  if (!r.reacts || !r.eq) return '<div class="how"><b>No reaction → nothing to balance.</b> Write <span class="nr">NR</span>.</div>';
+  var h = '<div class="how">';
+  var skel = {R:r.eq.R.map(function(s){ return {f:s.f, st:s.st, co:1}; }), P:r.eq.P.map(function(s){ return {f:s.f, st:s.st, co:1}; })};
+  if (r.kind === 'halogen'){
+    h += '<h5>1 · Charges</h5>Halide ions are 1−: ' + ion(r.A, -1) + ', ' + ion(r.B, -1) + '. ' + esc(r.S.cat) + ' → ' + ion(r.S.cat, 1) + ' (Group 1).';
+    h += '<h5>2 · New compound</h5>' + '<span class="cc">' + ion(r.S.cat, 1) + ' + ' + ion(r.A, -1) + ' → ' + fH(saltF(r.S.cat, r.A)) + '</span>';
+    h += '<h5>3 · The element pushed out</h5>' + esc(HALD[r.B].mol) + ' is diatomic (comes in pairs), so write ' + fH(HALD[r.B].f) + '.';
+  } else if (r.kind === 'water' || r.kind === 'activeWater'){
+    h += '<h5>1 · Charges</h5>' + chargeLine(r.m) + '<br>Water splits into H⁺ and OH⁻ (hydroxide).';
+    h += '<h5>2 · New compound</h5>' + crissH(r.m, 'OH');
+    h += '<h5>3 · The gas</h5>Hydrogen is diatomic → ' + fH('H2') + '(g).';
+  } else if (r.kind === 'acid'){
+    h += '<h5>1 · Charges</h5>' + chargeLine(r.m) + '<br>Acid: H → H⁺, and ' + esc(subs(ANION[r.S.an].f)) + chg(ANION[r.S.an].q) + ' (' + ANION[r.S.an].n + ').';
+    h += '<h5>2 · New compound</h5>' + crissH(r.m, r.S.an);
+    h += '<h5>3 · The gas</h5>Hydrogen is diatomic → ' + fH('H2') + '(g).';
+  } else {
+    h += '<h5>1 · Charges</h5>' + chargeLine(r.m) + '<br>' + chargeLine(r.S.cat) + '<br>' + esc(subs(ANION[r.S.an].f)) + chg(ANION[r.S.an].q) + ' (' + ANION[r.S.an].n + ')';
+    h += '<h5>2 · New compound (crisscross)</h5>' + crissH(r.m, r.S.an);
+    h += '<h5>3 · The metal pushed out</h5>' + esc(r.S.cat) + ' comes out alone as a solid: ' + fH(r.S.cat) + '(s).';
+  }
+  h += '<h5>4 · Balance</h5><div class="eq" style="font-size:1.15rem">' + eqH(skel) + ' <span class="note">(not balanced)</span></div>';
+  h += '<div class="eq" style="font-size:1.15rem">' + eqH(r.eq) + ' <span class="note">(balanced)</span></div>' + countTable(r.eq);
+  return h + '</div>';
+}
+
+/* ===================================================================
+   BEAKER (canvas) — labelled, colour-accurate, ~3 s reactions
+   =================================================================== */
+var BW = 520, BH = 400;
+var BX0 = 150, BX1 = 370, BY0 = 58, BY1 = 362, LIQ = 130;
+var STX = 276, STW = 32, STY0 = 22, STY1 = 330;
+function rgba(c, a){ return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a === undefined ? c[3] : a) + ')'; }
+function lerp(a, b, t){ return a + (b - a) * t; }
+function lerpC(a, b, t){ return [Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t)), Math.round(lerp(a[2], b[2], t)), lerp(a[3], b[3], t)]; }
+function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+function rng(seed){ var s = 0; for (var i = 0; i < seed.length; i++) s = (s * 31 + seed.charCodeAt(i)) >>> 0; s = s || 1; return function(){ s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return (s % 100000) / 100000; }; }
+function colWord(c){ return c; }
+
+/* acid bubble speeds (H2 per second) and very-active metals in water */
+var ACIDRATE = {Mg:[34,'fast'], Al:[13,'medium'], Zn:[16,'medium'], Fe:[6,'slow'], Ni:[4,'slow'], Sn:[3,'slow']};
+var WATERDO = {
+  Li:{rate:10, sp:'steady fizz', float:true, move:.5, note:'floats, fizzes steadily'},
+  Na:{rate:28, sp:'fast fizz', float:true, move:1.6, note:'floats, darts around, fizzes fast'},
+  K: {rate:40, sp:'very fast', float:true, move:2.2, flame:true, note:'floats, lilac flame'},
+  Ca:{rate:16, sp:'steady', float:false, cloud:{c:'#f3f4f5', f:'Ca(OH)2', w:'milky white'}, note:'sinks, bubbles'},
+  Ba:{rate:26, sp:'fast', float:false, note:'sinks, bubbles fast'}
+};
+
+/* build a scene from a reaction result */
+function sceneFor(r){
+  var S = r.S, sc = {key:(r.el + '|' + r.sol), labels:[], bub:0, nr:!r.reacts};
+  sc.sol = {f:S.f, n:S.n, st:S.st || 'aq', c0:S.col.slice(), c1:S.col.slice(), w0:S.w};
+  if (r.kind === 'halogen'){
+    var hd = HALD[r.A];
+    sc.item = {kind:'drop', col:hd.c, lab:hd.mol + ' water', sub:hd.w};
+    sc.sol.c1 = r.reacts ? HALD[r.B].c.slice() : [hd.c[0], hd.c[1], hd.c[2], hd.c[3] * .75];
+    sc.change = r.reacts ? {lab:'Turns ' + HALD[r.B].w, sub:HALD[r.B].mol + ' was made'} : null;
+    return sc;
+  }
+  var m = r.m;
+  sc.item = {kind:'strip', sym:r.unk ? 'X' : m, col:r.unk ? '#98a0a8' : EL[m].col, lab:(r.unk ? 'Metal X' : m) + ' strip', sub:r.unk ? 'unknown metal' : EL[m].n + ' metal'};
+  if (r.kind === 'water' || r.kind === 'activeWater'){
+    if (r.reacts){
+      var wd = WATERDO[m];
+      sc.item = {kind:'lump', sym:m, col:EL[m].col, lab:m + ' piece', sub:wd.note, float:wd.float, move:wd.move, flame:wd.flame};
+      sc.bub = wd.rate; sc.bubLab = {lab:'H₂ bubbles', sub:wd.sp};
+      if (wd.cloud) sc.cloud = {c:wd.cloud.c, lab:'Cloudy', sub:subs(wd.cloud.f) + ', ' + wd.cloud.w};
+      if (r.ppt) sc.cloud = {c:r.ppt.c, lab:'Cloudy solid', sub:subs(r.ppt.f) + ', ' + r.ppt.w};
+      sc.shrink = true;
+    }
+    return sc;
+  }
+  if (r.kind === 'acid'){
+    if (r.reacts){
+      var ar = ACIDRATE[m] || [6,'slow'];
+      sc.bub = ar[0]; sc.bubLab = {lab:'H₂ bubbles', sub:ar[1]};
+    }
+    return sc;
+  }
+  /* metal + salt */
+  if (r.reacts){
+    var d = DEPO[S.cat];
+    sc.depo = d; sc.timelapse = true;
+    var end = ICOL[m] ? ICOL[m].c.slice() : CLEAR.slice();
+    if (ICOL[m] && S.w === 'colorless') end[3] = Math.max(.4, end[3] * .62);
+    sc.sol.c1 = end;
+    var w1 = ICOL[m] ? ICOL[m].w : 'colorless';
+    if (S.w !== w1){
+      if (w1 === 'colorless') sc.change = {lab:S.w.charAt(0).toUpperCase() + S.w.slice(1) + ' fading', sub:'→ colorless'};
+      else if (S.w === 'colorless') sc.change = {lab:'Turning ' + w1, sub:subs(ion(m, EL[m].q)) + ' ions made'};
+      else sc.change = {lab:S.w + ' → ' + w1, sub:'color changes'};
+    }
+  }
+  return sc;
+}
+
+/* label layout slots (box top y) */
+var SLOT = [44, 132, 220, 300];
+function Beaker(canvas, opts){
+  this.cv = canvas; this.ctx = canvas.getContext('2d'); this.opts = opts || {};
+  this.sc = null; this.t0 = 0; this.t = 0; this.bubs = []; this.raf = 0; this.lastSpawn = 0;
+  var dpr = this.opts.low ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = BW * dpr; canvas.height = BH * dpr;
+  this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+Beaker.prototype.set = function(sc, mode){
+  /* mode: 'before' | 'play' | 'after' */
+  this.stop();
+  this.sc = sc; this.bubs = []; this.rand = rng(sc ? sc.key : 'x');
+  this.prep();
+  if (!sc){ this.draw(0, 0); return; }
+  if (mode === 'play'){
+    this.t0 = performance.now(); this.loop();
+  } else if (mode === 'after'){
+    this.seedBubbles(); this.draw(1, 4000);
+  } else this.draw(0, 0);
+};
+Beaker.prototype.stop = function(){ if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; };
+Beaker.prototype.prep = function(){
+  var sc = this.sc, R = this.rand; this.den = []; this.bumps = []; this.flakes = []; this._coat = null;
+  if (!sc || !sc.depo) return;
+  var st = sc.depo.style, y0 = LIQ + 14, y1 = STY1 - 4;
+  if (st === 'coat'){
+    for (var i = 0; i < 70; i++) this.bumps.push({x:STX - 3 + R() * (STW + 6), y:y0 + R() * (y1 - y0), r:2 + R() * 3.5, h:R() < .35});
+  } else {
+    var n = st === 'fuzzy' ? 26 : 16;
+    for (var j = 0; j < n; j++){
+      var left = R() < .5, y = y0 + 6 + R() * (y1 - y0 - 10);
+      var br = {x:left ? STX : STX + STW, y:y, a:(left ? Math.PI : 0) + (R() - .5) * 1.3, len:(st === 'fuzzy' ? 18 : 26) + R() * 20, kids:[]};
+      var kn = st === 'fuzzy' ? 4 : 3;
+      for (var k = 0; k < kn; k++) br.kids.push({at:.3 + R() * .6, a:(R() < .5 ? -1 : 1) * (.5 + R() * .7), len:6 + R() * 12});
+      this.den.push(br);
+    }
+    for (var f = 0; f < 22; f++) this.flakes.push({x:STX - 30 + R() * 90, r:1.5 + R() * 2.5});
+  }
+};
+Beaker.prototype.seedBubbles = function(){
+  var sc = this.sc; if (!sc || !sc.bub) return;
+  var n = Math.min(60, Math.round(sc.bub * 1.3));
+  for (var i = 0; i < n; i++){ var b = this.newBub(1); b.y = lerp(LIQ + 6, b.y, this.rand()); this.bubs.push(b); }
+};
+Beaker.prototype.src = function(t){
+  var it = this.sc.item;
+  if (it.kind === 'lump') return this.lumpPos(t);
+  return {x:STX + (this.rand() < .5 ? -1 : STW + 1), y:LIQ + 14 + this.rand() * (STY1 - LIQ - 18)};
+};
+Beaker.prototype.lumpPos = function(t, ms){
+  var it = this.sc.item, time = (ms === undefined ? (performance.now() - this.t0) : ms) / 1000;
+  if (it.float){
+    var x = 260 + Math.sin(time * it.move * 1.3) * 58 + Math.sin(time * it.move * 2.9) * 18;
+    return {x:x, y:LIQ - 1};
+  }
+  return {x:245, y:BY1 - 22};
+};
+Beaker.prototype.newBub = function(t){
+  var p = this.src(t), R = this.rand;
+  return {x:p.x + (R() - .5) * 14, y:p.y + (R() - .5) * 6, r:2.4 + R() * 3, v:55 + R() * 70, w:R() * 6.28};
+};
+Beaker.prototype.loop = function(){
+  var self = this, last = performance.now();
+  function f(now){
+    if (!self.cv.isConnected){ self.stop(); return; }
+    var ms = now - self.t0, t = clamp(ms / 3000, 0, 1), dt = Math.min(.05, (now - last) / 1000); last = now;
+    var sc = self.sc;
+    if (sc.bub && t > .05){
+      self.lastSpawn += dt * sc.bub * (t < .25 ? t / .25 : 1);
+      while (self.lastSpawn >= 1){ self.lastSpawn -= 1; if (self.bubs.length < 90) self.bubs.push(self.newBub(t)); }
+    }
+    for (var i = self.bubs.length - 1; i >= 0; i--){
+      var b = self.bubs[i]; b.y -= b.v * dt; b.w += dt * 6; b.x += Math.sin(b.w) * .3;
+      if (b.y < LIQ + 2) self.bubs.splice(i, 1);
+    }
+    self.draw(t, ms);
+    var keep = ms < 3200 || ((sc.bub || (sc.item && sc.item.float)) && ms < 14000);
+    self.raf = keep && !document.hidden ? requestAnimationFrame(f) : 0;
+  }
+  this.raf = requestAnimationFrame(f);
+};
+
+function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function beakerPath(ctx){
+  ctx.beginPath(); ctx.moveTo(BX0, BY0); ctx.lineTo(BX0, BY1 - 14); ctx.quadraticCurveTo(BX0, BY1, BX0 + 14, BY1); ctx.lineTo(BX1 - 14, BY1); ctx.quadraticCurveTo(BX1, BY1, BX1, BY1 - 14); ctx.lineTo(BX1, BY0);
+}
+function liquidPath(ctx, top){
+  ctx.beginPath(); ctx.moveTo(BX0 + 3, top); ctx.lineTo(BX0 + 3, BY1 - 14); ctx.quadraticCurveTo(BX0 + 3, BY1 - 3, BX0 + 15, BY1 - 3); ctx.lineTo(BX1 - 15, BY1 - 3); ctx.quadraticCurveTo(BX1 - 3, BY1 - 3, BX1 - 3, BY1 - 14); ctx.lineTo(BX1 - 3, top); ctx.closePath();
+}
+/* wrapped label box with leader line */
+function labelBox(ctx, side, slot, ax, ay, title, sub, col, fade, k){
+  k = k || 1;
+  var w = k > 1 ? 146 : 136, x = side === 'L' ? 3 : BW - w - 3, y = SLOT[slot];
+  ctx.save(); ctx.globalAlpha = fade === undefined ? 1 : fade;
+  var F1 = Math.round(16 * k), F2 = Math.round(13 * k), L1 = Math.round(19 * k), L2 = Math.round(16 * k);
+  ctx.font = '800 ' + F1 + 'px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  var lines = wrap(ctx, title, w - 10), subl = [];
+  if (sub){ ctx.font = '600 ' + F2 + 'px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif'; subl = wrap(ctx, sub, w - 10); }
+  var h = 8 + lines.length * L1 + subl.length * L2;
+  var ex = side === 'L' ? x + w : x, ey = y + h / 2;
+  ctx.strokeStyle = col; ctx.lineWidth = 2.5 * k; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ax, ay); ctx.stroke();
+  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ax, ay, 4.5 * k, 0, 6.29); ctx.fill();
+  ctx.save(); ctx.shadowColor = 'rgba(20,40,70,.22)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
+  rr(ctx, x, y, w, h, 9); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
+  rr(ctx, x, y, w, h, 9); ctx.lineWidth = 3; ctx.strokeStyle = col; ctx.stroke();
+  ctx.fillStyle = '#15191e'; ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+  ctx.font = '800 ' + F1 + 'px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  lines.forEach(function(l, i){ ctx.fillText(l, x + 6, y + 5 + i * L1); });
+  ctx.fillStyle = '#3b4652'; ctx.font = '600 ' + F2 + 'px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  subl.forEach(function(l, i){ ctx.fillText(l, x + 6, y + 6 + lines.length * L1 + i * L2); });
+  ctx.restore();
+}
+function wrap(ctx, s, w){
+  var words = String(s).split(' '), out = [], cur = '';
+  words.forEach(function(wd){ var tr = cur ? cur + ' ' + wd : wd; if (ctx.measureText(tr).width > w && cur){ out.push(cur); cur = wd; } else cur = tr; });
+  if (cur) out.push(cur);
+  return out;
+}
+
+/* ---------- colour + sprite helpers for nicer graphics ---------- */
+function hexRgb(h){ h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(function(c){ return c + c; }).join(''); var n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function shade(h, amt){ var c = hexRgb(h); return 'rgb(' + c.map(function(v){ return Math.round(amt >= 0 ? v + (255 - v) * amt : v * (1 + amt)); }).join(',') + ')'; }
+function lum(h){ var c = hexRgb(h); return (c[0] * .299 + c[1] * .587 + c[2] * .114) / 255; }
+var SPR = {};
+function sprite(key, size, fn){
+  if (SPR[key]) return SPR[key];
+  var c = document.createElement('canvas'); c.width = c.height = size; fn(c.getContext('2d'), size); SPR[key] = c; return c;
+}
+function bubbleSprite(){
+  return sprite('bub', 48, function(x, s){
+    var g = x.createRadialGradient(s * .5, s * .5, s * .18, s * .5, s * .5, s * .48);
+    g.addColorStop(0, 'rgba(255,255,255,.18)'); g.addColorStop(.72, 'rgba(255,255,255,.35)'); g.addColorStop(.9, 'rgba(70,110,150,.75)'); g.addColorStop(1, 'rgba(70,110,150,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(s / 2, s / 2, s * .48, 0, 6.29); x.fill();
+    var h = x.createRadialGradient(s * .36, s * .34, 0, s * .36, s * .34, s * .16);
+    h.addColorStop(0, 'rgba(255,255,255,.95)'); h.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = h; x.beginPath(); x.arc(s * .36, s * .34, s * .16, 0, 6.29); x.fill();
+  });
+}
+function fuzzSprite(col){
+  return sprite('fz' + col, 32, function(x, s){
+    var c = hexRgb(col), g = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    g.addColorStop(0, 'rgba(' + c + ',.95)'); g.addColorStop(.55, 'rgba(' + c + ',.5)'); g.addColorStop(1, 'rgba(' + c + ',0)');
+    x.fillStyle = g; x.fillRect(0, 0, s, s);
+  });
+}
+/* glass shapes with a 3-D rim and rounded bottom */
+var RY = 9;
+function bodyPath(ctx, top, inset){
+  var i = inset || 0, l = BX0 + i, r = BX1 - i, cx = (BX0 + BX1) / 2, rx = (r - l) / 2, b = BY1 - i - 6;
+  ctx.beginPath(); ctx.moveTo(l, top); ctx.lineTo(l, b - 6);
+  ctx.ellipse(cx, b - 6, rx, RY, 0, Math.PI, 0, true);
+  ctx.lineTo(r, top);
+}
+function metalGrad(ctx, x, w, col){
+  var g = ctx.createLinearGradient(x, 0, x + w, 0);
+  g.addColorStop(0, shade(col, -.42)); g.addColorStop(.18, shade(col, .1)); g.addColorStop(.34, shade(col, .55));
+  g.addColorStop(.5, shade(col, .05)); g.addColorStop(.8, shade(col, -.15)); g.addColorStop(1, shade(col, -.45));
+  return g;
+}
+Beaker.prototype.draw = function(t, ms){
+  var ctx = this.ctx, sc = this.sc, self = this, slim = this.opts.slim, cx = (BX0 + BX1) / 2, rx = (BX1 - BX0) / 2;
+  ctx.clearRect(0, 0, BW, BH);
+  /* wall + bench */
+  var wg = ctx.createLinearGradient(0, 0, 0, BY1);
+  wg.addColorStop(0, '#fbfcfe'); wg.addColorStop(1, '#eef2f7'); ctx.fillStyle = wg; ctx.fillRect(0, 0, BW, BH);
+  var bg = ctx.createLinearGradient(0, BY1 - 6, 0, BH);
+  bg.addColorStop(0, '#d9dfe6'); bg.addColorStop(.25, '#c9d1da'); bg.addColorStop(1, '#b7c1cc');
+  ctx.fillStyle = bg; ctx.fillRect(0, BY1 - 6, BW, BH - BY1 + 6);
+  ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(0, BY1 - 6, BW, 2);
+  var shg = ctx.createRadialGradient(cx, BY1 + 2, 10, cx, BY1 + 2, rx + 30);
+  shg.addColorStop(0, 'rgba(30,45,60,.28)'); shg.addColorStop(1, 'rgba(30,45,60,0)');
+  ctx.fillStyle = shg; ctx.beginPath(); ctx.ellipse(cx, BY1 + 2, rx + 30, 16, 0, 0, 6.29); ctx.fill();
+  /* glass back */
+  bodyPath(ctx, BY0, 0); ctx.closePath(); ctx.fillStyle = 'rgba(220,234,246,.35)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(120,145,170,.45)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(cx, BY0, rx, RY, 0, Math.PI, 0); ctx.stroke();
+  if (!sc){
+    this.glassFront(ctx);
+    ctx.fillStyle = '#6a7682'; ctx.font = '800 20px system-ui,Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('Pick a metal', cx, 200); ctx.fillText('and a solution', cx, 226);
+    return;
+  }
+  var mix = sc.item.kind === 'drop' ? clamp((t - .18) / .6, 0, 1) : clamp(t, 0, 1);
+  var col = lerpC(sc.sol.c0, sc.sol.c1, mix), A = Math.max(col[3], .2);
+  /* liquid body */
+  bodyPath(ctx, LIQ, 3); ctx.ellipse(cx, LIQ, rx - 3, RY - 2, 0, 0, Math.PI, true); ctx.closePath();
+  var lg = ctx.createLinearGradient(BX0, 0, BX1, 0);
+  lg.addColorStop(0, rgba(col, Math.min(1, A * 1.25))); lg.addColorStop(.3, rgba(col, A * .8)); lg.addColorStop(.55, rgba(col, A * .7)); lg.addColorStop(1, rgba(col, Math.min(1, A * 1.3)));
+  ctx.fillStyle = lg; ctx.fill();
+  var vg = ctx.createLinearGradient(0, LIQ, 0, BY1);
+  vg.addColorStop(0, 'rgba(255,255,255,.12)'); vg.addColorStop(1, 'rgba(0,20,50,.08)'); ctx.fillStyle = vg; ctx.fill();
+  if (sc.item.kind === 'drop' && t > .12 && t < .9){
+    var front = LIQ + clamp((t - .12) / .5, 0, 1) * (BY1 - LIQ), hc = sc.sol.c1;
+    ctx.save(); bodyPath(ctx, LIQ, 3); ctx.closePath(); ctx.clip();
+    var g2 = ctx.createLinearGradient(0, LIQ, 0, front + 30);
+    g2.addColorStop(0, rgba(hc, hc[3] * .9)); g2.addColorStop(1, rgba(hc, 0));
+    ctx.fillStyle = g2; ctx.fillRect(BX0, LIQ, BX1 - BX0, front - LIQ + 30);
+    for (var sw = 0; sw < 3; sw++){ ctx.strokeStyle = rgba(hc, .5); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(BX0 + 40 + sw * 50, LIQ + 10); ctx.bezierCurveTo(BX0 + 80 + sw * 40, LIQ + 60, BX0 + 20 + sw * 60, front - 40, BX0 + 60 + sw * 45, front); ctx.stroke(); }
+    ctx.restore();
+  }
+  /* top surface (meniscus) */
+  ctx.beginPath(); ctx.ellipse(cx, LIQ, rx - 3, RY - 2, 0, 0, 6.29);
+  ctx.fillStyle = rgba([Math.min(255, col[0] + 30), Math.min(255, col[1] + 30), Math.min(255, col[2] + 30), 1], Math.min(.9, A * .9 + .1)); ctx.fill();
+  ctx.strokeStyle = rgba([col[0] * .7, col[1] * .7, col[2] * .8, 1], Math.min(.9, A + .25)); ctx.lineWidth = 1.5; ctx.stroke();
+  /* cloudiness */
+  if (sc.cloud && t > .15){
+    var ca = clamp((t - .15) / .6, 0, 1), fz = fuzzSprite(sc.cloud.c);
+    ctx.save(); bodyPath(ctx, LIQ, 4); ctx.closePath(); ctx.clip();
+    var R = rng(sc.key + 'c');
+    for (var c = 0; c < 110; c++){
+      var x = BX0 + 8 + R() * (BX1 - BX0 - 16), y = LIQ + 10 + Math.pow(R(), .55) * (BY1 - LIQ - 18), s = 8 + R() * 14;
+      ctx.globalAlpha = ca * (.35 + R() * .5); ctx.drawImage(fz, x - s / 2, y - s / 2, s, s);
+    }
+    ctx.restore();
+  }
+  /* the item */
+  var it = sc.item;
+  if (it.kind === 'strip'){
+    ctx.save();
+    ctx.fillStyle = metalGrad(ctx, STX, STW, it.col); rr(ctx, STX, STY0, STW, STY1 - STY0, 3); ctx.fill();
+    ctx.globalAlpha = .18; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1;
+    var RS = rng(it.sym + 'brush');
+    for (var bl = 0; bl < 7; bl++){ var bx = STX + 3 + RS() * (STW - 6); ctx.beginPath(); ctx.moveTo(bx, STY0 + 4); ctx.lineTo(bx + (RS() - .5) * 2, STY1 - 4); ctx.stroke(); }
+    ctx.restore();
+    ctx.strokeStyle = shade(it.col, -.55); ctx.lineWidth = 1.6; rr(ctx, STX, STY0, STW, STY1 - STY0, 3); ctx.stroke();
+    /* under the surface: tinted + a slight bend (refraction) */
+    ctx.fillStyle = rgba(col, Math.min(.55, col[3] * .45)); ctx.fillRect(STX - 1, LIQ + 1, STW + 2, STY1 - LIQ - 1);
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(STX - 1, LIQ - 1, STW + 2, 2);
+    ctx.font = '900 15px system-ui,Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.strokeText(it.sym, STX + STW / 2, STY0 + 22);
+    ctx.fillStyle = '#15191e'; ctx.fillText(it.sym, STX + STW / 2, STY0 + 22);
+    if (sc.depo) this.drawDepo(t);
+  } else if (it.kind === 'lump'){
+    var p = this.lumpPos(t, ms), size = (sc.shrink ? lerp(21, 12, t) : 21);
+    if (it.flame && t > .15){
+      var fl = 26 + Math.sin(ms / 60) * 5;
+      var fg = ctx.createRadialGradient(p.x, p.y - fl * .5, 2, p.x, p.y - fl * .5, fl);
+      fg.addColorStop(0, 'rgba(248,232,255,.98)'); fg.addColorStop(.45, 'rgba(190,130,240,.8)'); fg.addColorStop(1, 'rgba(160,100,230,0)');
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.ellipse(p.x, p.y - fl * .55, fl * .55, fl, 0, 0, 6.29); ctx.fill();
+    }
+    var lgr = ctx.createRadialGradient(p.x - size * .4, p.y - size * .35, 1, p.x, p.y, size * 1.3);
+    lgr.addColorStop(0, '#ffffff'); lgr.addColorStop(.35, shade(it.col, .2)); lgr.addColorStop(1, shade(it.col, -.45));
+    ctx.fillStyle = lgr; ctx.strokeStyle = shade(it.col, -.6); ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(p.x - size * 1.25, p.y);
+    ctx.bezierCurveTo(p.x - size * 1.2, p.y - size * .95, p.x + size * .8, p.y - size * 1.05, p.x + size * 1.25, p.y - size * .1);
+    ctx.bezierCurveTo(p.x + size * 1.3, p.y + size * .8, p.x - size * .6, p.y + size * .95, p.x - size * 1.25, p.y); ctx.fill(); ctx.stroke();
+    ctx.font = '900 16px system-ui,Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.strokeText(it.sym, p.x, p.y + 1);
+    ctx.fillStyle = '#15191e'; ctx.fillText(it.sym, p.x, p.y + 1);
+    if (it.float){ ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5; for (var rp = 1; rp <= 2; rp++){ ctx.beginPath(); ctx.ellipse(p.x, LIQ + 1, size * 1.3 + rp * 9 + (ms / 40 % 9), 3 + rp, 0, 0, 6.29); ctx.stroke(); } }
+  } else if (it.kind === 'drop'){
+    /* glass dropper with a rubber bulb */
+    var dx = 262;
+    var bg2 = ctx.createRadialGradient(dx - 4, 6, 1, dx, 10, 16);
+    bg2.addColorStop(0, '#f0726a'); bg2.addColorStop(1, '#8d1f1a');
+    ctx.fillStyle = bg2; ctx.beginPath(); ctx.ellipse(dx, 10, 12, 14, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#8d1f1a'; ctx.fillRect(dx - 9, 18, 18, 6);
+    var gg = ctx.createLinearGradient(dx - 8, 0, dx + 8, 0);
+    gg.addColorStop(0, 'rgba(180,200,215,.9)'); gg.addColorStop(.35, 'rgba(255,255,255,.95)'); gg.addColorStop(1, 'rgba(170,190,205,.9)');
+    ctx.fillStyle = gg; ctx.strokeStyle = '#7a8a9a'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(dx - 7, 24); ctx.lineTo(dx + 7, 24); ctx.lineTo(dx + 7, 62); ctx.lineTo(dx + 2, 90); ctx.lineTo(dx - 2, 90); ctx.lineTo(dx - 7, 62); ctx.closePath(); ctx.fill(); ctx.stroke();
+    var lv = lerp(30, 70, clamp(t / .4, 0, 1));
+    ctx.fillStyle = rgba(it.col, Math.min(1, it.col[3] + .3));
+    ctx.beginPath(); ctx.moveTo(dx - 6, lv); ctx.lineTo(dx + 6, lv); ctx.lineTo(dx + 6, 62); ctx.lineTo(dx + 1.5, 88); ctx.lineTo(dx - 1.5, 88); ctx.lineTo(dx - 6, 62); ctx.closePath(); ctx.fill();
+    if (t > 0 && t < .42){
+      for (var dd = 0; dd < 3; dd++){
+        var ph = ((ms / 420) + dd / 3) % 1, yy = lerp(94, LIQ, ph);
+        ctx.fillStyle = rgba(it.col, Math.min(1, it.col[3] + .35));
+        ctx.beginPath(); ctx.moveTo(dx, yy - 7); ctx.quadraticCurveTo(dx + 5, yy, dx, yy + 4); ctx.quadraticCurveTo(dx - 5, yy, dx, yy - 7); ctx.fill();
+      }
+    }
+  }
+  /* bubbles */
+  var bs = bubbleSprite();
+  this.bubs.forEach(function(b){ var d = b.r * 2.4; ctx.drawImage(bs, b.x - d / 2, b.y - d / 2, d, d); });
+  if (sc.bub && t > .1){
+    var bx0 = it.kind === 'lump' ? this.lumpPos(t, ms).x : STX + STW / 2;
+    for (var z = 0; z < 8; z++){ var zx = bx0 + Math.sin(ms / 90 + z * 2) * 18, zr = 1.5 + (z % 3); ctx.drawImage(bs, zx - zr * 1.2, LIQ - 3 - (z % 3) * 2 - zr, zr * 2.4, zr * 2.4); }
+  }
+  this.glassFront(ctx);
+  /* sticker with the solution's formula */
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 1;
+  rr(ctx, 160, 310, 106, 40, 7); ctx.fillStyle = 'rgba(255,255,255,.97)'; ctx.fill(); ctx.restore();
+  ctx.strokeStyle = '#1f3a5f'; ctx.lineWidth = 2; rr(ctx, 160, 310, 106, 40, 7); ctx.stroke();
+  ctx.fillStyle = '#1f3a5f'; ctx.fillRect(160, 310, 6, 40);
+  ctx.fillStyle = '#15191e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  var stxt = subs(sc.sol.f) + '(' + sc.sol.st + ')';
+  ctx.font = '900 ' + (stxt.length > 11 ? 14 : 17) + 'px system-ui,Arial'; ctx.fillText(stxt, 216, 330);
+  /* time-lapse tag */
+  if (sc.timelapse && t > 0 && t < 1 && !slim){
+    rr(ctx, 6, 6, 116, 26, 8); ctx.fillStyle = '#1f3a5f'; ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '800 13px system-ui,Arial'; ctx.textAlign = 'left'; ctx.fillText('⏩ time-lapse', 14, 19);
+  }
+  if (slim === 'none') return;
+  /* labels */
+  var solTitle = subs(sc.sol.f) + '(' + sc.sol.st + ')';
+  if (slim){
+    /* small pictures: two labels only */
+    labelBox(ctx, 'L', 1, BX0 + 22, 200, solTitle, sc.change && t > .45 ? sc.change.lab : sc.sol.w0, '#2b6cb0', 1, 1.5);
+    if (it.kind === 'drop') labelBox(ctx, 'R', 0, 270, 60, it.lab, null, '#7e22ce', 1, 1.5);
+    else labelBox(ctx, 'R', 0, it.kind === 'lump' ? this.lumpPos(t, ms).x + 14 : STX + STW, it.kind === 'lump' ? LIQ - 8 : 50, it.lab, null, '#d9480f', 1, 1.5);
+    this.resultLabels(ctx, t, ms, true);
+    return;
+  }
+  labelBox(ctx, 'L', 0, BX0 + 22, 175, solTitle, sc.sol.n + ' · ' + sc.sol.w0, '#2b6cb0');
+  if (it.kind === 'drop') labelBox(ctx, 'R', 0, 270, 60, it.lab + ' added', it.sub, '#7e22ce');
+  else if (it.kind === 'lump'){ var lp = this.lumpPos(t, ms); labelBox(ctx, 'R', 0, lp.x + 16, lp.y - 6, it.lab, it.sub, '#d9480f'); }
+  else labelBox(ctx, 'R', 0, STX + STW, 50, it.lab, it.sub, '#d9480f');
+  this.resultLabels(ctx, t, ms, false);
+};
+Beaker.prototype.glassFront = function(ctx){
+  var cx = (BX0 + BX1) / 2, rx = (BX1 - BX0) / 2;
+  /* outline */
+  bodyPath(ctx, BY0, 0); ctx.strokeStyle = 'rgba(90,115,140,.9)'; ctx.lineWidth = 3.5; ctx.stroke();
+  /* rim: front half + lip + spout */
+  ctx.beginPath(); ctx.ellipse(cx, BY0, rx, RY, 0, 0, Math.PI); ctx.strokeStyle = 'rgba(90,115,140,.95)'; ctx.lineWidth = 3.5; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(cx, BY0, rx + 3, RY + 2, 0, 0, Math.PI); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(BX0 + 4, BY0 + 3); ctx.quadraticCurveTo(BX0 - 8, BY0 - 2, BX0 - 13, BY0 - 9); ctx.strokeStyle = 'rgba(90,115,140,.95)'; ctx.lineWidth = 3.5; ctx.stroke();
+  /* reflections */
+  var hg = ctx.createLinearGradient(BX0 + 6, 0, BX0 + 26, 0);
+  hg.addColorStop(0, 'rgba(255,255,255,0)'); hg.addColorStop(.4, 'rgba(255,255,255,.55)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = hg; ctx.fillRect(BX0 + 6, BY0 + 16, 20, BY1 - BY0 - 52);
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(BX1 - 14, BY0 + 20, 4, BY1 - BY0 - 70);
+  /* graduations */
+  ctx.strokeStyle = 'rgba(60,80,100,.6)'; ctx.fillStyle = 'rgba(60,80,100,.75)'; ctx.lineWidth = 1.5;
+  ctx.font = '700 10px system-ui,Arial'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (var gm = 0; gm < 5; gm++){
+    var gy = 135 + gm * 45, big = gm % 2 === 0;
+    ctx.beginPath(); ctx.moveTo(BX1 - (big ? 32 : 24), gy); ctx.lineTo(BX1 - 8, gy); ctx.stroke();
+    if (big) ctx.fillText(String(250 - gm * 50), BX1 - 35, gy);
+  }
+  ctx.textAlign = 'right'; ctx.fillText('mL', BX1 - 10, BY1 - 26);
+};
+Beaker.prototype.resultLabels = function(ctx, t, ms, slim){
+  var sc = this.sc, it = sc.item, K = slim ? 1.5 : 1;
+  if (this.opts.observe) return this.obsLabels(ctx, t, ms);
+  if (sc.nr){
+    if (t >= .5) labelBox(ctx, slim ? 'R' : 'L', 2, slim ? STX + STW : 230, slim ? 260 : 250, slim ? 'Nothing happens' : 'Nothing happens', slim ? null : '= No Reaction (NR)', '#6a7682', clamp((t - .5) * 3, 0, 1), K);
+    return;
+  }
+  if (sc.bubLab && t > .2){
+    var p = it.kind === 'lump' ? this.lumpPos(t, ms) : {x:STX + STW + 8, y:175};
+    labelBox(ctx, 'R', slim ? 2 : 1, it.kind === 'lump' ? p.x + 10 : p.x, it.kind === 'lump' ? (it.float ? LIQ - 14 : p.y - 30) : p.y, sc.bubLab.lab, slim ? null : sc.bubLab.sub + ' (hydrogen gas)', '#0e7490', clamp((t - .2) * 3, 0, 1), K);
+  }
+  if (sc.depo && t > .3){
+    labelBox(ctx, 'R', 2, STX + STW + 6, 265, sc.depo.lab, sc.depo.sub, '#7a3a12', clamp((t - .3) * 3, 0, 1), K);
+  }
+  if (sc.change && t > .45 && !slim){
+    labelBox(ctx, 'L', 2, BX0 + 30, 255, sc.change.lab, sc.change.sub, '#1d7a35', clamp((t - .45) * 3, 0, 1));
+  }
+  if (sc.cloud && t > .45){
+    if (!slim) labelBox(ctx, 'L', 3, BX0 + 40, 300, sc.cloud.lab, sc.cloud.sub, '#5a6672', clamp((t - .45) * 3, 0, 1));
+  }
+};
+Beaker.prototype.obsLabels = function(ctx, t, ms){
+  /* quiz pictures: describe what you SEE, not what it means */
+  var sc = this.sc, it = sc.item;
+  if (sc.nr){ labelBox(ctx, 'L', 2, 230, 250, 'No change seen', null, '#6a7682', 1, 1.4); return; }
+  if (sc.bub){ var p = it.kind === 'lump' ? this.lumpPos(t, ms) : {x:STX + STW + 8, y:175}; labelBox(ctx, 'R', 1, p.x, p.y, 'Bubbles', null, '#0e7490', 1, 1.4); }
+  if (sc.depo) labelBox(ctx, 'R', 2, STX + STW + 6, 265, 'Solid on strip', sc.depo.sub, '#7a3a12', 1, 1.4);
+  if (sc.change) labelBox(ctx, 'L', 2, BX0 + 30, 255, 'Color changed', sc.change.lab.toLowerCase(), '#1d7a35', 1, 1.4);
+};
+Beaker.prototype.coatCanvas = function(){
+  if (this._coat) return this._coat;
+  var d = this.sc.depo, dpr = 2, c = document.createElement('canvas'), W = STW + 16, H = STY1 - LIQ;
+  c.width = W * dpr; c.height = H * dpr; var x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var R = rng(this.sc.key + 'coat');
+  var g = x.createLinearGradient(6, 0, 6 + STW + 4, 0);
+  g.addColorStop(0, shade(d.col, -.35)); g.addColorStop(.4, shade(d.col, .12)); g.addColorStop(1, shade(d.col, -.4));
+  x.fillStyle = g; rr(x, 6, 12, STW + 4, H - 14, 4); x.fill();
+  for (var i = 0; i < 520; i++){
+    var bx = 5 + R() * (STW + 6), by = 12 + R() * (H - 16), br = .8 + R() * 2.1;
+    var gr = x.createRadialGradient(bx - br * .3, by - br * .3, .1, bx, by, br);
+    gr.addColorStop(0, R() < .25 ? d.hi : shade(d.col, .12)); gr.addColorStop(.7, d.col); gr.addColorStop(1, shade(d.col, -.3));
+    x.fillStyle = gr; x.beginPath(); x.arc(bx, by, br, 0, 6.29); x.fill();
+  }
+  this._coat = c; return c;
+};
+Beaker.prototype.drawDepo = function(t){
+  var ctx = this.ctx, d = this.sc.depo, g = clamp(t / .9, 0, 1);
+  if (g <= 0) return;
+  if (d.style === 'coat'){
+    ctx.save(); ctx.globalAlpha = g;
+    ctx.drawImage(this.coatCanvas(), STX - 8, LIQ, STW + 16, STY1 - LIQ);
+    ctx.restore();
+    /* a little fallen powder */
+    ctx.save(); ctx.globalAlpha = clamp((t - .5) * 2, 0, 1) * .9; ctx.fillStyle = d.col;
+    ctx.beginPath(); ctx.ellipse(STX + STW / 2 + 4, BY1 - 15, 26, 4, 0, 0, 6.29); ctx.fill(); ctx.restore();
+    return;
+  }
+  ctx.save(); ctx.globalAlpha = Math.min(1, g * 1.4);
+  var sg = ctx.createLinearGradient(STX, 0, STX + STW, 0);
+  sg.addColorStop(0, shade(d.col, -.3)); sg.addColorStop(.4, shade(d.col, .15)); sg.addColorStop(1, shade(d.col, -.35));
+  ctx.fillStyle = sg; rr(ctx, STX - 1, LIQ + 12, STW + 2, STY1 - LIQ - 10, 4); ctx.fill();
+  ctx.lineCap = 'round';
+  var shiny = d.style === 'tree';
+  this.den.forEach(function(b){
+    var L = b.len * g, ex = b.x + Math.cos(b.a) * L, ey = b.y + Math.sin(b.a) * L;
+    function seg(x1, y1, x2, y2, w){
+      ctx.strokeStyle = d.col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.strokeStyle = d.hi; ctx.lineWidth = Math.max(.8, w * .35); ctx.beginPath(); ctx.moveTo(x1 - .6, y1 - .8); ctx.lineTo(x2 - .6, y2 - .8); ctx.stroke();
+    }
+    seg(b.x, b.y, ex, ey, d.style === 'fuzzy' ? 3.2 : 4);
+    b.kids.forEach(function(k){
+      var kx = b.x + Math.cos(b.a) * L * k.at, ky = b.y + Math.sin(b.a) * L * k.at, ka = b.a + k.a;
+      seg(kx, ky, kx + Math.cos(ka) * k.len * g, ky + Math.sin(ka) * k.len * g, 2.2);
+    });
+    if (shiny && g > .5){
+      var sp = ctx.createRadialGradient(ex, ey, 0, ex, ey, 6);
+      sp.addColorStop(0, 'rgba(255,255,255,.95)'); sp.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sp; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, 6.29); ctx.fill();
+    } else { ctx.fillStyle = d.hi; ctx.beginPath(); ctx.arc(ex, ey, 1.8, 0, 6.29); ctx.fill(); }
+  });
+  var fl = clamp((t - .4) / .6, 0, 1);
+  this.flakes.forEach(function(f){ ctx.fillStyle = d.col; ctx.beginPath(); ctx.arc(f.x, BY1 - 14 - f.r * .5, f.r * fl, 0, 6.29); ctx.fill(); ctx.fillStyle = d.hi; ctx.beginPath(); ctx.arc(f.x - .6, BY1 - 15 - f.r * .5, f.r * fl * .4, 0, 6.29); ctx.fill(); });
+  ctx.restore();
+};
+/* quick helper: draw a beaker into a fresh canvas element */
+function beakerCanvas(sc, mode, opts){
+  var cv = document.createElement('canvas'); cv.className = 'cv';
+  var b = new Beaker(cv, opts); b.set(sc, mode || 'before');
+  cv._bk = b;
+  return cv;
+}
+
+/* ===================================================================
+   PARTICLE ZOOM (canvas) — atoms → ions, electrons moving, spectators
+   =================================================================== */
+var PW = 720, PH = 400, PLOOP = 10;
+var ANCOL = {SO4:'#b79cf2', NO3:'#7fd8c8', Cl:'#c3e67a', Br:'#f6b37a', I:'#c9a27d', OH:'#9ec5f0'};
+function ionFill(sym){ return sym === 'Cu' ? '#3b82f6' : sym === 'Ni' ? '#34a853' : sym === 'Fe' ? '#a7d17a' : sym === 'H' ? '#ffd6e0' : '#eef2f6'; }
+function atomFill(sym){ return sym === 'H' ? '#ffffff' : DEPO[sym] ? (sym === 'Cu' ? '#c4682f' : DEPO[sym].hi) : EL[sym] ? EL[sym].col : '#ccc'; }
+function ease(t){ t = clamp(t, 0, 1); return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+function partScene(r){
+  var P = {ents:[], caps:[], r:r, surf:true, surfCol:'#ccc', surfLab:''}, R = rng(r.el + r.sol + 'p');
+  function ent(o){ o.alpha = o.alpha === undefined ? 1 : o.alpha; o.bx = o.x; o.by = o.y; o.orig = {kind:o.kind, fill:o.fill, lab:o.lab, r:o.r}; P.ents.push(o); return o; }
+  var eq = r.eq;
+  function coef(f){ if (!eq) return 1; var all = eq.R.concat(eq.P); for (var i = 0; i < all.length; i++) if (all[i].f === f) return all[i].co; return 1; }
+  if (r.kind === 'halogen'){
+    P.surf = false;
+    var h = r.A, x = r.B, cat = r.S.cat, nX = r.reacts ? coef(r.S.f) : 2;
+    var Y = ent({kind:'pair', x:190, y:200, r:24, fill:atomFill2(h), lab:HALD[h].mol, sub:'molecule', role:'acc'});
+    P.acc = [Y];
+    P.don = [];
+    for (var i = 0; i < nX; i++) P.don.push(ent({kind:'ion', x:460 + i * 120, y:150 + i * 110, r:22, fill:ANCOL[x], lab:ion(x, -1), role:'don'}));
+    P.spec = [];
+    for (var j = 0; j < nX; j++) P.spec.push(ent({kind:'ion', x:420 + j * 170, y:320 - j * 230 + 40, r:19, fill:'#e5e7eb', lab:ion(cat, 1), role:'spec'}));
+    if (r.reacts){
+      P.e = [];
+      for (var k = 0; k < 2; k++) P.e.push({from:P.don[k], to:Y, i:k});
+      P.caps = [
+        HALD[h].mol + ' molecules and ' + ion(x, -1) + ' ions are in the water.',
+        'Each ' + ion(x, -1) + ' gives 1 electron (e⁻) to ' + HALD[h].mol + '.',
+        HALD[h].mol + ' splits into two ' + ion(h, -1) + ' ions. The ' + x + ' atoms pair up → ' + HALD[x].mol + ' (the new color).',
+        ion(cat, 1) + ' ions just float around → spectator ions.'
+      ];
+    } else {
+      P.caps = r.same ? [HALD[h].mol + ' and ' + ion(x, -1) + ' are the same element.', 'There is nothing to swap.', 'No electrons move → No Reaction.', ion(cat, 1) + ' ions are spectators.']
+        : [HALD[h].mol + ' molecules and ' + ion(x, -1) + ' ions are in the water.', HALD[h].mol + ' is LOWER than ' + HALD[x].mol + ' — too weak to take the electron.', 'No electrons move → No Reaction.', ion(cat, 1) + ' ions are spectators.'];
+    }
+    return P;
+  }
+  var m = r.m, S = r.S;
+  P.surfCol = EL[m].col; P.surfLab = m + ' metal (' + (r.kind === 'water' || r.kind === 'activeWater' ? 'piece' : 'strip') + ' surface)';
+  var nd = 1, na = 1, accKind = 'ion', accSym = S.cat, accQ = S.cat && EL[S.cat] ? EL[S.cat].q : 1;
+  if (r.reacts && eq){
+    nd = coef(m);
+    if (r.kind === 'metal') na = coef(S.cat);
+    else if (r.kind === 'acid') na = coef('H2') * 2;
+    else na = coef('H2O');
+  }
+  if (r.kind === 'acid'){ accSym = 'H'; accQ = 1; }
+  if (r.kind === 'water' || r.kind === 'activeWater'){ accKind = 'water'; accSym = 'H2O'; accQ = 1; }
+  /* donors: front column of the metal surface */
+  var rows = [110, 190, 270, 350, 70, 150];
+  P.don = []; P.lattice = [];
+  for (var c = 0; c < 2; c++) for (var rr0 = 0; rr0 < 7; rr0++) P.lattice.push({x:28 + c * 46, y:58 + rr0 * 50});
+  var DY = nd === 1 ? [190] : nd === 2 ? [140, 270] : [108, 208, 308];
+  for (var d = 0; d < nd; d++) P.don.push(ent({kind:'atom', sym:m, x:122, y:DY[d], r:22, fill:EL[m].col, lab:m, role:'don'}));
+  P.acc = [];
+  for (var a = 0; a < na; a++){
+    var ax = 300 + a * 68 + R() * 20, ay = 250 + (a % 2) * 75 + R() * 20;
+    if (accKind === 'water') P.acc.push(ent({kind:'water', x:ax, y:ay, r:20, fill:'#e0483e', lab:'H₂O', role:'acc'}));
+    else P.acc.push(ent({kind:'ion', sym:accSym, x:ax, y:ay, r:accSym === 'H' ? 14 : 20, fill:ionFill(accSym), lab:ion(accSym, accQ), role:'acc'}));
+  }
+  /* spectators */
+  P.spec = [];
+  if (r.kind !== 'water'){
+    var an = S.an, nsp;
+    if (r.reacts && eq){
+      if (r.kind === 'activeWater') nsp = 2; else nsp = coef(S.f) * (units(S.f, true)[an] || 1);
+    } else nsp = 2;
+    nsp = Math.min(nsp, 6);
+    for (var s = 0; s < nsp; s++) P.spec.push(ent({kind:'ion', x:400 + (s % 3) * 110 + R() * 30, y:70 + Math.floor(s / 3) * 85 + R() * 20, r:24, fill:ANCOL[an], lab:subs(ANION[an].f) + chg(ANION[an].q), role:'spec'}));
+    if (r.kind === 'activeWater' && S.cat){
+      P.spec.push(ent({kind:'ion', x:560, y:330, r:20, fill:ionFill(S.cat), lab:ion(S.cat, EL[S.cat].q), role:'spec'}));
+    }
+  }
+  if (!r.reacts){
+    var why = r.same ? 'They are the same metal — nothing to swap.'
+      : r.kind === 'acid' ? m + ' is BELOW (H): it holds its electrons too tightly for H⁺ to take them.'
+      : r.kind === 'water' ? m + ' is BELOW the cold-water line: cold water can’t pull electrons from it.'
+      : m + ' is BELOW ' + S.cat + ': ' + m + ' holds its electrons tighter, so ' + ion(S.cat, accQ) + ' can’t take them.';
+    P.caps = [(r.kind === 'water' ? m + ' atoms and water molecules.' : m + ' atoms on the strip. ' + (r.kind === 'acid' ? 'H⁺' : ion(S.cat, accQ)) + ' ions in the water.'), why, 'No electrons move → No Reaction (NR).', (P.spec.length ? 'The other ions just float around.' : 'Nothing changes.')];
+    return P;
+  }
+  P.e = [];
+  var q = EL[m].q, ne = nd * q, per = r.kind === 'metal' ? accQ : 1;
+  for (var k2 = 0; k2 < ne; k2++) P.e.push({from:P.don[Math.floor(k2 / q)], to:P.acc[Math.floor(k2 / per)], i:k2});
+  /* where each acceptor waits (beside its donor) and where a new metal atom ends up (in the strip) */
+  var cntD = {};
+  P.acc.forEach(function(a2){
+    var first = P.e.filter(function(e){ return e.to === a2; })[0], di = P.don.indexOf(first.from);
+    a2.dn = di; a2.kk = cntD[di] = (cntD[di] || 0) + 1;
+  });
+  P.acc.forEach(function(a2){
+    var d2 = P.don[a2.dn], n2 = cntD[a2.dn], k3 = a2.kk - 1;
+    a2.wx = d2.bx + 72; a2.wy = d2.by + (k3 - (n2 - 1) / 2) * 50 - (r.kind === 'metal' ? 8 : 0);
+    var sl = [[122, d2.by], [166, d2.by - 27], [166, d2.by + 27]][k3] || [166, d2.by];
+    a2.sx = sl[0]; a2.sy = sl[1];
+  });
+  if (r.kind === 'metal'){
+    P.caps = [
+      m + ' atoms on the strip. ' + ion(S.cat, accQ) + ' ions float in the water.',
+      'Each ' + m + ' atom gives away ' + q + ' electron' + (q > 1 ? 's' : '') + ' (e⁻) → becomes ' + ion(m, q) + '.',
+      'Each ' + ion(S.cat, accQ) + ' takes ' + accQ + ' e⁻ → becomes a ' + S.cat + ' atom and sticks to the strip (the coating).',
+      subs(ANION[S.an].f) + chg(ANION[S.an].q) + ' ions just float around → spectator ions.'
+    ];
+  } else if (r.kind === 'acid'){
+    P.caps = [
+      m + ' atoms on the strip. H⁺ ions from the acid float in the water.',
+      'Each ' + m + ' atom gives away ' + q + ' e⁻ → becomes ' + ion(m, q) + ' and floats away.',
+      'Each H⁺ takes 1 e⁻ → H atom. Two H atoms join → H₂ gas (the bubbles).',
+      subs(ANION[S.an].f) + chg(ANION[S.an].q) + ' ions just float around → spectator ions.'
+    ];
+  } else {
+    P.caps = [
+      m + ' atoms and water molecules (H₂O).',
+      'Each ' + m + ' atom gives away ' + q + ' e⁻ → becomes ' + ion(m, q) + '.',
+      'Each H₂O takes 1 e⁻ → OH⁻ (hydroxide) + an H atom. Two H atoms join → H₂ gas.',
+      r.kind === 'activeWater' ? 'The salt’s ions are there too — but ' + m + ' reacts with the WATER first.' : 'The water now holds ' + ion(m, q) + ' and OH⁻ ions.'
+    ];
+  }
+  return P;
+}
+function atomFill2(h){ return h === 'Cl' ? '#c6df6e' : h === 'Br' ? '#c8611d' : '#7a4418'; }
+
+function Zoom(canvas, r, capEl){
+  this.cv = canvas; this.ctx = canvas.getContext('2d'); this.r = r; this.capEl = capEl;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = PW * dpr; canvas.height = PH * dpr; this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  this.P = partScene(r); this.t0 = performance.now(); this.capN = -1; this.speed = 1;
+  this.renderCaps();
+  var self = this;
+  function f(now){
+    if (!self.cv.isConnected){ return; }
+    self.draw(((now - self.t0) / 1000 * self.speed) % PLOOP);
+    self.raf = requestAnimationFrame(f);
+  }
+  this.raf = requestAnimationFrame(f);
+}
+Zoom.prototype.renderCaps = function(){
+  if (!this.capEl) return;
+  this.capEl.innerHTML = this.P.caps.map(function(c, i){ return '<div class="zcap" data-i="' + i + '">' + (i + 1) + '. ' + esc(c) + '</div>'; }).join('');
+};
+Zoom.prototype.stop = function(){ cancelAnimationFrame(this.raf); };
+Zoom.prototype.cap = function(n){
+  if (n === this.capN || !this.capEl) return; this.capN = n;
+  var els = this.capEl.querySelectorAll('.zcap');
+  for (var i = 0; i < els.length; i++) els[i].className = 'zcap' + (i === n ? ' on' : '');
+};
+function sphereSpr(col, r){
+  var key = 'sp' + col + r;
+  return sprite(key, Math.ceil((r + 3) * 4), function(x, S2){
+    var c = S2 / 2, R = r * 2;
+    var g = x.createRadialGradient(c - R * .35, c - R * .4, R * .05, c, c, R);
+    g.addColorStop(0, shade(col, .7)); g.addColorStop(.45, col); g.addColorStop(1, shade(col, -.45));
+    x.fillStyle = g; x.beginPath(); x.arc(c, c, R, 0, 6.29); x.fill();
+    var h = x.createRadialGradient(c - R * .38, c - R * .42, 0, c - R * .38, c - R * .42, R * .4);
+    h.addColorStop(0, 'rgba(255,255,255,.85)'); h.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = h; x.beginPath(); x.arc(c, c, R, 0, 6.29); x.fill();
+  });
+}
+function ball(ctx, x, y, r, col, ion){
+  var sp = sphereSpr(col, r), d = sp.width / 2;
+  ctx.drawImage(sp, x - d / 2, y - d / 2, d, d);
+  ctx.lineWidth = ion ? 2.2 : 1.6; ctx.strokeStyle = ion ? 'rgba(30,40,55,.8)' : shade(col, -.6);
+  if (ion) ctx.setLineDash([5, 3]);
+  ctx.beginPath(); ctx.arc(x, y, r + (ion ? 2 : 0), 0, 6.29); ctx.stroke(); ctx.setLineDash([]);
+}
+function ptext(ctx, s, x, y, col, font){
+  ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  var light = !col || col === '#111' || col === '#15191e';
+  ctx.lineWidth = 3; ctx.strokeStyle = light ? 'rgba(255,255,255,.85)' : 'rgba(0,0,0,.55)'; ctx.strokeText(s, x, y);
+  ctx.fillStyle = col || '#111'; ctx.fillText(s, x, y);
+}
+function txtFor(fill){ return lum(fill) < .45 ? '#fff' : '#111'; }
+function drawP(ctx, e){
+  ctx.save(); ctx.globalAlpha = e.alpha;
+  var f = '800 ' + (e.r < 16 ? 12 : (e.lab && e.lab.length > 3 ? 13 : 15)) + 'px system-ui,Arial';
+  if (e.kind === 'pair'){
+    var sp = e.split || 0;
+    [-1, 1].forEach(function(s){ ball(ctx, e.x + s * (e.r * .75 + sp), e.y, e.r, e.fill, !!e.lab2); });
+    if (e.lab2){ [-1, 1].forEach(function(s){ ptext(ctx, e.lab2, e.x + s * (e.r * .75 + sp), e.y, txtFor(e.fill), f); }); }
+    else ptext(ctx, e.lab, e.x, e.y, txtFor(e.fill), f);
+  } else if (e.kind === 'water'){
+    ball(ctx, e.x - 19, e.y + 13, 10, '#f4f6f8'); ball(ctx, e.x + 19, e.y + 13, 10, '#f4f6f8');
+    ball(ctx, e.x, e.y, e.r, '#e0483e');
+    ptext(ctx, e.lab, e.x, e.y - 1, '#fff', f);
+  } else {
+    ball(ctx, e.x, e.y, e.r, e.fill, e.kind === 'ion');
+    ptext(ctx, e.lab, e.x, e.y + 1, e.txt || txtFor(e.fill), f);
+  }
+  if (e.tag){
+    ctx.font = '800 12px system-ui,Arial'; var w = ctx.measureText(e.tag).width + 12;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 4;
+    rr(ctx, e.x - w / 2, e.y + e.r + 5, w, 19, 7); ctx.fillStyle = e.tagc || '#6a7682'; ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e.tag, e.x, e.y + e.r + 15);
+  }
+  ctx.restore();
+}
+function glowSpr(){
+  return sprite('eglow', 64, function(x, s){
+    var g = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    g.addColorStop(0, 'rgba(255,236,90,.95)'); g.addColorStop(.35, 'rgba(255,210,0,.55)'); g.addColorStop(1, 'rgba(255,200,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, s, s);
+  });
+}
+function drawElectron(ctx, e){
+  var gs = glowSpr();
+  ctx.save(); ctx.globalAlpha = e.a;
+  (e.trail || []).forEach(function(p, i){ ctx.globalAlpha = e.a * (.45 - i * .08); ctx.drawImage(gs, p.x - 14, p.y - 14, 28, 28); });
+  ctx.globalAlpha = e.a; ctx.drawImage(gs, e.x - 24, e.y - 24, 48, 48);
+  var g = ctx.createRadialGradient(e.x - 3, e.y - 3, 1, e.x, e.y, 11);
+  g.addColorStop(0, '#fffbe0'); g.addColorStop(.5, '#ffd400'); g.addColorStop(1, '#c79600');
+  ctx.fillStyle = g; ctx.strokeStyle = '#7a5d00'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.arc(e.x, e.y, 11, 0, 6.29); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#3a2e00'; ctx.font = '900 12px system-ui,Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('e⁻', e.x, e.y + 1);
+  ctx.restore();
+}
+Zoom.prototype.draw = function(T){
+  var ctx = this.ctx, P = this.P, r = this.r;
+  ctx.clearRect(0, 0, PW, PH);
+  var wc = r.kind === 'halogen' ? lerpC(r.S.col, r.reacts ? HALD[r.B].c : HALD[r.A].c, clamp((T - 4) / 1.5, 0, 1)) : r.S.col;
+  var bgr = ctx.createLinearGradient(0, 0, 0, PH);
+  bgr.addColorStop(0, '#f4f9fe'); bgr.addColorStop(1, '#dbe9f6'); ctx.fillStyle = bgr; ctx.fillRect(0, 0, PW, PH);
+  ctx.fillStyle = rgba(wc, Math.min(.3, wc[3] * .4)); ctx.fillRect(0, 0, PW, PH);
+  var vig = ctx.createRadialGradient(PW / 2, PH / 2, PH * .3, PW / 2, PH / 2, PW * .65);
+  vig.addColorStop(0, 'rgba(255,255,255,0)'); vig.addColorStop(1, 'rgba(30,60,100,.12)'); ctx.fillStyle = vig; ctx.fillRect(0, 0, PW, PH);
+  /* background drift for every entity */
+  P.ents.forEach(function(e, i){
+    e.dx = Math.sin(T * 1.3 + i * 1.7) * 6; e.dy = Math.cos(T * 1.1 + i * 2.3) * 6;
+  });
+  /* reset state */
+  P.ents.forEach(function(e){ e.x = e.bx + (e.role === 'don' && P.surf ? 0 : e.dx); e.y = e.by + (e.role === 'don' && P.surf ? 0 : e.dy); e.alpha = 1; e.tag = null; e.lab2 = null; e.split = 0; e.lostH = false; e.txt = null; e.hide = false; e.kind = e.orig.kind; e.fill = e.orig.fill; e.lab = e.orig.lab; e.r = e.orig.r; });
+  var phase = T < 1.3 ? 0 : T < 3.6 ? 1 : T < 6 ? 2 : 3;
+  this.cap(phase);
+  /* metal surface */
+  if (P.surf){
+    var mg = ctx.createLinearGradient(0, 0, 150, 0);
+    mg.addColorStop(0, shade(P.surfCol, -.35)); mg.addColorStop(1, shade(P.surfCol, -.1));
+    ctx.fillStyle = mg; ctx.globalAlpha = .45; ctx.fillRect(0, 0, 148, PH); ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(40,50,60,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(148, 0); ctx.lineTo(148, PH); ctx.stroke();
+    P.lattice.forEach(function(p){ drawP(ctx, {kind:'atom', x:p.x, y:p.y, r:21, fill:P.surfCol, lab:r.m, alpha:1}); });
+    ctx.fillStyle = '#1f3a5f'; ctx.font = '900 14px system-ui,Arial'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    rr(ctx, 6, 6, ctx.measureText(P.surfLab).width + 12, 22, 6); ctx.fillStyle = '#fff'; ctx.fill(); ctx.fillStyle = '#1f3a5f'; ctx.fillText(P.surfLab, 12, 10);
+  }
+  ctx.font = '900 14px system-ui,Arial'; var wl = 'water (solution)', ww = ctx.measureText(wl).width + 12;
+  rr(ctx, PW - ww - 6, 6, ww, 22, 6); ctx.fillStyle = '#fff'; ctx.fill(); ctx.fillStyle = '#2b6cb0'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(wl, PW - ww, 10);
+  var self = this;
+  if (r.reacts) this.animReact(T); else this.animNR(T);
+  /* spectators */
+  P.spec.forEach(function(s){
+    if (phase === 3){ s.tag = 'spectator'; s.tagc = '#7e22ce'; s.alpha = 1; }
+  });
+  /* draw: spectators, acceptors, donors, products */
+  P.ents.forEach(function(e){ if (e.role === 'spec') drawP(ctx, e); });
+  P.ents.forEach(function(e){ if (e.role !== 'spec' && !e.hide) drawP(ctx, e); });
+  (P.extra || []).forEach(function(e){ drawP(ctx, e); });
+  (P.elec || []).forEach(function(e){ drawElectron(ctx, e); });
+  if (P.xmark){
+    ctx.save(); ctx.globalAlpha = P.xmark.a; ctx.strokeStyle = '#b3261e'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    var X = P.xmark.x, Y = P.xmark.y;
+    ctx.beginPath(); ctx.moveTo(X - 20, Y - 20); ctx.lineTo(X + 20, Y + 20); ctx.moveTo(X + 20, Y - 20); ctx.lineTo(X - 20, Y + 20); ctx.stroke();
+    ctx.fillStyle = '#b3261e'; ctx.font = '900 20px system-ui,Arial'; ctx.textAlign = 'center'; ctx.fillText('No Reaction', X, Y + 46);
+    ctx.restore();
+  }
+};
+Zoom.prototype.animReact = function(T){
+  var P = this.P, r = this.r;
+  P.elec = []; P.extra = [];
+  var nE = P.e.length;
+  /* 1) acceptors move next to their donors */
+  var approach = ease((T - .9) / 1.1);
+  if (r.kind === 'halogen'){
+    P.acc.forEach(function(a){ a.tx = a.bx; a.ty = a.by; });
+    P.don.forEach(function(d, i){ var tx = P.acc[0].bx + 90 + i * 20, ty = P.acc[0].by + (i ? 55 : -55); d.x = lerp(d.x, tx, approach); d.y = lerp(d.y, ty, approach); d.tx = tx; d.ty = ty; });
+  } else {
+    P.acc.forEach(function(a){ a.tx = a.wx; a.ty = a.wy; a.x = lerp(a.x, a.wx, approach); a.y = lerp(a.y, a.wy, approach); });
+  }
+  /* 2) electrons travel */
+  P.e.forEach(function(e, k){
+    var st = 1.8 + k * (1.4 / Math.max(1, nE)), p = ease((T - st) / .8);
+    if (T < st || p >= 1) return;
+    var fx = e.from.x, fy = e.from.y, tx = e.to.x, ty = e.to.y, trail = [];
+    for (var q = 1; q <= 4; q++){ var pq = ease((T - st - q * .04) / .8); if (pq > 0) trail.push({x:lerp(fx, tx, pq), y:lerp(fy, ty, pq) - Math.sin(pq * Math.PI) * 30}); }
+    P.elec.push({x:lerp(fx, tx, p), y:lerp(fy, ty, p) - Math.sin(p * Math.PI) * 30, a:1, trail:trail});
+  });
+  var after = T >= 3.6, tr = ease((T - 3.6) / 1.2), tr2 = ease((T - 4.5) / 1.1);
+  /* 3) donors become ions and leave */
+  P.don.forEach(function(d, i){
+    if (!after) return;
+    if (r.kind === 'halogen'){
+      d.kind = 'atom'; d.fill = atomFill2(r.B); d.lab = r.B; d.txt = r.B === 'I' || r.B === 'Br' ? '#fff' : '#111';
+      var cx = 520, cy = 200;
+      d.x = lerp(d.tx, cx + (i ? 20 : -20), tr); d.y = lerp(d.ty, cy, tr);
+      if (tr >= 1){ d.hide = i > 0; if (!i){ d.kind = 'pair'; d.lab = HALD[r.B].mol; d.r = 24; d.x = cx; d.txt = '#fff'; d.tag = 'new ' + HALD[r.B].mol; d.tagc = '#1d7a35'; } }
+      return;
+    }
+    d.kind = 'ion'; d.fill = ionFill(r.m) === '#eef2f6' ? '#f3f5f8' : ionFill(r.m); d.lab = ion(r.m, EL[r.m].q);
+    var ex = 330 + i * 120, ey = Math.min(362, d.by + 100), cx2 = d.bx + 10, cy2 = Math.min(372, d.by + 105), u = tr, iu = 1 - u;
+    d.x = iu * iu * d.bx + 2 * iu * u * cx2 + u * u * ex; d.y = iu * iu * d.by + 2 * iu * u * cy2 + u * u * ey;
+    if (u > .5 && i === 0){ d.tag = 'now an ion'; d.tagc = '#d9480f'; }
+  });
+  if (r.kind === 'halogen'){
+    var Y = P.acc[0];
+    if (after){ Y.split = 30 * tr; Y.lab2 = ion(r.A, -1); Y.kind = 'pair'; Y.fill = ANCOL[r.A]; if (tr > .5){ Y.tag = 'now 2 ' + ion(r.A, -1) + ' ions'; Y.tagc = '#d9480f'; } }
+    return;
+  }
+  /* 4) acceptors change */
+  P.acc.forEach(function(a, i){
+    if (T >= 1.8){ a.x = a.wx; a.y = a.wy; }
+    if (!after) return;
+    if (r.kind === 'metal'){
+      a.kind = 'atom'; a.fill = atomFill(r.S.cat); a.lab = r.S.cat; a.txt = r.S.cat === 'Cu' || r.S.cat === 'Ag' || r.S.cat === 'Pb' ? '#fff' : '#111';
+      if (r.S.cat === 'Ag') a.fill = '#55595e';
+      a.x = lerp(a.wx, a.sx, tr2); a.y = lerp(a.wy, a.sy, tr2);
+      if (tr > .3 && i === 0){ a.tag = 'now ' + r.S.cat + ' atom'; a.tagc = '#1d7a35'; }
+    } else if (r.kind !== 'acid'){
+      a.kind = 'ion'; a.fill = ANCOL.OH; a.lab = 'OH⁻'; a.r = 20; if (tr > .4 && i === 0){ a.tag = 'OH⁻ ion'; a.tagc = '#2b6cb0'; }
+      a.x = a.wx + 150 * tr2; a.y = a.wy + 20 * tr2;
+    } else a.hide = true;
+  });
+  if (after && r.kind !== 'metal'){
+    var nH2 = Math.ceil(P.acc.length / 2);
+    for (var h = 0; h < nH2; h++){
+      var a1 = P.acc[h * 2], a2 = P.acc[h * 2 + 1] || a1;
+      var mx = (a1.wx + a2.wx) / 2 + 26, my = (a1.wy + a2.wy) / 2;
+      var rise = ease((T - 5) / 2.2);
+      P.extra.push({kind:'pair', x:mx, y:lerp(my, 40, rise), r:15, fill:'#f4f6f8', lab:'H₂', alpha:1, tag:rise > .05 ? 'H₂ gas' : null, tagc:'#0e7490', split:lerp(14, 0, ease((T - 3.6) / 1))});
+    }
+  }
+};
+Zoom.prototype.animNR = function(T){
+  var P = this.P;
+  P.elec = []; P.extra = []; P.xmark = null;
+  var a = P.acc[0], d = P.don[0];
+  if (!a || !d) return;
+  var approach = ease((T - .9) / 1.1);
+  var tx = this.r.kind === 'halogen' ? a.bx + 110 : d.bx + 70, ty = this.r.kind === 'halogen' ? a.by - 50 : d.by;
+  if (this.r.kind === 'halogen'){ d.x = lerp(d.x, tx, approach); d.y = lerp(d.y, ty, approach); }
+  else { a.x = lerp(a.x, tx, approach); a.y = lerp(a.y, ty, approach); }
+  if (T > 2.2 && T < 3.8){
+    var p = (T - 2.2) / 1.6, s = p < .5 ? p * 2 : (1 - p) * 2;
+    var from = this.r.kind === 'halogen' ? d : d, to = this.r.kind === 'halogen' ? a : a;
+    P.elec.push({x:lerp(from.x, to.x, s * .5), y:lerp(from.y, to.y, s * .5) - 20 * s, a:1});
+  }
+  if (T > 3.6) P.xmark = {x:(a.x + d.x) / 2, y:(a.y + d.y) / 2 - 10, a:clamp((T - 3.6) * 2, 0, 1)};
+};
+
+/* ===================================================================
+   STATE (localStorage, no names)
+   =================================================================== */
+var NL = 5;
+function fresh(){
+  return {tab:'learn', level:'easy',
+    learn:{stop:0, done:[0,0,0,0,0], picked:{}},
+    guided:{view:0, ido:0, idoStep:0, streak:[0,0], done:[0,0], cur:[null,null], recent:[]},
+    lab:{part:'A', el:null, sol:null, last:null, goals:{}, seen:{}, unk:{x:null, log:[], sel:null, last:null, done:0, guess:null, wrong:[], needTest:0, hint:''}},
+    quiz:{run:null, best:null, last:null, attempts:0, when:null}};
+}
+var S;
+try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ S = null; }
+if (!S || !S.learn || !S.guided || !S.lab || !S.quiz || !S.lab.unk){ S = fresh(); }
+if (QLEVEL === 'easy' || QLEVEL === 'hard') S.level = QLEVEL;
+if (!S.lab.unk.x) S.lab.unk.x = pick(UNK_CHOICES);
+var saveT = null;
+function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 200); }
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', function(){ if (document.hidden) flush(); });
+
+/* ---------- lab goals ---------- */
+var GOALS_E = [['coat','Make a metal coating'],['ag','Grow silver (Ag) crystals'],['color','See a color change'],['nr','Find a No Reaction'],['zoom','Use 🔍 Zoom'],['n8','Run 8 different tests']];
+var GOALS_H = [['acid','Metal + acid → H₂ bubbles'],['water','Very active metal + water'],['hal','Halogen swap']];
+function goalList(){ return S.level === 'hard' ? GOALS_E.concat(GOALS_H) : GOALS_E; }
+function goalsDone(){ var g = goalList(), n = 0; g.forEach(function(x){ if (S.lab.goals[x[0]]) n++; }); return n; }
+function goalsAll(){ return goalsDone() === goalList().length; }
+
+/* ---------- progress ---------- */
+function pct(t){
+  if (t === 'learn') return Math.round(cnt(S.learn.done) / NL * 100);
+  if (t === 'guided'){
+    var G = S.guided, u = (G.ido ? 1 : 0);
+    for (var i = 0; i < 2; i++) u += G.done[i] ? 3 : Math.min(3, G.streak[i]);
+    return Math.round(u / 7 * 100);
+  }
+  if (t === 'lab'){ if (unkSolved()) return 100; return Math.round(goalsDone() / goalList().length * 70); }
+  if (t === 'quiz'){ var R = S.quiz.run; return S.quiz.best !== null ? 100 : (R && !R.done ? Math.round(R.ans.length / 5 * 100) : 0); }
+  return 0;
+}
+function unkSolved(){ return !!(S.lab.unk.done || S.lab.unk.ever); }
+function guidedDone(){ return S.guided.ido && S.guided.done[0] && S.guided.done[1]; }
+function unlocked(t){
+  if (UNLOCK || t === 'learn') return true;
+  if (t === 'guided') return pct('learn') === 100;
+  if (t === 'lab') return pct('learn') === 100 && guidedDone();
+  if (t === 'quiz') return pct('learn') === 100 && guidedDone() && unkSolved();
+}
+function pctAll(){ return Math.round((pct('learn') + pct('guided') + pct('lab') + pct('quiz')) / 4); }
+var TABDEF = [['learn','1 Learn'],['guided','2 Guided'],['lab','3 Lab'],['quiz','4 Quiz']];
+var LOCKMSG = {guided:'Finish Learn', lab:'Finish Guided', quiz:'Finish Lab'};
+function renderTabs(){
+  TABS.innerHTML = TABDEF.map(function(d){
+    var t = d[0], lk = !unlocked(t), p = pct(t);
+    var cls = 'tab' + (S.tab === t ? ' on' : '') + (p === 100 ? ' full' : '') + (lk ? ' lock' : '');
+    var sub = lk ? '🔒 ' + LOCKMSG[t] : (p === 100 ? '✓ done' : p + '%');
+    return '<button class="' + cls + '" data-act="tab" data-a="' + t + '">' + d[1] + '<small>' + sub + '</small></button>';
+  }).join('');
+  var a = pctAll();
+  PROG.className = 'prog' + (a === 100 ? ' full' : '');
+  PROG.innerHTML = '<span><b>' + (a === 100 ? '✓ ' : '') + a + '%</b><small>complete</small></span><span class="bar" aria-hidden="true"><i style="width:' + a + '%"></i></span>';
+  PROG.setAttribute('aria-label', a + '% complete');
+}
+
+/* ===================================================================
+   SERIES LADDER (HTML) + arrow
+   =================================================================== */
+/* o: {list, A, B, cold, hal, halA, halB, marks, title, compact, noArrow, tagA, tagB} */
+function serH(o){
+  var h = '<div class="ser' + (o.compact ? ' compact' : '') + (o.big ? ' ladderbig' : '') + '" data-arrow="' + (o.noArrow ? '' : '1') + '">';
+  h += '<h3>' + (o.title || 'Activity Series') + '</h3><div class="end">▲ MOST active</div><div class="srows">';
+  o.list.forEach(function(s, i){
+    if (o.cold && s === 'Mg') h += '<div class="wline' + (o.B === 'water' ? ' hlB' : '') + '" data-s="water">▲ react with cold water ▲' + (o.B === 'water' ? ' · WATER' : '') + '</div>';
+    var cls = 'srow' + (s === 'H' ? ' hyd' : '') + (o.cold && VERY[s] ? ' cold' : '') + (s === o.A ? ' hlA' : '') + (s === o.B ? ' hlB' : '');
+    var tag = s === o.A ? '<span class="tg">' + (o.tagA || 'YOUR METAL') + '</span>' : s === o.B ? '<span class="tg">' + (o.tagB || (s === 'H' ? 'IN ACID' : 'IN SOLUTION')) + '</span>' : '';
+    if (!tag && o.marks && o.marks[s]) tag = '<span class="mk ' + (o.marks[s] === 'y' ? 'y' : 'n') + '">' + (o.marks[s] === 'y' ? 'X reacted' : 'NR') + '</span>';
+    var lbl = s === 'H' ? '(H)' : s, nm = s === 'H' ? 'hydrogen' : EL[s].n;
+    h += '<div class="' + cls + '" data-s="' + s + '"' + (o.anim ? ' style="animation:pop .4s ' + (i * .12).toFixed(2) + 's both"' : '') + '><b>' + lbl + '</b><small>' + nm + '</small>' + tag + '</div>';
+  });
+  h += '</div><div class="end lo">▼ LEAST active</div>';
+  if (o.hal){
+    h += '<div class="hal"><h3>Halogens</h3><div class="end">▲ MOST active</div><div class="srows">';
+    HAL.forEach(function(x){
+      var cls = 'srow halr' + (x === o.halA ? ' hlA' : '') + (x === o.halB ? ' hlB' : '');
+      var tag = x === o.halA ? '<span class="tg">ADDED</span>' : x === o.halB ? '<span class="tg">IN SALT</span>' : '';
+      h += '<div class="' + cls + '" data-s="' + x + '"><b>' + HALD[x].mol + '</b><small>' + (x === 'Cl' ? 'chlorine' : x === 'Br' ? 'bromine' : 'iodine') + '</small>' + tag + '</div>';
+    });
+    h += '</div><div class="end lo">▼ LEAST active</div></div>';
+  }
+  return h + '</div>';
+}
+function drawArrows(root){
+  var sers = (root || document).querySelectorAll('.ser');
+  for (var i = 0; i < sers.length; i++){
+    var rowsets = sers[i].querySelectorAll('.srows');
+    for (var j = 0; j < rowsets.length; j++){
+      var rs = rowsets[j], old = rs.querySelector('.sarrow'); if (old) old.remove();
+      if (sers[i].getAttribute('data-arrow') !== '1') continue;
+      var a = rs.querySelector('.hlA'), b = rs.querySelector('.hlB');
+      if (!a || !b || a === b) continue;
+      var ya = a.offsetTop + a.offsetHeight / 2, yb = b.offsetTop + b.offsetHeight / 2, down = yb > ya;
+      var col = down ? '#1d7a35' : '#b3261e', top = Math.min(ya, yb), hgt = Math.abs(yb - ya);
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'sarrow'); svg.setAttribute('width', '34'); svg.setAttribute('height', String(rs.offsetHeight));
+      svg.style.height = rs.offsetHeight + 'px';
+      var x = 17, y1 = ya, y2 = yb, dir = down ? 1 : -1;
+      svg.innerHTML = '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + (y2 - dir * 10) + '" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>' +
+        '<polygon points="' + (x - 9) + ',' + (y2 - dir * 12) + ' ' + (x + 9) + ',' + (y2 - dir * 12) + ' ' + x + ',' + (y2 + dir * 2) + '" fill="' + col + '"/>' +
+        '<circle cx="' + x + '" cy="' + ((ya + yb) / 2) + '" r="12" fill="#fff" stroke="' + col + '" stroke-width="3"/>' +
+        '<text x="' + x + '" y="' + ((ya + yb) / 2 + 6) + '" text-anchor="middle" font-size="17" font-weight="900" fill="' + col + '">' + (down ? '✓' : '✗') + '</text>';
+      rs.appendChild(svg);
+    }
+  }
+}
+
+/* ===================================================================
+   BEAKER SLOTS (canvas mounted after each render)
+   =================================================================== */
+var BKREG = {}, BK = {};
+function bkH(id, sc, mode, opts, zoomR){
+  BKREG[id] = {sc:sc, mode:mode || 'before', opts:opts || {}};
+  return '<div class="cvwrap"><canvas class="cv" data-bk="' + id + '" role="img" aria-label="beaker picture"></canvas>' +
+    (zoomR ? '<button class="zoombtn" data-act="zoom" data-a="' + zoomR + '">🔍 Zoom in</button>' : '') + '</div>';
+}
+function mountBeakers(){
+  var cvs = MAIN.querySelectorAll('canvas[data-bk]');
+  BK = {};
+  for (var i = 0; i < cvs.length; i++){
+    var id = cvs[i].getAttribute('data-bk'), reg = BKREG[id];
+    if (!reg) continue;
+    var b = new Beaker(cvs[i], reg.opts); b.set(reg.sc, reg.mode); BK[id] = b;
+    if (reg.mode === 'play') reg.mode = 'after';
+  }
+  BKREG = {};
+}
+
+/* ===================================================================
+   MODAL / TOAST / ZOOM
+   =================================================================== */
+var ZM = null;
+function modal(html){
+  closeModal();
+  var m = document.createElement('div'); m.className = 'modal'; m.id = 'modal';
+  m.innerHTML = '<div class="mcard" role="dialog" aria-modal="true">' + html + '</div>';
+  m.addEventListener('click', function(e){ if (e.target === m) closeModal(); });
+  document.body.appendChild(m);
+  return m;
+}
+function closeModal(){ var m = document.getElementById('modal'); if (m) m.remove(); if (ZM){ ZM.stop(); ZM = null; } }
+var toastT = null;
+function toast(msg){
+  var t = document.getElementById('toast'); if (t) t.remove();
+  t = document.createElement('div'); t.className = 'toast'; t.id = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  clearTimeout(toastT); toastT = setTimeout(function(){ t.remove(); }, 2400);
+}
+/* zoom registry: key -> reaction */
+var ZR = {};
+function zoomKey(r){ var k = 'z' + Object.keys(ZR).length; ZR[k] = r; return k; }
+function openZoom(r){
+  var title = r.kind === 'halogen' ? subs(HALD[r.A].f) + ' + ' + subs(r.S.f) : r.m + ' + ' + subs(r.S.f);
+  var m = modal('<h2>🔍 Zoomed in: ' + esc(title) + ' <span class="note">(particles, not to scale)</span></h2>' +
+    '<canvas class="cv pcv" id="zcv" style="border:2px solid #d5dbe2"></canvas><div class="zcaps" id="zcaps"></div>' +
+    '<div class="mbtns"><button class="big ghost" data-act="zslow">🐢 Slower</button><button class="big ghost" data-act="zreplay">↺ Replay</button><button class="big" data-act="close">Close</button></div>');
+  ZM = new Zoom(m.querySelector('#zcv'), r, m.querySelector('#zcaps'));
+}
+
+/* ===================================================================
+   LEARN — 5 short stops, each: animation + 1 easy check
+   =================================================================== */
+var R_ZNCU = react('Zn', 'CuSO4'), R_CUZN = react('Cu', 'ZnSO4'), R_CUAG = react('Cu', 'AgNO3'), R_MGHCL = react('Mg', 'HCl');
+var LSTOPS = [
+  {t:'What is single replacement?', q:'In Zn + CuSO₄ → ZnSO₄ + Cu, which metal gets kicked OUT?', opts:['Zn','Cu','SO₄'], ok:1,
+   why:['No — Zn is the lone metal. It does the kicking and ends up in ZnSO₄.','Yes! Zn takes Cu’s place, so Cu is kicked out and ends up alone.','No — SO₄ just switches partners. It stays in a compound.']},
+  {t:'Watch it happen: Zn in CuSO₄', q:'What is the red-brown coating on the zinc strip?', opts:['Copper metal (Cu)','Zinc metal (Zn)','Blue dye'], ok:0,
+   why:['Yes! Cu²⁺ ions take electrons and turn into copper metal on the strip.','No — the zinc is being used up. Zn atoms turn into Zn²⁺ ions.','No — the blue is Cu²⁺ ions in the water, and it is fading.']},
+  {t:'The activity series', q:'Which metal is MORE active?', opts:['Mg (magnesium)','Cu (copper)'], ok:0,
+   why:['Yes! Mg is higher on the list, so it is more active.','No — Cu is lower on the list. Higher = more active.']},
+  {t:'THE RULE', q:'Cu(s) + ZnSO₄(aq): does it react?', opts:['REACTS','NR (no reaction)'], ok:1,
+   why:['No — Cu is BELOW Zn. A lower metal can’t kick out a higher one.','Yes! Cu is BELOW Zn, so nothing happens → NR.']},
+  {t:'What “it reacted” looks like', q:'Look at beaker D (Cu in ZnSO₄). What happened?', opts:['It reacted','Nothing happened → NR'], ok:1,
+   why:['No — beaker D has no coating, no color change and no bubbles.','Yes! No change at all means No Reaction (NR).']}
+];
+var LANIM = {t:0, timer:0};
+function learnStopBody(i){
+  var h = '';
+  if (i === 0){
+    h += '<p class="teach">A <b>lone element</b> kicks out an element in a <b>compound</b> and takes its place.</p>';
+    h += '<div class="abox" id="aswap"></div><div class="cap" id="acap"></div>';
+    h += '<p class="teach" style="margin-top:10px">Real example:</p><div class="eq"><span class="mtag a">Zn</span> + <span class="f"><span class="mtag b">Cu</span>SO₄</span> <span class="ar">→</span> <span class="f"><span class="mtag a">Zn</span>SO₄</span> + <span class="mtag b">Cu</span></div>';
+    h += '<p class="note" style="text-align:center">Zn = the lone metal (A). Cu = the metal in the compound (B).</p>';
+    return h;
+  }
+  if (i === 1){
+    h += '<p class="teach">Zinc atoms give electrons to copper ions. <b>Cu²⁺</b> becomes <b>Cu metal</b> (the coating). The <b>blue</b> comes from Cu²⁺, so the blue fades.</p>';
+    h += '<canvas class="cv pcv" id="lzoom" style="border:2px solid #d5dbe2;width:100%"></canvas><div class="zcaps" id="lzcaps"></div>';
+    return h;
+  }
+  if (i === 2){
+    h += '<p class="teach">The <b>activity series</b> ranks metals from <b>MOST active</b> (top) to <b>LEAST active</b> (bottom).</p>';
+    h += '<p class="teach">Active = gives away electrons easily. <b>(H)</b> is hydrogen. It matters for acids.</p>';
+    h += '<p class="teach">Higher on the list = <b>more active</b>.</p>';
+    return h;
+  }
+  if (i === 3){
+    h += '<div class="fb info" style="font-size:1.35rem;margin:0 0 10px"><b style="font-size:1.45rem">A metal only replaces a metal BELOW it.</b>Below → <span class="nr">NR</span> (no reaction).</div>';
+    h += '<div class="cmp" id="cmp"></div>';
+    return h;
+  }
+  h += '<p class="teach">Signs that it <b>reacted</b>: a coating or crystals, a color change, or bubbles. <b>Nothing happens = NR.</b></p>';
+  h += '<div class="rl4">';
+  [['A · Coating + color fades', R_ZNCU, ''],['B · Crystals + turns blue', R_CUAG, ''],['C · Bubbles (H₂ gas)', R_MGHCL, ''],['D · Nothing happens = NR', R_CUZN, 'nrf']].forEach(function(x, k){
+    h += '<figure class="' + x[2] + '">' + bkH('l4_' + k, sceneFor(x[1]), 'play', {slim:true, low:true}) + '<figcaption>' + x[0] + '</figcaption></figure>';
+  });
+  h += '</div><div class="row" style="margin-top:8px"><button class="big ghost" data-act="lreplay">↺ Replay</button></div>';
+  return h;
+}
+function learnSide(i){
+  if (i === 0) return '';
+  if (i === 1) return bkH('lbk', sceneFor(R_ZNCU), 'play', {}, zoomKey(R_ZNCU)) + '<div class="row" style="margin-top:6px"><button class="big ghost" data-act="lreplay">↺ Replay</button></div>';
+  if (i === 2) return serH({list:SERIES, compact:true, anim:true, noArrow:true});
+  if (i === 3) return '<div id="l3ser"></div>';
+  return '';
+}
+function renderLearn(){
+  var L = S.learn, i = L.stop, st = LSTOPS[i], done = L.done[i];
+  var h = '<div class="wrap"><div class="pills"><span class="lbl">Stops:</span>';
+  for (var k = 0; k < NL; k++) h += '<button class="pill' + (k === i ? ' cur' : '') + (L.done[k] ? ' done' : '') + '" data-act="lstop" data-a="' + k + '"' + (k > 0 && !L.done[k - 1] && !L.done[k] && !UNLOCK ? ' disabled' : '') + '>' + (L.done[k] ? '✓ ' : '') + 'Stop ' + (k + 1) + '</button>';
+  h += '</div>';
+  var chk = '<div class="qbox" style="margin-top:10px"><div class="qhead">Check</div><div class="qbody"><div class="qtext">' + esc(st.q) + '</div>';
+  if (i === 4) chk += '<p class="note">Beaker D: a copper (Cu) strip in zinc sulfate (ZnSO₄) solution.</p>';
+  chk += '<div class="optcol">';
+  var pk = L.picked[i] || [];
+  st.opts.forEach(function(o, k){
+    var c = 'opt' + (pk.indexOf(k) >= 0 ? (k === st.ok ? ' right' : ' wrong') : '') + (done && k === st.ok ? ' right' : '');
+    chk += '<button class="' + c + '" data-act="lans" data-a="' + k + '"' + (done || pk.indexOf(k) >= 0 ? ' disabled' : '') + '>' + esc(o) + '</button>';
+  });
+  chk += '</div>';
+  if (pk.length){ var last = pk[pk.length - 1]; chk += '<div class="fb ' + (last === st.ok ? 'good' : 'bad') + '"><b>' + (last === st.ok ? '✓ Correct!' : '✗ Not quite — try again.') + '</b>' + esc(st.why[last]) + '</div>'; }
+  if (done) chk += '<div class="row" style="margin-top:10px">' + (i < NL - 1 ? '<button class="big green glow" data-act="lstop" data-a="' + (i + 1) + '">Next stop →</button>' : (unlocked('guided') ? '<button class="big green glow" data-act="tab" data-a="guided">Learn done! Go to Guided Practice →</button>' : '')) + '</div>';
+  chk += '</div></div>';
+  var head = '<h2 class="stoph">' + (i + 1) + '. ' + st.t + '</h2>';
+  if (i === 2 || i === 3){
+    h += '<div class="lgrid w3"><div><div class="panel">' + head + learnStopBody(i) + '</div>' + chk + '</div><div>' + learnSide(i) + '</div></div>';
+  } else {
+    h += '<div class="lgrid"><div class="panel">' + head + learnStopBody(i) + '</div><div>' + learnSide(i) + chk.replace('margin-top:10px', i === 0 || i === 4 ? 'margin-top:0' : 'margin-top:10px') + '</div></div>';
+  }
+  return h + '</div>';
+}
+function learnMount(){
+  clearInterval(LANIM.timer); if (LANIM.z){ LANIM.z.stop(); LANIM.z = null; }
+  var i = S.learn.stop;
+  if (i === 0){
+    var box = document.getElementById('aswap'), cap = document.getElementById('acap'), n = 0;
+    var states = [
+      ['<span class="blk A">A</span><span>+</span><span class="pair"><span class="blk B">B</span><span class="blk C">C</span></span>', 'A is alone. B and C are a compound.'],
+      ['<span class="pair"><span class="blk A">A</span><span class="blk B" style="transform:translateY(-26px);opacity:.75">B</span><span class="blk C">C</span></span>', 'A pushes in…'],
+      ['<span class="pair"><span class="blk A">A</span><span class="blk C">C</span></span><span>+</span><span class="blk B">B</span>', 'A + BC → AC + B. B is kicked out!']
+    ];
+    var show = function(){ if (!box.isConnected){ clearInterval(LANIM.timer); return; } box.innerHTML = states[n][0]; cap.textContent = states[n][1]; n = (n + 1) % 3; };
+    show(); LANIM.timer = setInterval(show, 1800);
+  }
+  if (i === 1){
+    if (LANIM.z) LANIM.z.stop();
+    LANIM.z = new Zoom(document.getElementById('lzoom'), R_ZNCU, document.getElementById('lzcaps'));
+  }
+  if (i === 3){
+    var k = 0, cmp = document.getElementById('cmp'), ser = document.getElementById('l3ser');
+    var cases = [
+      {A:'Zn', B:'Cu', html:'<div class="cmpc on">Zn(s) + CuSO₄(aq)<small>Zn is ABOVE Cu → Zn replaces Cu ✓ REACTS</small></div><div class="cmpc">Cu(s) + ZnSO₄(aq)<small>Cu is BELOW Zn → NR</small></div>'},
+      {A:'Cu', B:'Zn', html:'<div class="cmpc">Zn(s) + CuSO₄(aq)<small>Zn is ABOVE Cu → Zn replaces Cu ✓ REACTS</small></div><div class="cmpc off">Cu(s) + ZnSO₄(aq)<small>Cu is BELOW Zn → ✗ NR</small></div>'}
+    ];
+    var go = function(){
+      if (!cmp.isConnected){ clearInterval(LANIM.timer); return; }
+      var c = cases[k]; cmp.innerHTML = c.html;
+      ser.innerHTML = serH({list:EASY_M, A:c.A, B:c.B, tagA:'LONE METAL', tagB:'IN COMPOUND'});
+      drawArrows(ser); k = 1 - k;
+    };
+    go(); LANIM.timer = setInterval(go, 2800);
+  }
+}
+
+/* ===================================================================
+   GUIDED PRACTICE — I do, L1 Reacts/NR, L2 Pick the products
+   =================================================================== */
+var IDO = [
+  {t:'Find the LONE metal (by itself): <b>Fe</b> (iron).', A:'Fe'},
+  {t:'Find the metal IN the compound: <b>Cu</b> (in CuSO₄).', A:'Fe', B:'Cu'},
+  {t:'Look at the series: <b>Fe is ABOVE Cu</b>.', A:'Fe', B:'Cu', arrow:1},
+  {t:'Above means Fe can kick Cu out → it <b>REACTS</b>.', A:'Fe', B:'Cu', arrow:1},
+  {t:'Products: Fe takes Cu’s place → <b>FeSO₄ + Cu</b>.', A:'Fe', B:'Cu', arrow:1},
+  {t:'Watch: a red-brown Cu coating forms. Blue Cu²⁺ is replaced by pale green Fe²⁺.', A:'Fe', B:'Cu', arrow:1, play:1}
+];
+var R_IDO = react('Fe', 'CuSO4');
+var EASY_SALTS = SOLS.filter(function(s){ return s.kind === 'salt'; });
+function newProblem(lv){
+  var G = S.guided, tries = 0, p;
+  var wantR = lv === 1 ? true : Math.random() < .5;
+  do {
+    var m = pick(EASY_M.slice(0, 9)), s = pick(EASY_SALTS);
+    if (Math.random() < .08 && lv === 0) m = 'Au';
+    var r = react(m, s.id);
+    p = {m:m, s:s.id};
+    tries++;
+    if (m === s.cat) continue;
+    if (r.reacts !== wantR) continue;
+    if (G.recent.indexOf(m + s.id) >= 0 && tries < 60) continue;
+    break;
+  } while (tries < 200);
+  G.recent.push(p.m + p.s); if (G.recent.length > 8) G.recent.shift();
+  p.ans = null;
+  if (lv === 1){
+    var r2 = react(p.m, p.s), S2 = SOLD[p.s];
+    var c = [
+      {k:'ok', R:[[saltF(p.m, S2.an),'aq'],[S2.cat,'s']]},
+      {k:'kept', R:[[S2.f,'aq'],[p.m,'s']]},
+      {k:'both', R:[[saltF(p.m, S2.an),'aq'],[S2.f,'aq']]}
+    ];
+    p.choices = shuffle(c);
+  }
+  return p;
+}
+function prodH(list){ return list.map(function(x){ return '<span class="f">' + esc(subs(x[0])) + '<span class="st">(' + x[1] + ')</span></span>'; }).join(' + '); }
+function renderGuided(){
+  var G = S.guided, v = G.view;
+  var h = '<div class="wrap"><div class="pills"><span class="lbl">Guided:</span>';
+  var names = ['I do (example)','Level 1 · Reacts or NR?','Level 2 · Pick the products'];
+  for (var k = 0; k < 3; k++){
+    var dn = k === 0 ? G.ido : G.done[k - 1];
+    var lk = !UNLOCK && ((k === 1 && !G.ido) || (k === 2 && !G.done[0]));
+    h += '<button class="pill' + (k === v ? ' cur' : '') + (dn ? ' done' : '') + '" data-act="gview" data-a="' + k + '"' + (lk ? ' disabled' : '') + '>' + (dn ? '✓ ' : '') + names[k] + '</button>';
+  }
+  if (v > 0){
+    var sk = G.done[v - 1] ? 3 : G.streak[v - 1];
+    h += '<span class="streak">3 in a row: ' + [0,1,2].map(function(d){ return '<span class="dot' + (d < sk ? ' on' : '') + '"></span>'; }).join('') + '</span>';
+  }
+  h += '</div>';
+  if (v === 0) return h + renderIdo() + '</div>';
+  return h + renderLevel(v - 1) + '</div>';
+}
+function renderIdo(){
+  var G = S.guided, n = G.idoStep, step = n > 0 ? IDO[n - 1] : {};
+  var h = '<div class="ggrid"><div class="qbox"><div class="qhead">I do · worked example</div><div class="qbody"><div class="qin"><div>';
+  h += bkH('gbk', sceneFor(R_IDO), n >= 6 ? 'play' : 'before', {}, n >= 6 ? zoomKey(R_IDO) : '');
+  h += '</div><div><div class="react">Fe(s) + CuSO₄(aq)<span class="nm">iron + copper(II) sulfate (blue)</span></div><div class="qtext">Will iron replace copper? If yes, what are the products?</div><div class="steps">';
+  for (var i = 0; i < n; i++) h += '<div class="stepc' + (i < n - 1 ? ' done' : '') + '">' + (i + 1) + '. ' + IDO[i].t + '</div>';
+  h += '</div>';
+  if (n < IDO.length) h += '<button class="big glow" data-act="idonext">' + (n === 0 ? 'Show step 1 ▶' : 'Next step ▶') + '</button>';
+  else {
+    h += '<div class="eq" style="font-size:1.3rem;margin:6px 0">Fe(s) + CuSO₄(aq) <span class="ar">→</span> FeSO₄(aq) + Cu(s)</div>';
+    h += '<div class="row"><button class="big ghost" data-act="idoreset">↺ Start over</button><button class="big green glow" data-act="gview" data-a="1">Start Level 1 →</button></div>';
+  }
+  h += '</div></div></div></div><div>' + serH({list:EASY_M, A:step.A, B:step.B, noArrow:!step.arrow, tagA:'LONE METAL', tagB:'IN COMPOUND'}) + '</div></div>';
+  return h;
+}
+function renderLevel(lv){
+  var G = S.guided;
+  if (!G.cur[lv]) G.cur[lv] = newProblem(lv);
+  var p = G.cur[lv], r = react(p.m, p.s), Sx = SOLD[p.s], ans = p.ans, answered = ans !== null && ans !== undefined;
+  var right = answered && (lv === 0 ? ((ans === 'R') === r.reacts) : ans === 'ok');
+  var h = '<div class="ggrid"><div class="qbox"><div class="qhead">' + (lv === 0 ? 'Level 1 · Reacts or NR?' : 'Level 2 · Pick the products') + '</div><div class="qbody"><div class="qin"><div>';
+  h += bkH('gbk', sceneFor(r), answered ? 'play' : 'before', {}, answered ? zoomKey(r) : '');
+  h += '</div><div>';
+  h += '<div class="react"><span class="mtag a">' + p.m + '</span><span class="st">(s)</span> + ' + fH(Sx.f) + '<span class="st">(aq)</span><span class="nm">' + esc(EL[p.m].n) + ' + ' + esc(Sx.n) + ' (' + Sx.w + ')</span></div>';
+  if (lv === 0){
+    h += '<div class="qtext">Will <span class="mtag a">' + p.m + '</span> kick out <span class="mtag b">' + Sx.cat + '</span>?</div>';
+    h += '<div class="row">';
+    [['R','REACTS ✓','yes'],['N','NR ✗','no']].forEach(function(o){
+      var c = 'opt big2 ' + o[2];
+      if (answered && ans === o[0]) c += right ? ' right' : ' wrong';
+      if (answered && !right && ((o[0] === 'R') === r.reacts)) c += ' right';
+      h += '<button class="' + c + '" data-act="gans" data-a="' + o[0] + '"' + (answered ? ' disabled' : '') + '>' + o[1] + '</button>';
+    });
+    h += '</div>';
+  } else {
+    h += '<div class="qtext">This one reacts. Tap the correct products:</div><div class="optcol">';
+    p.choices.forEach(function(c){
+      var cls = 'opt';
+      if (answered && ans === c.k) cls += right ? ' right' : ' wrong';
+      if (answered && !right && c.k === 'ok') cls += ' right';
+      h += '<button class="' + cls + '" data-act="gans" data-a="' + c.k + '"' + (answered ? ' disabled' : '') + '>→ ' + prodH(c.R) + '</button>';
+    });
+    h += '</div><p class="note">Formulas are done for you (not balanced).</p>';
+  }
+  if (!answered) h += '<div class="row" style="margin-top:8px"><button class="hintb" data-act="ghint">💡 Hint</button></div>' + (G.hint ? '<div class="fb info">' + G.hint + '</div>' : '');
+  if (answered){
+    var A = p.m, B = Sx.cat;
+    if (right){
+      h += '<div class="fb good"><b>✓ Correct!</b>' + esc(r.reason) + (lv === 1 ? '<br>' + eqH(r.eq) : '') + '</div>';
+    } else if (lv === 0){
+      if (r.reacts) h += '<div class="fb bad"><b>✗ It REACTS.</b>' + A + ' (the lone metal) is ABOVE ' + B + '. Higher = stronger, so ' + A + ' kicks ' + B + ' out. Always compare the LONE metal to the metal IN the compound.</div>';
+      else h += '<div class="fb bad"><b>✗ It’s NR.</b>Did you think the HIGHER metal gets replaced? It’s the other way: the lone metal must be ABOVE. ' + A + ' is BELOW ' + B + ', so it can’t kick ' + B + ' out.</div>';
+    } else {
+      if (ans === 'kept') h += '<div class="fb bad"><b>✗ That keeps ' + B + ' in the compound.</b>' + A + ' kicks ' + B + ' OUT. ' + A + ' joins ' + subs(ANION[Sx.an].f) + ', and ' + B + ' ends up alone.</div>';
+      else h += '<div class="fb bad"><b>✗ ' + B + ' can’t stay in a compound.</b>It gets kicked out, so it ends up ALONE as ' + B + '(s).</div>';
+    }
+    var dn = G.done[lv];
+    h += '<div class="row" style="margin-top:10px">';
+    if (dn && lv === 0) h += '<div class="lvdone">⭐ Level 1 mastered!</div><button class="big green glow" data-act="gview" data-a="2">Go to Level 2 →</button>';
+    else if (dn && lv === 1) h += '<div class="lvdone">⭐ Guided Practice complete!</div>' + (unlocked('lab') ? '<button class="big green glow" data-act="tab" data-a="lab">Go to the Lab →</button>' : '');
+    else h += '<button class="big glow" data-act="gnext">Next problem →</button>';
+    if (dn) h += '<button class="big ghost" data-act="gnext">More practice</button>';
+    h += '</div>';
+  }
+  h += '</div></div></div></div>';
+  h += '<div>' + serH({list:EASY_M, A:p.m, B:Sx.cat, noArrow:!(answered || lv === 1), tagA:'LONE METAL', tagB:'IN COMPOUND'}) + '</div></div>';
+  return h;
+}
+
+/* ===================================================================
+   LAB — Reaction Tester (Easy/Hard) + Unknown Metal X
+   =================================================================== */
+function swatchEl(el){
+  if (isHal(el)) return rgba(HALD[halOf(el)].c, 1);
+  return EL[el].col;
+}
+function swatchSol(s){ var c = s.col; return c[3] < .4 ? '#f4f8fb' : rgba(c, 1); }
+function elGroups(){
+  if (S.level === 'hard') return [['Very active metals',['Li','K','Ba','Ca','Na']],['Metals',EASY_M],['Halogens (in water)',['Cl2','Br2','I2']]];
+  return [['Metals',EASY_M]];
+}
+function solGroups(){
+  return SOLGROUPS.filter(function(g){ return S.level === 'hard' || g[0] === 'salt'; }).map(function(g){
+    return [g[1], SOLS.filter(function(s){ return s.kind === g[0]; })];
+  });
+}
+function xOpen(){ return UNLOCK || goalsAll() || unkSolved(); }
+function validEl(el){ return el === 'X' ? xOpen() : elGroups().some(function(g){ return g[1].indexOf(el) >= 0; }); }
+function validSol(id){ return solGroups().some(function(g){ return g[1].some(function(s){ return s.id === id; }); }); }
+function labBlocked(el, sol){ if (el === 'X') return SOLD[sol].kind === 'salt' ? '' : 'test X in metal salts'; return blocked(el, sol); }
+function xMarks(){ var m = {}; S.lab.unk.log.forEach(function(l){ m[SOLD[l.sol].cat] = l.y ? 'y' : 'n'; }); return m; }
+function seriesFor(el, sol){
+  var Sx = sol ? SOLD[sol] : null, o;
+  if (S.level === 'hard') o = {list:SERIES, cold:true, hal:true, compact:true};
+  else o = {list:EASY_M};
+  if (el === 'X'){
+    o.marks = xMarks(); o.noArrow = true;
+    if (Sx && Sx.kind === 'salt') o.B = Sx.cat;
+    return serH(o) + '<p class="note" style="margin-top:6px">Metal X: ✓ = X reacted, so X is ABOVE that metal. NR = X is BELOW it (or the same).</p>';
+  }
+  if (el && !isHal(el)) o.A = el;
+  if (el && isHal(el)) o.halA = halOf(el);
+  if (Sx){
+    if (el && isHal(el)) { if (Sx.kind === 'halide') o.halB = Sx.an; }
+    else if (Sx.kind === 'acid') o.B = 'H';
+    else if (Sx.kind === 'water') o.B = 'water';
+    else if (el && VERY[el]) o.B = 'water';
+    else o.B = Sx.cat;
+  }
+  if (!el || !sol) o.noArrow = true;
+  if (el && sol && blocked(el, sol)) o.noArrow = true;
+  return serH(o);
+}
+function renderLab(){
+  var L = S.lab, U = L.unk;
+  if (L.el && !validEl(L.el)) L.el = null;
+  if (L.sol && !validSol(L.sol)) L.sol = null;
+  if (L.el && L.sol && labBlocked(L.el, L.sol)) L.sol = null;
+  var hard = S.level === 'hard', isX = L.el === 'X', open = xOpen();
+  var h = '<div class="wrap" style="max-width:1400px"><div class="labtop">';
+  h += '<div class="lvl ' + S.level + '" role="group" aria-label="Lab level"><span class="knob"></span><button class="' + (hard ? '' : 'on') + '" data-act="level" data-a="easy">EASY</button><button class="' + (hard ? 'on' : '') + '" data-act="level" data-a="hard">HARD</button></div>';
+  h += '<div class="lvlnote">' + (hard ? 'HARD: metals + salts, acids, water and halogens.' : 'EASY: metals + metal salt solutions.') + '</div></div>';
+  /* goals + the Metal X goal last */
+  h += '<div class="goals"><span class="gl">Goals:</span>' + goalList().map(function(g){
+    var ok = !!L.goals[g[0]], lab = g[1];
+    if (g[0] === 'n8' && !ok) lab += ' (' + Object.keys(L.seen).length + '/8)';
+    return '<span class="goal' + (ok ? ' ok' : '') + '">' + (ok ? '✓ ' : '☐ ') + lab + '</span>';
+  }).join('') + '<span class="goal xgoal' + (unkSolved() ? ' ok' : open ? ' open' : '') + '">' + (unkSolved() ? '✓ Metal X identified' : open ? '★ Identify Metal X' : '🔒 Metal X (finish the goals)') + '</span></div>';
+  h += '<div class="labgrid"><div class="picks">';
+  /* element list (Metal X on top) */
+  h += '<div class="plist" data-sc="pl1"><h4>1 · Pick ' + (hard ? 'an element' : 'a metal') + '</h4>';
+  h += '<h5>Unknown</h5><button class="pi xpi' + (isX ? ' sel' : '') + (open && !U.done ? ' glow' : '') + '" data-act="pel" data-a="X"' + (open ? '' : ' disabled') + '><span class="sw" style="background:#98a0a8"></span><span class="tx"><b>Metal X</b><small>' + (open ? (U.done ? '✓ it was ' + U.x : 'find out what it is!') : '') + '</small>' + (open ? '' : '<small class="why">🔒 finish the goals</small>') + '</span></button>';
+  elGroups().forEach(function(g){
+    h += '<h5>' + g[0] + '</h5>';
+    g[1].forEach(function(el){
+      var sel = L.el === el;
+      h += '<button class="pi' + (sel ? ' sel' : '') + '" data-act="pel" data-a="' + el + '"><span class="sw" style="background:' + swatchEl(el) + '"></span><span class="tx"><b>' + elLabel(el) + '</b><small>' + esc(elName(el)) + '</small></span></button>';
+    });
+  });
+  h += '</div><div class="plist" data-sc="pl2"><h4>2 · Pick a solution</h4>';
+  solGroups().forEach(function(g){
+    h += '<h5>' + g[0] + '</h5>';
+    g[1].forEach(function(s){
+      var bl = L.el ? labBlocked(L.el, s.id) : '', sel = L.sol === s.id;
+      var t = isX ? U.log.filter(function(l){ return l.sol === s.id; })[0] : null;
+      h += '<button class="pi' + (sel ? ' selb' : '') + '" data-act="psol" data-a="' + esc(s.id) + '"' + (bl ? ' disabled' : '') + '><span class="sw" style="background:' + swatchSol(s) + '"></span><span class="tx"><b>' + esc(subs(s.f)) + (t ? (t.y ? ' ✓' : ' —') : '') + '</b><small>' + esc(s.n) + '</small>' + (bl ? '<small class="why">' + esc(bl) + '</small>' : '') + '</span></button>';
+    });
+  });
+  h += '</div></div>';
+  /* centre */
+  h += '<div class="center">';
+  if (isX){
+    var ranX = L.sol && U.last === L.sol, Sx0 = L.sol ? SOLD[L.sol] : null;
+    h += '<div class="qbox testbox"><div class="qhead">Your test · Unknown Metal X</div><div class="qbody">';
+    h += '<p class="teach" style="margin:0 0 4px;text-align:center">Metal X is one of: <b>Mg, Zn, Fe, Ni, Sn, Pb, Cu, Ag</b>.</p><div class="trow">';
+    if (Sx0) h += '<div class="react"><span class="mtag a">Metal X</span><span class="st">(s)</span> + <span class="mtag b">' + esc(subs(Sx0.f)) + '</span><span class="st">(aq)</span><span class="nm">unknown metal + ' + esc(Sx0.n) + ' (' + Sx0.w + ')</span></div>';
+    else h += '<div class="qtext">Pick a metal salt solution to test Metal X.</div>';
+    h += '<button class="big green' + (Sx0 && !ranX ? ' glow' : '') + '" style="min-width:190px;font-size:1.4rem" data-act="react"' + (Sx0 && !ranX ? '' : ' disabled') + '>⚗ REACT</button></div>';
+    h += bkH('labbk', Sx0 ? sceneFor(react('X:' + U.x, L.sol)) : null, ranX ? (U.justRan ? 'play' : 'after') : 'before', {});
+    U.justRan = 0;
+    h += '</div></div>';
+    if (ranX){ var ur = unkReason(U.x, L.sol); h += '<div class="reason ' + (ur.y ? 'y' : 'n') + '">' + esc(ur.t) + '</div>'; }
+  } else {
+    var r = L.el && L.sol ? react(L.el, L.sol) : null, ran = r && L.last === L.el + '|' + L.sol;
+    h += '<div class="qbox testbox"><div class="qhead">Your test</div><div class="qbody"><div class="trow">';
+    if (r){
+      var Sx = SOLD[L.sol];
+      h += '<div class="react"><span class="mtag a">' + elLabel(L.el) + '</span><span class="st">(' + (isHal(L.el) ? 'aq' : 's') + ')</span> + <span class="mtag b">' + esc(subs(Sx.f)) + '</span><span class="st">(' + (Sx.st || 'aq') + ')</span> <span class="co">→</span> ' + (ran ? '' : '?') + '<span class="nm">' + esc(elName(L.el)) + ' + ' + esc(Sx.n) + ' (' + Sx.w + ')</span></div>';
+    } else {
+      h += '<div class="qtext">' + (L.el ? 'Now pick a solution.' : 'Pick ' + (hard ? 'an element' : 'a metal') + ' and a solution.') + '</div>';
+    }
+    h += '<button class="big green' + (r && !ran ? ' glow' : '') + '" style="min-width:190px;font-size:1.4rem" data-act="react"' + (r ? '' : ' disabled') + '>' + (ran ? '↺ Run again' : '⚗ REACT') + '</button></div>';
+    h += bkH('labbk', r ? sceneFor(r) : null, ran ? (L.justRan ? 'play' : 'after') : 'before', {}, ran ? zoomKey(r) : '');
+    L.justRan = 0;
+    h += '</div></div>';
+    if (ran) h += labResult(r);
+  }
+  h += unkPanel(open);
+  h += '</div>';
+  /* series */
+  h += '<div>' + seriesFor(L.el, L.sol) + '</div></div></div>';
+  return h;
+}
+/* the Metal X results + identify panel (under the beaker) */
+function unkPanel(open){
+  var U = S.lab.unk;
+  if (!open) return '<div class="qbox xlock"><div class="qhead">🔒 Unknown Metal X</div><div class="qbody"><p class="teach" style="margin:0">Finish every goal above. Then <b>Metal X</b> unlocks at the top of the metal list. Test it and find out what it is!</p></div></div>';
+  var h = '<div class="qbox" id="xpanel"><div class="qhead">★ Unknown Metal X</div><div class="qbody">';
+  if (S.lab.el !== 'X' && !U.done) h += '<div class="row" style="margin-bottom:8px"><button class="big orange glow" data-act="pel" data-a="X">Pick Metal X to start testing</button></div>';
+  h += '<table class="log"><caption>My Metal X results</caption><tr><th>Solution</th><th>Metal in it</th><th>Result</th></tr>';
+  if (!U.log.length) h += '<tr><td colspan="3" class="note">No tests yet.</td></tr>';
+  U.log.forEach(function(l){ var s = SOLD[l.sol]; h += '<tr><td><b>' + esc(subs(s.f)) + '</b></td><td>' + s.cat + '</td><td class="' + (l.y ? 'y' : 'n') + '">' + (l.y ? '✓ Reacted' : 'NR') + '</td></tr>'; });
+  h += '</table><h3 style="margin:12px 0 6px;color:#1f3a5f">What is Metal X?</h3>';
+  if (U.done){
+    h += '<div class="lvdone" style="font-size:1.3rem">🎉 Metal X is ' + U.x + ' (' + EL[U.x].n + ')! Lab complete.</div>';
+    h += '<div class="row" style="margin-top:8px">' + (unlocked('quiz') ? '<button class="big green glow" data-act="tab" data-a="quiz">Go to the Quiz →</button>' : '') + '<button class="big ghost" data-act="unew">Try another Metal X</button></div>';
+  } else {
+    var canGuess = U.log.length >= 2 && !U.needTest;
+    if (!canGuess) h += '<p class="note">' + (U.needTest ? 'Run one more test before you guess again.' : 'Run at least 2 tests first.') + '</p>';
+    h += '<div class="idgrid">' + UNK_CHOICES.map(function(m){
+      var wr = U.wrong.indexOf(m) >= 0;
+      return '<button class="opt' + (wr ? ' wrong' : '') + '" data-act="uguess" data-a="' + m + '"' + (canGuess && !wr ? '' : ' disabled') + '>' + m + '<small>' + EL[m].n + '</small></button>';
+    }).join('') + '</div>';
+    if (U.hint) h += '<div class="fb bad"><b>✗ Not ' + esc(U.guess) + '.</b>' + U.hint + '</div>';
+  }
+  return h + '</div></div>';
+}
+function labResult(r){
+  var h = '<div class="reason ' + (r.reacts ? 'y' : 'n') + '">' + esc(r.reason) + (r.reacts ? '' : '<small>Nothing happens.</small>');
+  if (r.kind === 'activeWater'){
+    h += '<small>' + r.m + ' is above the cold-water line, so it grabs the water before the ' + ion(r.S.cat, EL[r.S.cat].q) + ' ions get a turn.</small>';
+  }
+  h += '</div><div class="eqbox"><div class="lab">' + (r.reacts ? 'Balanced equation' : 'Equation') + '</div><div class="eq">';
+  if (r.reacts) h += eqH(r.eq);
+  else {
+    var Sx = r.S;
+    h += '<span class="f">' + esc(elLabel(r.el)) + '<span class="st">(' + (isHal(r.el) ? 'aq' : 's') + ')</span></span> + ' + spH({f:Sx.f, st:Sx.st || 'aq', co:1}) + ' <span class="ar">→</span> <span class="nr">NR</span>';
+  }
+  h += '</div>';
+  if (r.kind === 'activeWater'){
+    h += '<p class="note">(The ' + esc(subs(r.S.f)) + ' is only the water it’s dissolved in here.)' + (r.ppt ? ' Then the new OH⁻ ions make a cloudy ' + esc(subs(r.ppt.f)) + ' solid (' + r.ppt.w + ').' : '') + '</p>';
+  }
+  h += '<div class="row" style="margin-top:6px"><button class="hintb" data-act="how">' + (S.lab.how ? '▲ Hide how' : '▼ Show how') + '</button></div>';
+  if (S.lab.how) h += howH(r);
+  if (r.reacts && r.m === 'Al') h += '<p class="note warn">Real lab note: aluminum has a thin oxide skin, so real Al often starts slowly.</p>';
+  if (VERY[r.m] && r.reacts) h += '<p class="note warn">Safety: Li, Na, K, Ca and Ba are teacher-demo-only metals (tiny pieces, behind a shield).</p>';
+  h += '</div>';
+  return h;
+}
+function labRun(){
+  var L = S.lab, r = react(L.el, L.sol), key = L.el + '|' + L.sol;
+  L.last = key; L.justRan = 1; L.seen[key] = 1;
+  var g = L.goals, sc = sceneFor(r);
+  if (r.kind === 'metal' && r.reacts) g.coat = 1;
+  if (r.kind === 'metal' && r.reacts && r.S.cat === 'Ag') g.ag = 1;
+  if (r.reacts && sc.change) g.color = 1;
+  if (!r.reacts) g.nr = 1;
+  if (Object.keys(L.seen).length >= 8) g.n8 = 1;
+  if (r.kind === 'acid' && r.reacts) g.acid = 1;
+  if ((r.kind === 'water' || r.kind === 'activeWater') && r.reacts) g.water = 1;
+  if (r.kind === 'halogen' && r.reacts) g.hal = 1;
+  var before = goalsAll();
+  render();
+  if (goalsAll() && !L.goalsToast){ L.goalsToast = 1; toast('All goals done! Metal X is unlocked — pick it at the top of the list.'); }
+}
+
+/* ---------- Unknown Metal X ---------- */
+function unkSolList(){ return EASY_SALTS; }
+function unkReason(x, sol){
+  var r = react('X:' + x, sol), c = SOLD[sol].cat;
+  return r.reacts ? {y:1, t:'Metal X reacted → X is ABOVE ' + c} : {y:0, t:'No reaction → X is BELOW ' + c + ' (or X is ' + c + ')'};
+}
+function unkHint(g, x){
+  var U = S.lab.unk, diff = EASY_SALTS.filter(function(s){ return react('X:' + x, s.id).reacts !== react(g, s.id).reacts; });
+  var tested = function(s){ return U.log.some(function(l){ return l.sol === s.id; }); };
+  var un = diff.filter(function(s){ return !tested(s); }), done = diff.filter(tested);
+  if (done.length){
+    var s = done[0], lg = U.log.filter(function(l){ return l.sol === s.id; })[0];
+    return 'Look at your ' + subs(s.f) + ' test: Metal X ' + (lg.y ? 'reacted' : 'did NOT react') + ', but ' + g + ' would ' + (lg.y ? 'NOT react' : 'react') + ' (' + g + ' is ' + (RANK[g] < RANK[s.cat] ? 'ABOVE ' : RANK[g] > RANK[s.cat] ? 'BELOW ' : 'the same as ') + s.cat + ').';
+  }
+  var t = un[0];
+  return 'Test Metal X in <b>' + subs(t.f) + '</b>. ' + g + ' would ' + (react(g, t.id).reacts ? 'react' : 'NOT react') + ' with it — see if X does the same.';
+}
+
+/* ===================================================================
+   QUIZ — 5 random easy questions from a bank of 28
+   =================================================================== */
+var QB = [
+  {t:'react', m:'Zn', s:'CuSO4'}, {t:'react', m:'Cu', s:'AgNO3'}, {t:'react', m:'Ag', s:'CuSO4'}, {t:'react', m:'Mg', s:'ZnCl2'},
+  {t:'react', m:'Pb', s:'ZnSO4'}, {t:'react', m:'Fe', s:'CuCl2'}, {t:'react', m:'Cu', s:'FeSO4'}, {t:'react', m:'Ni', s:'Pb(NO3)2'},
+  {t:'active', a:'Mg', b:'Cu'}, {t:'active', a:'Ag', b:'Zn'}, {t:'active', a:'Fe', b:'Al'}, {t:'active', a:'Pb', b:'Ni'}, {t:'active', a:'Cu', b:'Ag'}, {t:'active', a:'Sn', b:'Mg'},
+  {t:'prod', m:'Zn', s:'CuSO4'}, {t:'prod', m:'Mg', s:'FeCl2'}, {t:'prod', m:'Cu', s:'AgNO3'}, {t:'prod', m:'Al', s:'CuCl2'}, {t:'prod', m:'Fe', s:'CuSO4'}, {t:'prod', m:'Zn', s:'Pb(NO3)2'}, {t:'prod', m:'Ni', s:'AgNO3'},
+  {t:'pic', m:'Zn', s:'CuSO4'}, {t:'pic', m:'Cu', s:'ZnSO4'}, {t:'pic', m:'Cu', s:'AgNO3'}, {t:'pic', m:'Mg', s:'HCl'}, {t:'pic', m:'Fe', s:'CuSO4'}, {t:'pic', m:'Pb', s:'MgSO4'}, {t:'pic', m:'Ag', s:'Cu(NO3)2'}
+];
+var NQ = 5;
+function newRun(){
+  var byT = {}; QB.forEach(function(q, i){ (byT[q.t] = byT[q.t] || []).push(i); });
+  var ids = ['react','active','prod','pic'].map(function(t){ return pick(byT[t]); });
+  var rest = shuffle(QB.map(function(q, i){ return i; }).filter(function(i){ return ids.indexOf(i) < 0; }));
+  ids.push(rest[0]); ids = shuffle(ids);
+  return {view:0, ids:ids, ord:ids.map(function(i){ var q = QB[i]; return shuffle(q.t === 'prod' ? ['ok','kept','both'] : [0, 1]); }), ans:[], done:0};
+}
+function stripsSVG(a, b){
+  function grad(id, col){
+    return '<linearGradient id="' + id + '" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="' + shade(col, -.42) + '"/><stop offset=".18" stop-color="' + shade(col, .1) + '"/><stop offset=".34" stop-color="' + shade(col, .55) + '"/><stop offset=".5" stop-color="' + shade(col, .05) + '"/><stop offset=".8" stop-color="' + shade(col, -.15) + '"/><stop offset="1" stop-color="' + shade(col, -.45) + '"/></linearGradient>';
+  }
+  function strip(x, el, id){
+    return '<ellipse cx="' + (x + 23) + '" cy="176" rx="36" ry="6" fill="rgba(30,45,60,.22)"/>' +
+      '<rect x="' + x + '" y="18" width="46" height="156" rx="5" fill="url(#' + id + ')" stroke="' + shade(EL[el].col, -.55) + '" stroke-width="2"/>' +
+      '<text x="' + (x + 23) + '" y="100" text-anchor="middle" font-size="22" font-weight="900" fill="#15191e" stroke="rgba(255,255,255,.8)" stroke-width="3" paint-order="stroke">' + el + '</text>' +
+      '<text x="' + (x + 23) + '" y="202" text-anchor="middle" font-size="17" font-weight="800" fill="#1f3a5f">' + EL[el].n + ' strip</text>';
+  }
+  var u = 'g' + Math.floor(Math.random() * 1e6);
+  return '<svg viewBox="0 0 300 210" style="width:100%;max-width:340px;display:block;margin:0 auto;background:linear-gradient(#fbfcfe,#eef2f7);border-radius:12px" role="img" aria-label="' + a + ' and ' + b + ' strips"><defs>' + grad(u + 'a', EL[a].col) + grad(u + 'b', EL[b].col) + '</defs>' + strip(60, a, u + 'a') + strip(194, b, u + 'b') + '</svg>';
+}
+function qView(k){
+  var run = S.quiz.run, q = QB[run.ids[k]], ord = run.ord[k], a = run.ans[k], answered = !!a;
+  var h = '<div class="qbox"><div class="qhead">Question ' + (k + 1) + ' of ' + NQ + '</div><div class="qbody"><div class="qin"><div>';
+  var opts = [], okK, expl = '';
+  if (q.t === 'active'){
+    h += stripsSVG(q.a, q.b) + '</div><div>';
+    h += '<div class="react">' + q.a + ' and ' + q.b + '<span class="nm">' + EL[q.a].n + ' and ' + EL[q.b].n + '</span></div>';
+    h += '<div class="qtext">Which metal is MORE active?</div>';
+    var hi = RANK[q.a] < RANK[q.b] ? q.a : q.b;
+    opts = ord.map(function(i){ var m = i === 0 ? q.a : q.b; return {k:m, html:m + ' (' + EL[m].n + ')'}; });
+    okK = hi; expl = hi + ' is HIGHER on the activity series, so it is more active.';
+  } else {
+    var r = react(q.m, q.s), Sx = SOLD[q.s];
+    var mode = q.t === 'pic' ? 'after' : 'before';
+    h += bkH('qbk', sceneFor(r), answered && q.t !== 'pic' ? 'play' : mode, q.t === 'pic' ? {observe:true} : {}) + '</div><div>';
+    h += '<div class="react"><span class="mtag a">' + q.m + '</span><span class="st">(s)</span> + <span class="mtag b">' + esc(subs(Sx.f)) + '</span><span class="st">(aq)</span><span class="nm">' + EL[q.m].n + ' + ' + esc(Sx.n) + ' (' + Sx.w + ')</span></div>';
+    if (q.t === 'react'){
+      h += '<div class="qtext">Will it react?</div>';
+      opts = ord.map(function(i){ return i === 0 ? {k:'R', html:'REACTS ✓'} : {k:'N', html:'NR ✗'}; });
+      okK = r.reacts ? 'R' : 'N'; expl = r.reason + '.';
+    } else if (q.t === 'pic'){
+      h += '<p class="teach" style="margin:2px 0">A student put a ' + EL[q.m].n + ' strip into ' + esc(Sx.n) + '. The picture shows the beaker <b>afterwards</b>.</p><div class="qtext">What did the lab show?</div>';
+      opts = ord.map(function(i){ return i === 0 ? {k:'R', html:'It reacted'} : {k:'N', html:'NR — nothing happened'}; });
+      okK = r.reacts ? 'R' : 'N';
+      var sc = sceneFor(r);
+      expl = r.reacts ? 'You can see ' + (sc.depo ? 'a solid forming on the strip' : 'bubbles of gas') + (sc.change ? ' and a color change' : '') + ' → it reacted.' : 'Nothing changed at all → No Reaction (NR).';
+    } else {
+      h += '<div class="qtext">This one reacts. What are the products?</div>';
+      var P = {ok:[[saltF(q.m, Sx.an),'aq'],[Sx.cat,'s']], kept:[[Sx.f,'aq'],[q.m,'s']], both:[[saltF(q.m, Sx.an),'aq'],[Sx.f,'aq']]};
+      opts = ord.map(function(k2){ return {k:k2, html:'→ ' + prodH(P[k2])}; });
+      okK = 'ok'; expl = q.m + ' takes ' + Sx.cat + '’s place. ' + Sx.cat + ' ends up alone: ' + eqText(r.eq);
+    }
+  }
+  h += '<div class="' + (q.t === 'prod' ? 'optcol' : 'row') + '">';
+  opts.forEach(function(o){
+    var c = 'opt' + (q.t === 'prod' ? '' : ' big2');
+    if (answered && a.k === o.k) c += a.ok ? ' right' : ' wrong';
+    if (answered && !a.ok && o.k === okK) c += ' right';
+    h += '<button class="' + c + '" data-act="qans" data-a="' + o.k + '" data-ok="' + (o.k === okK ? 1 : 0) + '"' + (answered ? ' disabled' : '') + '>' + o.html + '</button>';
+  });
+  h += '</div>';
+  if (answered){
+    h += '<div class="fb ' + (a.ok ? 'good' : 'bad') + '"><b>' + (a.ok ? '✓ Correct!' : '✗ Not quite.') + '</b>' + esc(expl) + '</div>';
+    h += '<div class="row" style="margin-top:10px"><button class="big glow" data-act="qnext">' + (k + 1 < NQ ? 'Next question →' : 'See my score →') + '</button></div>';
+  }
+  h += '</div></div></div></div>';
+  return h;
+}
+function fmtWhen(ms){
+  var d = new Date(ms);
+  try { return d.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric', year:'numeric'}) + ' · ' + d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'}); }
+  catch(e){ return d.toString(); }
+}
+function renderQuiz(){
+  var Qz = S.quiz;
+  if (!Qz.run) Qz.run = newRun();
+  var run = Qz.run;
+  if (run.done) return renderScore();
+  var k = run.view || 0;
+  var h = '<div class="wrap"><div class="qtrack"><span class="lbl" style="font-weight:800;margin-right:4px">Quiz:</span>';
+  for (var i = 0; i < NQ; i++){
+    var a = run.ans[i];
+    h += '<span class="qd' + (a ? (a.ok ? ' r' : ' w') : '') + (i === k ? ' c' : '') + '">' + (i + 1) + '</span>';
+  }
+  h += '<span class="note" style="margin-left:8px">Use the activity series on the side.</span></div>';
+  h += '<div class="qgrid">' + qView(k) + '<div>' + serH({list:SERIES, compact:true, noArrow:true}) + '</div></div></div>';
+  return h;
+}
+function renderScore(){
+  var Qz = S.quiz, run = Qz.run, n = run.ans.filter(function(a){ return a.ok; }).length, p = Math.round(n / NQ * 100);
+  var U = S.lab.unk, solved = unkSolved();
+  var h = '<div class="wrap"><div class="panel score"><h2 style="margin:0;color:#1f3a5f;font-size:1.6rem">Score Card · Single Replacement & the Activity Series</h2>';
+  h += '<div class="big1">' + p + '%</div><div style="font-size:1.4rem;font-weight:800">Quiz: ' + n + ' of ' + NQ + ' correct</div>';
+  h += '<table>';
+  h += '<tr><td>Guided Practice</td><td class="v ' + (guidedDone() ? 'ok' : 'no') + '">' + (guidedDone() ? '✓ Completed' : '✗ Not done') + '</td></tr>';
+  h += '<tr><td>Lab goals</td><td class="v ' + (goalsAll() ? 'ok' : 'no') + '">' + (goalsAll() ? '✓ Completed' : goalsDone() + ' / ' + goalList().length) + '</td></tr>';
+  h += '<tr><td>Unknown Metal X</td><td class="v ' + (solved ? 'ok' : 'no') + '">' + (solved ? '✓ Identified' : '✗ Not done') + '</td></tr>';
+  h += '<tr><td>Lab level</td><td class="v">' + (S.level === 'hard' ? 'HARD' : 'EASY') + '</td></tr>';
+  h += '<tr><td>Best quiz score</td><td class="v">' + (Qz.best !== null ? Qz.best + '%' : '—') + '</td></tr>';
+  h += '<tr><td>Date / time</td><td class="v" style="font-size:1.05rem">' + esc(fmtWhen(run.when || Date.now())) + '</td></tr>';
+  h += '</table><div class="row" style="justify-content:center"><button class="big green" data-act="qretake">↺ Retake quiz</button></div>';
+  h += '<p class="note" style="margin-top:10px">chemistryteacher.net/activity-series</p></div></div>';
+  return h;
+}
+
+/* ===================================================================
+   RENDER + ACTIONS
+   =================================================================== */
+function render(){
+  ZR = {};
+  var keep = {}, pls = MAIN.querySelectorAll('[data-sc]');
+  for (var i = 0; i < pls.length; i++) keep[pls[i].getAttribute('data-sc')] = pls[i].scrollTop;
+  var mainTop = MAIN.scrollTop;
+  if (ZM && !document.getElementById('modal')){ ZM.stop(); ZM = null; }
+  var t = S.tab, h;
+  if (!unlocked(t)) t = S.tab = 'learn';
+  if (t === 'learn') h = renderLearn();
+  else if (t === 'guided') h = renderGuided();
+  else if (t === 'lab') h = renderLab();
+  else h = renderQuiz();
+  MAIN.innerHTML = h;
+  mountBeakers();
+  drawArrows(MAIN);
+  var pls2 = MAIN.querySelectorAll('[data-sc]');
+  for (var j = 0; j < pls2.length; j++){ var k = pls2[j].getAttribute('data-sc'); if (keep[k]) pls2[j].scrollTop = keep[k]; }
+  if (render.keepScroll) MAIN.scrollTop = mainTop; else MAIN.scrollTop = 0;
+  render.keepScroll = false;
+  if (t === 'learn') learnMount(); else { clearInterval(LANIM.timer); if (LANIM.z){ LANIM.z.stop(); LANIM.z = null; } }
+  renderTabs();
+  save();
+}
+function rerender(){ render.keepScroll = true; render(); }
+
+var ACT = {
+  tab:function(a){ if (!unlocked(a)) { toast('🔒 ' + LOCKMSG[a] + ' first'); return; } S.tab = a; render(); },
+  reset:function(){ modal('<h2>Start over?</h2><p class="teach">This erases all progress on this device.</p><div class="mbtns"><button class="big" style="background:#b3261e" data-act="resetyes">Yes, start over</button><button class="big ghost" data-act="close">Cancel</button></div>'); },
+  resetyes:function(){ try { localStorage.removeItem(KEY); } catch(e){} var lv = S.level; S = fresh(); S.level = lv; S.lab.unk.x = pick(UNK_CHOICES); closeModal(); render(); toast('Progress reset'); },
+  close:function(){ closeModal(); },
+  zoom:function(a){ var r = ZR[a]; if (!r) return; if (S.tab === 'lab' && !S.lab.goals.zoom){ S.lab.goals.zoom = 1; rerender(); } openZoom(r); },
+  zslow:function(){ if (ZM){ ZM.speed = ZM.speed === 1 ? .5 : 1; toast(ZM.speed === 1 ? 'Normal speed' : 'Half speed'); } },
+  zreplay:function(){ if (ZM){ ZM.t0 = performance.now(); } },
+  /* learn */
+  lstop:function(a){ S.learn.stop = +a; render(); },
+  lans:function(a){
+    var L = S.learn, i = L.stop, k = +a, pk = L.picked[i] = L.picked[i] || [];
+    if (pk.indexOf(k) < 0) pk.push(k);
+    if (k === LSTOPS[i].ok) L.done[i] = 1;
+    rerender();
+  },
+  lreplay:function(){ for (var id in BK){ var b = BK[id]; if (b.sc) b.set(b.sc, 'play'); } },
+  /* guided */
+  gview:function(a){ S.guided.view = +a; S.guided.hint = ''; render(); },
+  idonext:function(){ var G = S.guided; G.idoStep = Math.min(IDO.length, G.idoStep + 1); if (G.idoStep === IDO.length) G.ido = 1; rerender(); },
+  idoreset:function(){ S.guided.idoStep = 0; rerender(); },
+  ghint:function(){
+    var G = S.guided, lv = G.view - 1, p = G.cur[lv], Sx = SOLD[p.s];
+    G.hint = lv === 0 ? 'Compare the LONE metal (<span class="mtag a">' + p.m + '</span>) with the metal IN the compound (<span class="mtag b">' + Sx.cat + '</span>) on the series. Is ' + p.m + ' ABOVE ' + Sx.cat + '?'
+      : 'The lone metal (' + p.m + ') takes the place of ' + Sx.cat + ' in the compound. The kicked-out metal ends up ALONE.';
+    rerender();
+  },
+  gans:function(a){
+    var G = S.guided, lv = G.view - 1, p = G.cur[lv];
+    if (p.ans !== null && p.ans !== undefined) return;
+    p.ans = a;
+    var r = react(p.m, p.s), ok = lv === 0 ? ((a === 'R') === r.reacts) : a === 'ok';
+    if (ok){ G.streak[lv]++; if (G.streak[lv] >= 3) G.done[lv] = 1; }
+    else if (!G.done[lv]) G.streak[lv] = 0;
+    G.hint = '';
+    rerender();
+  },
+  gnext:function(){ var G = S.guided, lv = G.view - 1; G.cur[lv] = newProblem(lv); G.hint = ''; render(); },
+  /* lab */
+  level:function(a){ if (S.level === a) return; S.level = a; S.lab.last = null; rerender(); toast(a === 'hard' ? 'HARD: acids, water and halogens added' : 'EASY: metals + metal salts'); },
+  pel:function(a){ if (a === 'X' && !xOpen()) return; S.lab.el = a; if (S.lab.sol && labBlocked(a, S.lab.sol)) S.lab.sol = null; S.lab.how = 0; rerender(); },
+  psol:function(a){ S.lab.sol = a; S.lab.how = 0; rerender(); },
+  react:function(){ if (!S.lab.el || !S.lab.sol) return; if (S.lab.el === 'X'){ ACT.urun(); return; } render.keepScroll = true; labRun(); },
+  how:function(){ S.lab.how = S.lab.how ? 0 : 1; rerender(); },
+  urun:function(){
+    var U = S.lab.unk, sel = S.lab.sol; if (!sel || SOLD[sel].kind !== 'salt') return;
+    var y = react('X:' + U.x, sel).reacts ? 1 : 0;
+    U.log = U.log.filter(function(l){ return l.sol !== sel; }); U.log.push({sol:sel, y:y});
+    U.last = sel; U.justRan = 1; U.needTest = 0; rerender();
+  },
+  uguess:function(a){
+    var U = S.lab.unk;
+    if (a === U.x){ U.done = 1; U.hint = ''; rerender(); toast('🎉 Correct! The Quiz is unlocked.'); return; }
+    U.guess = a; U.wrong.push(a); U.needTest = 1; U.hint = unkHint(a, U.x); rerender();
+  },
+  unew:function(){ var old = S.lab.unk.x; S.lab.unk = {x:pick(UNK_CHOICES.filter(function(m){ return m !== old; })), log:[], sel:null, last:null, done:0, ever:1, guess:null, wrong:[], needTest:0, hint:''}; rerender(); },
+  /* quiz */
+  qans:function(a, el){
+    var run = S.quiz.run, k = run.view || 0;
+    if (run.ans[k]) return;
+    run.ans[k] = {k:a, ok:el.getAttribute('data-ok') === '1'}; run.view = k;
+    rerender();
+  },
+  qnext:function(){
+    var Qz = S.quiz, run = Qz.run, k = run.view;
+    if (k + 1 >= NQ){
+      run.done = 1; run.when = Date.now(); Qz.attempts++;
+      var p = Math.round(run.ans.filter(function(a){ return a.ok; }).length / NQ * 100);
+      Qz.last = p; Qz.best = Qz.best === null ? p : Math.max(Qz.best, p);
+    } else run.view = k + 1;
+    render();
+  },
+  qretake:function(){ S.quiz.run = newRun(); S.quiz.run.view = 0; render(); }
+};
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  var f = ACT[b.getAttribute('data-act')]; if (f) f(b.getAttribute('data-a'), b);
+});
+var rsT = null;
+window.addEventListener('resize', function(){ clearTimeout(rsT); rsT = setTimeout(function(){ drawArrows(MAIN); }, 150); });
+render();
+})();
+</script>
+</body>
+</html>
