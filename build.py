@@ -103,6 +103,10 @@ def preview_url(cfg, a):
     return f"{cfg['base_url']}/assets/previews/{a['slug']}.jpg" if a and a["has_preview"] else f"{cfg['base_url']}/assets/og-default.jpg"
 
 
+def license_link(cfg):
+    return f'<a rel="license" href="{esc(cfg["license_url"])}">{esc(cfg["license"])}</a>'
+
+
 def head_tags(cfg, a, related):
     ld = {
         "@context": "https://schema.org",
@@ -124,6 +128,9 @@ def head_tags(cfg, a, related):
                 "teaches": a["topics"] or [a["name"]],
                 "dateModified": a["lastmod"],
                 "publisher": {"@type": "Organization", "name": cfg["site_name"], "url": cfg["base_url"] + "/"},
+                "author": {"@type": "Person", "name": cfg["author"]},
+                "copyrightHolder": {"@type": "Person", "name": cfg["author"]},
+                "license": cfg["license_url"],
             },
             {
                 "@type": "BreadcrumbList",
@@ -138,6 +145,8 @@ def head_tags(cfg, a, related):
     return f"""
 <!-- chemistryteacher.net: search and sharing tags (added by build.py) -->
 <meta name="description" content="{esc(a['description'])}">
+<meta name="author" content="{esc(cfg['author'])}">
+<link rel="license" href="{esc(cfg['license_url'])}">
 <link rel="canonical" href="{esc(a['url'])}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0f766e">
@@ -215,7 +224,7 @@ def body_widget(cfg, a, related):
     {f'<h2>Topics</h2><p>{esc(topics)}</p>' if topics else ''}
     {f'<h2>Related activities</h2><ul>{rel}</ul>' if rel else ''}
     <p><a href="/">See all free chemistry activities at {esc(cfg['site_name'])}</a></p>
-    <p class="ct-foot">{esc(cfg['license'])} Works on Chromebooks, laptops, tablets and projectors. No login, no ads, no student data collected.</p>
+    <p class="ct-foot">Made by {esc(cfg['author'])}. Licensed {license_link(cfg)} (<a href="/#license">details</a>). Works on Chromebooks, laptops, tablets and projectors. No login, no ads, no student data collected.</p>
   </div>
 </section>
 <!--/email_off-->
@@ -330,6 +339,8 @@ def page_shell(cfg, title, description, canonical, body, extra_head="", robots="
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
+<meta name="author" content="{esc(cfg['author'])}">
+<link rel="license" href="{esc(cfg['license_url'])}">
 {f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ''}
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#0f766e">
@@ -353,7 +364,7 @@ def page_shell(cfg, title, description, canonical, body, extra_head="", robots="
 </div></header>
 {body}
 <footer class="site"><div class="wrap">
-  <span>&copy; {datetime.date.today().year} {esc(cfg['site_name'])}. {esc(cfg['license'])}</span>
+  <span>&copy; {datetime.date.today().year} {esc(cfg['author'])}, {esc(cfg['site_name'])}. Licensed {license_link(cfg)} (<a href="/#license">details</a>).</span>
   <span>No login &middot; No ads &middot; No student data collected</span>
 </div></footer>
 </body>
@@ -405,7 +416,7 @@ def build_home(cfg, acts):
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "WebSite", "name": cfg["site_name"], "url": cfg["base_url"] + "/", "description": cfg["home_description"], "inLanguage": "en"},
+            {"@type": "WebSite", "name": cfg["site_name"], "url": cfg["base_url"] + "/", "description": cfg["home_description"], "inLanguage": "en", "author": {"@type": "Person", "name": cfg["author"]}, "license": cfg["license_url"]},
             {"@type": "ItemList", "name": "Free chemistry simulations", "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "url": a["url"], "name": a["name"]} for i, a in enumerate(acts)]},
         ],
@@ -430,6 +441,10 @@ def build_home(cfg, acts):
     <li>Open the About button on any activity for how-to steps and classroom ideas.</li>
     <li>Some activities have a free printable worksheet: look for the &#128196; Worksheet links on the cards.</li>
   </ul></div>
+</div></section>
+<section class="about" id="license"><div class="wrap cols">
+  <div><h2>License</h2>{"".join(f"<p>{esc(t)}</p>" for t in cfg["license_covers"])}<p><a rel="license" href="{esc(cfg['license_url'])}">Read the CC BY-SA 4.0 license</a></p></div>
+  <div><h2>Not covered by this license</h2><ul>{"".join(f"<li>{esc(t)}</li>" for t in cfg["license_exceptions"])}</ul></div>
 </div></section>
 </main>"""
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'

@@ -2,7 +2,7 @@
 
 **Free interactive chemistry simulations and practice for high school** — labs, guided practice and self-checking quizzes that run in any browser. Use them at **[chemistryteacher.net](https://chemistryteacher.net)**.
 
-Free for classroom use. Please link to ChemistryTeacher.net rather than re-hosting.
+Made by **Charles Osterberg**, a chemistry teacher at Chandler High School in Chandler, Arizona. Everything here (activities, worksheets and screenshots) is licensed **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**. See [LICENSE.md](LICENSE.md) for what it covers and the few exceptions.
 
 <!-- ACTIVITIES:START (made by make_readme.py from site.json; edit site.json, not this list) -->
 

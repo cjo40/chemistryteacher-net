@@ -5,8 +5,8 @@
   "home_title": "Free Chemistry Simulations & Interactive Labs | ChemistryTeacher.net",
   "home_description": "Free interactive chemistry simulations for high school: gas laws, Lewis dot structures, naming compounds, heating curves, calorimetry, endothermic vs exothermic reactions, atoms, isotopes, alpha, beta and gamma radiation, a cloud chamber and nuclear equations. No login.",
   "home_intro": "Free, hands-on chemistry simulations built by a high school chemistry teacher for real classrooms. Every activity runs right in the browser on Chromebooks, laptops, tablets and classroom projectors. No logins, no ads, and no student data collected.",
-  "about_site": "ChemistryTeacher.net is made by a high school chemistry teacher with about twenty years in the classroom. Each activity was built to fix a spot where students usually get stuck, then tested with real classes. Teachers are welcome to use every activity with their students for free. Please link to the page here instead of re-posting the files.",
-  "license": "Free for classroom use. Please link to ChemistryTeacher.net rather than re-hosting.",
+  "about_site": "ChemistryTeacher.net is made by Charles Osterberg, a chemistry teacher at Chandler High School in Chandler, Arizona, with about twenty years in the classroom. Charles designed every interactive activity and printable worksheet on this site: he chose each topic and the steps students go through, wrote the detailed plans, and play-tested and revised every activity until it worked the way he wanted. About half of them have been used with all of his chemistry classes. Each activity was built to fix a spot where students usually get stuck. Teachers are welcome to use, share and adapt everything here under the license below.",
+  "license": "CC BY-SA 4.0",
   "units": [
     "Lab Safety & Equipment",
     "Measurement & Math",
@@ -2209,5 +2209,17 @@
         }
       ]
     }
-  }
+  },
+  "author": "Charles Osterberg",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "license_covers": [
+    "Everything on ChemistryTeacher.net made by Charles Osterberg is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).",
+    "This covers every interactive activity on the site (its text, code, drawings and lab videos), every printable worksheet (PDF and Word), and the activity screenshots.",
+    "You may copy, share and adapt these materials for any purpose, including commercially, as long as you credit “Charles Osterberg, ChemistryTeacher.net”, link to the license, and share adapted versions under the same license."
+  ],
+  "license_exceptions": [
+    "The Atkinson Hyperlegible font (© Braille Institute of America) is used under the SIL Open Font License.",
+    "The lab safety rules in Lab Safety & Equipment are rewritten in plain language from the Flinn Scientific High School Student Safety Contract, which belongs to Flinn Scientific.",
+    "The GHS hazard pictograms follow the United Nations Globally Harmonized System standard."
+  ]
 }
