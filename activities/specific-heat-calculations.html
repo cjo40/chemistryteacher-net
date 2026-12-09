@@ -47,6 +47,9 @@ main{height:calc(100% - 56px);display:grid;grid-template-columns:minmax(380px,44
 .streak{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:.85rem;font-weight:700;color:#3b4652}
 .dot{width:18px;height:18px;border-radius:50%;border:2px solid #1d7a35;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;color:#fff}
 .dot.on{background:#1d7a35}
+.dot.miss{background:#c62828;border-color:#c62828}
+.qprob{background:#fff4dc;border-bottom:2px dashed #f2c46d;margin:-8px -12px 8px;padding:8px 12px;font-size:1.05rem;line-height:1.4;color:#26303a}
+.qprob .t{font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#7a5200;text-transform:uppercase;margin-bottom:2px}
 /* gray reference boxes */
 .gray{background:#eceff3;border:1px solid #cfd6de;border-radius:10px;padding:8px 12px;color:#26303a}
 .gray .t{font-size:.75rem;font-weight:800;letter-spacing:.04em;color:#5a6672;text-transform:uppercase;margin-bottom:2px}
@@ -650,7 +653,7 @@ function fresh(){
   return {tab:'learn', combo:false,
     learn:{cur:'what', done:{}},
     guided:{cur:'g1', done:{}, b:null},
-    prac:{lvl:'q', streak:{}, done:{}, count:{}, b:null, cardShown:0, last:null},
+    prac:{lvl:'q', streak:{}, hist:{}, done:{}, count:{}, b:null, cardShown:0, last:null},
     free:{step:1, U:null, have:'temps', vals:{}, b:null},
     mis:{sign:0, dt:0, slot:0, opposite:0, nohelp:0, tf:0, flip:0, showme:0}};
 }
@@ -738,8 +741,9 @@ function templateHTML(fid, ctx){
 function chipHTML(g, extra){ return '<b>' + esc(g.txt) + '</b>' + (g.unit ? '<small>' + esc(g.unit) + '</small>' : '') + (extra || ''); }
 
 /* ---------- UI helpers ---------- */
+var QPROB = '';
 function qbox(head, qtext, hint, ansHTML, fbH, extra){
-  return '<div class="qbox"><div class="qhead">❓ ' + head + '</div><div class="qbody"><div class="qtext">' + qtext + '</div>' +
+  return '<div class="qbox"><div class="qhead">❓ ' + head + '</div><div class="qbody">' + (QPROB ? '<div class="qprob">' + QPROB + '</div>' : '') + '<div class="qtext">' + qtext + '</div>' +
     (hint ? '<div class="qhint">' + hint + '</div>' : '') +
     (ansHTML ? '<div class="ans"><div class="anslbl">✎ YOUR ANSWER</div>' + ansHTML + '</div>' : '') +
     (fbH || '') + (extra || '') + '</div></div>';
@@ -1197,7 +1201,7 @@ function uName(b){ return sy(cp(b).U); }
 function mistake(b, type){
   b.miss++;
   if (b.mode !== 'free') S.mis[type] = (S.mis[type] || 0) + 1;
-  if (b.mode === 'prac') S.prac.streak[S.prac.lvl] = 0;
+  if (b.mode === 'prac' && !b.rec && !b.shown){ b.rec = 1; pushHist(S.prac.lvl, 0); }
 }
 function blocked(b){ return b.auto && !b.autoOK; }
 function stepHead(b){
@@ -1631,9 +1635,10 @@ function renderGuided(){
     var en = UNLOCK || k === 0 || g.done[list[k - 1].id] || g.done[p.id];
     return '<button class="pill' + (k === i ? ' cur' : '') + (g.done[p.id] ? ' done' : '') + '" data-act="gprob" data-arg="' + p.id + '"' + (en ? '' : ' disabled') + '>' + (g.done[p.id] ? '✓ ' : '') + (k + 1) + ' ' + esc(p.name) + '</button>';
   }).join('') + '</div>';
-  var story = '<div class="gray story showclue"><div class="t">Problem ' + (i + 1) + ' of ' + list.length + ' · We do it together</div>' + gp.story + '<div class="qhint" style="margin-top:4px">💡 ' + esc(gp.tip) + '</div></div>';
+  QPROB = '<div class="showclue"><div class="t">Problem ' + (i + 1) + ' of ' + list.length + ' · We do it together</div>' + gp.story + '<div class="qhint" style="margin-top:4px">💡 ' + esc(gp.tip) + '</div></div>';
   var next = b.phase === 'done' ? '<div class="nextrow"><button class="big" data-act="gnext">' + (i < list.length - 1 ? 'Next problem ▶' : 'Go to Practice ▶') + '</button></div>' : '';
-  LEFT.innerHTML = pills + story + boardLeft(b) + next;
+  var bl; try { bl = boardLeft(b); } finally { QPROB = ''; }
+  LEFT.innerHTML = pills + bl + next;
   RIGHT.innerHTML = boardRight(b);
 }
 
@@ -1754,25 +1759,35 @@ function newPracProblem(){
   var pr = S.prac, idx = num(pr.count, pr.lvl); pr.count[pr.lvl] = idx + 1;
   pr.b = newBoard('prac', gen(pr.lvl, idx)); pr.b.lvl = pr.lvl;
 }
+var NEED = 4, WIN = 5;
+function histOf(l){ var h = S.prac.hist && S.prac.hist[l]; return Array.isArray(h) ? h : []; }
+function pushHist(l, v){
+  if (!S.prac.hist) S.prac.hist = {};
+  var h = histOf(l).concat([v]);
+  // drop the oldest once the window is full, or once a mistake makes NEED unreachable
+  while (h.length > WIN || (h.length && h.length - h.filter(function(x){ return x; }).length > WIN - NEED)) h.shift();
+  S.prac.hist[l] = h;
+}
 function pracScore(b){
   var pr = S.prac, l = pr.lvl;
   if (b.shown){ b.pmsg = 'That one was a demo, so it doesn’t count. Try a new one.'; return; }
+  if (b.miss === 0 && !b.rec){ b.rec = 1; pushHist(l, 1); }
+  var hs = histOf(l), ok = hs.filter(function(x){ return x; }).length, bad = hs.length - ok;
   if (b.miss === 0){
-    pr.streak[l] = Math.min(3, num(pr.streak, l) + 1);
-    if (pr.streak[l] >= 3 && !pr.done[l]){ pr.done[l] = 1; b.pmsg = 'No mistakes! Level complete ✓'; b.lvlDone = 1; }
-    else b.pmsg = pr.done[l] ? 'No mistakes! (This level is already complete.)' : 'No mistakes! Streak: ' + pr.streak[l] + ' of 3.';
-  } else b.pmsg = 'Solved, but there was a mistake, so the streak starts over. You need 3 in a row with no mistakes.';
+    if (ok >= NEED && !pr.done[l]){ pr.done[l] = 1; b.pmsg = 'No mistakes! Level complete ✓'; b.lvlDone = 1; }
+    else b.pmsg = pr.done[l] ? 'No mistakes! (This level is already complete.)' : 'No mistakes! ' + ok + ' of the ' + NEED + ' you need.';
+  } else b.pmsg = 'Solved, but there was a mistake. That’s OK: you need ' + NEED + ' of your last ' + WIN + ' with no mistakes (' + ok + ' so far).';
   var s = senseText(b); if (s) b.pmsg += ' Check: ' + s;
 }
 function renderPractice(){
   var pr = S.prac;
   if (!pr.b || pr.b.lvl !== pr.lvl || pr.b.dead) newPracProblem();
-  var b = pr.b, l = pr.lvl, list = visP(), li = ids(list).indexOf(l), sk = num(pr.streak, l);
+  var b = pr.b, l = pr.lvl, list = visP(), li = ids(list).indexOf(l), hs = histOf(l), nOK = hs.filter(function(x){ return x; }).length;
   var pills = '<div class="pills"><span class="lbl">Level</span>' + list.map(function(n, k){
     var en = UNLOCK || k === 0 || pr.done[list[k - 1].id] || pr.done[n.id];
     return '<button class="pill' + (k === li ? ' cur' : '') + (pr.done[n.id] ? ' done' : '') + '" data-act="plvl" data-arg="' + n.id + '"' + (en ? '' : ' disabled') + ' title="' + esc(n.name) + '">' + (pr.done[n.id] ? '✓' : 'L' + (k + 1)) + '</button>';
-  }).join('') + '<span class="streak" aria-label="streak ' + sk + ' of 3">' + (pr.done[l] ? '✓ done' : 'Streak') + [0,1,2].map(function(i){ return '<span class="dot' + (i < sk ? ' on' : '') + '">' + (i < sk ? '✓' : '') + '</span>'; }).join('') + '</span></div>';
-  var story = '<div class="gray story"><div class="t">Level ' + (li + 1) + ' of ' + list.length + ' · ' + esc(lvlName(l)) + '</div>' + b.prob.story + '</div>';
+  }).join('') + '<span class="streak" aria-label="' + nOK + ' correct in the last ' + hs.length + ' problems; need ' + NEED + ' of ' + WIN + '" title="Get ' + NEED + ' of your last ' + WIN + ' problems with no mistakes">' + (pr.done[l] ? '✓ done' : NEED + ' of ' + WIN) + [0,1,2,3,4].map(function(i){ var v = hs[i]; return '<span class="dot' + (v === 1 ? ' on' : v === 0 ? ' miss' : '') + '">' + (v === 1 ? '✓' : v === 0 ? '✗' : '') + '</span>'; }).join('') + '</span></div>';
+  QPROB = '<div class="t">Level ' + (li + 1) + ' of ' + list.length + ' · ' + esc(lvlName(l)) + '</div>' + b.prob.story;
   var next = '', allDone = cntDone(list, pr.done) === list.length;
   if (b.phase === 'done'){
     if (b.lvlDone && li < list.length - 1) next = '<button class="big green" data-act="pnext" data-arg="lvl">Next level ▶</button>';
@@ -1780,7 +1795,8 @@ function renderPractice(){
     else next = '<button class="big" data-act="pnext">Next problem ▶</button>';
     next = '<div class="nextrow">' + next + (allDone && !b.lvlDone ? '<button class="big ghost" data-act="card">🏆 Completion card</button>' : '') + '</div>';
   } else if (allDone) next = '<div class="nextrow"><button class="big ghost" data-act="card">🏆 Completion card</button></div>';
-  LEFT.innerHTML = pills + story + boardLeft(b) + next;
+  var bl; try { bl = boardLeft(b); } finally { QPROB = ''; }
+  LEFT.innerHTML = pills + bl + next;
   RIGHT.innerHTML = boardRight(b);
 }
 async function showMe(b0){
