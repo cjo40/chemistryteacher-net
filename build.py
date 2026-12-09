@@ -192,10 +192,47 @@ def head_tags(cfg, a, related):
 #ct-panel .ct-close{{all:unset;cursor:pointer;font-size:22px;line-height:1;padding:4px 8px;border-radius:8px;color:#475569}}
 #ct-panel .ct-close:hover{{background:#f1f5f9}}
 #ct-panel .ct-foot{{font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;margin-top:16px;padding-top:10px}}
+{FEEDBACK_CSS}
 @media print{{#ct-bar,#ct-panel{{display:none!important}}}}
 </style>
 <!-- /chemistryteacher.net -->
 """
+
+
+# Comments & suggestions link. The address is put together by the script below instead of being
+# written in the HTML, so bots that scrape pages for addresses don't find it, and Cloudflare's
+# email obfuscation doesn't make /cdn-cgi/l/email-protection links (Search Console 404s).
+FEEDBACK_USER, FEEDBACK_DOMAIN = "charlie", "chemistryteacher.net"
+
+
+def feedback_html(subject, page):
+    return (f'<span class="ct-fb" data-subject="{esc(subject)}" data-page="{esc(page)}">'
+            '<a class="ct-fb-link" href="/#about">&#128172; Comments &amp; suggestions</a> '
+            '<span class="ct-fb-addr"></span> '
+            '<button type="button" class="ct-fb-copy" hidden>Copy</button></span>')
+
+
+FEEDBACK_CSS = (".ct-fb{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 8px}"
+                ".ct-fb-addr{color:#475569;font-weight:400}"
+                ".ct-fb-copy{font:600 13px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#0f766e;background:#f0fdfa;"
+                "border:1px solid #99f6e4;border-radius:8px;padding:5px 10px;cursor:pointer}"
+                ".ct-fb-copy:hover{background:#ccfbf1}")
+
+FEEDBACK_SCRIPT = """<script>
+(function(){
+  var a="%s"+"@"+"%s";
+  var els=document.querySelectorAll(".ct-fb");
+  for(var i=0;i<els.length;i++)(function(el){
+    var body="Activity/page: "+el.getAttribute("data-page")+"\\nWhat were you doing?\\n\\nWhat happened or what would you change?\\n\\nDevice (Chromebook, phone, laptop\\u2026):\\n";
+    el.querySelector(".ct-fb-link").href="mailto:"+a+"?subject="+encodeURIComponent(el.getAttribute("data-subject"))+"&body="+encodeURIComponent(body);
+    el.querySelector(".ct-fb-addr").textContent=a;
+    var b=el.querySelector(".ct-fb-copy");b.hidden=false;
+    function done(){b.textContent="Copied!";setTimeout(function(){b.textContent="Copy";},1500);}
+    function fallback(){var t=document.createElement("textarea");t.value=a;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(t);}
+    b.addEventListener("click",function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(a).then(done,fallback);}else{fallback();}});
+  })(els[i]);
+})();
+</script>""" % (FEEDBACK_USER, FEEDBACK_DOMAIN)
 
 
 def body_widget(cfg, a, related):
@@ -223,6 +260,8 @@ def body_widget(cfg, a, related):
     {'<h2>Printable worksheet</h2><p>' + ' &nbsp; '.join(worksheet_links(a, 'ct-ws')) + '</p>' if a['worksheets'] else ''}
     {f'<h2>Topics</h2><p>{esc(topics)}</p>' if topics else ''}
     {f'<h2>Related activities</h2><ul>{rel}</ul>' if rel else ''}
+    <h2>Comments &amp; suggestions</h2>
+    <p>Found a problem or have an idea for this activity? {feedback_html("Suggestion: " + a['name'], a['name'])}</p>
     <p><a href="/">See all free chemistry activities at {esc(cfg['site_name'])}</a></p>
     <p class="ct-foot">Made by {esc(cfg['author'])}. Licensed {license_link(cfg)} (<a href="/#license">details</a>). Works on Chromebooks, laptops, tablets and projectors. No login, no ads, no student data collected.</p>
   </div>
@@ -246,6 +285,7 @@ def body_widget(cfg, a, related):
   ['keydown','keyup','keypress','pointerdown','mousedown','touchstart'].forEach(function(t){{bar.addEventListener(t,function(e){{e.stopPropagation();}});}});
 }})();
 </script>
+{FEEDBACK_SCRIPT}
 <!-- /chemistryteacher.net -->
 """
 
@@ -291,8 +331,8 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .logo span b{color:var(--teal)}
 nav.top a{margin-left:18px;color:var(--ink2);text-decoration:none;font-weight:600;font-size:15px}
 nav.top a:hover{color:var(--teal)}
-.hero{background:linear-gradient(135deg,#0f766e 0%,#115e59 55%,#134e4a 100%);color:#fff;padding:46px 0 40px}
-.hero h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12;margin:0 0 12px;letter-spacing:-.6px;max-width:820px}
+.hero{background:linear-gradient(135deg,#0f766e 0%,#115e59 55%,#134e4a 100%);color:#fff;padding:36px 0 34px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12;margin:0;letter-spacing:-.6px;max-width:820px}
 .hero p{font-size:clamp(16px,2vw,19px);max-width:760px;margin:0;color:#ccfbf1}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .pills span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;font-size:14px;font-weight:600}
@@ -355,18 +395,20 @@ def page_shell(cfg, title, description, canonical, body, extra_head="", robots="
 <meta property="og:image" content="{cfg['base_url']}/assets/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
 {extra_head}
-<style>{PAGE_CSS}</style>
+<style>{PAGE_CSS}{FEEDBACK_CSS}</style>
 </head>
 <body>
 <header class="site"><div class="wrap">
   <a class="logo" href="/">{FLASK_SVG.format(s=34)}<span>Chemistry<b>Teacher</b>.net</span></a>
-  <nav class="top"><a href="/#activities">Activities</a><a href="/#about">About</a></nav>
+  <nav class="top"><a href="/#about">About</a></nav>
 </div></header>
 {body}
 <footer class="site"><div class="wrap">
   <span>&copy; {datetime.date.today().year} {esc(cfg['author'])}, {esc(cfg['site_name'])}. Licensed {license_link(cfg)} (<a href="/#license">details</a>).</span>
   <span>No login &middot; No ads &middot; No student data collected</span>
+  {feedback_html("Comments & suggestions: chemistryteacher.net", title)}
 </div></footer>
+{FEEDBACK_SCRIPT}
 </body>
 </html>
 """
@@ -424,9 +466,7 @@ def build_home(cfg, acts):
     body = f"""
 <main>
 <div class="hero"><div class="wrap">
-  <h1>Free Interactive Chemistry Simulations for High School</h1>
-  <p>{esc(cfg['home_intro'])}</p>
-  <div class="pills"><span>{len(acts)} free activities</span><span>No login</span><span>Chromebook ready</span><span>Projector friendly</span></div>
+  <h1>Interactive Chemistry Simulations</h1>
 </div></div>
 <div class="wrap" id="activities">
   <nav class="jump" aria-label="Jump to a unit">{jump}</nav>
