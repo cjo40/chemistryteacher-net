@@ -206,7 +206,7 @@ input.ans.badin{border-color:var(--bad); background:var(--badbg)}
 .subtabs{display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.55rem; align-items:center}
 .subtabs .st{border:2px solid var(--line); background:#fff; border-radius:12px; padding:.35rem .9rem; min-height:46px; font-weight:800; cursor:pointer}
 .subtabs .st[aria-selected="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
-.subtabs .st[aria-selected="true"] .muted{color:#cbd5e1}
+.subtabs .lt{font-weight:800; font-size:1.1rem}
 .typechips{display:flex; gap:.35rem; flex-wrap:wrap; margin-bottom:.55rem}
 .pgrid{display:grid; grid-template-columns:1fr 300px; gap:.7rem; align-items:start}
 .prompt{font-size:1.35rem; font-weight:700; margin:.2rem 0 .6rem}
@@ -285,32 +285,6 @@ input.ans.badin{border-color:var(--bad); background:var(--badbg)}
 .field{display:flex; flex-direction:column; gap:.15rem; margin:.3rem 0}
 .field label{font-weight:700; font-size:.92rem}
 
-/* stepper */
-.stmain{display:flex; flex-direction:column; gap:.45rem}
-.stread{display:flex; align-items:center; justify-content:center; gap:1rem}
-.stbig{font-size:3.4rem; font-weight:800; min-width:6.2ch; text-align:center; line-height:1}
-.stgrid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.6rem}
-.stinfo .line{margin:.15rem 0}
-.stinfo .lab{font-size:.78rem; font-weight:800; text-transform:uppercase; color:var(--muted); letter-spacing:.04em}
-.stinfo .val{font-size:1.15rem; font-weight:800; overflow-wrap:anywhere; font-variant-numeric:tabular-nums}
-.pfx{display:inline-block; background:#ede9fe; color:#4c1d95; border:2px solid #c4b5fd; border-radius:8px; padding:0 .45rem; font-weight:800}
-.stage{position:relative; height:250px; background:radial-gradient(ellipse at 50% 45%,#17213d 0%,#0b1124 60%,#04060d 100%); border-radius:var(--r); overflow:hidden; border:2px solid #0b1124}
-.stage .sobj{position:absolute; left:50%; top:44%; transform-origin:50% 50%}
-.stage .sobj svg{width:100%; height:100%; display:block; overflow:visible}
-.stage .tag{position:absolute; color:#fde68a; font-weight:800; font-size:.85rem; text-shadow:0 1px 3px #000; white-space:nowrap}
-.stage .oname{position:absolute; left:0; right:0; bottom:6px; text-align:center; color:#fff; font-weight:800; text-shadow:0 1px 3px #000; font-size:1rem; padding:0 .4rem}
-.stage .frame{position:absolute; border:2px dashed rgba(253,230,138,.55); border-radius:6px; pointer-events:none}
-.stage .copies{position:absolute; display:flex; align-items:center}
-.stage .copies svg{display:block; border-right:1px dashed rgba(253,230,138,.7)}
-.stage .clabel{position:absolute; color:#fde68a; font-weight:800; font-size:.74rem; text-align:center; text-shadow:0 1px 3px #000}
-.track{display:flex; gap:2px; margin-top:.35rem}
-.track i{flex:1; height:30px; border-radius:4px; background:#d5dce8; position:relative; font-style:normal; font-size:.55rem; display:flex; align-items:flex-end; justify-content:center; color:#334155; font-weight:800}
-.track i.v{background:#bfdbfe}
-.track i.pos{box-shadow:inset 0 -4px 0 #94a3b8}
-.track i.cur{background:#dc2626; color:#fff}
-.track i.zero{outline:2px solid #334155}
-.stfact{font-size:.95rem; margin-top:.2rem}
-.hstep{font-weight:800; color:var(--accent); font-size:1.02rem}
 
 /* ---------- quiz ---------- */
 .qwrap{max-width:900px; margin:0 auto}
@@ -350,19 +324,15 @@ footer button{background:none; border:1px solid #9aa6b8; border-radius:8px; padd
   .tabs{margin-left:0; width:100%}
   .tab{flex:1; padding:.3rem .5rem}
   .tab .need{display:none}
-  .stgrid{grid-template-columns:1fr}
   .qchoices,.opts{grid-template-columns:1fr}
   .race{grid-template-columns:1fr}
-  .stbig{font-size:2.6rem}
   .zbig{font-size:2rem}
   .anat{font-size:2rem}
   .prompt{font-size:1.15rem}
 }
 @media (max-height:640px) and (min-width:900px){
   .topbar{padding:.25rem .8rem}
-  .stage{height:228px}
   .zoomview{height:clamp(230px,45vh,600px)}
-  .stbig{font-size:2.8rem}
 }
 
 /* ---------- v2 additions ---------- */
@@ -374,7 +344,6 @@ footer button{background:none; border:1px solid #9aa6b8; border-radius:8px; padd
 .dot.lock{background:#eef1f6; color:#94a3b8; border-style:dashed; cursor:not-allowed}
 .toast{position:fixed; left:50%; bottom:18px; transform:translate(-50%,30px); background:#0b1220; color:#fff; font-weight:800; padding:.6rem 1.1rem; border-radius:999px; opacity:0; transition:all .35s; z-index:2000; pointer-events:none; box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast.show{opacity:1; transform:translate(-50%,0)}
-.subtabs .st.locked{color:#64748b; border-style:dashed; background:#eef1f6}
 svg.arrows{position:absolute; left:0; top:0; pointer-events:none; overflow:visible; z-index:4}
 .tk{background:var(--kb,#e2e8f0); box-shadow:inset 0 -3px 0 var(--kc,#334155); border-radius:5px; padding:0 .14em}
 .zctl1{display:flex; align-items:center; gap:.5rem; margin-top:.1rem}
@@ -626,9 +595,8 @@ body:has(#ct-bar.pos-tl) .topbar{padding-left:58px}
   </section>
 
   <section class="panel" id="p-lab" role="tabpanel" aria-labelledby="tab-lab">
-    <div class="subtabs" role="tablist" aria-label="Lab mode">
-      <button class="st" data-lm="zoom" aria-selected="true">🔭 Part 1 · Size Zoom</button>
-      <button class="st" data-lm="step" aria-selected="false" id="stepTab">🪜 Part 2 · Power Stepper</button>
+    <div class="subtabs">
+      <span class="lt">🔭 Size Zoom</span>
       <span class="spacer"></span>
       <span class="small muted" id="labsum"></span>
     </div>
@@ -661,36 +629,6 @@ body:has(#ct-bar.pos-tl) .topbar{padding-left:58px}
         <div class="card check" id="chk1"></div>
       </div>
     </div>
-    <div class="labgrid hide" id="labStep">
-      <div class="card stmain">
-        <div class="stread">
-          <button class="btn big" id="sminus" aria-label="Down one power of ten (divide by 10)">−</button>
-          <div class="stbig" id="sbig" aria-live="polite">10<sup>0</sup> m</div>
-          <button class="btn big" id="splus" aria-label="Up one power of ten (multiply by 10)">+</button>
-        </div>
-        <div class="stgrid">
-          <div class="stinfo">
-            <div class="line"><div class="lab">Standard form</div><div class="val" id="sstd"></div><div class="small" id="snote" style="color:var(--bad);font-weight:700"></div></div>
-            <div class="line"><div class="lab">In words</div><div class="val" id="sword"></div></div>
-            <div class="line"><div class="lab">Metric prefix</div><div id="spfx"></div></div>
-            <div class="line"><div class="hstep" id="shuman"></div></div>
-            <div class="line"><label class="row small" style="font-weight:700"><input type="checkbox" id="scopies" style="width:24px;height:24px"> Show 10 copies of the next-smaller object</label></div>
-          </div>
-          <div>
-            <div class="stage" id="stage"></div>
-            <div class="stfact" id="sfact"></div>
-          </div>
-        </div>
-        <div>
-          <div class="row small" style="justify-content:space-between;font-weight:800"><span>10<sup>−15</sup></span><span>Exponent track (blue = visited)</span><span>10<sup>27</sup></span></div>
-          <div class="track" id="strack" aria-hidden="true"></div>
-        </div>
-      </div>
-      <div class="side">
-        <div class="card" id="sexp"><h3>🪜 How the Power Stepper works</h3><ul style="margin:.2rem 0;padding-left:1.1rem"><li>Each press of <b>+</b> multiplies by <b>10</b>; each press of <b>−</b> divides by <b>10</b>.</li><li>Watch the old object shrink to <b>1/10</b> (or swell <b>10×</b>) as you step.</li><li>Turn on <b>Show 10 copies</b> to see ten of the smaller object span the bigger one.</li><li>Keyboard: ← and → arrows.</li></ul><div class="small muted" id="sexpn"></div></div>
-        <div class="card check" id="chk2"></div>
-      </div>
-    </div>
   </section>
 
   <section class="panel" id="p-locked" role="tabpanel"><div class="card lockbox" id="lockbody"></div></section>
@@ -716,7 +654,7 @@ const TG={};
 function later(fn,ms,g){ g=g||'g'; const set=TG[g]||(TG[g]=new Set()); const t=setTimeout(()=>{set.delete(t);fn();},ms); set.add(t); return t; }
 function clearT(g){ const set=TG[g]; if(set){ set.forEach(t=>clearTimeout(t)); set.clear(); } }
 /* ---- teacher-adjustable settings ---- */
-const CFG={zoomPresses:10, stepPowers:20, stepChallenges:5, idoPerType:1, wedoPerType:1, mastery:3};
+const CFG={zoomPresses:10, idoPerType:1, wedoPerType:1, mastery:3};
 /* open the page with ?unlock=teacher to unlock every section (not saved) */
 const TEACHER=/[?&]unlock=teacher(&|$)/.test(location.search);
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -848,7 +786,7 @@ const OBJ=[
  {id:'penny',name:'Penny',c:'1.9',e:-2,dim:'diameter',fact:'A U.S. penny is 19.05 mm across and has been copper-plated zinc since 1982.'},
  {id:'baseball',name:'Baseball',c:'7.4',e:-2,dim:'diameter',fact:'About 7.4 cm across (9 inches around), held together by 108 double stitches.'},
  {id:'basketball',name:'Basketball',c:'2.4',e:-1,dim:'diameter',fact:'A men’s size-7 basketball is about 24 cm across.'},
- {id:'human',name:'Human',c:'1.7',e:0,dim:'height',fact:'An average adult is about 1.7 m tall — the Power Stepper starts here, at 10⁰ m = 1 m.'},
+ {id:'human',name:'Human',c:'1.7',e:0,dim:'height',fact:'An average adult is about 1.7 m tall — close to 10⁰ m = 1 m.'},
  {id:'bus',name:'School bus',c:'1.2',e:1,dim:'length',fact:'A full-size school bus is about 12 m (40 ft) long.'},
  {id:'field',name:'Football field',c:'1.1',e:2,dim:'length',fact:'120 yards (about 110 m) long, counting both end zones.'},
  {id:'burj',name:'Burj Khalifa',c:'8.3',e:2,dim:'height',fact:'At 828 m, this Dubai skyscraper has been the world’s tallest building since 2010.'},
@@ -883,24 +821,11 @@ const OBJ=[
 ];
 const BYID={};
 OBJ.forEach(o=>{o.kind=o.kind||'o'; o.size=val(o.c,o.e); o.lg=Math.log10(o.size); o.near=Math.round(o.lg); BYID[o.id]=o;});
-/* one object per power of ten for the Power Stepper (each within 3× of 10^n) */
+/* one object per power of ten, used by order-of-magnitude practice (each within 3× of 10^n) */
 const STEPMAP={'-15':'proton','-14':'gold','-13':'gammaHi','-12':'gammaCo','-11':'xray','-10':'hydrogen','-9':'glucose','-8':'ribo','-7':'flu','-6':'ecoli','-5':'rbc','-4':'hair','-3':'sand','-2':'penny','-1':'baseball','0':'human','1':'bus','2':'field','3':'burj','4':'everest','5':'phxtus','6':'california','7':'earth','8':'jupiter','9':'sun','10':'lightmin','11':'au','12':'betel','13':'neptune','14':'lightweek','15':'oort','16':'ly','17':'vega','18':'hyades','19':'orion','20':'galcen','21':'milkyway','22':'andromeda','23':'localgroup','24':'virgo','25':'sloan','26':'oldest','27':'universe'};
 function stepObj(n){return BYID[STEPMAP[String(n)]];}
 const NMIN=-15, NMAX=27;
 
-/* =========================================================
-   WORDS & PREFIXES
-   ========================================================= */
-const GROUPS=['','thousand','million','billion','trillion','quadrillion','quintillion','sextillion','septillion','octillion'];
-function wordName(n){
-  if(n>=0){ const g=Math.floor(n/3), r=n%3; const lead=['one','ten','one hundred'][r]; return (lead+(g?' '+GROUPS[g]:'')).trim(); }
-  const m=-n, g=Math.floor(m/3), r=m%3;
-  if(r===0) return 'one '+GROUPS[g]+'th';
-  if(r===1) return g===0?'one tenth':'one ten-'+GROUPS[g]+'th';
-  return g===0?'one hundredth':'one hundred-'+GROUPS[g]+'th';
-}
-const PREFIX={'-15':['fm','femtometer',1],'-12':['pm','picometer',1],'-9':['nm','nanometer',1],'-6':['µm','micrometer',1],'-3':['mm','millimeter',1],'-2':['cm','centimeter',1],'-1':['dm','decimeter',0],'0':['m','meter',1],'1':['dam','decameter',0],'2':['hm','hectometer',0],'3':['km','kilometer',1],'6':['Mm','megameter',0],'9':['Gm','gigameter',0],'12':['Tm','terameter',0],'15':['Pm','petameter',0],'18':['Em','exameter',0],'21':['Zm','zettameter',0],'24':['Ym','yottameter',0],'27':['Rm','ronnameter',0]};
-function timesStr(k){ return k<=9?pow10Std(k)+'×':'10'+supH(k)+'×'; }
 
 /* =========================================================
    ORIGINAL SVG ART  (viewBox −50…50; the object's main size spans 100 units)
@@ -1250,14 +1175,12 @@ OBJ.forEach(o=>{ o.ldy = LDY[o.id]!==undefined?LDY[o.id]:(o.kind==='d'?0.14:0.52
    TABS & LOCKS  (Lab → Learn → Practice, in order)
    ========================================================= */
 let curTab='lab';
-const LABN=3;
-function zoomDone(){ return S.lab.min&&S.lab.max&&S.lab.zin>=CFG.zoomPresses&&S.lab.zout>=CFG.zoomPresses; }
+const LABN=2;
 function labItems(){
-  const pw=S.lab.powers, pos=pw.some(n=>n>0), neg=pw.some(n=>n<0), Z=CFG.zoomPresses;
+  const Z=CFG.zoomPresses;
   return [
     {done:S.lab.min&&S.lab.max, t:'<b>Size Zoom</b>: reach both ends — 10<sup>−15</sup> m and 10<sup>27</sup> m', ct:`${S.lab.min?'small ✓':'small ○'} · ${S.lab.max?'large ✓':'large ○'}`},
-    {done:S.lab.zin>=Z&&S.lab.zout>=Z, t:`<b>Size Zoom</b>: press ÷10 and ×10 at least ${Z} times each`, ct:`÷10 ${Math.min(Z,S.lab.zin)}/${Z} · ×10 ${Math.min(Z,S.lab.zout)}/${Z}`},
-    {done:pw.length>=CFG.stepPowers&&pos&&neg, t:`<b>Power Stepper</b>: step through ${CFG.stepPowers} different powers (positive and negative)`, ct:`${Math.min(CFG.stepPowers,pw.length)}/${CFG.stepPowers} ${pos?'+✓':'+○'} ${neg?'−✓':'−○'}`}];
+    {done:S.lab.zin>=Z&&S.lab.zout>=Z, t:`<b>Size Zoom</b>: press ÷10 and ×10 at least ${Z} times each`, ct:`÷10 ${Math.min(Z,S.lab.zin)}/${Z} · ×10 ${Math.min(Z,S.lab.zout)}/${Z}`}];
 }
 function labDone(){return labItems().filter(x=>x.done).length;}
 function learnDone(){return S.learn.length>=STOPS.length;}
@@ -1270,14 +1193,11 @@ function reqs(t){
 function renderChecklists(){
   const it=labItems(), n=it.filter(x=>x.done).length;
   const html=`<h3>🧪 Lab Checklist <span class="muted small">(${n}/${LABN})</span></h3><ul>`+it.map(x=>`<li class="${x.done?'done':''}"><span class="bx">${x.done?'✓':''}</span><span class="lt">${x.t} <span class="ct">${x.ct}</span></span></li>`).join('')+'</ul>'+(n>=LABN?'<div class="fb ok" style="margin-top:.4rem">Lab complete! 🎉 <b>Learn</b> is unlocked.</div>':'');
-  $('#chk1').innerHTML=html; $('#chk2').innerHTML=html;
+  $('#chk1').innerHTML=html;
   $('#labsum').innerHTML=`Checklist ${n}/${LABN}`;
   const Z=CFG.zoomPresses, ze=$('#zexp');
-  if(ze) ze.innerHTML=`<h3>🔭 Start here: explore sizes</h3><ul><li><b>×10</b> zooms out — the dashed box becomes <b>10× wider</b>.</li><li><b>÷10</b> zooms in — the box becomes <b>10× narrower</b>.</li><li>Drag the red handle on the ruler, scroll, or pinch to zoom smoothly.</li><li>Tap any object to read its size and a fact.</li></ul>
-    <div class="cntr"><span class="${S.lab.zin>=Z?'ok':''}">÷10 pressed: ${Math.min(Z,S.lab.zin)}/${Z}</span><span class="${S.lab.zout>=Z?'ok':''}">×10 pressed: ${Math.min(Z,S.lab.zout)}/${Z}</span><span class="${S.lab.min?'ok':''}">10⁻¹⁵ ${S.lab.min?'✓':'○'}</span><span class="${S.lab.max?'ok':''}">10²⁷ ${S.lab.max?'✓':'○'}</span></div>
-    ${zoomDone()?'<div class="fb ok">Size Zoom done! Go to <b>Part 2 · Power Stepper</b>.</div>':''}`;
-  const sx=$('#sexpn'); if(sx) sx.innerHTML=`Goal: step through <b>${CFG.stepPowers}</b> different powers, above and below 10<sup>0</sup> (${Math.min(CFG.stepPowers,S.lab.powers.length)}/${CFG.stepPowers} so far).`;
-  const st=$('#stepTab'); if(st){ const open=TEACHER||zoomDone(); st.classList.toggle('locked',!open); st.innerHTML=(open?'🪜':'🔒')+' Part 2 · Power Stepper'; }
+  if(ze) ze.innerHTML=`<h3>🔭 Start here: explore sizes</h3><ul><li><b>×10</b> zooms out — the dashed box becomes <b>10× wider</b>.</li><li><b>÷10</b> zooms in — the box becomes <b>10× narrower</b>.</li><li>Drag the red handle on the ruler, scroll the mouse wheel, drag up/down, or pinch (touchscreen or trackpad) to zoom smoothly.</li><li>Tap any object to read its size and a fact.</li></ul>
+    <div class="cntr"><span class="${S.lab.zin>=Z?'ok':''}">÷10 pressed: ${Math.min(Z,S.lab.zin)}/${Z}</span><span class="${S.lab.zout>=Z?'ok':''}">×10 pressed: ${Math.min(Z,S.lab.zout)}/${Z}</span><span class="${S.lab.min?'ok':''}">10⁻¹⁵ ${S.lab.min?'✓':'○'}</span><span class="${S.lab.max?'ok':''}">10²⁷ ${S.lab.max?'✓':'○'}</span></div>`;
 }
 const wasOpen={};
 function updateTabs(){
@@ -2111,32 +2031,37 @@ function newYouDo(){
 /* =========================================================
    LAB — shared
    ========================================================= */
-const LAB={mode:'zoom', zInit:false, sInit:false};
-$$('[data-lm]').forEach(b=>b.addEventListener('click',()=>labShow(b.dataset.lm)));
-function labShow(m){
-  if(m==='step' && !(TEACHER||zoomDone())){ toast('🔒 Finish Part 1 · Size Zoom first'); m='zoom'; }
-  LAB.mode=m; $$('[data-lm]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.lm===m)));
-  $('#labZoom').classList.toggle('hide',m!=='zoom'); $('#labStep').classList.toggle('hide',m!=='step');
-  renderChecklists();
-  if(m==='zoom'){ if(!LAB.zInit) zInit(); buildRuler(); zRequest(); }
-  else { if(!LAB.sInit) sInit(); stRender(0); }
+const LAB={mode:'zoom', zInit:false};
+function labShow(){
+  LAB.mode='zoom'; renderChecklists();
+  if(!LAB.zInit) zInit(); buildRuler(); zRequest();
 }
 function bump(key,amt){ S.lab[key]=(S.lab[key]||0)+(amt||1); save(); updateTabs(); }
 /* =========================================================
    SIZE ZOOM
    ========================================================= */
-const Z={z:0, anim:0, raf:0};
+const Z={z:0, anim:0, raf:0, tgt:null, glide:0, last:0};
 const ZO=OBJ.slice().sort((a,b)=>a.size-b.size);
 ZO.forEach((o,i)=>{ o.X = i===0?0 : ZO[i-1].X - ZO[i-1].size*0.56 - o.size*0.64; o.f=o.lg+0.05; });
 function camX(z){ const n=ZO.length; if(z<=ZO[0].f) return ZO[0].X; if(z>=ZO[n-1].f) return ZO[n-1].X;
   for(let i=0;i<n-1;i++){ const a=ZO[i], b=ZO[i+1]; if(z>=a.f && z<b.f){ const span=b.f-a.f; let t=span<1e-9?1:(z-a.f)/span; t=t*t*(3-2*t); return a.X+(b.X-a.X)*t; } } return ZO[n-1].X; }
 function zop(r){ if(r<-1.9||r>0.95) return 0; if(r<-1.4) return (r+1.9)/0.5; if(r<=0.5) return 1; return 1-(r-0.5)/0.45; }
 function zRequest(){ if(!Z.raf) Z.raf=requestAnimationFrame(()=>{Z.raf=0; zRender();}); }
-function zSet(z){ Z.z=clamp(z,NMIN,NMAX); zRequest(); }
-function zAnimTo(target,ms){ target=clamp(target,NMIN,NMAX); cancelAnimationFrame(Z.anim); const z0=Z.z, t0=performance.now(); ms=RM?1:(ms||600);
+/* smooth zoom: wheel, pinch, drag, ruler and arrow keys set a target and the view glides to it,
+   filling in the in-between frames (frame-rate independent ease-out). tau = time constant in ms. */
+const ZTAU=55;
+function zGoal(){ return Z.tgt===null?Z.z:Z.tgt; }
+function zSet(z,tau){ cancelAnimationFrame(Z.anim); Z.tgt=clamp(z,NMIN,NMAX); Z.tau=tau||ZTAU;
+  if(RM){ Z.z=Z.tgt; Z.tgt=null; zRequest(); return; }
+  if(!Z.glide){ Z.last=performance.now(); Z.glide=requestAnimationFrame(zGlide); } }
+function zGlide(now){ const dt=Math.min(50,Math.max(0,now-Z.last)); Z.last=now; Z.glide=0;
+  if(Z.tgt===null) return; const d=Z.tgt-Z.z;
+  if(Math.abs(d)<0.002){ Z.z=Z.tgt; Z.tgt=null; zRender(); return; }
+  Z.z+=d*(1-Math.exp(-dt/Z.tau)); zRender(); Z.glide=requestAnimationFrame(zGlide); }
+function zAnimTo(target,ms){ target=clamp(target,NMIN,NMAX); zStop(); const z0=Z.z, t0=performance.now(); ms=RM?1:(ms||600);
   const step=now=>{ let t=Math.min(1,(now-t0)/ms); t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; Z.z=z0+(target-z0)*t; zRender(); if(t<1) Z.anim=requestAnimationFrame(step); };
   Z.anim=requestAnimationFrame(step); }
-function zStop(){ cancelAnimationFrame(Z.anim); }
+function zStop(){ cancelAnimationFrame(Z.anim); cancelAnimationFrame(Z.glide); Z.glide=0; Z.tgt=null; }
 function zInit(){
   LAB.zInit=true; const NS='http://www.w3.org/2000/svg', g=$('#zobjs'), gl=$('#zlabels');
   ZO.forEach(o=>{ const a=document.createElementNS(NS,'g'); a.setAttribute('class','zobj'); a.setAttribute('data-id',o.id); a.style.display='none'; a.innerHTML=ART[o.id]; g.appendChild(a); o.g=a; o.vis=false;
@@ -2146,31 +2071,38 @@ function zInit(){
     l.appendChild(t1); l.appendChild(t2); gl.appendChild(l); o.l=l; o.lw=Math.max(o.name.length*8.2, 90); });
   $('#zgo').innerHTML='<option value="">Jump to…</option>'+ZO.slice().reverse().map(o=>`<option value="${o.id}">${esc(o.name)} — ${sciT(o.c,o.e)} m</option>`).join('');
   $('#zgo').onchange=e=>{ const o=BYID[e.target.value]; if(o) zAnimTo(o.f,900); e.target.value=''; };
-  const press=(k,target)=>{ zStop(); const t=clamp(target,NMIN,NMAX); if(Math.abs(t-Z.z)>1e-6){ S.lab[k]=(S.lab[k]||0)+1; save(); if(S.lab[k]<=CFG.zoomPresses+1) updateTabs(); } zAnimTo(t,450); };
-  $('#zin').onclick=()=>press('zin',Math.ceil(Z.z-1e-6)-1);
-  $('#zout').onclick=()=>press('zout',Math.floor(Z.z+1e-6)+1);
+  const press=(k,target)=>{ const t=clamp(target,NMIN,NMAX); if(Math.abs(t-Z.z)>1e-6){ S.lab[k]=(S.lab[k]||0)+1; save(); if(S.lab[k]<=CFG.zoomPresses+1) updateTabs(); } zAnimTo(t,450); };
+  $('#zin').onclick=()=>press('zin',Math.ceil(zGoal()-1e-6)-1);
+  $('#zout').onclick=()=>press('zout',Math.floor(zGoal()+1e-6)+1);
   $('#zhome').onclick=()=>zAnimTo(BYID.human.f,900);
   const ru=$('#zruler'); let rdrag=null;
-  const fromX=x=>{ const r=ru.getBoundingClientRect(); zSet(NMIN+clamp((x-r.left)/r.width,0,1)*(NMAX-NMIN)); };
-  ru.addEventListener('pointerdown',e=>{ zStop(); rdrag=e.pointerId; try{ru.setPointerCapture(e.pointerId);}catch(_){} ru.classList.add('drag'); fromX(e.clientX); e.preventDefault(); });
+  const fromX=x=>{ const r=ru.getBoundingClientRect(); zSet(NMIN+clamp((x-r.left)/r.width,0,1)*(NMAX-NMIN),40); };
+  ru.addEventListener('pointerdown',e=>{ cancelAnimationFrame(Z.anim); rdrag=e.pointerId; try{ru.setPointerCapture(e.pointerId);}catch(_){} ru.classList.add('drag'); fromX(e.clientX); e.preventDefault(); });
   ru.addEventListener('pointermove',e=>{ if(rdrag===e.pointerId) fromX(e.clientX); });
   const rend=e=>{ if(rdrag===e.pointerId){ rdrag=null; ru.classList.remove('drag'); } };
   ru.addEventListener('pointerup',rend); ru.addEventListener('pointercancel',rend);
-  ru.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){e.preventDefault(); zSet(Z.z-0.25);} else if(e.key==='ArrowRight'){e.preventDefault(); zSet(Z.z+0.25);} }); ru.tabIndex=0;
+  ru.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){e.preventDefault(); zSet(zGoal()-0.25);} else if(e.key==='ArrowRight'){e.preventDefault(); zSet(zGoal()+0.25);} }); ru.tabIndex=0;
   const zv=$('#zv');
-  zv.addEventListener('wheel',e=>{ e.preventDefault(); zStop(); let dy=e.deltaY; if(e.deltaMode===1) dy*=33; else if(e.deltaMode===2) dy*=400; zSet(Z.z+clamp(dy,-200,200)*0.0022); },{passive:false});
+  zv.addEventListener('wheel',e=>{ e.preventDefault(); let dy=e.deltaY; if(e.deltaMode===1) dy*=33; else if(e.deltaMode===2) dy*=400;
+    const k=e.ctrlKey?0.007:0.0022;  /* ctrlKey = trackpad pinch (Chrome/Edge/Firefox) */
+    zSet(zGoal()+clamp(dy,-200,200)*k); },{passive:false});
+  /* Safari on Mac sends trackpad pinch as gesture events (skip on touchscreens, which use the pointer pinch below) */
+  let gz=null;
+  zv.addEventListener('gesturestart',e=>{ e.preventDefault(); gz=P.size?null:zGoal(); });
+  zv.addEventListener('gesturechange',e=>{ e.preventDefault(); if(gz!==null && !P.size && e.scale>0) zSet(gz-Math.log10(e.scale)*1.6,35); });
+  zv.addEventListener('gestureend',e=>{ e.preventDefault(); gz=null; });
   const P=new Map(); let G=null;
-  zv.addEventListener('pointerdown',e=>{ zStop(); try{zv.setPointerCapture(e.pointerId);}catch(_){} P.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(P.size===1) G={x0:e.clientX,y0:e.clientY,z0:Z.z,moved:0,target:e.target,pinch:0};
-    else if(P.size===2){ const [a,b]=[...P.values()]; G={pinch:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),z0:Z.z,moved:99}; } });
+  zv.addEventListener('pointerdown',e=>{ cancelAnimationFrame(Z.anim); try{zv.setPointerCapture(e.pointerId);}catch(_){} P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===1) G={x0:e.clientX,y0:e.clientY,z0:zGoal(),moved:0,target:e.target,pinch:0};
+    else if(P.size===2){ const [a,b]=[...P.values()]; G={pinch:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),z0:zGoal(),moved:99}; } });
   zv.addEventListener('pointermove',e=>{ if(!P.has(e.pointerId)||!G) return; P.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(G.pinch && P.size>=2){ const [a,b]=[...P.values()]; const d=Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)); zSet(G.z0-Math.log10(d/G.pinch)*1.6); }
-    else if(!G.pinch){ const dy=e.clientY-G.y0; G.moved=Math.max(G.moved,Math.hypot(e.clientX-G.x0,dy)); if(G.moved>6) zSet(G.z0+dy*0.012); } });
+    if(G.pinch && P.size>=2){ const [a,b]=[...P.values()]; const d=Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)); zSet(G.z0-Math.log10(d/G.pinch)*1.6,35); }
+    else if(!G.pinch){ const dy=e.clientY-G.y0; G.moved=Math.max(G.moved,Math.hypot(e.clientX-G.x0,dy)); if(G.moved>6) zSet(G.z0+dy*0.012,35); } });
   const up=e=>{ if(!P.has(e.pointerId)) return; P.delete(e.pointerId);
     if(G && !G.pinch && G.moved<8 && e.type==='pointerup'){ const t=G.target&&G.target.closest&&G.target.closest('.zobj'); if(t) zInfo(BYID[t.getAttribute('data-id')]); else $('#zinfo').classList.add('hide'); }
-    if(P.size===1){ const [a]=[...P.values()]; G={x0:a.x,y0:a.y,z0:Z.z,moved:99,pinch:0}; } else if(P.size===0) G=null; };
+    if(P.size===1){ const [a]=[...P.values()]; G={x0:a.x,y0:a.y,z0:zGoal(),moved:99,pinch:0}; } else if(P.size===0) G=null; };
   zv.addEventListener('pointerup',up); zv.addEventListener('pointercancel',up);
-  zv.addEventListener('keydown',e=>{ if(e.key==='+'||e.key==='='){ e.preventDefault(); $('#zout').click(); } else if(e.key==='-'||e.key==='_'){ e.preventDefault(); $('#zin').click(); } else if(e.key==='ArrowUp'){e.preventDefault(); zSet(Z.z+0.1);} else if(e.key==='ArrowDown'){e.preventDefault(); zSet(Z.z-0.1);} });
+  zv.addEventListener('keydown',e=>{ if(e.key==='+'||e.key==='='){ e.preventDefault(); $('#zout').click(); } else if(e.key==='-'||e.key==='_'){ e.preventDefault(); $('#zin').click(); } else if(e.key==='ArrowUp'){e.preventDefault(); zSet(zGoal()+0.1);} else if(e.key==='ArrowDown'){e.preventDefault(); zSet(zGoal()-0.1);} });
   window.addEventListener('resize',()=>{ if(curTab==='lab'&&LAB.mode==='zoom'){ buildRuler(); zRequest(); } });
   Z.z=BYID.human.f;
 }
@@ -2220,67 +2152,6 @@ function zRender(){
 }
 
 function sizeText(o,maxStd){ return Math.abs(o.e)<=(maxStd||9)?`${stdStr(o.c,o.e)} m`:`${sciH(o.c,o.e)} m`; }
-
-/* =========================================================
-   POWER STEPPER
-   ========================================================= */
-const ST={n:0,presses:0,lastDir:0};
-function sInit(){
-  LAB.sInit=true; let h=''; for(let n=NMIN;n<=NMAX;n++) h+=`<i data-n="${n}" class="${n===0?'zero':''}">${n%5===0?mn(n):''}</i>`; $('#strack').innerHTML=h;
-  $('#splus').onclick=()=>stepBy(1); $('#sminus').onclick=()=>stepBy(-1);
-  $('#scopies').onchange=()=>stRender(0);
-  document.addEventListener('keydown',e=>{ if(curTab!=='lab'||LAB.mode!=='step') return; if(e.target.matches&&e.target.matches('input,select,textarea')) return;
-    if(e.key==='ArrowRight'){e.preventDefault(); stepBy(1);} else if(e.key==='ArrowLeft'){e.preventDefault(); stepBy(-1);} });
-  window.addEventListener('resize',()=>{ if(curTab==='lab'&&LAB.mode==='step') stRender(0); });
-}
-function stepBy(d){ const nn=clamp(ST.n+d,NMIN,NMAX); if(nn===ST.n) return; ST.n=nn; ST.presses++;
-  if(!S.lab.powers.includes(nn)){ S.lab.powers.push(nn); save(); updateTabs(); }
-  stRender(d); }
-function stRender(dir){
-  const n=ST.n, o=stepObj(n);
-  $('#sbig').innerHTML=`10${supH(n)} m`;
-  $('#sstd').textContent=pow10Std(n)+' m';
-  $('#snote').textContent= n>=7?`1 followed by ${n} zeros — getting too long to write!`: n<=-7?`${-n-1} zeros after the decimal point before the 1 — too long to write easily!`:'';
-  $('#sword').textContent= n===0?'one meter': n>0?wordName(n)+' meters':wordName(n)+' of a meter';
-  const pf=PREFIX[String(n)]; $('#spfx').innerHTML=pf?`<span class="pfx">1 ${pf[0]}</span> = 1 ${pf[1]}${pf[2]?'':' <span class="small muted">(rarely used)</span>'}`:'<span class="small muted">No metric prefix for this power.</span>';
-  $('#shuman').innerHTML= n===0?'🧍 0 steps — this is about your size!': n>0?`⬆ ${n} step${n>1?'s':''} up = ${timesStr(n)} bigger than you`:`⬇ ${-n} step${n<-1?'s':''} down = ${timesStr(-n)} smaller than you`;
-  $('#sminus').disabled=n<=NMIN; $('#splus').disabled=n>=NMAX;
-  $('#sfact').innerHTML=`<b>${esc(o.name)}</b> — ${o.dim}: ${sciH(o.c,o.e)} m. ${o.fact}`;
-  $$('#strack i').forEach(i=>{ const k=+i.dataset.n; i.classList.toggle('cur',k===n); i.classList.toggle('v',S.lab.powers.includes(k)); });
-  stageDraw(dir);
-}
-function stageDraw(dir){
-  const st=$('#stage'), n=ST.n, o=stepObj(n); const W=st.clientWidth||400, H=st.clientHeight||250;
-  const D=Math.max(70,Math.min(150,W*0.42,H-108)); const cy=H*0.4;
-  $$('.ghost,.tag,.copies,.clabel,.frame',st).forEach(x=>x.remove());
-  let main=$('.sobj.main',st); const prevHTML=main?main.innerHTML:''; const prevName=main?main.dataset.name:'';
-  if(!main){ main=document.createElement('div'); main.className='sobj main'; st.appendChild(main); const nm=document.createElement('div'); nm.className='oname'; st.appendChild(nm); }
-  const box=el=>{ el.style.width=D+'px'; el.style.height=D+'px'; el.style.marginLeft=(-D/2)+'px'; el.style.marginTop=(-D/2)+'px'; el.style.top=cy+'px'; };
-  box(main); main.innerHTML=artSvg(o.id); main.dataset.name=o.name;
-  $('.oname',st).innerHTML=`${esc(o.name)} · ${sciH(o.c,o.e)} m`;
-  const fr=document.createElement('div'); fr.className='frame'; fr.style.left=(W/2-D/2-4)+'px'; fr.style.top=(cy-D/2-4)+'px'; fr.style.width=(D+8)+'px'; fr.style.height=(D+8)+'px'; st.appendChild(fr);
-  const tag=(txt,x,y)=>{ const t=document.createElement('div'); t.className='tag'; t.innerHTML=txt; t.style.left=x+'px'; t.style.top=y+'px'; st.appendChild(t); return t; };
-  const anim=!!(main.animate) && !RM;
-  if(dir && prevHTML){
-    const g=document.createElement('div'); g.className='sobj ghost'; box(g); g.innerHTML=prevHTML; st.appendChild(g);
-    if(dir>0){ const dx=D*0.5+D*0.06+8, dy=D*0.5-D*0.05; const end=`translate(${dx}px,${dy}px) scale(0.1)`;
-      if(anim){ g.animate([{transform:'translate(0,0) scale(1)'},{transform:end}],{duration:800,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}); main.animate([{opacity:0},{opacity:1}],{duration:650,easing:'ease-out'}); }
-      else g.style.transform=end;
-      const tg=tag(`${esc(prevName)} is 10× smaller ↘`,8,8);
-      if(anim) tg.animate([{opacity:0},{opacity:1}],{duration:400,delay:600,fill:'backwards'});
-    } else {
-      if(anim){ main.animate([{transform:'scale(0.1)',opacity:.4},{transform:'scale(1)',opacity:1}],{duration:800,easing:'cubic-bezier(.4,0,.2,1)'});
-        g.animate([{transform:'scale(1)',opacity:1},{transform:'scale(10)',opacity:0}],{duration:800,easing:'ease-in',fill:'forwards'}).onfinish=()=>g.remove(); }
-      else g.remove();
-      const tg=tag(`${esc(prevName)} was 10× bigger ↗`,8,8); if(anim) tg.animate([{opacity:0},{opacity:1}],{duration:300,delay:150,fill:'backwards'});
-    }
-  }
-  if($('#scopies').checked && n>NMIN){ const sm=stepObj(n-1); const c=document.createElement('div'); c.className='copies'; c.style.left=(W/2-D/2)+'px'; c.style.top=(cy+D/2+6)+'px'; c.style.width=D+'px';
-    let h=''; for(let i=0;i<10;i++) h+=artSvg(sm.id).replace('<svg ',`<svg width="${(D/10).toFixed(1)}" height="${(D/10).toFixed(1)}" `); c.innerHTML=h; st.appendChild(c);
-    const l=document.createElement('div'); l.className='clabel'; l.style.left='0'; l.style.right='0'; l.style.top=(cy+D/2+8+D/10)+'px'; l.innerHTML=`10 × ${esc(lc(sm))} (10${supH(n-1)} m) = 10${supH(n)} m`; st.appendChild(l);
-    if(anim) c.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:500});
-  }
-}
 
 /* =========================================================
    START
