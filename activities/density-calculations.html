@@ -271,6 +271,13 @@ main{height:calc(100% - 56px);display:grid;grid-template-columns:minmax(380px,44
 .lsmall .eq{font-size:1.8rem}
 .late{animation:late .4s ease 1.7s both}
 @keyframes late{from{opacity:0}to{opacity:1}}
+.ggraph{width:100%;max-width:540px;height:auto;display:block;touch-action:manipulation}
+.ggraph .hit{cursor:pointer}
+.ggraph .tapdot{animation:gpulse 1.3s ease-in-out infinite}
+@keyframes gpulse{50%{opacity:.4}}
+.gwrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;width:100%}
+.gwrap .ggraph{flex:1 1 360px}
+.gbeaker{width:200px;height:auto;display:block}
 </style>
 </head>
 <body>
@@ -926,6 +933,22 @@ var STOPS = [
      {cap:'× V on BOTH sides: the Vs on the right cancel', l:nu('0.789') + TM + NW(tl('V')), r:fr(nu('50.0') + TM + X(tl('V')), X(tl('V')))},
      {cap:'÷ 0.789 on BOTH sides: the 0.789s on the left cancel', l:fr(X(nu('0.789')) + TM + tl('V'), X(nu('0.789'))), r:fr(nu('50.0'), NW(nu('0.789')))},
      {cap:'V is alone! = Calculate: 63.4 mL', l:tl('V'), r:nu('63.4', 'mL')}]},
+  {id:'graph', title:'Density from a graph',
+   teach:'On a <b>mass vs. volume graph</b>, each line is one substance. Every point on a line is a sample of it, so <b>D = m ÷ V</b> at any point. Pick a point where the line crosses grid lines, read <b>V</b> on the bottom axis and <b>m</b> on the side axis, then divide. The <b>steeper</b> the line, the <b>denser</b> the substance, and the denser liquid sinks to the bottom.',
+   q:'The alcohol line passes through V = 50 mL and m = 40 g. What is the density of alcohol?',
+   qh:'The alcohol line passes through <b>V = 50 mL</b> and <b>m = 40 g</b>. <span class="kw">What is the density of alcohol?</span>', hint:'D = m ÷ V. Mass on top.',
+   opts:[
+     {lbl:'0.80 g/mL', ok:1, why:'D = 40 g ÷ 50 mL = 0.80 g/mL. Alcohol has the flattest line, so it’s the least dense of the three.'},
+     {lbl:'1.25 g/mL', t:'Mistake: divided V ÷ m', why:'50 ÷ 40 is volume ÷ mass. Density is mass ÷ volume: 40 ÷ 50 = 0.80 g/mL.'},
+     {lbl:'2000 g/mL', t:'Mistake: multiplied m × V', why:'Density is mass DIVIDED by volume: 40 ÷ 50 = 0.80 g/mL.'}],
+   take:'Read one point, then D = m ÷ V. Steeper line = denser.', nframes:4,
+   custom:function(k){
+     var subs = [gsub('wat'), gsub('alc'), gsub('syr')];
+     var caps = ['Each line is one substance. Use the key to find alcohol (dashed).', 'Pick a point where the line crosses grid lines: V = 50 mL, m = 40 g', 'D = m ÷ V = 40 g ÷ 50 mL = 0.80 g/mL', 'Steepest line = densest (corn syrup sinks). Flattest = least dense (alcohol floats).'];
+     var g = graphSVG(subs, {sel:k >= 1 ? {V:50, m:40} : null, hi:k === 3 ? 'syr' : k >= 1 ? 'alc' : null});
+     var side = k === 2 ? '<div class="vcard"><div class="h">Alcohol</div><div style="font-size:1.35rem;font-weight:900">D = 40 g ÷ 50 mL<br>= 0.80 g/mL</div></div>' : k === 3 ? '<div class="vcard"><div class="h">Poured into one beaker</div>' + layerSVG([gsub('alc'), gsub('wat'), gsub('syr')], null, 0) + '</div>' : '';
+     return '<div class="vis"><div class="frame">' + esc(caps[k]) + '</div><div class="gwrap">' + g + side + '</div>' + dotsHTML(4) + '</div>';
+   }},
   {id:'mistakes', title:'Common mistakes',
    teach:'Watch out for these four.',
    q:'A rock makes the water rise from 30.0 mL to 36.0 mL. A student used V = 36.0 mL. What’s the mistake?',
@@ -976,7 +999,7 @@ var GP = [
 /* ===================================================================
    PRACTICE DATA + GENERATORS
    =================================================================== */
-var LEV = [{id:'D', name:'Find the density (D)'}, {id:'m', name:'Find the mass (m)'}, {id:'V', name:'Find the volume (V)'}, {id:'vol', name:'Volume first: displacement or L × W × H'}, {id:'mix', name:'Mixed'}];
+var LEV = [{id:'D', name:'Find the density (D)'}, {id:'m', name:'Find the mass (m)'}, {id:'V', name:'Find the volume (V)'}, {id:'vol', name:'Volume first: displacement or L × W × H'}, {id:'mix', name:'Mixed'}, {id:'graph', name:'Density from a graph'}];
 function fillS(story, giv){ return story.replace(/\{(\w+)\}/g, function(m, s){ return giv[s] ? '<b>' + esc(T(giv[s])) + '</b>' : m; }); }
 function shapeOf(m){ return m.id === 'granite' ? 'rock' : m.id === 'glass' ? 'glass marble' : m.id === 'fe' ? 'bolt' : pick(['nugget', 'chunk', 'lump']); }
 function genDen(U, o){
@@ -1043,7 +1066,225 @@ function gen(lvl, idx){
   p.order = shuffle(['D', 'm', 'V'].filter(function(s){ return s !== p.U; }));
   return p;
 }
-var MIS = [['disp','Displacement: didn’t do final − initial'],['lwh','L × W × H: added the sides or left one out'],['slot','Value in the wrong slot'],['opposite','Opposite operation (× vs ÷)'],['nohelp','Move that didn’t help'],['method','Lab: wrong volume method (floats / no flat sides)'],['ident','Lab: wrong material match'],['showme','“Show me” used']];
+/* ===================================================================
+   PRACTICE LEVEL 6: DENSITY FROM A MASS vs. VOLUME GRAPH
+   =================================================================== */
+var GSUBS = [
+  {id:'gas', f:'gasoline', d:0.75, col:'#c98a00'},
+  {id:'alc', f:'alcohol', d:0.80, col:'#7b4bb7'},
+  {id:'oil', f:'vegetable oil', d:0.90, col:'#6f8a00'},
+  {id:'wat', f:'water', d:1.00, col:'#1f6fd1'},
+  {id:'salt', f:'salt water', d:1.20, col:'#0f8a7a'},
+  {id:'gly', f:'glycerin', d:1.25, col:'#c2185b'},
+  {id:'syr', f:'corn syrup', d:1.40, col:'#b5501a'}
+];
+var GDASH = ['', '12 7', '2 6'], GSTYLE = ['solid', 'dashed', 'dotted'];
+var GVX = 100, GMX = 150;
+function gsub(id){ for (var i = 0; i < GSUBS.length; i++) if (GSUBS[i].id === id) return GSUBS[i]; return GSUBS[0]; }
+function d2(x){ return (Math.round(x * 100) / 100).toFixed(2); }
+/* clean data points: V and m both on grid lines (multiples of 10) */
+function gDots(s){
+  var a = [];
+  for (var v = 20; v <= GVX; v += 10){ var m = Math.round(s.d * v * 1000) / 1000; if (m <= GMX && Math.abs(m / 10 - Math.round(m / 10)) < 1e-6) a.push({V:v, m:Math.round(m)}); }
+  if (a.length > 5) a = a.filter(function(p){ return p.V % 20 === 0; });
+  return a;
+}
+function gx(v){ return 64 + v / GVX * 430; }
+function gy(m){ return 376 - m / GMX * 340; }
+/* subs: display (key) order. o: {tap, sel:{V,m,col}, hi:id, title} */
+function graphSVG(subs, o){
+  o = o || {};
+  var h = '<svg class="ggraph" viewBox="0 0 520 430" role="img" aria-label="Mass versus volume graph">';
+  h += '<text x="279" y="22" text-anchor="middle" font-weight="800" font-size="18" fill="#15191e">' + (o.title || 'Mass vs. Volume') + '</text>';
+  for (var v = 0; v <= GVX; v += 10)
+    h += '<line x1="' + gx(v) + '" y1="' + gy(0) + '" x2="' + gx(v) + '" y2="' + gy(GMX) + '" stroke="' + (v ? '#c7d0da' : '#15191e') + '" stroke-width="' + (v ? 1 : 2) + '"/>' +
+      '<text x="' + gx(v) + '" y="' + (gy(0) + 18) + '" text-anchor="middle" font-size="13" fill="#3b4652">' + v + '</text>';
+  for (var m = 0; m <= GMX; m += 10)
+    h += '<line x1="' + gx(0) + '" y1="' + gy(m) + '" x2="' + gx(GVX) + '" y2="' + gy(m) + '" stroke="' + (m ? '#c7d0da' : '#15191e') + '" stroke-width="' + (m ? 1 : 2) + '"/>' +
+      '<text x="' + (gx(0) - 7) + '" y="' + (gy(m) + 4.5) + '" text-anchor="end" font-size="13" fill="#3b4652">' + m + '</text>';
+  h += '<text x="' + gx(GVX / 2) + '" y="424" text-anchor="middle" font-weight="700" font-size="15" fill="#15191e">Volume (mL)</text>';
+  h += '<text x="17" y="' + gy(GMX / 2) + '" text-anchor="middle" font-weight="700" font-size="15" fill="#15191e" transform="rotate(-90 17 ' + gy(GMX / 2) + ')">Mass (g)</text>';
+  if (o.sel){
+    var sx = gx(o.sel.V), sy2 = gy(o.sel.m);
+    h += '<line x1="' + sx + '" y1="' + sy2 + '" x2="' + sx + '" y2="' + gy(0) + '" stroke="#d4202a" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+      '<line x1="' + sx + '" y1="' + sy2 + '" x2="' + gx(0) + '" y2="' + sy2 + '" stroke="#d4202a" stroke-width="2.5" stroke-dasharray="6 4"/>';
+  }
+  subs.forEach(function(s, i){
+    var ve = Math.min(GVX, GMX / s.d), w = o.hi === s.id ? 5.5 : 3.5;
+    h += '<line x1="' + gx(0) + '" y1="' + gy(0) + '" x2="' + gx(ve) + '" y2="' + gy(s.d * ve) + '" stroke="' + s.col + '" stroke-width="' + w + '" stroke-linecap="round"' + (GDASH[i] ? ' stroke-dasharray="' + GDASH[i] + '"' : '') + '/>';
+  });
+  subs.forEach(function(s, i){
+    gDots(s).forEach(function(p, j){
+      var cx = gx(p.V), cy = gy(p.m);
+      h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (o.tap ? 7 : 5) + '" fill="' + s.col + '" stroke="#fff" stroke-width="2"' + (o.tap ? ' class="tapdot"' : '') + '/>';
+      if (o.tap) h += '<circle class="hit" cx="' + cx + '" cy="' + cy + '" r="13" fill="transparent" data-act="gdot" data-arg="' + i + ':' + j + '"><title>' + s.f + ' point</title></circle>';
+    });
+  });
+  if (o.sel) h += '<circle cx="' + gx(o.sel.V) + '" cy="' + gy(o.sel.m) + '" r="11" fill="none" stroke="#d4202a" stroke-width="3"/>';
+  var lx = gx(2), ly = gy(147), lh = subs.length * 26 + 10;
+  h += '<rect x="' + lx + '" y="' + ly + '" width="182" height="' + lh + '" fill="#fff" stroke="#15191e" stroke-width="1.5"/>';
+  subs.forEach(function(s, i){
+    var yy = ly + 20 + i * 26;
+    h += '<line x1="' + (lx + 10) + '" y1="' + yy + '" x2="' + (lx + 54) + '" y2="' + yy + '" stroke="' + s.col + '" stroke-width="3.5" stroke-linecap="round"' + (GDASH[i] ? ' stroke-dasharray="' + GDASH[i] + '"' : '') + '/>' +
+      '<text x="' + (lx + 64) + '" y="' + (yy + 5) + '" font-size="15" font-weight="700" fill="#15191e">' + s.f + '</text>';
+  });
+  return h + '</svg>';
+}
+/* beaker with layers. subs sorted least → most dense (top → bottom). pos: 0 top, 1 between top/mid, 2 between mid/bottom, 3 bottom */
+function layerSVG(subs, obj, pos){
+  var top = 64, lh = 62, x0 = 30, x1 = 196;
+  var h = '<svg class="gbeaker" viewBox="0 0 226 272" role="img" aria-label="Beaker with layers">';
+  subs.forEach(function(s, i){
+    var y = top + i * lh;
+    h += '<rect x="' + x0 + '" y="' + y + '" width="' + (x1 - x0) + '" height="' + lh + '" fill="' + s.col + '" fill-opacity="' + (.22 + i * .12) + '"/>' +
+      '<text x="' + (x0 + 8) + '" y="' + (y + 27) + '" font-size="13.5" font-weight="800" fill="#15191e">' + s.f + '</text>' +
+      '<text x="' + (x0 + 8) + '" y="' + (y + 45) + '" font-size="12.5" fill="#26303a">' + d2(s.d) + ' g/mL</text>';
+  });
+  h += '<path d="M' + (x0 - 6) + ' 34 L' + x0 + ' 40 L' + x0 + ' ' + (top + 3 * lh) + ' Q' + x0 + ' ' + (top + 3 * lh + 8) + ' ' + (x0 + 8) + ' ' + (top + 3 * lh + 8) + ' L' + (x1 - 8) + ' ' + (top + 3 * lh + 8) + ' Q' + x1 + ' ' + (top + 3 * lh + 8) + ' ' + x1 + ' ' + (top + 3 * lh) + ' L' + x1 + ' 40 L' + (x1 + 6) + ' 34" fill="none" stroke="#5a6672" stroke-width="3"/>';
+  if (obj){
+    var cy = [top, top + lh, top + 2 * lh, top + 3 * lh - 13][pos], cx = x1 - 30;
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="' + obj.col + '" stroke="#15191e" stroke-width="2"/>';
+  }
+  return h + '</svg>';
+}
+function gOpt(h, ok, t, why){ return {h:h, ok:ok ? 1 : 0, t:t || '', why:why}; }
+function gUniq(opts){ var seen = {}; return opts.filter(function(o){ if (seen[o.h]) return false; seen[o.h] = 1; return true; }); }
+function gPick3(){
+  for (var k = 0; k < 200; k++){
+    var a = shuffle(GSUBS).slice(0, 3).sort(function(x, y){ return x.d - y.d; });
+    if (a[1].d - a[0].d >= .1 && a[2].d - a[1].d >= .1) return a;
+  }
+  return [gsub('gas'), gsub('wat'), gsub('syr')];
+}
+function gKey(b, s){ for (var k = 0; k < b.subs.length; k++) if (b.subs[k].id === s.id) return k; return 0; }
+var GOBJ_TOP = [{f:'cork stopper', d:0.24, col:'#c69c6d'}, {f:'pine wood bead', d:0.50, col:'#d9a86c'}];
+var GOBJ_BOT = [{f:'glass marble', d:2.50, col:'#a9d8e6'}, {f:'aluminum washer', d:2.70, col:'#c3ccd5'}, {f:'steel nut', d:7.87, col:'#7d838b'}];
+function genGraph(idx){
+  var asc = gPick3(), show = shuffle(asc);
+  var t = idx === 0 ? 'dens' : pick(['dens', 'layer', 'read', 'cmp'].filter(function(x){ return x !== C.prac.glast; }));
+  C.prac.glast = t;
+  var b = {lvl:'graph', kind:'graph', t:t, subs:show, asc:asc, si:0, wrong:null, miss:0, sel:null, hi:null, done:false, fb:null, steps:[], takes:[]};
+  var X, i;
+  if (t === 'dens'){
+    X = pick(asc); i = gKey(b, X);
+    b.target = X.id;
+    b.story = 'The graph shows mass vs. volume data for three liquids. Use it to find the <b>density of ' + X.f + '</b>.';
+    b.steps.push({tap:1, target:X.id, qh:'Tap a dot on the <span class="kw">' + X.f + '</span> line.', hint:'Check the key: ' + X.f + ' is the ' + GSTYLE[i] + ' line. The dots sit where the line crosses grid lines, so they’re easy to read.', take:'Picked a point on the ' + X.f + ' line'});
+  } else if (t === 'read'){
+    X = pick(asc); i = gKey(b, X);
+    var p = pick(gDots(X)), Y = pick(asc.filter(function(s){ return s.id !== X.id; })), opts;
+    b.dot = p; b.hi = null;
+    if (Math.random() < .5){
+      b.story = 'The graph shows mass vs. volume data for three liquids. Read the graph to find a <b>mass</b>.';
+      opts = [gOpt(p.m + ' g', 1, '', 'Go up from ' + p.V + ' mL to the ' + X.f + ' line, then across to the mass axis: ' + p.m + ' g.'),
+        gOpt(Math.round(Y.d * p.V) + ' g', 0, 'Mistake: read the wrong line', 'That’s about where the ' + Y.f + ' line is at ' + p.V + ' mL. Use the key: ' + X.f + ' is the ' + GSTYLE[i] + ' line.'),
+        gOpt(p.V + ' g', 0, 'Mistake: read the wrong axis', p.V + ' is the volume you started with. Mass is read on the side (y) axis.'),
+        gOpt((p.m + (p.m >= 140 ? -10 : 10)) + ' g', 0, 'Mistake: misread a grid line', 'Each grid line on the mass axis is 10 g. Count carefully from 0.')];
+      b.steps.push({qh:'What is the <span class="kw">mass</span> of <b>' + p.V + ' mL</b> of <b>' + X.f + '</b>?', hint:'Find ' + p.V + ' mL on the bottom axis, go straight up to the ' + X.f + ' line (' + GSTYLE[i] + '), then straight across to the mass axis.', opts:shuffle(gUniq(opts)), take:p.V + ' mL of ' + X.f + ' has a mass of ' + p.m + ' g'});
+    } else {
+      b.story = 'The graph shows mass vs. volume data for three liquids. Read the graph to find a <b>volume</b>.';
+      opts = [gOpt(p.V + ' mL', 1, '', 'Go across from ' + p.m + ' g to the ' + X.f + ' line, then down to the volume axis: ' + p.V + ' mL.'),
+        gOpt(Math.round(p.m / Y.d) + ' mL', 0, 'Mistake: read the wrong line', 'That’s about where the ' + Y.f + ' line reaches ' + p.m + ' g. Use the key: ' + X.f + ' is the ' + GSTYLE[i] + ' line.'),
+        gOpt(p.m + ' mL', 0, 'Mistake: read the wrong axis', p.m + ' is the mass you started with. Volume is read on the bottom (x) axis.'),
+        gOpt((p.V + (p.V >= 100 ? -10 : 10)) + ' mL', 0, 'Mistake: misread a grid line', 'Each grid line on the volume axis is 10 mL. Count carefully from 0.')];
+      b.steps.push({qh:'What <span class="kw">volume</span> of <b>' + X.f + '</b> has a mass of <b>' + p.m + ' g</b>?', hint:'Find ' + p.m + ' g on the side axis, go straight across to the ' + X.f + ' line (' + GSTYLE[i] + '), then straight down to the volume axis.', opts:shuffle(gUniq(opts)), take:p.m + ' g of ' + X.f + ' is ' + p.V + ' mL'});
+    }
+  } else if (t === 'cmp'){
+    var most = Math.random() < .5, ans = most ? asc[2] : asc[0], opp = most ? asc[0] : asc[2], word = most ? 'MOST' : 'LEAST';
+    b.ans = ans.id;
+    b.story = 'The graph shows mass vs. volume data for three liquids. Compare their densities.';
+    b.steps.push({qh:'Which liquid is the <span class="kw">' + word + ' dense</span>?', hint:'Look at the same volume on every line. Which one has the ' + (most ? 'most' : 'least') + ' mass?',
+      opts:show.map(function(s){
+        if (s.id === ans.id) return gOpt(s.f, 1, '', 'At any volume, ' + s.f + ' has the ' + (most ? 'most' : 'least') + ' mass: its line is the ' + (most ? 'steepest' : 'flattest') + '. D = ' + d2(s.d) + ' g/mL.');
+        if (s.id === opp.id) return gOpt(s.f, 0, 'Mistake: backwards', s.f + ' has the ' + (most ? 'flattest' : 'steepest') + ' line, so it’s the ' + (most ? 'LEAST' : 'MOST') + ' dense.');
+        return gOpt(s.f, 0, 'Not the ' + (most ? 'densest' : 'least dense'), s.f + ' is in the middle. Compare the lines at the same volume: the ' + (most ? 'steepest' : 'flattest') + ' line wins.');
+      }), take:ans.f + ' is the ' + word.toLowerCase() + ' dense'});
+    b.steps.push({qh:'How can you tell from the graph?', hint:'Think about mass for the same volume.',
+      opts:shuffle([gOpt('Its line is the ' + (most ? 'steepest' : 'flattest'), 1, '', (most ? 'Steeper' : 'Flatter') + ' line = ' + (most ? 'more' : 'less') + ' grams for every mL = ' + (most ? 'higher' : 'lower') + ' density.'),
+        gOpt('Its line is the ' + (most ? 'flattest' : 'steepest'), 0, 'Mistake: backwards', 'A steeper line gains more grams per mL, so steeper = denser. The ' + (most ? 'densest' : 'least dense') + ' liquid has the ' + (most ? 'steepest' : 'flattest') + ' line.'),
+        gOpt('Its line is the longest', 0, 'Not a reason', 'How long a line is depends on where the graph ends. Compare steepness: grams per mL.')]),
+      take:'Steeper line = denser'});
+  } else {
+    var obj, pos = pick([0, 1, 2, 3]), s0 = asc[0], s1 = asc[1], s2 = asc[2];
+    if (pos === 0) obj = pick(GOBJ_TOP);
+    else if (pos === 3) obj = pick(GOBJ_BOT);
+    else { var lo = pos === 1 ? s0 : s1, hi = pos === 1 ? s1 : s2, dd = Math.round(((lo.d + hi.d) / 2 + pick([-.02, 0, .02])) * 100) / 100; obj = {f:'plastic bead', d:dd, col:'#f0c419'}; }
+    b.obj = obj; b.pos = pos;
+    b.story = 'The three liquids on the graph are poured carefully into one beaker, so they form layers.';
+    b.steps.push({qh:'Which liquid ends up on the <span class="kw">bottom</span>?', hint:'The densest liquid sinks to the bottom. Find each density from a dot (D = m ÷ V), or compare how steep the lines are.',
+      opts:show.map(function(s){
+        if (s.id === s2.id) return gOpt(s.f, 1, '', s.f + ' is the densest (' + d2(s.d) + ' g/mL, steepest line), so it sinks to the bottom.');
+        if (s.id === s0.id) return gOpt(s.f, 0, 'Mistake: backwards', s.f + ' has the flattest line, so it’s the least dense. It floats on top.');
+        return gOpt(s.f, 0, 'Not the bottom', s.f + ' is in the middle. The densest liquid (steepest line) sinks to the bottom.');
+      }), take:'Top → bottom: ' + s0.f + ', ' + s1.f + ', ' + s2.f});
+    var why = 'From the graph: ' + s0.f + ' ' + d2(s0.d) + ', ' + s1.f + ' ' + d2(s1.d) + ', ' + s2.f + ' ' + d2(s2.d) + ' g/mL. The ' + obj.f + ' (' + d2(obj.d) + ' g/mL) sinks through every liquid less dense than it and floats on every liquid denser than it.';
+    var good = [
+      'It’s less dense than all three liquids (' + d2(obj.d) + ' < ' + d2(s0.d) + '), so it floats on top.',
+      'It’s denser than ' + s0.f + ' (' + d2(s0.d) + ') but less dense than ' + s1.f + ' (' + d2(s1.d) + '), so it sinks through the ' + s0.f + ' and floats on the ' + s1.f + '.',
+      'It’s denser than ' + s1.f + ' (' + d2(s1.d) + ') but less dense than ' + s2.f + ' (' + d2(s2.d) + '), so it sinks through the ' + s1.f + ' and floats on the ' + s2.f + '.',
+      'It’s denser than all three liquids (' + d2(obj.d) + ' > ' + d2(s2.d) + '), so it sinks to the bottom.'];
+    var lbl = ['On top', 'Between the ' + s0.f + ' and the ' + s1.f, 'Between the ' + s1.f + ' and the ' + s2.f, 'At the bottom'];
+    b.steps.push({qh:'A <b>' + obj.f + '</b> with a density of <b>' + d2(obj.d) + ' g/mL</b> is dropped into the beaker. <span class="kw">Where does it end up?</span>', hint:'Find each liquid’s density from a dot (D = m ÷ V), then compare each one to ' + d2(obj.d) + ' g/mL.',
+      opts:lbl.map(function(l, k){ return k === pos ? gOpt(l, 1, '', good[k]) : gOpt(l, 0, 'Not there', why); }), take:'The ' + obj.f + ' ends up ' + lbl[pos].toLowerCase()});
+  }
+  return b;
+}
+/* after the tap: build the reading and math steps from the picked point */
+function gDensSteps(b){
+  var X = gsub(b.target), p = b.sel, V = p.V, m = p.m, opts;
+  opts = [gOpt('V = ' + V + ' mL, m = ' + m + ' g', 1, '', 'Straight down to the volume axis: ' + V + ' mL. Straight across to the mass axis: ' + m + ' g.')];
+  if (V !== m) opts.push(gOpt('V = ' + m + ' mL, m = ' + V + ' g', 0, 'Mistake: switched the axes', 'Volume is on the bottom (x) axis and mass is on the side (y) axis.'));
+  else opts.push(gOpt('V = ' + (V + (V >= 100 ? -10 : 10)) + ' mL, m = ' + m + ' g', 0, 'Mistake: misread the volume', 'Each grid line on the volume axis is 10 mL. Follow the red line straight down.'));
+  opts.push(gOpt('V = ' + V + ' mL, m = ' + (m + (m >= 140 ? -10 : 10)) + ' g', 0, 'Mistake: misread the mass', 'Each grid line on the mass axis is 10 g. Follow the red line straight across.'));
+  b.steps.push({qh:'Follow the red lines to the axes. What are the <span class="kw">volume and mass</span> at this point?', hint:'Volume is on the bottom axis, mass is on the side axis.', opts:shuffle(gUniq(opts)), take:'Point: V = ' + V + ' mL, m = ' + m + ' g'});
+  var D = m / V;
+  opts = [gOpt(d2(D) + ' g/mL', 1, '', 'D = ' + m + ' g ÷ ' + V + ' mL = ' + d2(D) + ' g/mL. Any dot on the ' + X.f + ' line gives the same answer.')];
+  if (Math.abs(V / m - D) > .005) opts.push(gOpt(d2(V / m) + ' g/mL', 0, 'Mistake: divided V ÷ m', 'Density is mass ÷ volume: ' + m + ' ÷ ' + V + ', not ' + V + ' ÷ ' + m + '.'));
+  opts.push(gOpt((m * V) + ' g/mL', 0, 'Mistake: multiplied m × V', 'Density is mass DIVIDED by volume: ' + m + ' ÷ ' + V + '.'));
+  opts.push(gOpt(m + ' g/mL', 0, 'Mistake: used only the mass', 'You still have to divide by the volume: ' + m + ' g ÷ ' + V + ' mL.'));
+  b.steps.push({qh:'Density of <b>' + X.f + '</b>: D = m ÷ V = <b>' + m + ' g ÷ ' + V + ' mL</b> = <span class="kw">?</span>', hint:'Mass on top, volume on the bottom.', opts:shuffle(gUniq(opts)), take:'Density of ' + X.f + ' = ' + d2(D) + ' g/mL'});
+}
+function gMiss(b){ b.miss++; C.mis.graph = (C.mis.graph || 0) + 1; C.prac.streak.graph = 0; }
+function gAdvance(b){
+  var st = b.steps[b.si];
+  b.takes.push(st.take); b.si++; b.wrong = null;
+  if (b.t === 'dens' && b.si === 1) gDensSteps(b);
+  if (b.si >= b.steps.length) gFinish(b);
+}
+function gFinish(b){
+  var pr = C.prac, l = 'graph';
+  b.done = true;
+  if (b.t === 'read') b.sel = b.dot;
+  if (b.t === 'cmp') b.hi = b.ans;
+  if (b.miss === 0){
+    pr.streak[l] = Math.min(3, num(pr.streak, l) + 1);
+    if (pr.streak[l] >= 3 && !pr.done[l]){ pr.done[l] = 1; b.pmsg = 'No mistakes! Level complete ✓'; b.lvlDone = 1; }
+    else b.pmsg = pr.done[l] ? 'No mistakes! (This level is already complete.)' : 'No mistakes! Streak: ' + pr.streak[l] + ' of 3.';
+  } else b.pmsg = 'Done, but there was a mistake, so the streak starts over. You need 3 in a row with no mistakes.';
+}
+function graphLeft(b){
+  var h = b.takes.map(function(t){ return '<div class="doneline">✓ ' + esc(t) + '</div>'; }).join('');
+  if (b.done){
+    var last = b.steps[b.steps.length - 1], r = last.opts ? last.opts.filter(function(o){ return o.ok; })[0] : null;
+    return h + (r ? '<div class="fb good" role="status"><b>✓ Right! </b>' + esc(r.why) + '</div>' : '') + '<div class="fb ' + (b.miss ? 'note' : 'good') + '" role="status">' + esc(b.pmsg) + '</div>';
+  }
+  var st = b.steps[b.si], head = 'STEP ' + (b.si + 1) + ' OF ' + (b.t === 'dens' ? 3 : b.steps.length), ans;
+  if (st.tap) ans = '<div class="qhint" style="font-weight:800;color:#1f3a5f">👉 Tap a dot on the graph →</div>';
+  else ans = '<div class="row">' + st.opts.map(function(o, k){
+    var cls = 'opt' + (b.wrong === k ? ' wrong' : '');
+    return '<button class="' + cls + '" data-act="gopt" data-arg="' + k + '">' + (b.wrong === k ? '✗ ' : '') + esc(o.h) + '</button>';
+  }).join('') + '</div>';
+  return h + qbox(head, st.qh, st.hint, ans, fbHTML(b.fb));
+}
+function graphRight(b){
+  var st = b.done ? null : b.steps[b.si];
+  var g = graphSVG(b.subs, {tap:st && st.tap, sel:b.sel, hi:b.hi});
+  var beaker = '';
+  if (b.t === 'layer' && b.si >= 1) beaker = '<div class="vcard"><div class="h">' + (b.done ? 'Where the ' + esc(b.obj.f) + ' ends up' : 'The layers') + '</div>' + layerSVG(b.asc, b.done ? b.obj : null, b.pos) + '</div>';
+  return '<div class="panel"><div class="boardt"><h2>Mass vs. Volume graph</h2></div><div class="vis"><div class="gwrap">' + g + beaker + '</div></div></div>';
+}
+
+var MIS = [['disp','Displacement: didn’t do final − initial'],['lwh','L × W × H: added the sides or left one out'],['slot','Value in the wrong slot'],['opposite','Opposite operation (× vs ÷)'],['nohelp','Move that didn’t help'],['method','Lab: wrong volume method (floats / no flat sides)'],['ident','Lab: wrong material match'],['graph','Graph: wrong line, misread point or V ÷ m'],['showme','“Show me” used']];
 var TD = {title:'Density Calculations', name:'Density', fid:'density', stops:STOPS, gp:GP, levels:LEV, mis:MIS, sub:'D = m / V'};
 /* ---------- equation HTML (same as Solving for a Variable) ---------- */
 function roleOf(sym){ return /1$/.test(sym) ? 'stock' : /2$/.test(sym) ? 'diluted' : ''; }
@@ -1886,7 +2127,7 @@ function renderGuided(){
 function lvlName(id){ var L = TD.levels; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i].name; return ''; }
 function newPracProblem(){
   var pr = C.prac, idx = num(pr.count, pr.lvl); pr.count[pr.lvl] = idx + 1;
-  pr.b = newBoard('prac', gen(pr.lvl, idx)); pr.b.lvl = pr.lvl;
+  pr.b = pr.lvl === 'graph' ? genGraph(idx) : newBoard('prac', gen(pr.lvl, idx)); pr.b.lvl = pr.lvl;
 }
 function pracScore(b){
   var pr = C.prac, l = pr.lvl;
@@ -1907,16 +2148,17 @@ function renderPractice(){
     var en = UNLOCK || k === 0 || pr.done[list[k - 1].id] || pr.done[n.id];
     return '<button class="pill' + (k === li ? ' cur' : '') + (pr.done[n.id] ? ' done' : '') + '" data-act="plvl" data-arg="' + n.id + '"' + (en ? '' : ' disabled') + ' title="' + esc(n.name) + '">' + (pr.done[n.id] ? '✓' : 'L' + (k + 1)) + '</button>';
   }).join('') + '<span class="streak" aria-label="streak ' + sk + ' of 3">' + (pr.done[l] ? '✓ done' : 'Streak') + [0,1,2].map(function(i){ return '<span class="dot' + (i < sk ? ' on' : '') + '">' + (i < sk ? '✓' : '') + '</span>'; }).join('') + '</span></div>';
-  var story = '<div class="gray story"><div class="t">Level ' + (li + 1) + ' of ' + list.length + ' · ' + esc(lvlName(l)) + '</div>' + b.p.story + '</div>';
+  var gr = b.kind === 'graph';
+  var story = '<div class="gray story"><div class="t">Level ' + (li + 1) + ' of ' + list.length + ' · ' + esc(lvlName(l)) + '</div>' + (gr ? b.story : b.p.story) + '</div>';
   var next = '', allDone = cntDone(list, pr.done) === list.length;
-  if (b.phase === 'done'){
+  if (gr ? b.done : b.phase === 'done'){
     if (b.lvlDone && li < list.length - 1) next = '<button class="big green" data-act="pnext" data-arg="lvl">Next level ▶</button>';
     else if (b.lvlDone && allDone) next = '<button class="big green" data-act="card">🏆 See completion card</button>';
     else next = '<button class="big" data-act="pnext">Next problem ▶</button>';
     next = '<div class="nextrow">' + next + (allDone && !b.lvlDone ? '<button class="big ghost" data-act="card">🏆 Completion card</button>' : '') + '</div>';
   } else if (allDone) next = '<div class="nextrow"><button class="big ghost" data-act="card">🏆 Completion card</button></div>';
-  LEFT.innerHTML = pills + story + boardLeft(b) + next;
-  RIGHT.innerHTML = boardRight(b);
+  LEFT.innerHTML = pills + story + (gr ? graphLeft(b) : boardLeft(b)) + next;
+  RIGHT.innerHTML = gr ? graphRight(b) : boardRight(b);
 }
 async function showMe(b){
   C.mis.showme = (C.mis.showme || 0) + 1; b.shown = true; b.auto = true; b.autoOK = true;
@@ -2195,6 +2437,22 @@ var ACT = {
     if (a === 'lvl' && i < l.length - 1) pr.lvl = l[i + 1];
     newPracProblem(); save(); render();
     if (cntDone(TD.levels, pr.done) === l.length && !pr.cardShown){ pr.cardShown = 1; save(); openCard(); }
+  },
+  gdot:function(a){
+    var b = C.prac.b; if (C.tab !== 'prac' || !b || b.kind !== 'graph' || b.done) return;
+    var st = b.steps[b.si]; if (!st || !st.tap) return;
+    var ij = String(a).split(':'), s = b.subs[+ij[0]], p = s && gDots(s)[+ij[1]]; if (!p) return;
+    if (s.id === st.target){ b.sel = {V:p.V, m:p.m}; b.fb = null; gAdvance(b); }
+    else { gMiss(b); var X = gsub(st.target); b.fb = {ok:false, title:'Wrong line', why:'That dot is on the ' + s.f + ' line (' + GSTYLE[+ij[0]] + '). Check the key: ' + X.f + ' is the ' + GSTYLE[gKey(b, X)] + ' line.'}; }
+    save(); render();
+  },
+  gopt:function(a){
+    var b = C.prac.b; if (C.tab !== 'prac' || !b || b.kind !== 'graph' || b.done) return;
+    var st = b.steps[b.si], o = st && st.opts && st.opts[+a]; if (!o) return;
+    if (o.ok){ b.fb = null; gAdvance(b); }
+    else { if (b.wrong !== +a) gMiss(b); b.wrong = +a; b.fb = {ok:false, title:o.t, why:o.why}; }
+    save(); render();
+    if (b.done && b.lvlDone && cntDone(TD.levels, C.prac.done) === TD.levels.length && !C.prac.cardShown){ C.prac.cardShown = 1; save(); openCard(); }
   },
   card:function(){ C.prac.cardShown = 1; save(); openCard(); },
   cardcopy:function(){
