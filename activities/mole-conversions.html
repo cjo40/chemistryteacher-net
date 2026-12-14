@@ -251,6 +251,25 @@ sub,sup{font-size:.68em;line-height:0}
 #demoCard.compact .dfoot{font-size:12px}
 @keyframes dsPop{0%{transform:scale(.9)}60%{transform:scale(1.1)}100%{transform:scale(1.04)}}
 
+/* ---------- Score Card ---------- */
+.scTable{width:100%;border-collapse:collapse;font-size:14px}
+.scTable th{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:#5c6b8a;text-align:left;padding:6px 6px;border-bottom:2px solid #dee2e6}
+.scTable td{padding:8px 6px;border-bottom:1px solid #e9ecef;vertical-align:middle}
+.scTable td.num,.scTable th.num{text-align:center;white-space:nowrap}
+.scTable tr.cmp td{background:#ebfbee}
+.pgrid{display:flex;flex-wrap:wrap;gap:3px}
+.pc{width:24px;height:24px;border-radius:6px;background:#e9ecef;color:#868e96;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.pc.p1{background:#2b8a3e;color:#fff}
+.pc.p2{background:#fab005;color:#1f2a44}
+.pc.ps{background:#9775fa;color:#fff}
+.pc.pt{background:#ffe3e3;color:#c92a2a}
+.okTag{font-weight:800;color:#2b8a3e;white-space:nowrap}
+.scKey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#495057;margin-top:10px;align-items:center}
+.scKey .pc{width:18px;height:18px;font-size:10px;margin-right:4px;vertical-align:middle}
+.scSum{font-size:17px;font-weight:800;margin:0 0 8px}
+.scNote{font-size:13px;color:#495057;background:#fff9db;border:1px solid #ffe066;border-radius:8px;padding:7px 10px;margin-top:10px}
+.tbtn.score{background:#d3f9d8;color:#1b5e20}
+.tbtn.score:hover{background:#b2f2bb}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#212529;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;z-index:3000;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 </style>
@@ -268,6 +287,7 @@ sub,sup{font-size:.68em;line-height:0}
   <button class="tbtn" id="bClear" title="Clear all boxes from the work area">Clear</button>
   <button class="tbtn danger" id="bReset">Reset</button>
   <button class="tbtn dir" id="bDemo" title="Watch the directions animation again">▶ Directions</button>
+  <button class="tbtn score" id="bScore" title="See how you are doing on every section">📊 Score Card</button>
   <button class="tbtn" id="bHelp" title="Written directions and tips">?</button>
 </div>
 
@@ -671,8 +691,8 @@ function setStart(p){
 }
 function checkAnswer(){
   const P=S.prob, r=compute(), sb=startBox();
-  const fb=(ok,msg)=>{ S.feedback={ok,msg}; if(ok) S.solved[setKey()].add(P.i); render(); };
-  if(!sb) return fb(false,'Add the starting amount first (use <b>+ Starting Amount</b>).');
+  const fb=(ok,msg)=>{ S.feedback={ok,msg}; if(ok) S.solved[setKey()].add(P.i); scoreCheck(ok); render(); };
+  if(!sb){ S.feedback={ok:false,msg:'Add the starting amount first (use <b>+ Starting Amount</b>).'}; render(); return; }
   if(!approx(sb.n.v,P.v,1e-6) || key(sb.n)!==key(P.p.s)) return fb(false,`Your starting amount should be <b>${P.html} ${unitHTML(P.p.s.u,P.p.s.s)}</b> (from the problem).`);
   const tk=key(P.p.t);
   if(!unitsMatch(r,tk)) return fb(false,`Units aren't right yet. You have <b>${resUnitsHTML(r)}</b> but need <b>${unitHTML(P.p.t.u,P.p.t.s)}</b>. Flip a box or add another conversion factor.`);
@@ -1090,7 +1110,7 @@ function nextProblem(){
   if(!S.solved[setKey()].has(P.i)){ toast('Get the right answer first — then you can go on.'); return; }
   if(P.i===list.length-1){
     modal('🎉 All done!',`<p style="font-size:17px">You finished all ${list.length} ${SET_NAMES[S.moleSet]} problems!</p>`,
-      [{label:'Stay here'},{label:'Start over at Problem 1',cls:'primary',onClick:()=>{ S.solved[setKey()]=new Set(); S.factors=[]; loadProblem(0); render(); }}]);
+      [{label:'📊 Score Card',onClick:()=>{ setTimeout(openScores,0); }},{label:'Stay here'},{label:'Start over at Problem 1',cls:'primary',onClick:()=>{ S.solved[setKey()]=new Set(); S.factors=[]; loadProblem(0); render(); }}]);
     return;
   }
   S.factors=[]; loadProblem(P.i+1); render();
@@ -1151,10 +1171,68 @@ function openHelp(){
     <li><span class="secTitle">Drag Down Conversion Factors</span><br>Drag a factor from the bar <b>down into the Chain</b>, next to the START box. It becomes a fraction.</li>
     <li><span class="secTitle">Click to Flip</span><br>Click a fraction to flip it upside down. Put the unit you want to <b>get rid of on the bottom</b> so it cancels with the same unit on top. Canceled units get a <span style="color:#e03131;font-weight:700">red line</span>.</li></ol>
     <p><b>Done when:</b> the only unit left in the <b>Answer</b> box is the unit you want (it turns green). In Guided mode click <b>✔ Check Answer</b>. Stuck? <b>💡 Show Solution</b>.</p>
+    <p><b>📊 Score Card</b> shows how many problems you've solved in every section (and which ones were right on the first try). Show it to your teacher when you finish a section.</p>
     <p class="hint" style="font-size:14px">Need metric or English unit conversions (km, ft, gal)? They're in the <a href="/dimensional-analysis" target="_top">Dimensional Analysis Lab</a>.</p>
     <p class="hint" style="font-size:14px">More tips: Weird units like (g H<sub>2</sub>O)²/mol mean a box is flipped the wrong way. Capital letters matter in formulas: <b>Co</b> is cobalt but <b>CO</b> is carbon monoxide. Drag boxes to reorder them, into the striped Parking area (not counted), or back up to the bar to delete them. You can type a unit that isn't in the list, but then you type the numbers and the sim can't check it. Use the 🧪 Periodic Table to check molar masses.</p>`,
     [{label:'▶ Watch Directions',onClick:()=>{ setTimeout(runDemo,50); }},{label:'Got it',cls:'primary'}]);
 }
+/* =====================================================================
+   SCORE CARD — Guided progress for every section, saved in this browser
+   ===================================================================== */
+const SCORE_KEY='moleConversionLab.scores.v1';
+const SETS=['mole2','mole3','mole4','moleMix'];
+let SC=null, storageOK=true;
+function blankScores(){ const o={}; SETS.forEach(k=>o[k]={}); return o; }
+function loadScores(){
+  if(SC) return SC;
+  let o=null; try{ const r=localStorage.getItem(SCORE_KEY); o=r?JSON.parse(r):null; }catch(e){ storageOK=false; }
+  SC=blankScores(); if(o&&typeof o==='object') SETS.forEach(k=>{ if(o[k]&&typeof o[k]==='object') SC[k]=o[k]; });
+  return SC;
+}
+function saveScores(){ try{ localStorage.setItem(SCORE_KEY,JSON.stringify(SC)); }catch(e){ storageOK=false; } }
+function rec(set,i){ const s=loadScores(); return s[set][i]||(s[set][i]={t:0,sol:false,done:false,first:false}); }
+/* called by Check Answer in Guided mode */
+function scoreCheck(ok){
+  if(DEMO.on||S.style!=='guided') return;
+  const r=rec(setKey(),S.prob.i); if(r.done) return;
+  r.t++;
+  if(ok){ r.done=true; r.first=(r.t===1&&!r.sol); r.at=Date.now(); }
+  saveScores();
+}
+function scoreSolution(){
+  if(DEMO.on||S.style!=='guided') return;
+  const r=rec(setKey(),S.prob.i); if(r.done||r.sol) return;
+  r.sol=true; saveScores();
+}
+function sectionStats(k){
+  const recs=loadScores()[k], n=PROBS[k].length; let done=0,first=0,sol=0,tries=0;
+  PROBS[k].forEach((_,i)=>{ const r=recs[i]; if(!r) return; if(r.done){ done++; if(r.first) first++; else if(r.sol) sol++; else tries++; } });
+  return {n,done,first,sol,tries};
+}
+function openScores(){
+  const s=loadScores(); let armed=false;
+  let complete=0;
+  const rows=SETS.map(k=>{
+    const st=sectionStats(k), recs=s[k]; if(st.done===st.n) complete++;
+    const cells=PROBS[k].map((_,i)=>{ const r=recs[i]; let c='pc', tip='not done yet';
+      if(r&&r.done){ if(r.first){ c+=' p1'; tip='correct on the 1st try'; } else if(r.sol){ c+=' ps'; tip='solved after Show Solution'; } else { c+=' p2'; tip='solved, took more than one try'; } }
+      else if(r&&(r.t||r.sol)){ c+=' pt'; tip='started, not solved yet'; }
+      return `<span class="${c}" title="Problem ${i+1}: ${tip}">${i+1}</span>`; }).join('');
+    const status=st.done===st.n?'<span class="okTag">✅ Complete</span>':st.done?'In progress':'<span style="color:#adb5bd">Not started</span>';
+    return `<tr class="${st.done===st.n?'cmp':''}"><td><b>${SET_NAMES[k]}</b></td><td><div class="pgrid">${cells}</div></td><td class="num"><b>${st.done}</b> / ${st.n}</td><td class="num">${st.first}</td><td class="num">${st.sol}</td><td>${status}</td></tr>`;
+  }).join('');
+  const body=`<div class="scSum">Sections complete: ${complete} of ${SETS.length}</div>
+    <table class="scTable"><tr><th>Section</th><th>Problems</th><th class="num">Solved</th><th class="num">1st try</th><th class="num">Used solution</th><th>Status</th></tr>${rows}</table>
+    <div class="scKey"><span><span class="pc p1">✓</span>Correct on 1st try</span><span><span class="pc p2">✓</span>Solved, more tries</span><span><span class="pc ps">✓</span>Solved after 💡 Show Solution</span><span><span class="pc pt">•</span>Started</span><span><span class="pc">#</span>Not done</span></div>
+    <div class="scNote">✍️ Finished a section your teacher assigned? Show this Score Card to your teacher to get it signed on your worksheet.</div>
+    <p class="hint" style="margin-bottom:0">${storageOK?'Saved in this browser on this device. Only Guided problems count.':'This browser is blocking storage — scores last only until the page is closed.'}</p>`;
+  const ov=modal('📊 Score Card',body,[
+    {label:'Clear all scores',cls:'danger',onClick:o=>{ const b=o.querySelector('.mbtn.danger'); if(!armed){ armed=true; b.textContent='Tap again to erase every score'; return false; }
+      SC=blankScores(); saveScores(); SETS.forEach(k=>S.solved[k]=new Set()); render(); setTimeout(openScores,0); toast('All scores cleared.'); }},
+    {label:'Close',cls:'primary'}],{wide:true});
+  return ov;
+}
+
 let toastT=null;
 function toast(msg){ if(DEMO.on) return; const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),3200); }
 
@@ -1454,7 +1532,7 @@ document.addEventListener('click',e=>{
     case 'pNext': case 'aNext': nextProblem(); break;
     case 'pReset': loadProblem(S.prob.i); render(); break;
     case 'bCheck': checkAnswer(); break;
-    case 'bSol': S.showSol=!S.showSol; render(); break;
+    case 'bSol': S.showSol=!S.showSol; if(S.showSol) scoreSolution(); render(); break;
     case 'fTarget': openTarget(); break;
     case 'fEq': openEquation(); break;
   }
@@ -1473,18 +1551,20 @@ $('#bStart').onclick=()=>{ S.style==='guided'?addProblemStart():openStart(); };
 $('#bFactor').onclick=openFactor;
 $('#bPT').onclick=openPT;
 $('#bHelp').onclick=openHelp;
+$('#bScore').onclick=openScores;
 $('#bDemo').onclick=runDemo;
 $('#bClear').onclick=()=>{ if(!hasWork()) return; confirmModal('Clear all boxes from the work area? (Your conversion factors stay.)',()=>{ clearWork(); touch(); render(); }); };
 $('#bClearF').onclick=()=>{ if(!S.factors.length) return; confirmModal('Delete all conversion factors from the bar?',()=>{ S.factors=[]; render(); }); };
 $('#bReset').onclick=()=>confirmModal('Reset everything (work area, conversion factors, target, equation)?',()=>{ S.factors=[]; S.target=null; S.equation=null; if(S.style==='guided') loadProblem(S.pi[setKey()]); else clearWork(); S.feedback=null; render(); });
 
-/* init */
-loadProblem(0);
+/* init — restore saved progress: green dots, and each set opens at its first unsolved problem */
+(function(){ const s=loadScores(); SETS.forEach(k=>{ PROBS[k].forEach((_,i)=>{ if(s[k][i]&&s[k][i].done) S.solved[k].add(i); }); const f=PROBS[k].findIndex((_,i)=>!S.solved[k].has(i)); S.pi[k]=f<0?0:f; }); })();
+loadProblem(S.pi[S.moleSet]);
 render();
 setTimeout(runDemo,700);   /* play the Directions animation when the page opens */
 
 /* expose for testing */
-window.__MOLE={S,parseNum,fmtSig,checkFactor,compute,molarMass,parseEquation,PROBS,correctValue,loadProblem,render,setStart,addFactor,boxFromFactor,U,checkAnswer,EL_SYM,EL_MASS,EL_NAME};
+window.__MOLE={openScores,loadScores,SCORE_KEY,S,parseNum,fmtSig,checkFactor,compute,molarMass,parseEquation,PROBS,correctValue,loadProblem,render,setStart,addFactor,boxFromFactor,U,checkAnswer,EL_SYM,EL_MASS,EL_NAME};
 })();
 </script>
 </body>
