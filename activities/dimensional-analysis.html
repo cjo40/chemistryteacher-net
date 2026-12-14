@@ -182,16 +182,6 @@ sub,sup{font-size:.68em;line-height:0}
 .fmsg.ok{background:#d3f9d8;color:#2b8a3e}
 .fmsg.err{background:#ffe3e3;color:#c92a2a}
 
-/* periodic table */
-.ptInfo{font-size:16px;min-height:28px;margin-bottom:8px}
-.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px}
-.pt .c{border-radius:4px;padding:2px 1px;text-align:center;font-size:10px;line-height:1.15;cursor:pointer;border:1px solid rgba(0,0,0,.08)}
-.pt .c b{display:block;font-size:14px}
-.pt .c:hover{outline:2px solid var(--blue)}
-.pt .s{background:#ffe8cc}.pt .p{background:#d0ebff}.pt .d{background:#fff3bf}.pt .f{background:#e5dbff}
-.pt .gap{grid-column:1/-1;height:8px}
-.pt .mk{font-size:10px;color:#868e96;display:flex;align-items:center;justify-content:center;background:#f1f3f5;border-radius:4px}
-
 /* step badges */
 .sn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#fcc419;color:#1f2a44;font-size:10.5px;font-weight:900;margin-right:4px;vertical-align:1px}
 .tbtn.dir{background:#fcc419;color:#1f2a44}
@@ -259,13 +249,10 @@ sub,sup{font-size:.68em;line-height:0}
 
 <div id="top">
   <h1>⚗️ Dimensional Analysis Lab</h1>
-  <div class="toggle" id="tgMode"><span class="opt" data-v="unit">Unit Conversion</span><div class="sw"><div class="knob"></div></div><span class="opt" data-v="mole">Mole Conversion</span></div>
   <div class="toggle" id="tgStyle"><span class="opt" data-v="guided">Guided</span><div class="sw"><div class="knob"></div></div><span class="opt" data-v="free">Free Form</span></div>
-  <div class="seg" id="segSet"><button data-set="mole2">2 Fraction</button><button data-set="mole3">3 Fraction</button><button data-set="mole4">Stoichiometry (4 Fraction)</button><button data-set="moleMix">Mix 2 &amp; 3</button></div>
   <div class="spacer"></div>
   <button class="tbtn alt" id="bStart" title="Step 1: put the starting amount in the work area"><span class="sn">1</span>+ Starting Amount</button>
   <button class="tbtn alt" id="bFactor" title="Step 2: make a conversion factor (like 1 km = 1000 m)"><span class="sn">2</span>+ Conversion Factor</button>
-  <button class="tbtn" id="bPT">🧪 Periodic Table</button>
   <button class="tbtn" id="bClear" title="Clear all boxes from the work area">Clear</button>
   <button class="tbtn danger" id="bReset">Reset</button>
   <button class="tbtn dir" id="bDemo" title="Watch the directions animation again">▶ Directions</button>
@@ -322,12 +309,6 @@ const UNIT_MENU = {
     ['Mass',['kg','hg','dag','g','dg','cg','mg','µg','ng','oz','lb']],
     ['Volume',['kL','hL','daL','L','dL','cL','mL','µL','nL','fl oz','cup','pt','qt','gal']],
     ['Time',['ks','hs','das','s','ds','cs','ms','µs','ns','min','hr','day','week','year']]
-  ],
-  mole: [
-    ['Mass',['g','kg','mg']],
-    ['Moles',['mol']],
-    ['Particles',['atoms','molecules','formula units']],
-    ['Gas volume (STP)',['L','mL']]
   ]
 };
 
@@ -468,57 +449,8 @@ unit: [
  {q:'A board is {v} feet (ft) long. How long is it in centimeters (cm)?', s:{u:'ft'}, t:{u:'cm'}, rand:[1,50,3], steps:[[12,'in','',1,'ft',''],[2.54,'cm','',1,'in','']]},
  {q:'How many seconds (s) are in {v} years (year)? Use 365 days in a year.', s:{u:'year'}, t:{u:'s'}, rand:[1,20,3], steps:[[365,'day','',1,'year',''],[24,'hr','',1,'day',''],[60,'min','',1,'hr',''],[60,'s','',1,'min','']]},
  {q:'A road is {v} miles (mi) long. How many millimeters (mm) is that?', s:{u:'mi'}, t:{u:'mm'}, rand:[0.1,10,3], steps:[[1.609,'km','',1,'mi',''],[1000,'m','',1,'km',''],[1000,'mm','',1,'m','']]}
-],
-mole2: [
- {q:'How many moles of water are in {v} g of H<sub>2</sub>O?', s:{u:'g',s:'H2O'}, t:{u:'mol',s:'H2O'}, fixed:'36.0', steps:[[1,'mol','H2O',mm('H2O'),'g','H2O']]},
- {q:'What is the mass in grams of {v} mol of sodium chloride (NaCl)?', s:{u:'mol',s:'NaCl'}, t:{u:'g',s:'NaCl'}, fixed:'2.50', steps:[[mm('NaCl'),'g','NaCl',1,'mol','NaCl']]},
- {q:'How many atoms are in {v} mol of copper (Cu)?', s:{u:'mol',s:'Cu'}, t:{u:'atoms',s:'Cu'}, fixed:'1.50', steps:[[NA,'atoms','Cu',1,'mol','Cu']]},
- {q:'What is the mass in grams of {v} mol of methane (CH<sub>4</sub>)?', s:{u:'mol',s:'CH4'}, t:{u:'g',s:'CH4'}, rand:[0.5,10,3], steps:[[mm('CH4'),'g','CH4',1,'mol','CH4']]},
- {q:'How many moles are in {v} molecules of CO<sub>2</sub>?', s:{u:'molecules',s:'CO2'}, t:{u:'mol',s:'CO2'}, rand:[1e22,9e24,3], steps:[[1,'mol','CO2',NA,'molecules','CO2']]},
- {q:'How many molecules are in {v} mol of H<sub>2</sub>O?', s:{u:'mol',s:'H2O'}, t:{u:'molecules',s:'H2O'}, rand:[0.1,5,3], steps:[[NA,'molecules','H2O',1,'mol','H2O']]},
- {q:'What volume (L) does {v} mol of O<sub>2</sub> gas take up at STP?', s:{u:'mol',s:'O2'}, t:{u:'L',s:'O2'}, rand:[0.5,10,3], steps:[[VSTP,'L','O2',1,'mol','O2']]},
- {q:'How many moles are in {v} L of N<sub>2</sub> gas at STP?', s:{u:'L',s:'N2'}, t:{u:'mol',s:'N2'}, rand:[1,100,3], steps:[[1,'mol','N2',VSTP,'L','N2']]},
- {q:'How many moles are in {v} g of carbon dioxide (CO<sub>2</sub>)?', s:{u:'g',s:'CO2'}, t:{u:'mol',s:'CO2'}, rand:[5,200,3], steps:[[1,'mol','CO2',mm('CO2'),'g','CO2']]},
- {q:'What volume (L) does {v} mol of helium (He) gas take up at STP?', s:{u:'mol',s:'He'}, t:{u:'L',s:'He'}, rand:[0.1,5,3], steps:[[VSTP,'L','He',1,'mol','He']]}
-],
-mole3: [
- {q:'How many molecules are in {v} g of H<sub>2</sub>O?', s:{u:'g',s:'H2O'}, t:{u:'molecules',s:'H2O'}, fixed:'36.0', steps:[[1,'mol','H2O',mm('H2O'),'g','H2O'],[NA,'molecules','H2O',1,'mol','H2O']]},
- {q:'What is the mass in grams of {v} atoms of iron (Fe)?', s:{u:'atoms',s:'Fe'}, t:{u:'g',s:'Fe'}, fixed:'3.01e23', steps:[[1,'mol','Fe',NA,'atoms','Fe'],[mm('Fe'),'g','Fe',1,'mol','Fe']]},
- {q:'What is the mass in grams of {v} L of O<sub>2</sub> gas at STP?', s:{u:'L',s:'O2'}, t:{u:'g',s:'O2'}, fixed:'11.2', steps:[[1,'mol','O2',VSTP,'L','O2'],[mm('O2'),'g','O2',1,'mol','O2']]},
- {q:'How many atoms are in {v} g of iron (Fe)?', s:{u:'g',s:'Fe'}, t:{u:'atoms',s:'Fe'}, rand:[1,100,3], steps:[[1,'mol','Fe',mm('Fe'),'g','Fe'],[NA,'atoms','Fe',1,'mol','Fe']]},
- {q:'What is the mass in grams of {v} L of CH<sub>4</sub> gas at STP?', s:{u:'L',s:'CH4'}, t:{u:'g',s:'CH4'}, rand:[1,50,3], steps:[[1,'mol','CH4',VSTP,'L','CH4'],[mm('CH4'),'g','CH4',1,'mol','CH4']]},
- {q:'What is the mass in grams of {v} molecules of ammonia (NH<sub>3</sub>)?', s:{u:'molecules',s:'NH3'}, t:{u:'g',s:'NH3'}, rand:[1e22,9e24,3], steps:[[1,'mol','NH3',NA,'molecules','NH3'],[mm('NH3'),'g','NH3',1,'mol','NH3']]},
- {q:'What volume (L) at STP does {v} g of CO<sub>2</sub> gas take up?', s:{u:'g',s:'CO2'}, t:{u:'L',s:'CO2'}, rand:[5,200,3], steps:[[1,'mol','CO2',mm('CO2'),'g','CO2'],[VSTP,'L','CO2',1,'mol','CO2']]},
- {q:'How many molecules are in {v} L of N<sub>2</sub> gas at STP?', s:{u:'L',s:'N2'}, t:{u:'molecules',s:'N2'}, rand:[1,100,3], steps:[[1,'mol','N2',VSTP,'L','N2'],[NA,'molecules','N2',1,'mol','N2']]},
- {q:'How many formula units are in {v} g of sodium chloride (NaCl)?', s:{u:'g',s:'NaCl'}, t:{u:'formula units',s:'NaCl'}, rand:[1,100,3], steps:[[1,'mol','NaCl',mm('NaCl'),'g','NaCl'],[NA,'formula units','NaCl',1,'mol','NaCl']]},
- {q:'What volume (L) at STP do {v} atoms of helium (He) take up?', s:{u:'atoms',s:'He'}, t:{u:'L',s:'He'}, rand:[1e22,9e24,3], steps:[[1,'mol','He',NA,'atoms','He'],[VSTP,'L','He',1,'mol','He']]}
-],
-mole4: [
- {q:'How many grams of H<sub>2</sub>O are made from {v} g of H<sub>2</sub>?', eq:'2 H2 + O2 -> 2 H2O', s:{u:'g',s:'H2'}, t:{u:'g',s:'H2O'}, fixed:'4.00', steps:[[1,'mol','H2',mm('H2'),'g','H2'],[2,'mol','H2O',2,'mol','H2'],[mm('H2O'),'g','H2O',1,'mol','H2O']]},
- {q:'How many grams of NH<sub>3</sub> are made from {v} g of N<sub>2</sub>?', eq:'N2 + 3 H2 -> 2 NH3', s:{u:'g',s:'N2'}, t:{u:'g',s:'NH3'}, fixed:'28.0', steps:[[1,'mol','N2',mm('N2'),'g','N2'],[2,'mol','NH3',1,'mol','N2'],[mm('NH3'),'g','NH3',1,'mol','NH3']]},
- {q:'How many grams of O<sub>2</sub> are produced from {v} g of KClO<sub>3</sub>?', eq:'2 KClO3 -> 2 KCl + 3 O2', s:{u:'g',s:'KClO3'}, t:{u:'g',s:'O2'}, fixed:'24.5', steps:[[1,'mol','KClO3',mm('KClO3'),'g','KClO3'],[3,'mol','O2',2,'mol','KClO3'],[mm('O2'),'g','O2',1,'mol','O2']]},
- {q:'How many grams of CO<sub>2</sub> are made when {v} g of CH<sub>4</sub> burns?', eq:'CH4 + 2 O2 -> CO2 + 2 H2O', s:{u:'g',s:'CH4'}, t:{u:'g',s:'CO2'}, rand:[1,100,3], steps:[[1,'mol','CH4',mm('CH4'),'g','CH4'],[1,'mol','CO2',1,'mol','CH4'],[mm('CO2'),'g','CO2',1,'mol','CO2']]},
- {q:'How many grams of Al<sub>2</sub>O<sub>3</sub> form from {v} g of Al?', eq:'4 Al + 3 O2 -> 2 Al2O3', s:{u:'g',s:'Al'}, t:{u:'g',s:'Al2O3'}, rand:[1,100,3], steps:[[1,'mol','Al',mm('Al'),'g','Al'],[2,'mol','Al2O3',4,'mol','Al'],[mm('Al2O3'),'g','Al2O3',1,'mol','Al2O3']]},
- {q:'How many grams of H<sub>2</sub>O form when {v} L of O<sub>2</sub> (at STP) react?', eq:'C3H8 + 5 O2 -> 3 CO2 + 4 H2O', s:{u:'L',s:'O2'}, t:{u:'g',s:'H2O'}, rand:[1,100,3], steps:[[1,'mol','O2',VSTP,'L','O2'],[4,'mol','H2O',5,'mol','O2'],[mm('H2O'),'g','H2O',1,'mol','H2O']]},
- {q:'How many grams of Fe are produced from {v} molecules of CO?', eq:'Fe2O3 + 3 CO -> 2 Fe + 3 CO2', s:{u:'molecules',s:'CO'}, t:{u:'g',s:'Fe'}, rand:[1e22,9e24,3], steps:[[1,'mol','CO',NA,'molecules','CO'],[2,'mol','Fe',3,'mol','CO'],[mm('Fe'),'g','Fe',1,'mol','Fe']]},
- {q:'How many grams of MgO form when {v} g of Mg burns?', eq:'2 Mg + O2 -> 2 MgO', s:{u:'g',s:'Mg'}, t:{u:'g',s:'MgO'}, rand:[1,50,3], steps:[[1,'mol','Mg',mm('Mg'),'g','Mg'],[2,'mol','MgO',2,'mol','Mg'],[mm('MgO'),'g','MgO',1,'mol','MgO']]},
- {q:'How many grams of NaCl form from {v} g of Na?', eq:'2 Na + Cl2 -> 2 NaCl', s:{u:'g',s:'Na'}, t:{u:'g',s:'NaCl'}, rand:[1,50,3], steps:[[1,'mol','Na',mm('Na'),'g','Na'],[2,'mol','NaCl',2,'mol','Na'],[mm('NaCl'),'g','NaCl',1,'mol','NaCl']]},
- {q:'What volume (L) of CO<sub>2</sub> at STP is made from {v} g of glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)?', eq:'C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O', s:{u:'g',s:'C6H12O6'}, t:{u:'L',s:'CO2'}, rand:[5,200,3], steps:[[1,'mol','C6H12O6',mm('C6H12O6'),'g','C6H12O6'],[6,'mol','CO2',1,'mol','C6H12O6'],[VSTP,'L','CO2',1,'mol','CO2']]}
-],
-moleMix: [
- {q:'How many moles of water are in {v} g of H<sub>2</sub>O?', s:{u:'g',s:'H2O'}, t:{u:'mol',s:'H2O'}, fixed:'54.0', steps:[[1,'mol','H2O',mm('H2O'),'g','H2O']]},
- {q:'How many molecules are in {v} g of CO<sub>2</sub>?', s:{u:'g',s:'CO2'}, t:{u:'molecules',s:'CO2'}, fixed:'22.0', steps:[[1,'mol','CO2',mm('CO2'),'g','CO2'],[NA,'molecules','CO2',1,'mol','CO2']]},
- {q:'What volume (L) does {v} mol of N<sub>2</sub> gas take up at STP?', s:{u:'mol',s:'N2'}, t:{u:'L',s:'N2'}, fixed:'1.25', steps:[[VSTP,'L','N2',1,'mol','N2']]},
- {q:'How many molecules are in {v} L of O<sub>2</sub> gas at STP?', s:{u:'L',s:'O2'}, t:{u:'molecules',s:'O2'}, rand:[1,100,3], steps:[[1,'mol','O2',VSTP,'L','O2'],[NA,'molecules','O2',1,'mol','O2']]},
- {q:'How many moles are in {v} g of sodium chloride (NaCl)?', s:{u:'g',s:'NaCl'}, t:{u:'mol',s:'NaCl'}, rand:[5,200,3], steps:[[1,'mol','NaCl',mm('NaCl'),'g','NaCl']]},
- {q:'How many atoms are in {v} g of copper (Cu)?', s:{u:'g',s:'Cu'}, t:{u:'atoms',s:'Cu'}, rand:[1,100,3], steps:[[1,'mol','Cu',mm('Cu'),'g','Cu'],[NA,'atoms','Cu',1,'mol','Cu']]},
- {q:'How many moles are in {v} atoms of iron (Fe)?', s:{u:'atoms',s:'Fe'}, t:{u:'mol',s:'Fe'}, rand:[1e22,9e24,3], steps:[[1,'mol','Fe',NA,'atoms','Fe']]},
- {q:'What is the mass in grams of {v} L of NH<sub>3</sub> gas at STP?', s:{u:'L',s:'NH3'}, t:{u:'g',s:'NH3'}, rand:[1,50,3], steps:[[1,'mol','NH3',VSTP,'L','NH3'],[mm('NH3'),'g','NH3',1,'mol','NH3']]},
- {q:'What is the mass in grams of {v} mol of glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)?', s:{u:'mol',s:'C6H12O6'}, t:{u:'g',s:'C6H12O6'}, rand:[0.1,5,3], steps:[[mm('C6H12O6'),'g','C6H12O6',1,'mol','C6H12O6']]},
- {q:'What volume (L) at STP do {v} molecules of CH<sub>4</sub> take up?', s:{u:'molecules',s:'CH4'}, t:{u:'L',s:'CH4'}, rand:[1e22,9e24,3], steps:[[1,'mol','CH4',NA,'molecules','CH4'],[VSTP,'L','CH4',1,'mol','CH4']]}
 ]};
-const SET_NAMES={mole2:'2 Fraction',mole3:'3 Fraction',mole4:'Stoichiometry (4 Fraction)',moleMix:'Mix of 2 & 3 Fraction'};
-function setKey(){ return S.mode==='unit'?'unit':S.moleSet; }
+function setKey(){ return 'unit'; }
 const NO_GUIDED_PREFIX=new Set(['dm','dg','dL','ds','dam','dag','daL','das']);
 function menu(){ const g=S.style==='guided'; return UNIT_MENU[S.mode].map(([n,us])=>[n,g?us.filter(u=>!NO_GUIDED_PREFIX.has(u)):us]); }
 
@@ -528,8 +460,8 @@ function menu(){ const g=S.style==='guided'; return UNIT_MENU[S.mode].map(([n,us
 const S = {
   mode:'unit', style:'guided', sig:false,
   factors:[], boxes:{}, chain:[], loose:[], nextId:1,
-  pi:{unit:0,mole2:0,mole3:0,mole4:0,moleMix:0}, prob:null, moleSet:'mole2',
-  solved:{unit:new Set(),mole2:new Set(),mole3:new Set(),mole4:new Set(),moleMix:new Set()},
+  pi:{unit:0}, prob:null,
+  solved:{unit:new Set()},
   showSol:false, feedback:null, studentAnswer:'',
   target:null, equation:null, prevCanceled:new Set()
 };
@@ -684,11 +616,7 @@ function boxHTML(b,canceled,prev,extra){
 function setToggle(el,rightOn){ el.classList.toggle('right',rightOn); const o=el.querySelectorAll('.opt'); o[0].classList.toggle('on',!rightOn); o[1].classList.toggle('on',rightOn); }
 
 function renderTop(){
-  setToggle($('#tgMode'),S.mode==='mole');
   setToggle($('#tgStyle'),S.style==='free');
-  $('#bPT').style.display=S.mode==='mole'?'':'none';
-  $('#segSet').style.display=(S.mode==='mole'&&S.style==='guided')?'':'none';
-  document.querySelectorAll('#segSet button').forEach(b=>b.classList.toggle('on',b.dataset.set===S.moleSet));
 }
 function factorText(f){ return `${f.a.html} ${unitHTML(f.a.u,f.a.s)} <span class="eq">=</span> ${f.b.html} ${unitHTML(f.b.u,f.b.s)}`; }
 function renderFactors(){
@@ -702,7 +630,7 @@ function renderBanner(){
     const P=S.prob, list=PROBS[setKey()], sv=S.solved[setKey()];
     const done=sv.has(P.i), last=P.i===list.length-1;
     const dots=list.map((_,i)=>`<span class="pdot ${i<P.i||sv.has(i)?'done':''} ${i===P.i?'cur':''}"></span>`).join('');
-    el.innerHTML=`<div class="row"><b style="font-size:17px">${S.mode==='unit'?'Unit Conversion':'Mole Conversion: '+SET_NAMES[S.moleSet]} — Problem ${P.i+1} of ${list.length}</b>
+    el.innerHTML=`<div class="row"><b style="font-size:17px">Unit Conversion — Problem ${P.i+1} of ${list.length}</b>
       <span class="pdots" title="Progress">${dots}</span>
       <button class="bbtn" id="pReset" title="${P.p.fixed?'Clear the work area':'Clear the work area and get a new number'}">↺ ${P.p.fixed?'Reset problem':'Reset / new number'}</button>
       <span class="spacer"></span>
@@ -1066,7 +994,7 @@ function nextProblem(){
   const P=S.prob, list=PROBS[setKey()];
   if(!S.solved[setKey()].has(P.i)){ toast('Get the right answer first — then you can go on.'); return; }
   if(P.i===list.length-1){
-    modal('🎉 All done!',`<p style="font-size:17px">You finished all ${list.length} ${S.mode==='unit'?'Unit Conversion':SET_NAMES[S.moleSet]} problems!</p>`,
+    modal('🎉 All done!',`<p style="font-size:17px">You finished all ${list.length} Unit Conversion problems!</p>`,
       [{label:'Stay here'},{label:'Start over at Problem 1',cls:'primary',onClick:()=>{ S.solved[setKey()]=new Set(); S.factors=[]; loadProblem(0); render(); }}]);
     return;
   }
@@ -1097,29 +1025,6 @@ function openEquation(){
   const upd=()=>{ const e=parseEquation(ov.querySelector('#eqIn').value); ov.querySelector('#eqPrev').innerHTML=e.err?'<span style="color:#868e96">'+(ov.querySelector('#eqIn').value?e.err:'')+'</span>':eqHTML(e)+' ✓'; };
   ov.addEventListener('input',upd); upd();
 }
-function elPos(z){
-  if(z===1) return [1,1]; if(z===2) return [1,18];
-  if(z<=10) return [2, z<=4?z-2:z+8];
-  if(z<=18) return [3, z<=12?z-10:z];
-  if(z<=36) return [4,z-18];
-  if(z<=54) return [5,z-36];
-  if(z<=56) return [6,z-54];
-  if(z<=71) return [9,z-54];
-  if(z<=86) return [6,z-68];
-  if(z<=88) return [7,z-86];
-  if(z<=103) return [10,z-86];
-  return [7,z-100];
-}
-function openPT(){
-  let cells='';
-  for(let z=1;z<=118;z++){
-    const [r,c]=elPos(z); const blk=(r>=9)?'f':(c<=2||z===2)?'s':(c>=13)?'p':'d';
-    cells+=`<div class="c ${blk}" data-z="${z}" style="grid-row:${r};grid-column:${c}"><b>${EL_SYM[z-1]}</b>${massStr(z)}</div>`;
-  }
-  cells+=`<div class="mk" style="grid-row:6;grid-column:3">57–71</div><div class="mk" style="grid-row:7;grid-column:3">89–103</div><div style="grid-row:8;grid-column:1/-1;height:8px"></div>`;
-  const ov=modal('🧪 Periodic Table — atomic masses (g/mol)',`<div class="ptInfo" id="ptInfo">Click an element. Molar mass of a compound = sum of (atomic mass × number of atoms).</div><div class="pt">${cells}</div>`,[{label:'Close',cls:'primary'}],{wide:true});
-  ov.querySelectorAll('.pt .c').forEach(c=>c.onclick=()=>{ const z=+c.dataset.z; ov.querySelector('#ptInfo').innerHTML=`<b>${EL_SYM[z-1]}</b> — ${EL_NAME[z-1]} · atomic number ${z} · <b>${massStr(z)} g/mol</b>`; });
-}
 function openHelp(){
   modal('Directions',`<p style="margin-top:0">Every problem uses the same <b>4 steps</b>:</p>
     <ol class="helpList">
@@ -1128,6 +1033,7 @@ function openHelp(){
     <li><span class="secTitle">Drag Down Conversion Factors</span><br>Drag a factor from the bar <b>down into the Chain</b>, next to the START box. It becomes a fraction.</li>
     <li><span class="secTitle">Click to Flip</span><br>Click a fraction to flip it upside down. Put the unit you want to <b>get rid of on the bottom</b> so it cancels with the same unit on top. Canceled units get a <span style="color:#e03131;font-weight:700">red line</span>.</li></ol>
     <p><b>Done when:</b> the only unit left in the <b>Answer</b> box is the unit you want (it turns green). In Guided mode click <b>✔ Check Answer</b>. Stuck? <b>💡 Show Solution</b>.</p>
+    <p class="hint" style="font-size:14px">Looking for moles, particles and grams? They're in the <a href="/mole-conversions" target="_top">Mole Conversion Lab</a>.</p>
     <p class="hint" style="font-size:14px">More tips: Weird units like km²/m mean a box is flipped the wrong way. Drag boxes to reorder them, into the striped Parking area (not counted), or back up to the bar to delete them. You can type a unit that isn't in the list, but then you type the numbers and the sim can't check it.${S.mode==='mole'?' Use the 🧪 Periodic Table to check molar masses.':''}</p>`,
     [{label:'▶ Watch Directions',onClick:()=>{ setTimeout(runDemo,50); }},{label:'Got it',cls:'primary'}]);
 }
@@ -1210,11 +1116,12 @@ async function dPickItem(inp,u){
 function dStep(i,foot){
   const c=DEMO.els.card;
   c.querySelectorAll('.ds').forEach((d,j)=>{ d.classList.toggle('cur',j===i); d.classList.toggle('done',j<i); });
-  c.querySelector('.dfoot').innerHTML=foot||'';
+  c.querySelector('.dfoot').innerHTML=foot||''; keepCardOn();
 }
-function dFoot(t){ DEMO.els.card.querySelector('.dfoot').innerHTML=t; }
+function dFoot(t){ DEMO.els.card.querySelector('.dfoot').innerHTML=t; keepCardOn(); }
+function keepCardOn(){ const c=DEMO.els&&DEMO.els.card; if(!c) return; const t=parseFloat(c.style.top)||0, h=c.offsetHeight, m=12; if(t+h>innerHeight-m) c.style.top=Math.max(m,innerHeight-h-m)+'px'; }
 function demoKey(e){ if(e.key==='Escape') endDemo(); e.preventDefault(); e.stopPropagation(); }
-function snapState(){ return {mode:S.mode,style:S.style,moleSet:S.moleSet,prob:S.prob,factors:S.factors,boxes:S.boxes,chain:S.chain,loose:S.loose,feedback:S.feedback,showSol:S.showSol,studentAnswer:S.studentAnswer,target:S.target,equation:S.equation,pi:{...S.pi}}; }
+function snapState(){ return {mode:S.mode,style:S.style,prob:S.prob,factors:S.factors,boxes:S.boxes,chain:S.chain,loose:S.loose,feedback:S.feedback,showSol:S.showSol,studentAnswer:S.studentAnswer,target:S.target,equation:S.equation,pi:{...S.pi}}; }
 function endDemo(){
   if(!DEMO.on) return;
   DEMO.abort=true; DEMO.pend.forEach(k=>k()); DEMO.pend.clear();
@@ -1426,20 +1333,13 @@ document.addEventListener('input',e=>{ if(e.target.id==='ansInput'){ S.studentAn
 document.addEventListener('keydown',e=>{ if(e.target.id==='ansInput' && e.key==='Enter') checkAnswer(); });
 
 function toggleClick(el,e){ const opt=e.target.closest('.opt'); const isRight=el.classList.contains('right'); if(opt) return opt===el.querySelectorAll('.opt')[1]; return !isRight; }
-$('#tgMode').onclick=e=>{
-  const right=toggleClick($('#tgMode'),e), m=right?'mole':'unit'; if(m===S.mode) return;
-  const go=()=>{ S.mode=m; S.factors=[]; S.target=null; S.equation=null; if(S.style==='guided') loadProblem(S.pi[setKey()]); else clearWork(); render(); };
-  (hasWork()||S.factors.length)?confirmModal('Switching modes clears the work area and your conversion factors.',go):go();
-};
 $('#tgStyle').onclick=e=>{
   const right=toggleClick($('#tgStyle'),e), st=right?'free':'guided'; if(st===S.style) return;
   const go=()=>{ S.style=st; S.feedback=null; S.showSol=false; if(st==='guided') loadProblem(S.pi[setKey()]); else clearWork(); render(); };
   hasWork()?confirmModal('Switching between Guided and Free Form clears the work area.',go):go();
 };
-$('#segSet').onclick=e=>{ const bt=e.target.closest('button'); if(!bt||bt.dataset.set===S.moleSet) return; const go=()=>{ S.moleSet=bt.dataset.set; S.factors=[]; loadProblem(S.pi[S.moleSet]); render(); }; hasWork()?confirmModal('Switching problem sets clears the work area and conversion factors.',go):go(); };
 $('#bStart').onclick=()=>{ S.style==='guided'?addProblemStart():openStart(); };
 $('#bFactor').onclick=openFactor;
-$('#bPT').onclick=openPT;
 $('#bHelp').onclick=openHelp;
 $('#bDemo').onclick=runDemo;
 $('#bClear').onclick=()=>{ if(!hasWork()) return; confirmModal('Clear all boxes from the work area? (Your conversion factors stay.)',()=>{ clearWork(); touch(); render(); }); };
@@ -1452,7 +1352,7 @@ render();
 setTimeout(runDemo,700);   /* play the Directions animation when the page opens */
 
 /* expose for testing */
-window.__DA={S,parseNum,fmtSig,checkFactor,compute,molarMass,parseEquation,PROBS,correctValue,loadProblem,render,setStart,addFactor,boxFromFactor,U,checkAnswer,EL_SYM,EL_MASS,EL_NAME};
+window.__DA={S,parseNum,fmtSig,checkFactor,compute,molarMass,parseEquation,PROBS,correctValue,loadProblem,render,setStart,addFactor,boxFromFactor,U,checkAnswer};
 })();
 </script>
 </body>
