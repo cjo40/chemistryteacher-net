@@ -1168,15 +1168,15 @@
         "metric prefixes",
         "scale of objects"
       ],
-      "about": "Students start in the Lab: a Size Zoom that goes smoothly from a proton (10⁻¹⁵ m) to the observable universe (10²⁷ m) with 52 original illustrations shown at their real sizes, and a Power Stepper that changes the size by exactly ×10 or ÷10 with each press, showing one object per power of ten, its standard form, its name and its metric prefix. Learn then walks through ten interactive stops: why scientific notation is shorter, powers of ten, the a × 10ⁿ format, standard ↔ scientific with decimal-hop animations, fixing the coefficient, regrouping terms to multiply and divide, being within an order of magnitude, why multiplying and dividing get easier, and entering numbers on a TI-84 with the EE key. Practice has five sections in order (standard → scientific, scientific → standard, fix the coefficient, multiply, divide); three correct in a row moves students to the next section, and wrong answers name the common mistake. Each part unlocks in order, and progress saves on the device.",
+      "about": "Students start in the Lab: a Size Zoom that goes smoothly from a proton (10⁻¹⁵ m) to the observable universe (10²⁷ m) with 52 original illustrations shown at their real sizes. Each ×10 or ÷10 press changes the size by exactly one power of ten, and students can scroll, drag or pinch to zoom smoothly and tap any object for its size and a fact. Learn then walks through ten interactive stops: why scientific notation is shorter, powers of ten, the a × 10ⁿ format, standard ↔ scientific with decimal-hop animations, fixing the coefficient, regrouping terms to multiply and divide, being within an order of magnitude, why multiplying and dividing get easier, and entering numbers on a TI-84 with the EE key. Practice has five sections in order (standard → scientific, scientific → standard, fix the coefficient, multiply, divide); three correct in a row moves students to the next section, and wrong answers name the common mistake. Each part unlocks in order, and progress saves on the device.",
       "how": [
-        "Start with the Lab: press ×10 and ÷10, drag the ruler handle, and reach both ends of the zoom; then step through 20 powers of ten in the Power Stepper.",
+        "Start with the Lab: press ×10 and ÷10, drag the ruler handle (or scroll / pinch), and reach both ends of the zoom.",
         "Go to Learn and complete each stop in order — each one has a short task that unlocks Next.",
         "In Practice, get 3 in a row (first try, no hints) to move on to the next section automatically.",
         "Multiply and Divide are worked in steps with easy numbers: regroup the terms, combine them, then fix the decimal if needed — no calculator required.",
         "Finish all five sections to reach 100% complete. Teachers can add ?unlock=teacher to the address to open every section for a demo."
       ],
-      "classroom": "Use the Size Zoom on the projector to open the unit, assign Learn and Practice as independent work, or use the Power Stepper and the within-an-order-of-magnitude stop for estimation discussions. Progress saves on each student's device.",
+      "classroom": "Use the Size Zoom on the projector to open the unit, assign Learn and Practice as independent work, or use the Size Zoom and the within-an-order-of-magnitude stop for estimation discussions. Progress saves on each student's device.",
       "bar": "tl",
       "worksheets": [
         {
