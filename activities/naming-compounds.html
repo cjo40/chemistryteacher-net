@@ -170,6 +170,11 @@ table.grid th{text-align:left;font-size:.85rem;color:var(--muted);padding:2px 6p
 table.grid th.rowh{width:190px;color:var(--ink)}
 table.grid td{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 8px;vertical-align:top;font-size:.82rem;line-height:1.25}
 table.grid td.mastered{border:2px solid var(--good);background:var(--good-bg)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.82rem;line-height:1.25}
+.tile.mastered{border:2px solid var(--good);background:var(--good-bg)}
+.tile h4{margin:0 0 3px;font-size:.92rem}.tile h4 .small{font-weight:400}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .score{font-size:1.05rem;font-weight:800}
 .badge{display:inline-block;background:var(--good);color:var(--panel);border-radius:6px;padding:0 6px;font-weight:800;font-size:.75rem;margin-left:4px}
 .retake{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:6px 12px;font-size:.85rem;min-height:40px;margin-top:4px}
@@ -214,10 +219,6 @@ table.res td{border-bottom:1px solid var(--line);padding:4px 6px}
       <button data-act="level" data-v="2" title="Transition metals">2 · Transition</button>
       <button data-act="level" data-v="3" title="Polyatomic ions">3 · Polyatomic</button>
       <button data-act="level" data-v="4" title="Mix of Levels 1–3">4 · Mixed</button>
-    </div>
-    <div class="seg" role="group" aria-label="Direction">
-      <button data-act="dir" data-v="f2n">Formula → Name</button>
-      <button data-act="dir" data-v="n2f">Name → Formula</button>
     </div>
   </div>
   <div class="tools">
@@ -291,7 +292,7 @@ const COV_ROOT = {O:'ox',F:'fluor',Cl:'chlor',Br:'brom',I:'iod',S:'sulf',Se:'sel
 
 const PFX = ['','mono','di','tri','tetra','penta','hexa','hepta','octa','nona','deca'];
 const ROMAN = ['','I','II','III','IV','V','VI','VII'];
-const ROUND_LEN = 10, MASTERY = 8;            // 10 questions, 8.0 points = mastered
+const ROUND_LEN = 12, MASTERY = 10;           // 12 questions (6 Formula → Name + 6 Name → Formula), 10.0 points = mastered
 const IDLE_MS = 5*60*1000;                     // idle > 5 min is not counted as active time
 const STORE_KEY = 'nameFormulaTrainer.v1';
 
@@ -420,13 +421,23 @@ function pickDesc(row){
   if(Math.random()<0.5) return {k:'c',f:rnd(COVALENT)};
   return pickDesc(rnd(['ionic1','ionic2','ionic3']));
 }
-function genRound(row,dir){
-  const qs=[],seen=new Set(); let guard=0;
-  // Level 4: an even spread of Levels 1, 2 and 3 (3 + 3 + 3 + 1 random), shuffled
-  const lv4=['ionic1','ionic2','ionic3','ionic1','ionic2','ionic3','ionic1','ionic2','ionic3',rnd(['ionic1','ionic2','ionic3'])].sort(()=>Math.random()-0.5);
-  while(qs.length<ROUND_LEN && guard++<2000){
-    const d=pickDesc(row==='ionic4'?lv4[qs.length]:row); const k=d.k+(d.c||'')+(d.a||'')+(d.f||''); if(seen.has(k)) continue; seen.add(k);
-    d.d = dir==='mixed' ? (Math.random()<0.5?'f2n':'n2f') : dir; qs.push(d);
+// Every round mixes both directions: 6 Formula → Name + 6 Name → Formula, shuffled.
+// Level 4 = 4 each of Levels 1, 2, 3 (2 each way). Mixed = 6 ionic + 6 covalent (3 each way).
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function roundPlan(row){
+  const half=ROUND_LEN/2, plan=[];
+  const add=(src,n,dir)=>{ for(let i=0;i<n;i++) plan.push([src,dir]); };
+  if(row==='ionic4') ['ionic1','ionic2','ionic3'].forEach(l=>{ add(l,ROUND_LEN/6,'f2n'); add(l,ROUND_LEN/6,'n2f'); });
+  else if(row==='ionorcov'){ add('covalent',half/2,'f2n'); add('covalent',half/2,'n2f'); for(let i=0;i<half;i++) plan.push([['ionic1','ionic2','ionic3'][i%3],i%2?'n2f':'f2n']); }
+  else { add(row,half,'f2n'); add(row,half,'n2f'); }
+  return shuffle(plan);
+}
+function genRound(row){
+  const qs=[],seen=new Set(); let guard=0; const plan=roundPlan(row);
+  while(qs.length<ROUND_LEN && guard++<4000){
+    const [src,dir]=plan[qs.length];
+    const d=pickDesc(src); const k=d.k+(d.c||'')+(d.a||'')+(d.f||''); if(seen.has(k)) continue; seen.add(k);
+    d.d=dir; qs.push(d);
   }
   return qs;
 }
@@ -654,7 +665,7 @@ function play(n){ if(S.settings.sound===false) return; try{ SOUNDS[n](); }catch(
    ========================================================= */
 let storageOK=true;
 function testStorage(){ try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; }catch(e){ return false; } }
-function defaultState(){ return {v:1,settings:{type:'ionic',dir:'f2n',level:1,theme:'light',allowRef:true,sound:true},sections:{},rounds:[],sessions:[],current:null}; }
+function defaultState(){ return {v:1,settings:{type:'ionic',dir:'both',level:1,theme:'light',allowRef:true,sound:true},sections:{},rounds:[],sessions:[],current:null}; }
 function load(){ try{ const raw=localStorage.getItem(STORE_KEY); if(!raw) return null; const s=JSON.parse(raw); if(s&&s.v===1) return s; }catch(e){} return null; }
 function save(){ if(!storageOK) return; try{ localStorage.setItem(STORE_KEY,JSON.stringify(S)); }catch(e){ storageOK=false; $('#storageBanner').hidden=false; } }
 let saveTimer=null; function saveSoon(){ clearTimeout(saveTimer); saveTimer=setTimeout(save,600); }
@@ -662,9 +673,10 @@ let saveTimer=null; function saveSoon(){ clearTimeout(saveTimer); saveTimer=setT
 storageOK=testStorage();
 let S=(storageOK&&load())||defaultState();
 S.settings=Object.assign(defaultState().settings,S.settings||{});
-// "Both" directions was removed: move old settings/rounds to Formula -> Name
-if(S.settings.dir==='mixed') S.settings.dir='f2n';
-if(S.current&&S.current.dir==='mixed') S.current=null;
+// Dec 2026: each section now mixes both directions in one 12-question round (dir 'both').
+// Old one-direction rounds (10 questions) are dropped; the old scores stay in storage but aren't shown.
+S.settings.dir='both';
+if(S.current&&S.current.dir!=='both') S.current=null;
 
 // --- session / active-time tracking (the work log teachers use to verify)
 let sess,lastAct=Date.now();
@@ -684,10 +696,10 @@ function activity(){
    9. ROUNDS
    ========================================================= */
 const ROWS=[['ionic1','Ionic · Level 1','Known charges'],['ionic2','Ionic · Level 2','Transition metals'],['ionic3','Ionic · Level 3','Polyatomic ions'],['ionic4','Ionic · Level 4','Mixed: Levels 1–3'],['covalent','Covalent','Prefixes & diatomics'],['ionorcov','Mixed','Ionic + covalent · classify first']];
-const COLS=[['f2n','Formula → Name'],['n2f','Name → Formula']];
+const COLS=[['both','Name ⇄ Formula · 12 questions (6 each way)']];
 const rowKey=st=>st.type==='ionic'?'ionic'+st.level:st.type;
 const secKey=st=>rowKey(st)+'|'+st.dir;
-const labelOf=key=>{const [r,d]=key.split('|'); const R=ROWS.find(x=>x[0]===r), C=COLS.find(x=>x[0]===d); return (R?R[1]:r)+' · '+(C?C[1]:d);};
+const labelOf=key=>{const [r]=key.split('|'); const R=ROWS.find(x=>x[0]===r); return R?R[1]:r;};
 const newQState=()=>({phase:'answer',clsAns:null,clsOK:null,attempt:1,typed:'',tokens:[],fb:'',fbType:'',earned:0,final:'',
   ionSlot:'c',ionC:[],ionCq:null,ionA:[],ionAq:null,ionAttempt:1,ionFb:'',ionFbType:'',ionEarned:null,ionDone:false});
 // Ionic Name -> Formula questions get an "ions with charges" step before the formula
@@ -696,7 +708,7 @@ function initQ(c){ c.st=newQState(); const d=c.qs[c.i], q=expandQ(d); c.st.phase
 
 function startRound(){
   const st=S.settings; const row=rowKey(st);
-  S.current={key:secKey(st),row,dir:st.dir,qs:genRound(row,st.dir),i:0,pts:0,cls:0,clsN:0,ion:0,ionN:0,start:Date.now(),results:[],complete:false};
+  S.current={key:secKey(st),row,dir:st.dir,qs:genRound(row),i:0,pts:0,cls:0,clsN:0,ion:0,ionN:0,start:Date.now(),results:[],complete:false};
   initQ(S.current);
   save(); renderAll();
 }
@@ -706,7 +718,7 @@ function abandonRound(){
   const sec=getSec(c.key); sec.incomplete=(sec.incomplete||0)+1;
   S.rounds.push({key:c.key,start:c.start,end:Date.now(),pts:c.pts,n:c.i,status:'abandoned'});
 }
-// Mastery: 8/10 points, plus 80% on the classify step (Mixed) and on the ion step (when the round had any)
+// Mastery: 10/12 points, plus 10/12 on the classify step (Mixed) and the same share (83%) on the ion step (when the round had any)
 function roundMastered(c){ return c.pts>=MASTERY && (c.row!=='ionorcov'||c.cls>=MASTERY) && (!c.ionN||c.ion/c.ionN>=MASTERY/ROUND_LEN); }
 function getSec(key){ return S.sections[key]||(S.sections[key]={best:0,bestCls:null,attempts:0,incomplete:0,bestAt:null,mastered:false,masteredAt:null}); }
 function finishRound(){
@@ -853,7 +865,6 @@ function renderTop(){
   document.documentElement.dataset.theme=st.theme;
   const sb=$('#soundBtn'); sb.textContent=st.sound===false?'🔇':'🔊'; sb.setAttribute('aria-pressed',st.sound!==false);
   document.querySelectorAll('[data-act="type"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.type));
-  document.querySelectorAll('[data-act="dir"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.dir));
   document.querySelectorAll('[data-act="level"]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===st.level));
   $('#levelSeg').hidden = st.type!=='ionic';
   const refBlocked = !st.allowRef && S.current && !S.current.complete;
@@ -924,7 +935,7 @@ function summaryHTML(c){
   return `<div class="qsec">${esc(labelOf(c.key))} · Round complete</div>
     <div class="sumbig">${fmtPts(c.pts)} / ${ROUND_LEN} <span class="small">(${Math.round(c.pts/ROUND_LEN*100)}%)</span></div>
     ${ioc?`<div>Classification: <b>${c.cls}/${ROUND_LEN}</b></div>`:''}${c.ionN?`<div>Ions with charges: <b>${fmtPts(c.ion)}/${c.ionN}</b></div>`:''}
-    <div class="fb ${m?'good':'info'}">${m?'★ <b>Mastered!</b> This section is marked Mastered on your Score Card.':`Mastery needs ${MASTERY}/${ROUND_LEN} points${ioc||c.ionN?', plus 80% on the '+[ioc?'classify':'',c.ionN?'ion':''].filter(Boolean).join(' and ')+' step'+(ioc&&c.ionN?'s':''):''}. Retake as many times as you like — your best score is kept.`}</div>
+    <div class="fb ${m?'good':'info'}">${m?'★ <b>Mastered!</b> This section is marked Mastered on your Score Card.':`Mastery needs ${MASTERY}/${ROUND_LEN} points${ioc||c.ionN?', plus '+Math.round(MASTERY/ROUND_LEN*100)+'% on the '+[ioc?'classify':'',c.ionN?'ion':''].filter(Boolean).join(' and ')+' step'+(ioc&&c.ionN?'s':''):''}. Retake as many times as you like — your best score is kept.`}</div>
     <div class="small" style="margin-top:6px">This round took <b>${fmtDur(c.active||0)}</b> · Best for this section: <b>${fmtPts(sec.best)}/${ROUND_LEN}</b>${sec.bestAt?' · '+fmtDate(sec.bestAt)+' '+fmtTime(sec.bestAt):''}</div>
     <table class="res">${rows}</table>
     <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-act="score">🏆 Score Card</button><button class="btn primary big" data-act="retake" data-v="${c.key}">↻ Retake this section</button></div>`;
@@ -970,24 +981,24 @@ function renderRef(){
 let clockTimer=null;
 function renderScore(){
   let mastered=0;
-  const grid=ROWS.map(([rk,rl,rs])=>`<tr><th class="rowh">${rl}<div class="small">${rs}</div></th>${COLS.map(([ck])=>{
+  const grid=ROWS.map(([rk,rl,rs])=>`${COLS.map(([ck])=>{ const hd=`<h4>${rl} <span class="small">· ${rs}</span></h4>`;
     const key=rk+'|'+ck, sec=S.sections[key]; if(sec&&sec.mastered) mastered++;
-    if(!sec||(!sec.attempts&&!sec.incomplete)) return `<td><span class="muted">Not started</span><br><button class="retake noprint" data-act="retake" data-v="${key}">Start</button></td>`;
-    return `<td class="${sec.mastered?'mastered':''}"><span class="score">${sec.attempts?fmtPts(sec.best)+'/'+ROUND_LEN:'—'}</span>${sec.mastered?'<span class="badge">★ Mastered</span>':''}
+    if(!sec||(!sec.attempts&&!sec.incomplete)) return `<div class="tile">${hd}<span class="muted">Not started</span><br><button class="retake noprint" data-act="retake" data-v="${key}">Start</button></div>`;
+    return `<div class="tile ${sec.mastered?'mastered':''}">${hd}<span class="score">${sec.attempts?fmtPts(sec.best)+'/'+ROUND_LEN:'—'}</span>${sec.mastered?'<span class="badge">★ Mastered</span>':''}
       ${rk==='ionorcov'&&sec.bestCls!==null?`<div>Classify ${sec.bestCls}/${ROUND_LEN}</div>`:''}${sec.bestIonN?`<div>Ions ${fmtPts(sec.bestIon)}/${sec.bestIonN}</div>`:''}
       <div class="small">Rounds ${sec.attempts}${sec.incomplete?' · '+sec.incomplete+' unfinished':''}</div>
       <div class="small"><b>⏱ ${fmtDur(sec.time||0)}</b> in this section${sec.bestDur!=null?' · best round took <b>'+fmtDur(sec.bestDur)+'</b>':''}</div>
       ${sec.bestAt?`<div class="small">Best ${fmtDate(sec.bestAt).replace(/, \d{4}$/,'')} ${fmtTime(sec.bestAt)}</div>`:''}
       ${sec.mastered?`<div class="small">Mastered ${fmtDate(sec.masteredAt).replace(/, \d{4}$/,'')} ${fmtTime(sec.masteredAt)}</div>`:''}
-      <button class="retake noprint" data-act="retake" data-v="${key}">Retake</button></td>`;}).join('')}</tr>`).join('');
+      <button class="retake noprint" data-act="retake" data-v="${key}">Retake</button></div>`;}).join('')}`).join('');
   const total=S.sessions.reduce((t,s)=>t+s.active,0), totalQ=S.sessions.reduce((t,s)=>t+s.q,0);
-  const short=k=>{const [r,d]=k.split('|'); const R={ionic1:'Ionic L1',ionic2:'Ionic L2',ionic3:'Ionic L3',ionic4:'Ionic L4',covalent:'Covalent',ionorcov:'Mixed'}[r]; return R+' '+({f2n:'F→N',n2f:'N→F',mixed:'Both'}[d]);};
+  const short=k=>{const [r,d]=k.split('|'); const R={ionic1:'Ionic L1',ionic2:'Ionic L2',ionic3:'Ionic L3',ionic4:'Ionic L4',covalent:'Covalent',ionorcov:'Mixed'}[r]; return R+({f2n:' F→N',n2f:' N→F',mixed:' Both',both:''}[d]??'');};
   const log=[...S.sessions].filter(s=>s.q>0||s.active>=60000||s===sess).reverse().map(s=>`<tr><td>${fmtDate(s.start)}</td><td>${fmtTime(s.start)}</td><td>${fmtTime(s.end)}</td><td>${fmtDur(s.active)}</td><td>${s.q}</td><td class="secs">${s.secs.map(short).join(', ')||'—'}</td></tr>`).join('');
   $('#scoreOverlay').innerHTML=`<div class="sc">
    <div class="schead"><h1>🏆 Name ⇄ Formula Trainer — Score Card</h1><div class="clock" id="scClock"></div>
      <div class="row noprint"><button class="btn" data-act="print">🖨 Print / Save PDF</button><button class="btn primary" data-act="closeScore">Close</button></div></div>
    <div class="sumrow"><span class="pill">★ ${mastered} / ${ROWS.length*COLS.length} mastered</span><span class="pill" style="font-size:1.05rem">⏱ Total time worked: ${fmtDur(total)}</span><span class="pill">${totalQ} questions answered</span><span class="pill">Mastery = ${MASTERY}/${ROUND_LEN}</span></div>
-   <table class="grid"><colgroup><col style="width:190px">${COLS.map(()=>"<col>").join("")}</colgroup><tr><th></th>${COLS.map(c=>`<th>${c[1]}</th>`).join('')}</tr>${grid}</table>
+   <div class="small" style="margin-top:6px">Each round: ${ROUND_LEN} questions — ${ROUND_LEN/2} Formula → Name and ${ROUND_LEN/2} Name → Formula, mixed together.</div><div class="tiles">${grid}</div>
    <h3 style="margin:8px 0 4px;font-size:1rem">Work log <span class="small">(active time excludes idle periods over 5 min)</span></h3>
    <div class="logwrap"><table class="log"><tr><th>Date</th><th>Start</th><th>End</th><th>Active</th><th>Questions</th><th>Sections worked</th></tr>${log||'<tr><td colspan="6">No work yet.</td></tr>'}</table></div>
   </div>`;
@@ -1020,7 +1031,6 @@ document.addEventListener('click',e=>{
   if(['el','poly','num','lp','rp','back','clear','charge','slot','ftoggle'].includes(act)) play('tap');
   switch(act){
     case 'type': if(v!==S.settings.type) requestChange({type:v}); break;
-    case 'dir': if(v!==S.settings.dir) requestChange({dir:v}); break;
     case 'level': if(+v!==S.settings.level) requestChange({level:+v}); break;
     case 'confirmChange': { const ch=pending; closeModal(); if(ch) applyChange(ch); break; }
     case 'retake': { const [r,d]=v.split('|'); const ch=r.startsWith('ionic')&&r!=='ionorcov'?{type:'ionic',level:+r.slice(5),dir:d}:{type:r,dir:d};
