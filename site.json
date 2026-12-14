@@ -2263,7 +2263,17 @@
         "Drag factors into the chain and click a box to flip it until only the unit you want is left.",
         "Use the 🧪 Periodic Table to check molar masses, or Free Form to set up your own problems and balanced equations."
       ],
-      "classroom": "Use it after the Dimensional Analysis Lab when moles are introduced, on the projector to model molar mass and mole ratios, or as stoichiometry practice where students must show every factor. Pair it with Calculator Skills so students can type the chains into a calculator."
+      "classroom": "Use it after the Dimensional Analysis Lab when moles are introduced, on the projector to model molar mass and mole ratios, or as stoichiometry practice where students must show every factor. Pair it with Calculator Skills so students can type the chains into a calculator.",
+      "worksheets": [
+        {
+          "label": "Worksheet",
+          "file": "mole-conversions-worksheet.pdf"
+        },
+        {
+          "label": "Worksheet",
+          "file": "mole-conversions-worksheet.docx"
+        }
+      ]
     }
   },
   "author": "Charles Osterberg",
