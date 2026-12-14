@@ -725,7 +725,7 @@
       "description": "Free naming compounds practice: write names from formulas and formulas from names for ionic, covalent, transition metal and polyatomic ion compounds.",
       "unit": "Bonding & Naming",
       "order": 2,
-      "card": "Practice formula to name and name to formula for ionic, covalent, transition metal and polyatomic compounds.",
+      "card": "Practice formula to name and name to formula together for ionic, covalent, transition metal and polyatomic compounds.",
       "topics": [
         "naming compounds",
         "chemical nomenclature",
@@ -738,7 +738,7 @@
       "about": "Nomenclature takes lots of practice, and the first step is deciding whether a compound is ionic or covalent. This trainer has students classify each compound first, then name it or write its formula. Levels build from simple binary compounds to transition metals with Roman numerals and polyatomic ions.",
       "how": [
         "Choose Ionic, Covalent or Mixed, then a level from 1 (known charges) to 4 (mixed).",
-        "Pick Formula to Name or Name to Formula.",
+        "Each 12-question round mixes both directions: 6 Formula to Name and 6 Name to Formula.",
         "Use the built-in periodic table (blue numbers show group charges) and the Reference list of polyatomic ions.",
         "Check the Score Card to see your progress."
       ],
