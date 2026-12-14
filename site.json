@@ -460,31 +460,57 @@
     "/reduction-potentials": "/electrochemistry",
     "/half-reactions": "/electrochemistry",
     "/oxidation-numbers": "/electrochemistry",
-    "/electrochem": "/electrochemistry"
+    "/electrochem": "/electrochemistry",
+    "/moles": "/mole-conversions",
+    "/mole": "/mole-conversions",
+    "/the-mole": "/mole-conversions",
+    "/mole-conversion": "/mole-conversions",
+    "/mole-conversion-lab": "/mole-conversions",
+    "/mole-conversions-lab": "/mole-conversions",
+    "/mole-calculations": "/mole-conversions",
+    "/mole-problems": "/mole-conversions",
+    "/grams-to-moles": "/mole-conversions",
+    "/moles-to-grams": "/mole-conversions",
+    "/moles-to-atoms": "/mole-conversions",
+    "/atoms-to-moles": "/mole-conversions",
+    "/moles-to-molecules": "/mole-conversions",
+    "/grams-to-atoms": "/mole-conversions",
+    "/avogadros-number": "/mole-conversions",
+    "/avogadro": "/mole-conversions",
+    "/molar-mass": "/mole-conversions",
+    "/molar-volume": "/mole-conversions",
+    "/mole-ratio": "/mole-conversions",
+    "/mole-ratios": "/mole-conversions",
+    "/mole-map": "/mole-conversions",
+    "/stoichiometry": "/mole-conversions",
+    "/stoichiometry-practice": "/mole-conversions",
+    "/mass-mass-stoichiometry": "/mole-conversions"
   },
   "activities": {
     "dimensional-analysis": {
       "name": "Dimensional Analysis Lab",
-      "title": "Dimensional Analysis Practice: Unit & Mole Conversions",
-      "description": "Free interactive dimensional analysis (factor-label) practice. Build conversion factors, cancel units and solve unit, mole and stoichiometry conversions step by step.",
+      "title": "Dimensional Analysis Practice: Metric & English Unit Conversions",
+      "description": "Free interactive dimensional analysis (factor-label) practice. Build conversion factors, cancel units and solve metric, English and time unit conversions step by step.",
       "unit": "Measurement & Math",
       "order": 2,
-      "card": "Build conversion factors, cancel units, and solve unit, mole and stoichiometry problems.",
+      "card": "Build conversion factors, cancel units, and solve metric, English and time conversions step by step.",
       "topics": [
         "dimensional analysis",
         "factor-label method",
         "unit conversions",
-        "mole conversions",
-        "stoichiometry"
+        "metric conversions",
+        "metric prefixes",
+        "English to metric conversions",
+        "canceling units"
       ],
-      "about": "Dimensional analysis (the factor-label method) is the problem-solving tool students use all year, from metric conversions to stoichiometry. In this lab, students set up the starting amount, drag in conversion factors, and watch units cancel, so they see why a factor goes on top or bottom instead of memorizing it.",
+      "about": "Dimensional analysis (the factor-label method) is the problem-solving tool students use all year, from metric conversions to stoichiometry. In this lab, students set up the starting amount, drag in conversion factors, and watch units cancel, so they see why a factor goes on top or bottom instead of memorizing it. Mole and stoichiometry problems are in the Mole Conversion Lab.",
       "how": [
-        "Choose Unit Conversion or Mole Conversion at the top.",
-        "Use Guided mode to practice 2-fraction and 3-fraction problems, or Free Form to set up your own.",
-        "Enter the starting amount, then add conversion factors so the unwanted units cancel.",
-        "Open the periodic table for molar masses in mole and stoichiometry (4-fraction) problems."
+        "Watch the Directions animation, or replay it with ▶ Directions.",
+        "Use Guided mode for 15 metric, English and time problems, or Free Form to set up your own.",
+        "Add the starting amount, then add conversion factors and drag them into the chain.",
+        "Click a box to flip it so the unit you want to get rid of is on the bottom and cancels."
       ],
-      "classroom": "Use it as a warm-up before a conversions quiz, on the projector to model setups, or as stoichiometry practice where students must show every factor.",
+      "classroom": "Use it as a warm-up before a conversions quiz or on the projector to model setups, then move on to the Mole Conversion Lab for moles and stoichiometry.",
       "worksheets": [
         {
           "label": "Worksheet",
@@ -1168,7 +1194,7 @@
       "title": "Calculator Skills for Chemistry: Dimensional Analysis & Mole Problems on a Scientific Calculator",
       "description": "Free interactive practice for typing dimensional analysis, mole and stoichiometry problems into a scientific calculator (TI-30XIIS layout): parentheses or multiply-every-top, divide-every-bottom, EE for 6.02 × 10²³.",
       "unit": "Measurement & Math",
-      "order": 3,
+      "order": 4,
       "card": "Learn exactly which buttons to press: dimensional analysis work → simplified fraction → calculator, two ways (parentheses, or × every top and ÷ every bottom), with a TI-30XIIS-style on-screen calculator.",
       "topics": [
         "using a scientific calculator",
@@ -1270,7 +1296,7 @@
       "title": "Graphing Like a Scientist: Data Tables, Line Graphs, Axis Scales & Best-Fit Lines",
       "description": "Free interactive graphing practice for chemistry: build a data table, put time on x, choose a start and friendly increment for each axis, plot points, add a line or best-fit line, and turn in a graph of your own lab data.",
       "unit": "Measurement & Math",
-      "order": 4,
+      "order": 5,
       "card": "Learn to make a real line graph: x vs. y, uniform scales, don't start at 0 unless the data is near 0, count the boxes for each axis, plot, connect or add a best-fit line — then graph your own lab data and turn it in.",
       "topics": [
         "how to make a line graph",
@@ -1320,7 +1346,7 @@
       "title": "Solving for a Variable: Rearranging Chemistry Formulas (Density, Molarity, Gas Laws, Specific Heat)",
       "description": "Free interactive practice for rearranging chemistry formulas: plug in the numbers, then get the unknown alone by doing the same thing to both sides. Density, molarity, dilution, specific heat, Charles' and combined gas laws, pH and more.",
       "unit": "Measurement & Math",
-      "order": 5,
+      "order": 6,
       "card": "Can plug into a formula but can't solve for V? Tap values into their slots, then use × ÷ + − on both sides to get the unknown alone — with the unknown on the bottom, two things multiplied, and gas-law proportions.",
       "topics": [
         "solving for a variable",
@@ -1370,7 +1396,7 @@
       "title": "Graph of the Day: Reading & Interpreting Graphs Bellringer (35 Daily Graph Questions)",
       "description": "Free daily bellringer for reading and interpreting graphs: one graph, a short description and 5 multiple-choice questions each day, with 35 science and everyday graphs. Read values, find max and min, trends, change, slope, best-fit predictions.",
       "unit": "Measurement & Math",
-      "order": 7,
+      "order": 8,
       "card": "A 5-minute daily warm-up: one graph and 5 questions. Wrong answers name the mistake, and red guide lines on the graph show where the answer comes from. 35 graphs, picked by the date so the whole class sees the same one.",
       "topics": [
         "reading graphs",
@@ -1607,7 +1633,7 @@
       "title": "Density Calculations Practice: D = m/V, Water Displacement & L × W × H Volume, Step by Step",
       "description": "Free step-by-step density practice: find density, mass or volume with D = m/V, get volume by water displacement (final − initial) or L × W × H, read density from a mass vs. volume graph, and identify materials in a drag-and-drop lab with a balance, graduated cylinder and ruler. Mistakes are explained.",
       "unit": "Measurement & Math",
-      "order": 6,
+      "order": 7,
       "card": "Step-by-step density problems (D = m/V): find D, m or V, with volume by water displacement or L × W × H, plus density from a mass vs. volume graph. Includes a drag-and-drop lab with a balance, graduated cylinder and ruler where students identify 4 mystery samples.",
       "topics": [
         "density calculations",
@@ -2209,6 +2235,35 @@
           "file": "electrochemistry-worksheet.docx"
         }
       ]
+    },
+    "mole-conversions": {
+      "name": "Mole Conversion Lab",
+      "title": "Mole Conversions & Stoichiometry Practice: Grams, Moles, Particles & Liters",
+      "description": "Free interactive mole conversion practice using dimensional analysis. Convert grams, moles, atoms, molecules and liters at STP, then solve 4-fraction stoichiometry problems with mole ratios.",
+      "unit": "Measurement & Math",
+      "order": 3,
+      "card": "Convert grams ⇄ moles ⇄ particles ⇄ liters with molar mass, Avogadro's number and 22.4 L, then build 4-fraction stoichiometry chains.",
+      "topics": [
+        "mole conversions",
+        "the mole",
+        "molar mass",
+        "Avogadro's number 6.022 × 10²³",
+        "grams to moles",
+        "moles to atoms",
+        "molar volume at STP (22.4 L)",
+        "stoichiometry",
+        "mole ratios",
+        "dimensional analysis"
+      ],
+      "about": "Students solve mole problems with the same factor-label chain as the Dimensional Analysis Lab, but every unit carries its substance (g H₂O, mol H₂O). When they type a substance, the molar mass fills in from the periodic table, Avogadro's number and 22.4 L at STP fill in for particles and gas volume, and the mole ratio fills in from the balanced equation, so they focus on setting up the chain and canceling units. Problem sets go from 2-fraction and 3-fraction conversions to 4-fraction stoichiometry.",
+      "how": [
+        "Watch the Directions animation, or replay it with ▶ Directions.",
+        "Pick a problem set at the top: 2 Fraction, 3 Fraction, Stoichiometry (4 Fraction) or Mix 2 & 3.",
+        "Add the starting amount, then make conversion factors: pick a unit, type the substance (like H2O), and pick the second unit.",
+        "Drag factors into the chain and click a box to flip it until only the unit you want is left.",
+        "Use the 🧪 Periodic Table to check molar masses, or Free Form to set up your own problems and balanced equations."
+      ],
+      "classroom": "Use it after the Dimensional Analysis Lab when moles are introduced, on the projector to model molar mass and mole ratios, or as stoichiometry practice where students must show every factor. Pair it with Calculator Skills so students can type the chains into a calculator."
     }
   },
   "author": "Charles Osterberg",
