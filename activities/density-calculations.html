@@ -202,13 +202,6 @@ main{height:calc(100% - 56px);display:grid;grid-template-columns:minmax(380px,44
 .mbox h3{margin:0 0 8px;color:#1f3a5f}
 .mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f3a5f;color:#fff;padding:10px 18px;border-radius:24px;font-weight:700;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .6s}
-.kp{max-width:360px}
-.kpd{font-size:1.9rem;font-weight:800;border:2px solid #9aa6b2;border-radius:10px;padding:6px 10px;min-height:56px;text-align:right;background:#fbfcfe;overflow:auto;white-space:nowrap}
-.kpd small{font-size:.5em;color:#66727e}
-.kpg{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
-.kpg button{min-height:56px;border-radius:10px;border:2px solid #b9c3ce;background:#f7f9fb;font-size:1.35rem;font-weight:800}
-.kpg .ok{background:#1d7a35;color:#fff;border-color:#1d7a35}
-.kperr{color:#8c1d18;font-weight:700;min-height:1.3em;margin-top:6px}
 .card{border:3px solid #1f3a5f;border-radius:14px;padding:12px 16px}
 .card table{border-collapse:collapse;width:100%}
 .card td{padding:4px 6px;border-bottom:1px solid #e1e6ec}
@@ -1433,7 +1426,7 @@ try { var raw = localStorage.getItem(KEY); if (raw){ S = JSON.parse(raw); hadSav
 function okS(t){ return t && t.learn && t.lab && t.lab.s && t.guided && t.prac && t.free && t.mis && typeof t.learn.done === 'object'; }
 if (!okS(S)){ S = fresh(); hadSave = false; }
 C = S;
-[C.guided.b, C.prac.b, C.free.b].forEach(function(b){ if (b){ b.anim = null; b.busy = false; if (b.auto){ b.auto = false; b.dead = true; } } });
+[C.guided.b, C.prac.b].forEach(function(b){ if (b){ b.anim = null; b.busy = false; if (b.auto){ b.auto = false; b.dead = true; } } });
 var saveT = null;
 function flush(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S, function(k, v){ return k === 'anim' ? undefined : v; })); } catch(e){} }
 function save(){ clearTimeout(saveT); saveT = setTimeout(flush, 250); }
@@ -1452,7 +1445,7 @@ function pct(which){
 }
 var PREV = {lab:'learn', guided:'lab', prac:'guided'};
 function unlocked(t){
-  if (UNLOCK || t === 'learn' || t === 'free') return true;
+  if (UNLOCK || t === 'learn') return true;
   C.unl = C.unl || {};
   if (C.unl[t]) return true;
   var ok = pct(PREV[t]) === 100;
@@ -1465,11 +1458,11 @@ function ensureValid(){
   if (ids(TD.gp).indexOf(C.guided.cur) < 0){ C.guided.cur = firstOpen(TD.gp, C.guided.done); C.guided.b = null; }
   if (ids(TD.levels).indexOf(C.prac.lvl) < 0){ C.prac.lvl = firstOpen(TD.levels, C.prac.done); C.prac.b = null; }
 }
-var TABDEF = [['learn','1 Learn'],['lab','2 Lab'],['guided','3 Guided'],['prac','4 Practice'],['free','5 Free Form']];
+var TABDEF = [['learn','1 Learn'],['lab','2 Lab'],['guided','3 Guided'],['prac','4 Practice']];
 var LOCKMSG = {lab:'Finish Learn first', guided:'Finish the Lab first', prac:'Finish Guided first'};
 function renderTabs(){
   TABS.innerHTML = TABDEF.map(function(d){
-    var t = d[0], on = C.tab === t, lk = !unlocked(t), p = t === 'free' ? null : pct(t);
+    var t = d[0], on = C.tab === t, lk = !unlocked(t), p = pct(t);
     var cls = 'tab' + (on ? ' on' : '') + (p === 100 ? ' full' : '') + (lk ? ' lock' : '');
     var sub = lk ? '🔒 ' + LOCKMSG[t] : (p === null ? 'always open' : (p === 100 ? '✓ 100%' : p + '%'));
     return '<button class="' + cls + '" data-act="tab" data-arg="' + t + '"' + (on ? ' aria-current="page"' : '') + '>' + d[1] + '<small>' + sub + '</small></button>';
@@ -1527,7 +1520,7 @@ function renderLearn(){
 }
 
 /* ===================================================================
-   SHARED BOARD (Guided, Practice, Free Form)
+   SHARED BOARD (Guided, Practice)
    steps: [volume: displacement | L × W × H] → plug → solve
    =================================================================== */
 var STEPNAME = {disp:'Volume: displacement', lwh:'Volume: L × W × H', plug:'Plug in', solve:'Solve'};
@@ -1542,7 +1535,7 @@ function newBoard(mode, p){
   if (b.phase === 'solve') finishPlug(b);
   return b;
 }
-function curBoard(){ return C.tab === 'guided' ? C.guided.b : C.tab === 'prac' ? C.prac.b : C.tab === 'free' ? C.free.b : null; }
+function curBoard(){ return C.tab === 'guided' ? C.guided.b : C.tab === 'prac' ? C.prac.b : null; }
 function uName(b){ return sy(b.p.U); }
 function mistake(b, type){
   if (b) b.miss++;
@@ -2241,151 +2234,21 @@ function openCard(){
 function cardMsg(t){ var el = document.getElementById('cardmsg'); if (el) el.textContent = t; }
 
 /* ===================================================================
-   PART 5: FREE FORM
-   =================================================================== */
-var FVARS = [['D', 'density'], ['m', 'mass'], ['V', 'volume']];
-var FNAME = {D:'D', m:'m', V:'V', Vi:'water before', Vf:'water after', L:'length (L)', W:'width (W)', H:'height (H)'};
-function freeReset(step){ var f = C.free; if (step <= 1){ f.U = null; f.vals = {}; } f.b = null; f.step = step; }
-function fVU(){ var f = C.free; return f.U !== 'V' && f.units.vm === 'lwh' ? 'cm³' : f.U !== 'V' && f.units.vm === 'disp' ? 'mL' : f.units.V; }
-function fUnit(sym){
-  if (sym === 'D') return 'g/' + fVU();
-  if (sym === 'm') return 'g';
-  if (sym === 'L' || sym === 'W' || sym === 'H') return 'cm';
-  if (sym === 'Vi' || sym === 'Vf') return 'mL';
-  return fVU();
-}
-function freeKnowns(){
-  var f = C.free, k = ['D', 'm', 'V'].filter(function(s){ return s !== f.U; });
-  if (f.U !== 'V' && f.units.vm !== 'typed'){
-    var i = k.indexOf('V'); k.splice(i, 1);
-    k = k.concat(f.units.vm === 'disp' ? ['Vi', 'Vf'] : ['L', 'W', 'H']);
-  }
-  return k;
-}
-var KP = null;
-function openKeypad(sym){
-  var g = C.free.vals[sym];
-  KP = {sym:sym, m:'', e:'', neg:false, eneg:false, em:false, err:''};
-  if (g && g.raw){ KP.m = g.raw.m; KP.e = g.raw.e; KP.neg = g.raw.neg; KP.eneg = g.raw.eneg; KP.em = g.raw.em; }
-  drawKeypad();
-}
-function kpStr(){ var s = (KP.neg ? '−' : '') + (KP.m || ''); if (KP.em) s += '×10' + sup((KP.eneg ? '-' : '') + (KP.e || '')) + (KP.e ? '' : '▯'); return s; }
-function drawKeypad(){
-  var u = fUnit(KP.sym);
-  var keys = ['7','8','9','⌫','4','5','6','±','1','2','3','×10ⁿ','0','.','',''];
-  modal('<div class="kp"><h3>Enter ' + esc(FNAME[KP.sym]) + ' (' + esc(u) + ')</h3><div class="kpd">' + esc(kpStr() || ' ') + ' <small>' + esc(u) + '</small></div>' +
-    '<div class="kpg">' + keys.map(function(k){ return k ? '<button data-act="kp" data-arg="' + k + '">' + k + '</button>' : ''; }).join('') +
-    '<button class="ok" data-act="kp" data-arg="OK" style="grid-column:span 2">OK</button></div><div class="kperr">' + esc(KP.err) + '</div>' +
-    '<div class="mbtns"><button class="big ghost" data-act="close">Cancel</button></div></div>');
-}
-function kpKey(k){
-  KP.err = '';
-  if (/^\d$/.test(k)){ if (KP.em){ if (KP.e.length < 3) KP.e += k; } else if (KP.m.replace('.', '').length < 10) KP.m += k; }
-  else if (k === '.'){ if (!KP.em && KP.m.indexOf('.') < 0) KP.m = (KP.m || '0') + '.'; }
-  else if (k === '±'){ if (KP.em) KP.eneg = !KP.eneg; else KP.neg = !KP.neg; }
-  else if (k === '×10ⁿ'){ if (!KP.em){ if (!KP.m) KP.m = '1'; KP.em = true; } }
-  else if (k === '⌫'){ if (KP.em){ if (KP.e) KP.e = KP.e.slice(0, -1); else if (KP.eneg) KP.eneg = false; else KP.em = false; } else if (KP.m) KP.m = KP.m.slice(0, -1); else KP.neg = false; }
-  else if (k === 'OK'){
-    var mv = parseFloat(KP.m);
-    if (!KP.m || isNaN(mv)){ KP.err = 'Type a number first.'; drawKeypad(); return; }
-    if (KP.em && !KP.e){ KP.err = 'Type the power of 10 (or tap ⌫).'; drawKeypad(); return; }
-    var val = (KP.neg ? -1 : 1) * mv * Math.pow(10, KP.em ? (KP.eneg ? -1 : 1) * parseInt(KP.e, 10) : 0);
-    if (val <= 0){ KP.err = 'This value must be above 0.'; drawKeypad(); return; }
-    var txt = (KP.neg ? '−' : '') + KP.m + (KP.em ? '×10' + sup((KP.eneg ? '-' : '') + KP.e) : '');
-    C.free.vals[KP.sym] = {val:val, txt:txt, unit:fUnit(KP.sym), raw:{m:KP.m, e:KP.e, neg:KP.neg, eneg:KP.eneg, em:KP.em}};
-    KP = null; closeModal(); save(); render(); return;
-  }
-  drawKeypad();
-}
-function unitRow(lbl, key, opts, note, labels){
-  return '<div class="units"><span class="lb">' + lbl + '</span>' + opts.map(function(u, i){ return '<button class="opt' + (C.free.units[key] === u ? ' sel' : '') + '" data-act="funit" data-arg="' + key + ':' + u + '">' + (labels ? labels[i] : u) + '</button>'; }).join('') + (note ? '<span class="qhint">' + note + '</span>' : '') + '</div>';
-}
-function renderFree(){
-  var f = C.free, h = '', right = '', fid = 'density';
-  var names = ['Solve for', 'Values', 'Solve'];
-  h += '<div class="pills"><span class="lbl">Step</span>' + names.map(function(n, k){
-    var st = k + 1;
-    return '<button class="pill' + (st === f.step ? ' cur' : '') + (st < f.step ? ' done' : '') + '" data-act="fstep" data-arg="' + st + '"' + (st < f.step ? '' : ' disabled') + '>' + (st < f.step ? '✓ ' : st + ' ') + n + '</button>';
-  }).join('') + '</div>';
-  var fu = {D:'g/' + fVU(), m:'g', V:fVU()};
-  if (f.step === 1){
-    var a1 = '<div class="row">' + FVARS.map(function(v){ return '<button class="opt" data-act="fvar" data-arg="' + v[0] + '"><span class="tile" style="font-size:1.05rem;height:1.6em">' + esc(v[0]) + '</span><small style="color:#66727e">' + v[1] + '</small></button>'; }).join('') + '</div>';
-    h += qbox('STEP 1 OF 3 — SOLVE FOR', 'Which variable are you <span class="kw">solving for</span>?', 'For homework or lab calculations: pick the unknown (the one you don’t have a number for), type your numbers, then solve it step by step.', a1, '');
-    right = '<div class="panel"><div class="boardt"><h2>Equation board</h2>' + fcardHTML(formulaHTML(fid, MU)) + '</div><div class="eqwrap">' + formulaHTML(fid) + '</div></div>';
-  } else {
-    h += '<div class="doneline">✓ Density: <span class="mini">' + formulaHTML(fid) + '</span>' + (f.U ? ' · solve for ' + esc(f.U) : '') + '</div>';
-    if (f.step === 2){
-      var unitsH = '';
-      if (f.U !== 'V') unitsH += unitRow('Volume from:', 'vm', ['typed', 'disp', 'lwh'], f.units.vm === 'disp' ? 'Type the water before and after. V = after − before is done for you.' : f.units.vm === 'lwh' ? 'Type the length, width and height in cm. V = L × W × H is done for you.' : '', ['I know V', '💧 Displacement', '📏 L × W × H']);
-      if (f.U === 'V' || f.units.vm === 'typed') unitsH += unitRow('Volume unit:', 'V', ['mL', 'cm³'], '1 mL = 1 cm³');
-      var kn = freeKnowns(), all = kn.every(function(s){ return f.vals[s]; });
-      var rows = '<div class="row">' + kn.map(function(s){
-        var g = f.vals[s];
-        return '<button class="opt" data-act="fslot" data-arg="' + s + '">' + esc(FNAME[s]) + ' = ' + (g ? '<b>' + esc(g.txt + ' ' + g.unit) + '</b>' : '<span style="color:#8a96a2">tap to type</span> <small style="color:#66727e">' + esc(fUnit(s)) + '</small>') + '</button>';
-      }).join('') + '</div>';
-      h += qbox('STEP 2 OF 3 — VALUES', 'Type the <span class="kw">values you know</span>.', 'Pick how you got the volume first. Then tap a value and type the number.', unitsH + rows, f.err ? fbHTML({ok:false, title:'Check your numbers', why:f.err}) : '');
-      h += '<div class="nextrow"><button class="big" data-act="fgo"' + (all ? '' : ' disabled') + '>Next ▶</button></div>';
-      var ctx = {U:f.U, fills:{}, vals:f.vals, act:'fslot'};
-      ['D', 'm', 'V'].forEach(function(s){ if (s !== f.U && f.vals[s] && kn.indexOf(s) >= 0) ctx.fills[s] = s; }); ctx.fills[f.U] = 'U';
-      var extra = '';
-      if (f.U !== 'V' && f.units.vm === 'disp') extra = '<div class="vis" style="flex:0 0 auto">' + (f.vals.Vi && f.vals.Vf && f.vals.Vf.val > f.vals.Vi.val ? dispStrip(f.vals.Vi.val, f.vals.Vf.val, 'irr', '#9a8f86', 110) : cylSVG({lv:f.vals.Vi ? Math.min(f.vals.Vi.val, 99) : 50, read:f.vals.Vi ? [f.vals.Vi.val] : []}, 110)) + '<div class="gray" style="font-weight:800">V = water after − water before</div></div>';
-      if (f.U !== 'V' && f.units.vm === 'lwh'){ var dd = {L:f.vals.L ? f.vals.L.val : 4, W:f.vals.W ? f.vals.W.val : 3, H:f.vals.H ? f.vals.H.val : 2}; extra = '<div class="vis" style="flex:0 0 auto">' + boxSVG({L:dd.L, W:dd.W, H:dd.H, col:'#e7c493', lab:{L:f.vals.L ? 'L = ' + f.vals.L.txt + ' cm' : 'L', W:f.vals.W ? 'W = ' + f.vals.W.txt + ' cm' : 'W', H:f.vals.H ? 'H = ' + f.vals.H.txt + ' cm' : 'H'}, VW:320, VH:190}, 300) + '<div class="gray" style="font-weight:800">V = L × W × H</div></div>'; }
-      right = '<div class="panel"><div class="boardt"><h2>Equation board</h2>' + fcardHTML(formulaHTML(fid, fu)) + '</div><div class="eqwrap">' + templateHTML(fid, ctx) + '</div><div class="status">' + (f.U !== 'V' && f.units.vm !== 'typed' ? 'V is worked out from your measurements.' : 'Tap an empty slot to type its value.') + '</div>' + extra + '</div>';
-    } else {
-      var b = f.b;
-      h += boardLeft(b).replace(/STEP 1 OF 1/g, 'STEP 3 OF 3');
-      if (b.phase === 'done'){
-        h += '<div class="nextrow"><button class="big" data-act="fcopy">📋 Copy</button><button class="big" data-act="fmail">✉ Email using Google</button><button class="big" data-act="fprint">🖨 Print</button></div>' +
-          '<div class="nextrow"><button class="big ghost" data-act="fagain">↻ Same unknown, new numbers</button><button class="big ghost" data-act="fnew">New problem</button></div><div id="fmsg" class="qhint"></div>';
-      }
-      right = boardRight(b);
-    }
-  }
-  LEFT.innerHTML = h;
-  RIGHT.innerHTML = right;
-}
-function freeSummary(){
-  var f = C.free, b = f.b, lines = [];
-  lines.push(TD.title + ' — Free Form');
-  lines.push('Formula: ' + formulaText('density') + '   (solve for ' + f.U + ')');
-  lines.push('Values: ' + freeKnowns().map(function(s){ return FNAME[s] + ' = ' + f.vals[s].txt + ' ' + f.vals[s].unit; }).join(', '));
-  lines.push('Steps:');
-  var k = 1;
-  if (b.vline) lines.push('  ' + (k++) + '. ' + b.vline);
-  lines.push('  ' + (k++) + '. Plug in:  ' + eqText(b.eq0));
-  b.moves.forEach(function(m){ lines.push('  ' + (k++) + '. ' + m.op + ' ' + m.label + ' on both sides:  ' + m.text); });
-  if (b.flipped) lines.push('     (flipped so ' + f.U + ' is on the left:  ' + eqText(b.eq) + ')');
-  lines.push('Rearranged formula:  ' + eqText(b.eq, true));
-  lines.push('Answer:  ' + ansText(b));
-  lines.push('Check:  ' + senseText(b));
-  lines.push(''); lines.push(PAGE);
-  return lines.join('\n');
-}
-function freePrint(){
-  var f = C.free, b = f.b, P = document.getElementById('print');
-  var txt = freeSummary().split('\n');
-  P.innerHTML = '<h2>' + esc(TD.title) + ': Free Form</h2>' + formulaHTML('density') +
-    '<p>' + txt.slice(2).map(esc).join('<br>').replace(/ {2}/g, '&nbsp;&nbsp;') + '</p><p><b>Rearranged formula:</b></p>' + eqHTML(b.eq, {sym:true}) +
-    '<p style="font-size:18pt"><b>Answer: ' + esc(ansText(b)) + '</b></p>';
-  window.print();
-}
-
-/* ===================================================================
    RENDER + ACTIONS
    =================================================================== */
 function render(){
+  if (C.tab !== 'learn' && C.tab !== 'lab' && C.tab !== 'guided' && C.tab !== 'prac') C.tab = 'learn';
   ensureValid();
   if (!unlocked(C.tab)) C.tab = 'learn';
   renderTabs();
   if (C.tab === 'learn') renderLearn();
   else if (C.tab === 'lab') renderLab();
   else if (C.tab === 'guided') renderGuided();
-  else if (C.tab === 'prac') renderPractice();
-  else renderFree();
+  else renderPractice();
   fitEqs();
 }
 function goTab(t){
-  if (!unlocked(t)){ modal('<h3>🔒 ' + esc(LOCKMSG[t]) + '</h3><p>The parts unlock in order: Learn → Lab → Guided → Practice. Free Form is always open.</p><div class="mbtns"><button class="big" data-act="close">OK</button></div>'); return; }
+  if (!unlocked(t)){ modal('<h3>🔒 ' + esc(LOCKMSG[t]) + '</h3><p>The parts unlock in order: Learn → Lab → Guided → Practice.</p><div class="mbtns"><button class="big" data-act="close">OK</button></div>'); return; }
   C.tab = t; LV.pick = null; LV.wrong = null; closeModal(); save(); render();
   if (t === 'learn') startStop();
   LEFT.scrollTop = 0;
@@ -2394,7 +2257,7 @@ function startStop(){ LV.pick = null; LV.wrong = null; render(); playFrames(); }
 
 var ACT = {
   tab:function(a){ goTab(a); },
-  close:function(){ closeModal(); KP = null; },
+  close:function(){ closeModal(); },
   /* learn */
   lstop:function(a){ C.learn.cur = a; save(); startStop(); },
   lopt:function(a){
@@ -2473,47 +2336,6 @@ var ACT = {
     cv.toBlob(function(blob){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'density-calculations-card.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000); cardMsg('✓ Saved the PNG to your Downloads.'); });
   },
   cardmail:function(){ gmail(TD.title + ': Completion Card', cardText(cardData())); },
-  /* free */
-  fstep:function(a){ var st = +a, f = C.free; if (st >= f.step) return; if (st === 1) freeReset(1); else { f.b = null; f.step = 2; } save(); render(); },
-  fvar:function(a){ var f = C.free; f.U = a; f.b = null; f.step = 2; f.err = ''; delete f.vals[a]; save(); render(); },
-  funit:function(a){
-    var p = a.split(':'), f = C.free;
-    f.units[p[0]] = p[1]; f.err = '';
-    Object.keys(f.vals).forEach(function(s){ f.vals[s].unit = fUnit(s); });
-    save(); render();
-  },
-  fslot:function(a){ if (C.free.step !== 2 || a === C.free.U) return; if (freeKnowns().indexOf(a) < 0) return; openKeypad(a); },
-  kp:function(a){ if (KP) kpKey(a); },
-  fgo:function(){
-    var f = C.free, kn = freeKnowns();
-    if (!kn.every(function(s){ return f.vals[s]; })) return;
-    var giv = {}, vline = null, vu = fVU();
-    if (f.U !== 'D') giv.D = {val:f.vals.D.val, txt:f.vals.D.txt, unit:fUnit('D')};
-    if (f.U !== 'm') giv.m = {val:f.vals.m.val, txt:f.vals.m.txt, unit:'g'};
-    if (f.U !== 'V'){
-      if (f.units.vm === 'disp'){
-        var a = f.vals.Vi, z = f.vals.Vf;
-        if (!(z.val > a.val)){ f.err = 'The water after must be higher than the water before.'; render(); return; }
-        var v = z.val - a.val;
-        giv.V = {val:v, txt:nice(v), unit:'mL', from:z.txt + ' − ' + a.txt + ' mL'};
-        vline = 'V = water after − water before = ' + z.txt + ' − ' + a.txt + ' = ' + nice(v) + ' mL';
-      } else if (f.units.vm === 'lwh'){
-        var v2 = f.vals.L.val * f.vals.W.val * f.vals.H.val;
-        giv.V = {val:v2, txt:nice(v2), unit:'cm³', from:f.vals.L.txt + ' × ' + f.vals.W.txt + ' × ' + f.vals.H.txt + ' cm'};
-        vline = 'V = L × W × H = ' + f.vals.L.txt + ' × ' + f.vals.W.txt + ' × ' + f.vals.H.txt + ' = ' + nice(v2) + ' cm³';
-      } else giv.V = {val:f.vals.V.val, txt:f.vals.V.txt, unit:vu};
-    }
-    f.err = '';
-    var aunit = f.U === 'D' ? 'g/' + vu : f.U === 'm' ? 'g' : vu;
-    f.b = newBoard('free', {fid:'density', U:f.U, givens:giv, aunit:aunit, kind:f.units.vm === 'lwh' ? 'block' : 'irr', col:'#9a8f86', rock:true});
-    if (vline){ f.b.vline = vline; f.b.kdone.push(esc(vline)); if (f.units.vm === 'lwh') f.b.dims = {L:f.vals.L.val, W:f.vals.W.val, H:f.vals.H.val}; }
-    f.step = 3; save(); render();
-  },
-  fagain:function(){ var f = C.free; f.vals = {}; f.b = null; f.step = 2; save(); render(); },
-  fnew:function(){ freeReset(1); save(); render(); },
-  fcopy:function(){ copyText(freeSummary(), function(ok){ var el = document.getElementById('fmsg'); if (el) el.textContent = ok ? '✓ Copied. Paste it into your lab or homework.' : 'Copy was blocked by this browser.'; }); },
-  fmail:function(){ gmail(TD.title + ': Free Form', freeSummary()); },
-  fprint:function(){ freePrint(); }
 };
 
 var suppressClick = false;
@@ -2604,11 +2426,10 @@ window.addEventListener('resize', function(){ fitEqs(); });
 
 /* ---------- start ---------- */
 var MQ = Q.get('mode');
-if (MQ === 'free') C.tab = 'free';
-else if (MQ === 'lab' && unlocked('lab')) C.tab = 'lab';
+if (MQ === 'lab' && unlocked('lab')) C.tab = 'lab';
 render();
 if (C.tab === 'learn') playFrames();
-var anyProgress = cntDone(TD.stops, C.learn.done) || cntDone(SAMP, C.lab.done) || cntDone(TD.gp, C.guided.done) || Object.keys(C.prac.count).length || C.free.U;
+var anyProgress = cntDone(TD.stops, C.learn.done) || cntDone(SAMP, C.lab.done) || cntDone(TD.gp, C.guided.done) || Object.keys(C.prac.count).length;
 if (hadSave && anyProgress) setTimeout(function(){ toast('Welcome back — you’re right where you left off'); }, 300);
 window.__S = function(){ return S; };
 window.__T = {gen:gen, newBoard:newBoard, doPP:doPP, ppDef:ppDef, placeChip:placeChip, doMove:doMove, calc:calc, nextMove:nextMove, render:render, expect:expect, tmplSyms:tmplSyms, aloneSide:aloneSide, labStart:labStart, dropInCyl:dropInCyl, rulerDrop:rulerDrop, labRecord:labRecord, labVolq:labVolq, placeLab:placeLab, labCalc:labCalc, labId:labId, setVM:setVM, volqOpts:volqOpts, closestMat:closestMat, C:function(){ return C; }};
