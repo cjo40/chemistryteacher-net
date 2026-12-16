@@ -6,7 +6,7 @@ Made by **Charles Osterberg**, a chemistry teacher at Chandler High School in Ch
 
 <!-- ACTIVITIES:START (made by make_readme.py from site.json; edit site.json, not this list) -->
 
-## All activities (43)
+## All activities (44)
 
 Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones) and needs no login. Open them at [chemistryteacher.net](https://chemistryteacher.net).
 
@@ -84,8 +84,9 @@ Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones
 
 | Activity | What students do | Topics |
 |---|---|---|
-| **[Acids, Bases & Titration Lab](https://chemistryteacher.net/acids-bases-titration-lab)** | Hands-on virtual lab with no calculations: test the properties of acids and bases, identify mystery samples, make red cabbage indicator to find the pH of household items, then titrate an unknown HCl with NaOH using a buret. A big switch at the top picks Acids & Bases or Titration. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/acids-bases-titration-lab-acids-bases-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/acids-bases-titration-lab-acids-bases-worksheet.docx), [PDF](https://chemistryteacher.net/assets/worksheets/acids-bases-titration-lab-titration-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/acids-bases-titration-lab-titration-worksheet.docx) | properties of acids and bases, litmus paper (blue turns red in acid), acids + metals make hydrogen gas, conductivity and electrolytes, H⁺ and OH⁻ ions, phenolphthalein indicator, lab safety: never taste or touch, red cabbage (anthocyanin) indicator |
+| **[Acids & Bases Lab](https://chemistryteacher.net/acids-bases-lab)** | Hands-on virtual lab with no calculations: test the properties of acids and bases, identify mystery samples, then make red cabbage indicator to find the pH of household items. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/acids-bases-lab-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/acids-bases-lab-worksheet.docx) | properties of acids and bases, litmus paper (blue turns red in acid), acids + metals make hydrogen gas, conductivity and electrolytes, H⁺ and OH⁻ ions, phenolphthalein indicator, lab safety: never taste or touch, red cabbage (anthocyanin) indicator |
 | **[pH Calculations](https://chemistryteacher.net/ph-calculations)** | Step-by-step pH, pOH, [H⁺] and [OH⁻] conversions: pick the formula, plug in, undo −log with 10⁻ˣ or subtract from 14, then decide acidic or basic. Shows the TI-30XIIS keys for every answer. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/ph-calculations-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/ph-calculations-worksheet.docx) | pH calculations, pH = −log[H⁺], pOH = −log[OH⁻], pH + pOH = 14, [H⁺] to pH, pH to [H⁺] (10⁻ᵖᴴ), pH to pOH, pOH to [OH⁻] |
+| **[Titration Lab](https://chemistryteacher.net/titration-lab)** | Hands-on virtual titration with no calculations: fill and read a buret, pipet an unknown HCl, then add NaOH drop by drop and swirl until a faint pink stays. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/titration-lab-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/titration-lab-worksheet.docx) | acid-base titration with a buret, reading a buret and the meniscus, volumetric pipet, phenolphthalein indicator, endpoint: faint pink that stays, neutralization, known (NaOH) vs unknown (HCl) concentration |
 
 ### Energy & Thermochemistry
 
