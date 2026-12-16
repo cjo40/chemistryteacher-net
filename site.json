@@ -373,12 +373,11 @@
     "/hazard-pictograms": "/lab-safety",
     "/hazard-symbols": "/lab-safety",
     "/spot-the-hazard": "/lab-safety",
-    "/lab-equipment": "/lab-safety?topic=equipment",
-    "/equipment": "/lab-safety?topic=equipment",
-    "/chemistry-lab-equipment": "/lab-safety?topic=equipment",
-    "/lab-equipment-names": "/lab-safety?topic=equipment",
-    "/lab-equipment-quiz": "/lab-safety?topic=equipment",
-    "/lab-tools": "/lab-safety?topic=equipment",
+    "/equipment": "/lab-equipment",
+    "/chemistry-lab-equipment": "/lab-equipment",
+    "/lab-equipment-names": "/lab-equipment",
+    "/lab-equipment-quiz": "/lab-equipment",
+    "/lab-tools": "/lab-equipment",
     "/orbitals": "/atomic-orbitals",
     "/atomic-orbital": "/atomic-orbitals",
     "/orbital": "/atomic-orbitals",
@@ -505,7 +504,13 @@
     "/assets/worksheets/percent-composition-empirical-worksheet.pdf": "/assets/worksheets/empirical-molecular-formulas-empirical-worksheet.pdf",
     "/assets/worksheets/percent-composition-empirical-worksheet.docx": "/assets/worksheets/empirical-molecular-formulas-empirical-worksheet.docx",
     "/assets/worksheets/percent-composition-molecular-worksheet.pdf": "/assets/worksheets/empirical-molecular-formulas-molecular-worksheet.pdf",
-    "/assets/worksheets/percent-composition-molecular-worksheet.docx": "/assets/worksheets/empirical-molecular-formulas-molecular-worksheet.docx"
+    "/assets/worksheets/percent-composition-molecular-worksheet.docx": "/assets/worksheets/empirical-molecular-formulas-molecular-worksheet.docx",
+    "/lab-equipment-and-uses": "/lab-equipment",
+    "/laboratory-equipment": "/lab-equipment",
+    "/assets/worksheets/lab-safety-safety-worksheet.pdf": "/assets/worksheets/lab-safety-worksheet.pdf",
+    "/assets/worksheets/lab-safety-safety-worksheet.docx": "/assets/worksheets/lab-safety-worksheet.docx",
+    "/assets/worksheets/lab-safety-equipment-worksheet.pdf": "/assets/worksheets/lab-equipment-worksheet.pdf",
+    "/assets/worksheets/lab-safety-equipment-worksheet.docx": "/assets/worksheets/lab-equipment-worksheet.docx"
   },
   "activities": {
     "dimensional-analysis": {
@@ -2118,12 +2123,12 @@
       ]
     },
     "lab-safety": {
-      "name": "Lab Safety & Equipment",
-      "title": "Chemistry Lab Safety Rules & Lab Equipment Names: Photos, Videos, Practice & Quiz",
-      "description": "Free interactive lab safety and lab equipment activity for high school chemistry: safety rules with real photos and videos, Spot the Hazard, Safe or Unsafe swipe, GHS pictograms, equipment names and uses, and a quiz.",
+      "name": "Lab Safety",
+      "title": "Chemistry Lab Safety Rules: Photos, Videos, Spot the Hazard, GHS Pictograms, Practice & Quiz",
+      "description": "Free interactive lab safety activity for high school chemistry: safety contract rules with real photos and videos, safety equipment, Spot the Hazard, Safe or Unsafe swipe, GHS hazard pictograms and a 10-question quiz.",
       "unit": "Lab Safety & Equipment",
       "order": 0,
-      "card": "Learn the lab safety rules and the name and job of every piece of lab equipment, with real classroom photos and short videos. Spot the Hazard, swipe Safe or Unsafe, match GHS pictograms, drag equipment labels, then take a 10-question quiz for each topic.",
+      "card": "Learn the lab safety rules with real classroom photos and short videos. Spot the Hazard, swipe Safe or Unsafe, answer What do you do if…?, match GHS pictograms, then take a 10-question quiz.",
       "topics": [
         "lab safety rules",
         "safety contract",
@@ -2136,37 +2141,63 @@
         "fume hood",
         "broken glass",
         "GHS hazard pictograms",
-        "lab equipment names",
-        "measures vs holds liquids",
-        "graduated cylinder and meniscus",
-        "Bunsen burner and hot plate",
-        "beaker tongs and test tube holder"
+        "what to do in a lab accident"
       ],
-      "about": "A first-week-of-school activity for students who are new to the chemistry lab. A big 2-position switch at the top picks the topic: LAB SAFETY or EQUIPMENT. Each topic has its own Learn → Practice → Quiz and its own % complete under the switch, so the teacher can check screens from across the room. Lab Safety has 28 rules from a typical high school student safety contract, written in simple words and grouped into 8 sections: behavior, your work area, dress for lab, safety equipment (eyewash, safety shower, fire extinguisher, fire blanket, broken-glass box, exits, goggles and waste, fume hood, aprons), accidents, handling chemicals, glassware and heat, and the 6 GHS hazard pictograms. Every rule has a real photo or short video showing the safe or unsafe way (✓ or ✗). Safety practice has 4 types: Spot the Hazard (tap every hazard in a lab photo), Safe or Unsafe? (swipe left for UNSAFE, right for SAFE), What do you do if…? and Match the pictogram. Equipment uses real classroom photos of 23 pieces in 7 groups: measuring mass, measures vs holds liquids, measuring volume (graduated cylinder, buret, pipet, reading the meniscus), holding, heating (hot plate, Bunsen burner, ring stand set-up), gripping hot things (beaker tongs, test tube holder, test tube clamp, forceps) and other tools, each with what it looks like, what it's for and what not to do. Equipment practice has Drag the labels, Which tool for the job? and Set up the station. Mastery is 3 correct in a row with no mistakes for each practice type, and the Quiz unlocks after Learn and Practice. Each Quiz is 10 random questions from a bank of 40+ per topic, with feedback after each and a score card showing the topic to download, copy or email. Works on touchscreen Chromebooks and iPads with no typing. Progress saves on the device. No student names are collected.",
+      "about": "A first-week-of-school activity for students who are new to the chemistry lab, with Learn → Practice → Quiz and % complete shown at the top so the teacher can check screens from across the room. It covers 28 rules from a typical high school student safety contract, written in simple words and grouped into 8 sections: behavior, your work area, dress for lab, safety equipment (eyewash, safety shower, fire extinguisher, fire blanket, broken-glass box, exits, goggles and waste, fume hood, aprons), accidents, handling chemicals, glassware and heat, and the 6 GHS hazard pictograms. Every rule has a real photo or short video showing the safe or unsafe way (✓ or ✗). Practice has 4 types: Spot the Hazard (tap every hazard in a lab photo), Safe or Unsafe? (swipe left for UNSAFE, right for SAFE), What do you do if…? and Match the pictogram. Mastery is 3 correct in a row with no mistakes for each practice type, and the Quiz unlocks after Learn and Practice. The Quiz is 10 random questions from a bank of 40+, with feedback after each and a score card to download, copy or email. Works on touchscreen Chromebooks and iPads with no typing. Progress saves on the device. No student names are collected.",
       "how": [
-        "Pick the topic with the big switch at the top: LAB SAFETY or EQUIPMENT. Each topic saves its own progress.",
-        "Learn: read each rule or piece of equipment and look at the photo or video. Tap Next rule to go through every card in a section.",
+        "Learn: read each rule and look at the photo or video. Tap Next rule to go through every card in a section.",
         "Practice: do each practice type until you get 3 in a row with no mistakes. In Safe or Unsafe?, swipe left for UNSAFE and right for SAFE.",
-        "Quiz: unlocks after Learn and Practice. 10 random questions with feedback after each, then download, copy or email the score card."
+        "Quiz: unlocks after Learn and Practice. 10 random questions with feedback after each, then download, copy or email the score card.",
+        "Teachers: ?unlock=all opens every section for a demo, and the ⚙ button resets progress."
       ],
-      "classroom": "Use it in the first week before the first lab, before students sign the safety contract. Teach one topic per day: Lab Safety, then Equipment (about 20–40 minutes each). Link straight to a topic with ?topic=safety or ?topic=equipment, and add ?unlock=all to open every section for a demo. The big switch and % complete under it can be read from across the room. Students can turn in the quiz score card on Google Classroom.",
+      "classroom": "Use it in the first week before the first lab, before students sign the safety contract (about 20–40 minutes). Follow it with Lab Equipment on another day. The % complete at the top can be read from across the room. Students can turn in the quiz score card on Google Classroom.",
       "bar": "tl",
       "worksheets": [
         {
           "label": "Lab Safety Worksheet",
-          "file": "lab-safety-safety-worksheet.pdf"
+          "file": "lab-safety-worksheet.pdf"
         },
         {
           "label": "Lab Safety Worksheet",
-          "file": "lab-safety-safety-worksheet.docx"
+          "file": "lab-safety-worksheet.docx"
+        }
+      ]
+    },
+    "lab-equipment": {
+      "name": "Lab Equipment",
+      "title": "Chemistry Lab Equipment Names and Uses: Real Photos, Drag the Labels, Practice & Quiz",
+      "description": "Free interactive lab equipment activity for high school chemistry: real classroom photos of 23 pieces of equipment, what each is for, measures vs holds, reading a meniscus, drag the labels, set up a station and a 10-question quiz.",
+      "unit": "Lab Safety & Equipment",
+      "order": 1,
+      "card": "Learn the name and job of every piece of lab equipment with real classroom photos. Drag the labels, pick the right tool for the job, set up a station, then take a 10-question quiz.",
+      "topics": [
+        "lab equipment names",
+        "lab equipment uses",
+        "measures vs holds liquids",
+        "graduated cylinder and meniscus",
+        "buret and pipet",
+        "electronic balance",
+        "Bunsen burner and hot plate",
+        "ring stand set-up",
+        "beaker tongs and test tube holder"
+      ],
+      "about": "A first-week-of-school activity for students who are new to the chemistry lab, with Learn → Practice → Quiz and % complete shown at the top so the teacher can check screens from across the room. It uses real classroom photos of 23 pieces of equipment in 7 groups: measuring mass, measures vs holds liquids, measuring volume (graduated cylinder, buret, pipet, reading the meniscus), holding, heating (hot plate, Bunsen burner, ring stand set-up), gripping hot things (beaker tongs, test tube holder, test tube clamp, forceps) and other tools, each with what it looks like, what it's for and what not to do. Practice has Drag the labels, Which tool for the job? and Set up the station. Mastery is 3 correct in a row with no mistakes for each practice type, and the Quiz unlocks after Learn and Practice. The Quiz is 10 random questions from a bank of 40+, with feedback after each and a score card to download, copy or email. Works on touchscreen Chromebooks and iPads with no typing. Progress saves on the device. No student names are collected.",
+      "how": [
+        "Learn: look at each piece of equipment and read what it's for. Tap Next to go through every card in a section.",
+        "Practice: do each practice type until you get 3 in a row with no mistakes.",
+        "Quiz: unlocks after Learn and Practice. 10 random questions with feedback after each, then download, copy or email the score card.",
+        "Teachers: ?unlock=all opens every section for a demo, and the ⚙ button resets progress."
+      ],
+      "classroom": "Use it in the first week, after Lab Safety and before the first lab (about 20–40 minutes). The % complete at the top can be read from across the room. Students can turn in the quiz score card on Google Classroom.",
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Lab Equipment Worksheet",
+          "file": "lab-equipment-worksheet.pdf"
         },
         {
           "label": "Lab Equipment Worksheet",
-          "file": "lab-safety-equipment-worksheet.pdf"
-        },
-        {
-          "label": "Lab Equipment Worksheet",
-          "file": "lab-safety-equipment-worksheet.docx"
+          "file": "lab-equipment-worksheet.docx"
         }
       ]
     },

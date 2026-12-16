@@ -6,7 +6,7 @@ Made by **Charles Osterberg**, a chemistry teacher at Chandler High School in Ch
 
 <!-- ACTIVITIES:START (made by make_readme.py from site.json; edit site.json, not this list) -->
 
-## All activities (45)
+## All activities (46)
 
 Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones) and needs no login. Open them at [chemistryteacher.net](https://chemistryteacher.net).
 
@@ -14,7 +14,8 @@ Every activity is free, runs in any browser (Chromebooks, Windows, iPads, phones
 
 | Activity | What students do | Topics |
 |---|---|---|
-| **[Lab Safety & Equipment](https://chemistryteacher.net/lab-safety)** | Learn the lab safety rules and the name and job of every piece of lab equipment, with real classroom photos and short videos. Spot the Hazard, swipe Safe or Unsafe, match GHS pictograms, drag equipment labels, then take a 10-question quiz for each topic. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/lab-safety-safety-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/lab-safety-safety-worksheet.docx), [PDF](https://chemistryteacher.net/assets/worksheets/lab-safety-equipment-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/lab-safety-equipment-worksheet.docx) | lab safety rules, safety contract, goggles, dress for lab, eyewash station, safety shower, fire extinguisher, fire blanket |
+| **[Lab Safety](https://chemistryteacher.net/lab-safety)** | Learn the lab safety rules with real classroom photos and short videos. Spot the Hazard, swipe Safe or Unsafe, answer What do you do if…?, match GHS pictograms, then take a 10-question quiz. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/lab-safety-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/lab-safety-worksheet.docx) | lab safety rules, safety contract, goggles, dress for lab, eyewash station, safety shower, fire extinguisher, fire blanket |
+| **[Lab Equipment](https://chemistryteacher.net/lab-equipment)** | Learn the name and job of every piece of lab equipment with real classroom photos. Drag the labels, pick the right tool for the job, set up a station, then take a 10-question quiz. Printable worksheet: [PDF](https://chemistryteacher.net/assets/worksheets/lab-equipment-worksheet.pdf), [DOCX](https://chemistryteacher.net/assets/worksheets/lab-equipment-worksheet.docx) | lab equipment names, lab equipment uses, measures vs holds liquids, graduated cylinder and meniscus, buret and pipet, electronic balance, Bunsen burner and hot plate, ring stand set-up |
 
 ### Measurement & Math
 
