@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Percent Composition, Empirical &amp; Molecular Formulas</title>
+<title>Percent Composition Practice: Molar Mass, % by Mass &amp; Lab Data</title>
 <meta name="description" content="Interactive percent composition, empirical formula and molecular formula activity for high school chemistry: learn each step, practice with checked step boxes, then take a quiz.">
 <style>
 *{box-sizing:border-box}
@@ -265,13 +265,8 @@ main.wk{grid-template-columns:minmax(520px,1fr) minmax(0,800px)}
 </head>
 <body class="tp-pct">
 <header>
-  <h1>% Composition &amp; Formulas<small>Empirical · Molecular</small></h1>
+  <h1>Percent Composition<small>Molar mass · % from a formula · % from lab masses</small></h1>
   <div class="swwrap">
-    <div class="tsw" id="topicSw" role="radiogroup" aria-label="Topic">
-      <button class="seg s-pct" data-topic="pct" role="radio" aria-checked="true"><b><span class="lg">% COMPOSITION</span><span class="sh">% COMP.</span></b><small>part ÷ whole × 100</small></button>
-      <button class="seg s-emp" data-topic="emp" role="radio" aria-checked="false"><b><span class="lg">EMPIRICAL</span><span class="sh">EMPIR.</span></b><small>simplest ratio</small></button>
-      <button class="seg s-mol" data-topic="mol" role="radio" aria-checked="false"><b><span class="lg">MOLECULAR</span><span class="sh">MOLEC.</span></b><small>empirical × n</small></button>
-    </div>
     <div class="pctline" id="pctLine" aria-live="polite"></div>
   </div>
   <nav class="tabs" id="tabs"></nav>
@@ -294,12 +289,14 @@ main.wk{grid-template-columns:minmax(520px,1fr) minmax(0,800px)}
    =================================================================== */
 (function(){
 var Q = new URLSearchParams(location.search);
+/* old links with ?topic=empirical or ?topic=molecular belong to Empirical & Molecular Formulas */
+if (/^https?:$/.test(location.protocol) && /^(emp|mol)/i.test(Q.get('topic') || '')){ location.replace('/empirical-molecular-formulas' + location.search); return; }
 var UNLOCK = Q.get('unlock') === 'all';
 var EMAIL = Q.get('email') || '';
 var KEY = 'ctn-percent-composition-v1';
 var PAGE = 'chemistryteacher.net/percent-composition';
 var LEFT = document.getElementById('left'), RIGHT = document.getElementById('right'), TABS = document.getElementById('tabs'), MAIN = document.getElementById('main');
-var SW = document.getElementById('topicSw'), PCTL = document.getElementById('pctLine');
+var SW = document.getElementById('topicSw') || document.createElement('div'), PCTL = document.getElementById('pctLine');
 
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
@@ -1075,7 +1072,7 @@ var TOPIC = {
   mol:{key:'mol', q:'molecular', name:'Molecular Formula', title:'Molecular Formulas', stops:MSTOPS, band:'#c9a2ff', bandTxt:'#24103f', head:'#3b2463', sub:'empirical formula × n',
     method:'<ol><li><b>Empirical formula mass</b> = add up (atomic mass × subscript)</li><li><b>n</b> = molar mass ÷ empirical formula mass</li><li><b>Multiply every subscript</b> by n (CH₂O × 6 = C₆H₁₂O₆)</li></ol>'}
 };
-var TKEYS = ['pct', 'emp', 'mol'];
+var TKEYS = ['pct'];
 function freshT(){ return {tab:'learn', learn:{cur:'', done:{}}, prac:{streak:0, best:0, done:0, count:0, p:null, last:''}, quiz:{attempts:0, best:null, done:0, cur:null}, mis:{}}; }
 function fresh(){ return {topic:'pct', pct:freshT(), emp:freshT(), mol:freshT()}; }
 var S, C, TD, hadSave = false;
@@ -1084,7 +1081,7 @@ function okT(t){ return t && t.learn && t.prac && t.quiz && t.mis && typeof t.le
 if (!S || !TKEYS.every(function(k){ return okT(S[k]); })){ S = fresh(); hadSave = false; }
 var TQ = (Q.get('topic') || '').toLowerCase();
 if (/^(per|pct|%|comp)/.test(TQ)) S.topic = 'pct'; else if (/^emp/.test(TQ)) S.topic = 'emp'; else if (/^mol/.test(TQ)) S.topic = 'mol';
-if (TKEYS.indexOf(S.topic) < 0) S.topic = 'pct';
+if (TKEYS.indexOf(S.topic) < 0) S.topic = TKEYS[0];
 function syncC(){
   C = S[S.topic]; TD = TOPIC[S.topic];
   TKEYS.forEach(function(k){ document.body.classList.toggle('tp-' + k, S.topic === k); });
@@ -1477,7 +1474,7 @@ function recordQuiz(cur){
 }
 
 /* ---------- Score card (from periodic-trends.html, with the topic name) ---------- */
-var CARD_TITLE = 'Percent Composition, Empirical & Molecular – Score Card', CARD_URL = PAGE;
+var CARD_TITLE = 'Percent Composition – Score Card', CARD_URL = PAGE;
 function whenText(d){ try { return d.toLocaleString('en-US', {weekday:'short', year:'numeric', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); } catch (e){ return d.toString(); } }
 function drawCard(){
   var cur = C.quiz.cur, r = cur.results, score = r.filter(function(x){ return x.ok; }).length, W = 1000, rowH = 50, top = 322, H = top + r.length * rowH + 70;
@@ -1568,7 +1565,6 @@ function gearModal(armed){
   modal('<h3>⚙ Reset progress</h3><p>Progress is saved in this browser. Resetting can’t be undone.</p>' +
     '<div class="mbtns" style="flex-direction:column;align-items:stretch">' +
     '<button class="big' + (armed === 'one' ? ' red' : ' ghost') + '" data-act="reset" data-arg="one">' + (armed === 'one' ? 'Tap again to erase ' + esc(TD.name) : 'Reset this topic: ' + esc(TD.name)) + '</button>' +
-    '<button class="big' + (armed === 'all' ? ' red' : ' ghost') + '" data-act="reset" data-arg="all">' + (armed === 'all' ? 'Tap again to erase ALL 3 topics' : 'Reset all 3 topics') + '</button>' +
     '<button class="big" data-act="close">Cancel</button></div>');
 }
 var ARMED = null;
@@ -1581,8 +1577,8 @@ var ACT = {
   gear:function(){ ARMED = null; gearModal(null); },
   reset:function(a){
     if (ARMED !== a){ ARMED = a; gearModal(a); return; }
-    if (a === 'all') S = fresh(); else resetTopic(S.topic);
-    S.topic = S.topic || 'pct'; ARMED = null; closeModal(); KP.s = ''; flush(); render(); if (C.tab === 'learn') playFrames();
+    if (a === 'all') TKEYS.forEach(resetTopic); else resetTopic(S.topic);
+    if (TKEYS.indexOf(S.topic) < 0) S.topic = TKEYS[0]; ARMED = null; closeModal(); KP.s = ''; flush(); render(); if (C.tab === 'learn') playFrames();
     toast(a === 'all' ? 'All progress erased.' : TD.name + ' progress erased.');
   },
   el:function(a){
@@ -1648,7 +1644,7 @@ SW.addEventListener('click', function(e){ var seg = e.target.closest('.seg'); if
 SW.addEventListener('keydown', function(e){
   var i = TKEYS.indexOf(S.topic);
   if (e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ e.preventDefault(); setTopic(TKEYS[Math.max(0, i - 1)]); SW.querySelector('[data-topic="' + S.topic + '"]').focus(); }
-  if (e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); setTopic(TKEYS[Math.min(2, i + 1)]); SW.querySelector('[data-topic="' + S.topic + '"]').focus(); }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); setTopic(TKEYS[Math.min(TKEYS.length - 1, i + 1)]); SW.querySelector('[data-topic="' + S.topic + '"]').focus(); }
 });
 document.addEventListener('click', function(e){
   var el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
