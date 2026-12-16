@@ -164,24 +164,22 @@
     "/combined-gas-law": "/gas-law-calculations",
     "/combined-gas-law-problems": "/gas-law-calculations",
     "/celsius-to-kelvin-gas-laws": "/gas-law-calculations",
-    "/molarity": "/molarity-dilution",
-    "/molarity-calculations": "/molarity-dilution",
-    "/molarity-problems": "/molarity-dilution",
-    "/molarity-practice": "/molarity-dilution",
-    "/molarity-calculator": "/molarity-dilution",
-    "/dilution": "/molarity-dilution",
-    "/dilutions": "/molarity-dilution",
-    "/dilution-calculations": "/molarity-dilution",
-    "/dilution-problems": "/molarity-dilution",
-    "/dilution-practice": "/molarity-dilution",
-    "/m1v1-m2v2": "/molarity-dilution",
-    "/m1v1m2v2": "/molarity-dilution",
-    "/molarity-and-dilution": "/molarity-dilution",
-    "/molarity-dilution-calculations": "/molarity-dilution",
-    "/solution-concentration": "/molarity-dilution",
-    "/molar-concentration": "/molarity-dilution",
-    "/grams-to-molarity": "/molarity-dilution",
-    "/stock-solution": "/molarity-dilution",
+    "/molarity": "/molarity-calculations",
+    "/molarity-problems": "/molarity-calculations",
+    "/molarity-practice": "/molarity-calculations",
+    "/molarity-calculator": "/molarity-calculations",
+    "/dilution": "/dilution-calculations",
+    "/dilutions": "/dilution-calculations",
+    "/dilution-problems": "/dilution-calculations",
+    "/dilution-practice": "/dilution-calculations",
+    "/m1v1-m2v2": "/dilution-calculations",
+    "/m1v1m2v2": "/dilution-calculations",
+    "/molarity-and-dilution": "/molarity-calculations",
+    "/molarity-dilution-calculations": "/molarity-calculations",
+    "/solution-concentration": "/molarity-calculations",
+    "/molar-concentration": "/molarity-calculations",
+    "/grams-to-molarity": "/molarity-calculations",
+    "/stock-solution": "/dilution-calculations",
     "/ph": "/ph-calculations",
     "/ph-calculation": "/ph-calculations",
     "/ph-calculations-practice": "/ph-calculations",
@@ -271,24 +269,22 @@
     "/chemical-kinetics": "/reaction-rates",
     "/collision-lab": "/reaction-rates",
     "/surface-area": "/reaction-rates",
-    "/molarity-lab": "/molarity-dilution-lab",
-    "/dilution-lab": "/molarity-dilution-lab",
-    "/molarity-dilution-virtual-lab": "/molarity-dilution-lab",
-    "/molarity-and-dilution-lab": "/molarity-dilution-lab",
-    "/serial-dilution": "/molarity-dilution-lab",
-    "/serial-dilutions": "/molarity-dilution-lab",
-    "/serial-dilution-lab": "/molarity-dilution-lab",
-    "/making-solutions": "/molarity-dilution-lab",
-    "/making-a-solution": "/molarity-dilution-lab",
-    "/how-to-make-a-solution": "/molarity-dilution-lab",
-    "/preparing-solutions": "/molarity-dilution-lab",
-    "/solution-preparation": "/molarity-dilution-lab",
-    "/volumetric-flask": "/molarity-dilution-lab",
-    "/concentration-lab": "/molarity-dilution-lab",
-    "/solute-solvent-solution": "/molarity-dilution-lab",
-    "/dilution-virtual-lab": "/molarity-dilution-lab",
-    "/molarity-virtual-lab": "/molarity-dilution-lab",
-    "/making-a-dilution": "/molarity-dilution-lab",
+    "/molarity-dilution-virtual-lab": "/molarity-lab",
+    "/molarity-and-dilution-lab": "/molarity-lab",
+    "/serial-dilution": "/dilution-lab",
+    "/serial-dilutions": "/dilution-lab",
+    "/serial-dilution-lab": "/dilution-lab",
+    "/making-solutions": "/molarity-lab",
+    "/making-a-solution": "/molarity-lab",
+    "/how-to-make-a-solution": "/molarity-lab",
+    "/preparing-solutions": "/molarity-lab",
+    "/solution-preparation": "/molarity-lab",
+    "/volumetric-flask": "/molarity-lab",
+    "/concentration-lab": "/molarity-lab",
+    "/solute-solvent-solution": "/molarity-lab",
+    "/dilution-virtual-lab": "/dilution-lab",
+    "/molarity-virtual-lab": "/molarity-lab",
+    "/making-a-dilution": "/dilution-lab",
     "/titration": "/acids-bases-titration-lab",
     "/titration-lab": "/acids-bases-titration-lab",
     "/titrations": "/acids-bases-titration-lab",
@@ -484,7 +480,20 @@
     "/mole-map": "/mole-conversions",
     "/stoichiometry": "/mole-conversions",
     "/stoichiometry-practice": "/mole-conversions",
-    "/mass-mass-stoichiometry": "/mole-conversions"
+    "/mass-mass-stoichiometry": "/mole-conversions",
+    "/molarity-dilution": "/molarity-calculations",
+    "/molarity-dilution-lab": "/molarity-lab",
+    "/molar-solutions": "/molarity-calculations",
+    "/dilution-calculator": "/dilution-calculations",
+    "/dilution-lab-virtual": "/dilution-lab",
+    "/assets/worksheets/molarity-dilution-molarity-worksheet.pdf": "/assets/worksheets/molarity-calculations-worksheet.pdf",
+    "/assets/worksheets/molarity-dilution-molarity-worksheet.docx": "/assets/worksheets/molarity-calculations-worksheet.docx",
+    "/assets/worksheets/molarity-dilution-dilution-worksheet.pdf": "/assets/worksheets/dilution-calculations-worksheet.pdf",
+    "/assets/worksheets/molarity-dilution-dilution-worksheet.docx": "/assets/worksheets/dilution-calculations-worksheet.docx",
+    "/assets/worksheets/molarity-dilution-lab-molarity-worksheet.pdf": "/assets/worksheets/molarity-lab-worksheet.pdf",
+    "/assets/worksheets/molarity-dilution-lab-molarity-worksheet.docx": "/assets/worksheets/molarity-lab-worksheet.docx",
+    "/assets/worksheets/molarity-dilution-lab-dilution-worksheet.pdf": "/assets/worksheets/dilution-lab-worksheet.pdf",
+    "/assets/worksheets/molarity-dilution-lab-dilution-worksheet.docx": "/assets/worksheets/dilution-lab-worksheet.docx"
   },
   "activities": {
     "dimensional-analysis": {
@@ -1477,13 +1486,13 @@
         }
       ]
     },
-    "molarity-dilution-lab": {
-      "name": "Molarity & Dilution Lab",
-      "title": "Molarity & Dilution Virtual Lab: Make a Solution, Dilute Stock & Serial Dilution (Drag-and-Drop)",
-      "description": "Free drag-and-drop molarity and dilution lab: dissolve CuSO₄, weigh solute, fill a volumetric flask to the line, pipet stock, make a serial dilution and match unknowns by color. No calculations, mistakes explained.",
+    "molarity-lab": {
+      "name": "Molarity Lab",
+      "title": "Molarity Virtual Lab: What Is Concentration? & Make a Solution in a Volumetric Flask (Drag-and-Drop)",
+      "description": "Free drag-and-drop molarity lab: dissolve CuSO₄ and watch concentration change, then weigh solute on a balance, fill a volumetric flask to the line and invert. No calculations, mistakes explained.",
       "unit": "Solutions",
       "order": 0,
-      "card": "Hands-on virtual lab with no calculations: see concentration change, make a solution in a volumetric flask, dilute stock with a pipet, then build a serial dilution and identify unknowns by color. A big switch at the top picks Molarity or Dilution.",
+      "card": "Hands-on virtual lab with no calculations: add solute or water and watch the concentration meter, color and particles change, then make a solution the right way in a volumetric flask.",
       "topics": [
         "solute, solvent and solution",
         "concentration and molarity (mol per L of solution)",
@@ -1494,92 +1503,139 @@
         "reading the bottom of the meniscus",
         "why 100 mL of water ≠ 100 mL of solution",
         "dissolve, fill, stopper and invert",
-        "stock solutions and volumetric pipets",
-        "dilution: moles stay the same, volume goes up",
-        "serial dilution (1 + 1 halves the concentration)",
-        "standards and identifying unknowns by color",
         "copper(II) sulfate (CuSO₄) solutions"
       ],
-      "about": "A drag-and-drop lab bench for molarity and dilution with no math: students do the lab and watch what happens. A big MOLARITY / DILUTION switch at the top (orange on navy, aqua on teal) picks the part and can be read from across the room; each part keeps its own progress. Lab 1, What Is Concentration? (10 steps): scoop copper(II) sulfate (1 scoop = 15.96 g = 0.10 mol) into a beaker and pour in water while a concentration meter, the blue color and a particle-view \"one drop\" magnifier change; students predict before each test, then match a target color with the meter off, two different ways. Lab 2, Make a Solution (10 steps): put the weigh boat on the balance, tare, weigh 7.98 g (big scoop, then hold the small spatula to tap in the last bit, with Undo), choose the volumetric flask over a beaker of 100 mL of water (the wrong choice shows the level rising to about 103 mL), rinse, dissolve, fill to the line with the wash bottle and dropper while watching a zoom of the neck and meniscus, then stopper and invert. Lab 3, Dilute It (9 steps): pour stock into a beaker, fill a 10.00 mL pipet, deliver it to a flask, fill to the line and mix while a particle counter shows the moles stay the same and the drop view gets 10× lighter. Lab 4, Serial Dilution & Unknowns (8 steps): add water to tubes, transfer 5.0 mL tube to tube and mix, see each tube halve (1.00 → 0.500 → 0.250 → 0.125 M), then match mystery A to a standard and place mystery B between two standards. Named mistakes are explained as they happen: mixing up solute and solvent, forgetting to tare, putting the solid in 100 mL of water, filling past or stopping below the line, putting a pipet in or back into the stock bottle, using the wrong tube, and pipetting from a tube that isn't mixed. Glowing rings show what to use next, and everything can also be tapped. Progress saves on the device, tabs show % complete, and a completion card for each part (copy, PNG or email) lists mistakes by type. No student names are collected.",
+      "about": "A drag-and-drop lab bench for molarity with no math: students do the lab and watch what happens. Lab 1, What Is Concentration? (10 steps): scoop copper(II) sulfate (1 scoop = 15.96 g = 0.10 mol) into a beaker and pour in water while a concentration meter, the blue color and a particle-view \"one drop\" magnifier change; students predict before each test, then match a target color with the meter off, two different ways. Lab 2, Make a Solution (10 steps): put the weigh boat on the balance, tare, weigh 7.98 g (big scoop, then hold the small spatula to tap in the last bit, with Undo), choose the volumetric flask over a beaker of 100 mL of water (the wrong choice shows the level rising to about 103 mL), rinse, dissolve, fill to the line with the wash bottle and dropper while watching a zoom of the neck and meniscus, then stopper and invert. Named mistakes are explained as they happen: mixing up solute and solvent, forgetting to tare, putting the solid in 100 mL of water, and filling past or stopping below the line. Glowing rings show what to use next, and everything can also be tapped. Progress saves on the device, tabs show % complete, and a completion card (copy, PNG or email) lists mistakes by type. No student names are collected.",
       "how": [
-        "Teachers: set the MOLARITY / DILUTION switch at the top before students start (or link with ?topic=molarity or ?topic=dilution).",
         "Follow the orange box on the left. The glowing ring on the bench shows what to drag next, and the dashed box shows where to drop it.",
         "Drag with a finger or the mouse. Tapping a tool usually works too. To pour, drag the wash bottle over the flask and hold it there.",
         "Prediction steps come before each test: pick an answer, then do the step and watch the color, the meter and the particle view.",
-        "Molarity: Lab 1 (Concentration) then Lab 2 (Make a Solution). Dilution: Lab 3 (Dilution) then Lab 4 (Serial Dilution). Finish each part to get its completion card.",
-        "Teachers: ?unlock=all opens every lab for a demo, ?lab=3 opens a lab directly, and ?email=you@school.org fills in your address on the email button."
+        "Do Lab 1 (Concentration), then Lab 2 (Make a Solution). Finish both to get the completion card.",
+        "Teachers: ?unlock=all opens both labs for a demo, ?lab=2 opens Lab 2 directly, and ?email=you@school.org fills in your address on the email button."
       ],
-      "classroom": "Use it before Molarity & Dilution Calculations so students see what molarity and dilution mean first. Do Molarity (Labs 1–2) one day and Dilution (Labs 3–4) another day. Walk around and check the color of the switch at the top (orange = Molarity, aqua = Dilution) and the green ✓ 100% tabs. Lab 2 is a good pre-lab before students make a solution in a real volumetric flask.",
+      "classroom": "Use it before Molarity Calculations so students see what molarity means first. Walk around and check for the green ✓ 100% tabs. Lab 2 is a good pre-lab before students make a solution in a real volumetric flask. Follow it with the Dilution Lab on another day.",
       "bar": "tl",
       "worksheets": [
         {
           "label": "Molarity Lab Worksheet",
-          "file": "molarity-dilution-lab-molarity-worksheet.pdf"
+          "file": "molarity-lab-worksheet.pdf"
         },
         {
           "label": "Molarity Lab Worksheet",
-          "file": "molarity-dilution-lab-molarity-worksheet.docx"
-        },
-        {
-          "label": "Dilution Lab Worksheet",
-          "file": "molarity-dilution-lab-dilution-worksheet.pdf"
-        },
-        {
-          "label": "Dilution Lab Worksheet",
-          "file": "molarity-dilution-lab-dilution-worksheet.docx"
+          "file": "molarity-lab-worksheet.docx"
         }
       ]
     },
-    "molarity-dilution": {
-      "name": "Molarity & Dilution Calculations",
-      "title": "Molarity & Dilution Calculations Practice: M = n/V and M₁V₁ = M₂V₂ Problems Step by Step",
-      "description": "Free step-by-step molarity and dilution practice: convert grams to moles and mL to L with dimensional analysis, plug into M = n/V or M₁V₁ = M₂V₂, and solve. Includes grams needed, stock solutions and water added. Mistakes are explained.",
+    "molarity-calculations": {
+      "name": "Molarity Calculations",
+      "title": "Molarity Calculations Practice: M = n/V Problems Step by Step (Grams, Moles, mL and L)",
+      "description": "Free step-by-step molarity practice: convert grams to moles and mL to L with dimensional analysis, plug into M = n/V, and solve for M, moles, volume or grams needed. Mistakes are explained.",
       "unit": "Solutions",
       "order": 1,
-      "card": "Step-by-step molarity (M = n/V) and dilution (M₁V₁ = M₂V₂) problems: grams → moles and mL → L with dimensional analysis, plug in, get the unknown alone. A big switch at the top picks Molarity or Dilution.",
+      "card": "Step-by-step molarity (M = n/V) problems: grams → moles and mL → L with dimensional analysis, plug in, get the unknown alone, and find grams needed to make a solution.",
       "topics": [
         "molarity calculations",
         "M = n / V (moles ÷ liters)",
-        "dilution calculations",
-        "M₁V₁ = M₂V₂",
         "grams to moles with dimensional analysis",
         "moles to grams (grams needed to make a solution)",
         "mL to L conversion",
         "conversion factors and canceling units",
         "solving for V on the bottom",
-        "stock (1) vs diluted (2) solutions",
-        "making a solution from stock",
-        "how much water to add (V₂ − V₁)",
-        "matching volume units in dilution",
         "concentration and molar mass"
       ],
-      "about": "Students can say \"moles over liters\" but get stuck on real problems: grams instead of moles, mL instead of L, which number is the stock, and how much water to add. A big MOLARITY / DILUTION switch at the top (orange on navy, aqua on teal) picks the topic and can be read from across the room; each topic keeps its own progress. Unit changes are done the way chemistry class does them, with dimensional analysis: start with what you're given over 1, tap the conversion factor that goes in the box (1 mol / molar mass g, 1 L / 1000 mL, 1000 mL / 1 L), and the canceled units are crossed out in red. A factor turned upside down is named as a mistake (\"grams are on top twice, so nothing cancels\"). Then students tap each value into its slot in M = n / V or M₁V₁ = M₂V₂ (a value in the wrong slot bounces back with the reason) and get the unknown alone on the same equation board used in Solving for a Variable. Finishing steps cover grams needed (moles × molar mass g / 1 mol), answers in mL, and water added = V₂ − V₁. Pictures show a beaker where the dots are moles of solute and darker color means more concentrated (CuSO₄ blue, NiCl₂ green, KMnO₄ purple and more), a stock → diluted strip with M ↓ V ↑ arrows, an mL ⇄ L graduated cylinder, and 1-mol scoops for grams ⇄ moles. The app does the arithmetic and rounds to 3 significant figures; answers are graded on value only. Molarity: Learn has 8 stops, Guided works 6 problems, Practice has 5 levels (find M, find n, find V, grams ⇄ moles, mixed). Dilution: Learn has 8 stops, Guided works 4 problems, Practice has 4 levels (find M, find V, make it from stock, mixed with mL and L). 3 correct in a row with no mistakes unlocks the next level, and Show me plays the solution after 2 misses. Free Form solves any homework or lab problem with an on-screen keypad, grams or moles, and mL or L. Progress saves on the device, tabs show % complete, and the completion card (copy, PNG or email) shows the topic and mistakes by type. No student names are collected.",
+      "about": "Students can say \"moles over liters\" but get stuck on real problems: grams instead of moles, mL instead of L, and a V on the bottom. Unit changes are done the way chemistry class does them, with dimensional analysis: start with what you're given over 1, tap the conversion factor that goes in the box (1 mol / molar mass g, 1 L / 1000 mL, 1000 mL / 1 L), and the canceled units are crossed out in red. A factor turned upside down is named as a mistake (\"grams are on top twice, so nothing cancels\"). Then students tap each value into its slot in M = n / V (a value in the wrong slot bounces back with the reason) and get the unknown alone on the same equation board used in Solving for a Variable. Finishing steps cover grams needed (moles × molar mass g / 1 mol) and answers in mL. Pictures show a beaker where the dots are moles of solute and darker color means more concentrated (CuSO₄ blue, NiCl₂ green, KMnO₄ purple and more), an mL ⇄ L graduated cylinder, and 1-mol scoops for grams ⇄ moles. The app does the arithmetic and rounds to 3 significant figures; answers are graded on value only. Learn has 8 stops, Guided works 6 problems, and Practice has 5 levels (find M, find n, find V, grams ⇄ moles, mixed). 3 correct in a row with no mistakes unlocks the next level, and Show me plays the solution after 2 misses. Free Form solves any homework or lab problem with an on-screen keypad, grams or moles, and mL or L. Progress saves on the device, tabs show % complete, and the completion card (copy, PNG or email) shows mistakes by type. No student names are collected.",
       "how": [
-        "Teachers: set the MOLARITY / DILUTION switch at the top before students start (or link with ?topic=molarity or ?topic=dilution).",
         "Learn: go through the stops and answer each yellow question box.",
         "Guided: do every tap yourself. The glowing button and the 👉 hint show what's next and why.",
-        "Practice: change grams to moles and mL to L by tapping the conversion factor that cancels the units, tap each value into its slot (dilution: 1 = stock, 2 = diluted), then tap an operation and a number to get the unknown alone. Get 3 in a row with no mistakes to unlock the next level.",
+        "Practice: change grams to moles and mL to L by tapping the conversion factor that cancels the units, tap each value into its slot, then tap an operation and a number to get the unknown alone. Get 3 in a row with no mistakes to unlock the next level.",
         "Free Form: pick the unknown, choose units (mol or g, L or mL), type values on the keypad, solve, then Copy, Email using Google or Print the steps.",
         "Teachers: ?unlock=all opens every part for a demo, ?mode=free opens Free Form directly, and ?email=you@school.org fills in your address on the email buttons."
       ],
-      "classroom": "Do Molarity Learn and Guided together on the projector, then let students work through Practice on their own. Switch to Dilution on another day. Walk around and check the color of the switch at the top (orange = Molarity, aqua = Dilution) and the green ✓ 100% tabs. Students can use Free Form for lab and homework solution calculations.",
+      "classroom": "Do the Molarity Lab first so students see what molarity means. Do Learn and Guided together on the projector, then let students work through Practice on their own. Walk around and check for the green ✓ 100% tabs. Students can use Free Form for lab and homework solution calculations.",
       "bar": "tl",
       "worksheets": [
         {
           "label": "Molarity Worksheet",
-          "file": "molarity-dilution-molarity-worksheet.pdf"
+          "file": "molarity-calculations-worksheet.pdf"
         },
         {
           "label": "Molarity Worksheet",
-          "file": "molarity-dilution-molarity-worksheet.docx"
+          "file": "molarity-calculations-worksheet.docx"
+        }
+      ]
+    },
+    "dilution-lab": {
+      "name": "Dilution Lab",
+      "title": "Dilution Virtual Lab: Dilute a Stock Solution, Serial Dilution & Unknowns (Drag-and-Drop)",
+      "description": "Free drag-and-drop dilution lab: pipet stock into a volumetric flask, fill to the line, then make a serial dilution and identify unknowns by color. Shows moles stay the same. No calculations, mistakes explained.",
+      "unit": "Solutions",
+      "order": 2,
+      "card": "Hands-on virtual lab with no calculations: dilute stock with a volumetric pipet and see the moles stay the same, then build a serial dilution and identify unknowns by color.",
+      "topics": [
+        "stock solutions and volumetric pipets",
+        "dilution: moles stay the same, volume goes up",
+        "volumetric flask: fill to the line",
+        "reading the bottom of the meniscus",
+        "serial dilution (1 + 1 halves the concentration)",
+        "standards and identifying unknowns by color",
+        "copper(II) sulfate (CuSO₄) solutions"
+      ],
+      "about": "A drag-and-drop lab bench for dilution with no math: students do the lab and watch what happens. Lab 1, Dilute It (9 steps): pour stock into a beaker, fill a 10.00 mL pipet, deliver it to a flask, fill to the line and mix while a particle counter shows the moles stay the same and the drop view gets 10× lighter. Lab 2, Serial Dilution & Unknowns (8 steps): add water to tubes, transfer 5.0 mL tube to tube and mix, see each tube halve (1.00 → 0.500 → 0.250 → 0.125 M), then match mystery A to a standard and place mystery B between two standards. Named mistakes are explained as they happen: putting a pipet in or back into the stock bottle, filling past or stopping below the line, using the wrong tube, and pipetting from a tube that isn't mixed. Glowing rings show what to use next, and everything can also be tapped. Progress saves on the device, tabs show % complete, and a completion card (copy, PNG or email) lists the unknowns and mistakes by type. No student names are collected.",
+      "how": [
+        "Follow the orange box on the left. The glowing ring on the bench shows what to drag next, and the dashed box shows where to drop it.",
+        "Drag with a finger or the mouse. Tapping a tool usually works too. To fill to the line, drag the wash bottle over the flask and hold it there.",
+        "Prediction steps come before each test: pick an answer, then do the step and watch the color and the particle view.",
+        "Do Lab 1 (Dilution), then Lab 2 (Serial Dilution & Unknowns). Finish both to get the completion card.",
+        "Teachers: ?unlock=all opens both labs for a demo, ?lab=2 opens Lab 2 directly, and ?email=you@school.org fills in your address on the email button."
+      ],
+      "classroom": "Use it after the Molarity Lab and before Dilution Calculations so students see why the moles stay the same. Walk around and check for the green ✓ 100% tabs and the unknowns on the completion card.",
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Dilution Lab Worksheet",
+          "file": "dilution-lab-worksheet.pdf"
+        },
+        {
+          "label": "Dilution Lab Worksheet",
+          "file": "dilution-lab-worksheet.docx"
+        }
+      ]
+    },
+    "dilution-calculations": {
+      "name": "Dilution Calculations",
+      "title": "Dilution Calculations Practice: M₁V₁ = M₂V₂ Problems Step by Step (Stock Solutions & Water Added)",
+      "description": "Free step-by-step dilution practice: tell stock from diluted, match volume units, plug into M₁V₁ = M₂V₂ and solve for M or V. Includes making a solution from stock and how much water to add. Mistakes are explained.",
+      "unit": "Solutions",
+      "order": 3,
+      "card": "Step-by-step dilution (M₁V₁ = M₂V₂) problems: pick out stock (1) and diluted (2), match volume units, plug in, get the unknown alone, and find the water added.",
+      "topics": [
+        "dilution calculations",
+        "M₁V₁ = M₂V₂",
+        "stock (1) vs diluted (2) solutions",
+        "making a solution from stock",
+        "how much water to add (V₂ − V₁)",
+        "matching volume units in dilution",
+        "mL to L conversion",
+        "solving for V on the bottom"
+      ],
+      "about": "Students know M₁V₁ = M₂V₂ but get stuck on which number is the stock, mixed volume units, and how much water to add. Students tap each value into its slot in M₁V₁ = M₂V₂ (1 = stock, 2 = diluted; a value in the wrong slot bounces back with the reason) and get the unknown alone on the same equation board used in Solving for a Variable. When the volumes are in different units, they change one with dimensional analysis (1 L / 1000 mL or 1000 mL / 1 L) and the canceled units are crossed out in red. Finishing steps cover answers in mL and water added = V₂ − V₁. Pictures show a stock → diluted strip with M ↓ V ↑ arrows and beakers where the dots are moles of solute and darker color means more concentrated. The app does the arithmetic and rounds to 3 significant figures; answers are graded on value only. Learn has 8 stops, Guided works 4 problems, and Practice has 4 levels (find M, find V, make it from stock, mixed with mL and L). 3 correct in a row with no mistakes unlocks the next level, and Show me plays the solution after 2 misses. Free Form solves any homework or lab problem with an on-screen keypad and mL or L. Progress saves on the device, tabs show % complete, and the completion card (copy, PNG or email) shows mistakes by type. No student names are collected.",
+      "how": [
+        "Learn: go through the stops and answer each yellow question box.",
+        "Guided: do every tap yourself. The glowing button and the 👉 hint show what's next and why.",
+        "Practice: tap each value into its slot (1 = stock, 2 = diluted), change a volume if the units don't match, then tap an operation and a number to get the unknown alone. Get 3 in a row with no mistakes to unlock the next level.",
+        "Free Form: pick the unknown, choose mL or L, type values on the keypad, solve, then Copy, Email using Google or Print the steps.",
+        "Teachers: ?unlock=all opens every part for a demo, ?mode=free opens Free Form directly, and ?email=you@school.org fills in your address on the email buttons."
+      ],
+      "classroom": "Do the Dilution Lab first so students see that the moles stay the same. Do Learn and Guided together on the projector, then let students work through Practice on their own. Walk around and check for the green ✓ 100% tabs. Students can use Free Form for lab and homework dilution calculations.",
+      "bar": "tl",
+      "worksheets": [
+        {
+          "label": "Dilution Worksheet",
+          "file": "dilution-calculations-worksheet.pdf"
         },
         {
           "label": "Dilution Worksheet",
-          "file": "molarity-dilution-dilution-worksheet.pdf"
-        },
-        {
-          "label": "Dilution Worksheet",
-          "file": "molarity-dilution-dilution-worksheet.docx"
+          "file": "dilution-calculations-worksheet.docx"
         }
       ]
     },
