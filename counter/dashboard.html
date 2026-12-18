@@ -86,6 +86,7 @@ details.howto li{margin:4px 0}
 .state{stroke:var(--surface-1);stroke-width:.8}
 .country{stroke:var(--surface-1);stroke-width:.4}
 .state:hover,.country:hover,.cell:hover{stroke:var(--text-primary);stroke-width:1.5}
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
 </style>
 </head>
 <body>
@@ -147,6 +148,7 @@ details.howto li{margin:4px 0}
       <li><b>Reached last step</b>: visits that finished the furthest step reached in that activity (usually the Quiz or Lab), out of visits with time.</li>
       <li><b>States and countries</b> come from the network the visitor is on. Phones on cellular data are sometimes placed in the wrong state, and a whole school district can show up as one place.</li>
       <li>Every count includes your own visits. Bots and search-engine crawlers are left out as well as possible.</li>
+      <li><b>Saved copy</b>: this browser keeps the counts for finished days, so each refresh only asks the server for today. Clearing this browser's site data (or using another computer) just means the first load downloads everything once. <button type="button" id="forget" class="linkbtn">Download everything again</button></li>
     </ul>
   </details>
   <div id="tip" role="tooltip"></div>
@@ -157,7 +159,7 @@ details.howto li{margin:4px 0}
 /*GEO_TABLES*/
 (function () {
 'use strict';
-var API = location.pathname.replace(/\/dashboard\/?$/, '/api');
+var API = location.pathname.replace(/\/dashboard\/?$/, '/rows');
 var RANGES = [['1h', 3600], ['3h', 3 * 3600], ['6h', 6 * 3600], ['12h', 12 * 3600], ['24h', 86400], ['48h', 2 * 86400], ['7 days', 7 * 86400], ['14 days', 14 * 86400], ['30 days', 30 * 86400], ['Custom', 0]];
 var SLOTS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)', 'var(--series-7)', 'var(--series-8)'];
 var OTHER = 'var(--series-other)';
@@ -197,6 +199,147 @@ $('refresh').addEventListener('click', function () { load(); });
 $('filter').addEventListener('change', function () { state.filter = this.value; remember(); render(); });
 setInterval(function () { if (state.range) load(); }, 15 * 60 * 1000);
 
+
+/* ---------- saved copy of finished days (this browser only; counts, nothing about visitors) ---------- */
+var DAYSEC = 86400, IDB = null;
+function idb() {
+  if (IDB) return IDB;
+  IDB = new Promise(function (ok) {
+    try {
+      var rq = indexedDB.open('ct-stats', 1);
+      rq.onupgradeneeded = function () { rq.result.createObjectStore('days'); rq.result.createObjectStore('meta'); };
+      rq.onsuccess = function () { ok(rq.result); };
+      rq.onerror = rq.onblocked = function () { ok(null); };
+    } catch (e) { ok(null); }
+  });
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  return IDB;
+}
+function idbAll(db, store, keys) {
+  return new Promise(function (ok) {
+    if (!db) return ok({});
+    try {
+      var out = {}, tx = db.transaction(store, 'readonly'), os = tx.objectStore(store);
+      keys.forEach(function (k) { var g = os.get(k); g.onsuccess = function () { if (g.result !== undefined) out[k] = g.result; }; });
+      tx.oncomplete = function () { ok(out); }; tx.onerror = tx.onabort = function () { ok({}); };
+    } catch (e) { ok({}); }
+  });
+}
+function idbPut(db, store, pairs, clearFirst) {
+  return new Promise(function (ok) {
+    if (!db) return ok();
+    try {
+      var tx = db.transaction(store, 'readwrite'), os = tx.objectStore(store);
+      if (clearFirst) os.clear();
+      pairs.forEach(function (p) { os.put(p[1], p[0]); });
+      tx.oncomplete = tx.onerror = tx.onabort = function () { ok(); };
+    } catch (e) { ok(); }
+  });
+}
+function fetchRows(f, t) {
+  return fetch(API + '?from=' + f + '&to=' + t, { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || ('The stats server answered ' + r.status + '.')); });
+    return r.json();
+  });
+}
+// Ask the server for every missing day range (32 days per request at most).
+function fetchMissing(days, have) {
+  var ranges = [], cur = null;
+  days.forEach(function (d) {
+    if (have[d]) { cur = null; return; }
+    if (cur && d === cur[1] && cur[1] - cur[0] < 32 * DAYSEC) cur[1] = d + DAYSEC; else { cur = [d, d + DAYSEC]; ranges.push(cur); }
+  });
+  if (!ranges.length) { var n = Math.floor(Date.now() / 1000); ranges.push([n, n]); }   // still fetch the latest status
+  var got = [], i = 0;
+  function next() {
+    if (i >= ranges.length) return Promise.resolve(got);
+    var rg = ranges[i++];
+    return fetchRows(rg[0], rg[1]).then(function (j) { got.push(j); return next(); });
+  }
+  return next();
+}
+function getData(from, to, again) {
+  var now = Math.floor(Date.now() / 1000), R = 900;
+  to = Math.floor(Math.min(to, now + 900) / R) * R + R;
+  from = Math.floor(from / R) * R; if (from >= to) from = to - 3600;
+  var span = to - from, pFrom = from - span;
+  var days = [];
+  for (var d = Math.floor(pFrom / DAYSEC) * DAYSEC; d < to; d += DAYSEC) days.push(d);
+  var db, ver;
+  return idb().then(function (x) { db = x; return idbAll(db, 'meta', ['ver']); }).then(function (m) {
+    ver = m.ver;
+    return idbAll(db, 'days', days);
+  }).then(function (have) {
+    return fetchMissing(days, have).then(function (resp) {
+      var last = resp[resp.length - 1];
+      if (ver !== undefined && last.ver !== ver && !again) {     // the server rebuilt its counts: start over
+        return idbPut(db, 'days', [], true).then(function () { return idbPut(db, 'meta', [['ver', last.ver]]); })
+          .then(function () { return getData(from, to, true); });
+      }
+      // Keep a day once it is final: over 2 hours old and already collected from Cloudflare.
+      var doneBefore = Math.min(last.dataUntil || 0, last.now) - 2 * 3600;
+      var byDay = {}, fetched = {}, save = [];
+      resp.forEach(function (j) {
+        for (var dd = Math.floor(j.from / DAYSEC) * DAYSEC; dd < j.to; dd += DAYSEC) if (dd >= j.from && dd + DAYSEC <= j.to) fetched[dd] = true;
+        j.rows.forEach(function (row) { var k = Math.floor(row[1] / DAYSEC) * DAYSEC; (byDay[k] = byDay[k] || []).push(row); });
+      });
+      var all = [];
+      days.forEach(function (dd) {
+        if (have[dd]) { all.push.apply(all, have[dd]); return; }
+        var rs = byDay[dd] || []; all.push.apply(all, rs);
+        if (fetched[dd] && dd + DAYSEC <= doneBefore) save.push([dd, rs]);
+      });
+      var p = idbPut(db, 'days', save);
+      if (ver !== last.ver) p = p.then(function () { return idbPut(db, 'meta', [['ver', last.ver]]); });
+      return p.then(function () { return summarize(all, from, to, last); });
+    });
+  });
+}
+// Same totals the server used to work out, now done here from the rows.
+function summarize(rows, from, to, last) {
+  var span = to - from, g = span <= 2 * DAYSEC ? 900 : span <= 45 * DAYSEC ? 3600 : DAYSEC;
+  var fromH = Math.floor(from / 3600) * 3600, pFrom = from - span;
+  var T = {};
+  function add(name, keyCols, row, keyVals, secs) {
+    var t = T[name] = T[name] || {}, k = keyVals.join('\u0001'), e = t[k];
+    if (!e) { e = t[k] = {}; keyCols.forEach(function (c, i) { e[c] = keyVals[i]; }); e.n = 0; if (secs) e.secs = 0; }
+    e.n += row[7]; if (secs) e.secs += row[8];
+  }
+  rows.forEach(function (w) {
+    var kind = w[0], b = w[1], slug = w[2];
+    if (kind === 'v') {
+      if (b >= from && b < to) {
+        add('series', ['t', 'slug'], w, [Math.floor(b / g) * g, slug]);
+        add('hours', ['t', 'slug'], w, [Math.floor(b / 3600) * 3600, slug]);
+      } else if (b >= pFrom && b < from) add('prev', ['slug'], w, [slug]);
+      return;
+    }
+    if (b < fromH || b >= to) return;
+    if (kind === 'vg') add('geoViews', ['slug', 'cc', 'rg'], w, [slug, w[4], w[5]]);
+    else if (kind === 'vd') add('devViews', ['slug', 'dev'], w, [slug, w[6]]);
+    else if (kind === 'vq') add('linkModes', ['slug', 'd'], w, [slug, w[3]]);
+    else if (kind === 'dl') add('downloads', ['slug', 'd'], w, [slug, w[3]]);
+    else if (kind === 'bm') add('ms', ['slug', 'd'], w, [slug, w[3]]);
+    else if (kind === 'bo') add('modes', ['slug', 'd'], w, [slug, w[3]]);
+    else if (kind === 'bv') {
+      add('geoVisits', ['slug', 'cc', 'rg'], w, [slug, w[4], w[5]]);
+      add('devVisits', ['slug', 'dev'], w, [slug, w[6]]);
+      add('visits', ['slug', 'd'], w, [slug, w[3]], true);
+    }
+  });
+  function list(n) { var t = T[n] || {}; return Object.keys(t).map(function (k) { return t[k]; }); }
+  return {
+    from: from, to: to, g: g, now: last.now, index: last.index,
+    series: list('series'), hours: list('hours'), geoViews: list('geoViews'), geoVisits: list('geoVisits'),
+    devVisits: list('devVisits'), devViews: list('devViews'), visits: list('visits'), ms: list('ms'),
+    modes: list('modes'), linkModes: list('linkModes'), downloads: list('downloads'), prev: list('prev'),
+    dataUntil: last.dataUntil, collectedAt: last.collectedAt, firstData: last.firstData, firstVisit: last.firstVisit,
+    collect: last.collect,
+  };
+}
+$('forget').addEventListener('click', function () {
+  idb().then(function (db) { return idbPut(db, 'days', [], true); }).then(function () { load(); });
+});
 /* ---------- data ---------- */
 var loading = false;
 function load() {
@@ -204,10 +347,7 @@ function load() {
   var now = Math.floor(Date.now() / 1000), from, to;
   if (state.range) { to = now; from = now - state.range; } else { from = state.from; to = state.to; if (!from) { loading = false; return; } }
   $('status').textContent = 'Loading…';
-  fetch(API + '?from=' + from + '&to=' + to, { cache: 'no-store' }).then(function (r) {
-    if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || ('The stats server answered ' + r.status + '.')); });
-    return r.json();
-  }).then(function (d) {
+  getData(from, to).then(function (d) {
     state.data = d; loading = false;
     var e = $('err');
     if (d.collect && d.collect.error) { e.style.display = 'block'; e.textContent = 'Could not get the newest page views from Cloudflare this time (' + d.collect.error + '). The numbers below may be a little old.'; } else e.style.display = 'none';
