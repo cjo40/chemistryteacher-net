@@ -84,6 +84,7 @@ async function api(env, u, url) {
     db.prepare(`SELECT slug, SUM(n) n FROM c WHERE b>=?1 AND b<?2 AND src='cf' AND kind='view' GROUP BY slug`).bind(pFrom, pTo),
     db.prepare(`SELECT k, v FROM meta WHERE k IN ('cf_until','collected_at')`),
     db.prepare(`SELECT MIN(b) first FROM c`),
+    db.prepare(`SELECT MIN(b) first FROM c WHERE src='bc'`),
   ]);
   const r = i => res[i].results || [];
   const metaRows = Object.fromEntries(r(12).map(x => [x.k, +x.v]));
@@ -94,5 +95,6 @@ async function api(env, u, url) {
     visits: r(6), ms: r(7), modes: r(8), linkModes: r(9), downloads: r(10), prev: r(11),
     dataUntil: metaRows.cf_until || null, collectedAt: metaRows.collected_at || null,
     firstData: (r(13)[0] || {}).first || null,
+    firstVisit: (r(14)[0] || {}).first || null,
   };
 }
