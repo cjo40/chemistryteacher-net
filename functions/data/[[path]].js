@@ -110,6 +110,7 @@ async function api(env, u, url, collect) {
     dataUntil: metaRows.cf_until || null, collectedAt: metaRows.collected_at || null,
     firstData: (r(13)[0] || {}).first || null, firstVisit: (r(14)[0] || {}).first || null,
     collect,
+    reads: res.reduce((s, x) => s + ((x.meta && x.meta.rows_read) || 0), 0),  // database rows this answer read
   });
   if (body.length < 1500000) {
     await db.prepare('INSERT INTO cache(k,t,v) VALUES(?1,?2,?3) ON CONFLICT(k) DO UPDATE SET t=?2, v=?3').bind(key, now, body).run();
