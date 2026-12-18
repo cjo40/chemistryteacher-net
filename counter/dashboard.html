@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Visitor counts · chemistryteacher.net</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/atkinson-hyperlegible.css">
+<style>
+.viz-root{color-scheme:light;
+  --bg:#f6f7f9;--surface-1:#ffffff;--line:#e3e6ea;--grid:#eceef1;--text-primary:#191919;--text-secondary:#5f6670;--accent:#0f766e;
+  --series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--series-5:#ee7fac;--series-6:#008a17;--series-7:#6a4ce2;--series-8:#ec4647;--series-other:#a7adb5;
+  --seq-0:#eef1f5;--seq-1:#cce3fd;--seq-2:#84b9f3;--seq-3:#338ced;--seq-4:#2370cd;--seq-5:#0f4a96;--bar:#257de0;--tip-bg:#191919;--tip-ink:#ffffff}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;
+  --bg:#111214;--surface-1:#191919;--line:#2c2f33;--grid:#25282c;--text-primary:#efefef;--text-secondary:#9c9c9c;--accent:#2dd4bf;
+  --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-4:#d28e05;--series-5:#e24d8b;--series-6:#0aac23;--series-7:#9887ef;--series-8:#eb6263;--series-other:#6b7079;
+  --seq-0:#26292d;--seq-1:#0e3d7e;--seq-2:#1757ac;--seq-3:#2370cd;--seq-4:#519ced;--seq-5:#9dc8f7;--bar:#338ced;--tip-bg:#efefef;--tip-ink:#191919}}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{min-height:100vh;background:var(--bg);color:var(--text-primary);font:15px/1.45 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 18px 40px}
+h1{font-size:22px;margin:0}
+h2{font-size:16px;margin:0 0 2px}
+.sub{color:var(--text-secondary);font-size:13.5px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+@media (min-width:900px){.controls{position:sticky;top:0;z-index:5}}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--text-primary);font:inherit;font-size:14px;padding:7px 10px;cursor:pointer;border-right:1px solid var(--line);min-height:36px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700}
+select,input[type=date],.btn{font:inherit;font-size:14px;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--line);border-radius:9px;padding:7px 9px;min-height:36px}
+.btn{cursor:pointer;font-weight:700}
+#custom{display:none;gap:6px;align-items:center}
+#custom.on{display:inline-flex}
+.grow{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.tile{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile .k{color:var(--text-secondary);font-size:13.5px}
+.tile .v{font-size:28px;font-weight:700;line-height:1.15;margin-top:2px}
+.tile .d{font-size:13px;color:var(--text-secondary);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+@media (max-width:1000px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px;min-width:0}
+.grid2 .card,.grid3 .card{margin-bottom:0}
+.card .help{color:var(--text-secondary);font-size:13px;margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 0 2px;color:var(--text-primary)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+svg{display:block;max-width:100%}
+svg text{fill:var(--text-secondary);font-size:12px;font-family:inherit}
+.axis path,.axis line{stroke:var(--line)}
+.gridline line{stroke:var(--grid)}
+.gridline path{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.wrap,th.wrap{white-space:normal}
+th{font-size:13px;color:var(--text-secondary);cursor:pointer;user-select:none;position:sticky;top:0;background:var(--surface-1)}
+th[aria-sort]::after{content:" ▾";font-size:11px}
+th[aria-sort="ascending"]::after{content:" ▴"}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--bg)}
+tbody tr{cursor:pointer}
+.tablewrap{max-height:520px;overflow:auto}
+.up{color:#0b7a1d}.down{color:#c42b2c}
+@media (prefers-color-scheme:dark){.up{color:#3ccf55}.down{color:#f08a8a}}
+.bars .row{display:grid;grid-template-columns:minmax(90px,40%) 1fr 54px;align-items:center;gap:8px;font-size:13.5px;padding:3px 0}
+.bars .row .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .row .track{height:14px;position:relative}
+.bars .row .fill{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.bars .row .n{text-align:right;font-variant-numeric:tabular-nums}
+.empty{color:var(--text-secondary);font-size:14px;padding:18px 0;text-align:center}
+#tip{position:fixed;pointer-events:none;background:var(--tip-bg);color:var(--tip-ink);font-size:13px;line-height:1.4;padding:7px 9px;border-radius:8px;max-width:300px;z-index:50;display:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#tip b{font-weight:700}
+#tip .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.maplegend{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-secondary);margin-top:6px;flex-wrap:wrap}
+.maplegend i{display:inline-block;width:26px;height:10px;border-radius:2px}
+.note{font-size:12.5px;color:var(--text-secondary);margin-top:6px}
+.status{font-size:13px;color:var(--text-secondary)}
+.err{background:#fff4e5;border:1px solid #f2c27d;color:#7a4b00;border-radius:10px;padding:10px 12px;margin-bottom:14px;display:none}
+details.howto{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+details.howto summary{cursor:pointer;font-weight:700}
+details.howto li{margin:4px 0}
+.state{stroke:var(--surface-1);stroke-width:.8}
+.country{stroke:var(--surface-1);stroke-width:.4}
+.state:hover,.country:hover,.cell:hover{stroke:var(--text-primary);stroke-width:1.5}
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <div class="top">
+    <div><h1>Visitor counts · chemistryteacher.net</h1>
+      <div class="sub">Counts only: no names, no IDs, no IP addresses. <span id="fresh"></span></div></div>
+    <div class="status" id="status">Loading…</div>
+  </div>
+  <div class="err" id="err"></div>
+
+  <div class="controls" role="group" aria-label="Time range and filter">
+    <div class="seg" id="ranges" role="group" aria-label="Time range"></div>
+    <span id="custom"><input type="date" id="cFrom" aria-label="From"> to <input type="date" id="cTo" aria-label="To"> <button class="btn" id="cGo" type="button">Show</button></span>
+    <span class="grow"></span>
+    <label class="sub" for="filter">Show</label>
+    <select id="filter" aria-label="Activity filter"></select>
+    <button class="btn" id="refresh" type="button" title="Get the newest numbers">↻ Refresh</button>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="card">
+    <h2>Page views over time</h2>
+    <p class="help" id="areaHelp">How many times activity pages were opened, stacked by unit. Hover to see the numbers.</p>
+    <div class="legend" id="areaLegend"></div>
+    <div id="area"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h2>United States</h2><p class="help" id="usHelp">Page views by state.</p><div id="us"></div><div class="maplegend" id="usLeg"></div><div class="note" id="usNote"></div></div>
+    <div class="card"><h2>World</h2><p class="help">Page views by country.</p><div id="world"></div><div class="maplegend" id="worldLeg"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Activities</h2>
+    <p class="help">Click a column name to sort. Click a row to show only that activity.</p>
+    <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h2>Where students stop</h2><p class="help" id="funnelHelp"></p><div class="bars" id="funnel"></div></div>
+    <div class="card"><h2>When the site is used</h2><p class="help" id="heatHelp">Page views by day of week and hour, in your time zone. Darker = more.</p><div id="heat"></div><div class="maplegend" id="heatLeg"></div></div>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><h2>Devices</h2><p class="help" id="devHelp"></p><div class="bars" id="dev"></div></div>
+    <div class="card"><h2>Modes &amp; topics used</h2><p class="help">Switches made inside activities, and links that open a mode (link:).</p><div class="bars" id="modes"></div></div>
+    <div class="card"><h2>Worksheet downloads</h2><p class="help">PDF and Word worksheets opened or downloaded.</p><div class="bars" id="dls"></div></div>
+  </div>
+
+  <details class="howto">
+    <summary>What these numbers mean</summary>
+    <ul>
+      <li><b>Page views</b>: each time an activity page is opened or reloaded. Cloudflare already counts these for every website it hosts; this page collects them about every 15 minutes. They are estimates that are very close to exact at this site's traffic.</li>
+      <li><b>Visits with time</b>: when a student leaves an activity, the page sends one short message with how long the tab was in view and which sections were finished. Some visits never send it (very short visits, crashed tabs), so this is a little lower than page views.</li>
+      <li><b>Typical time</b>: the middle value (median). Half of visits were shorter, half were longer. Only the time the tab was actually showing is counted.</li>
+      <li><b>Sections finished</b>: how many times a section (Learn, Guided, Practice level, Lab, Quiz…) was completed. The names come from each activity's own progress save.</li>
+      <li><b>Reached last step</b>: visits that finished the furthest step reached in that activity (usually the Quiz or Lab), out of visits with time.</li>
+      <li><b>States and countries</b> come from the network the visitor is on. Phones on cellular data are sometimes placed in the wrong state, and a whole school district can show up as one place.</li>
+      <li>Every count includes your own visits. Bots and search-engine crawlers are left out as well as possible.</li>
+    </ul>
+  </details>
+  <div id="tip" role="tooltip"></div>
+</div>
+<script src="/assets/vendor/d3-7.9.2.min.js"></script>
+<script src="/assets/vendor/topojson-client-3.1.0.min.js"></script>
+<script>
+/*GEO_TABLES*/
+(function () {
+'use strict';
+var API = location.pathname.replace(/\/dashboard\/?$/, '/api');
+var RANGES = [['1h', 3600], ['3h', 3 * 3600], ['6h', 6 * 3600], ['12h', 12 * 3600], ['24h', 86400], ['48h', 2 * 86400], ['7 days', 7 * 86400], ['14 days', 14 * 86400], ['30 days', 30 * 86400], ['Custom', 0]];
+var SLOTS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)', 'var(--series-7)', 'var(--series-8)'];
+var OTHER = 'var(--series-other)';
+var SEQ = ['var(--seq-1)', 'var(--seq-2)', 'var(--seq-3)', 'var(--seq-4)', 'var(--seq-5)'];
+var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+var BIN_ORDER = ['0-1 min', '1-3 min', '3-5 min', '5-10 min', '10-20 min', '20-30 min', '30-45 min', '45-60 min', '60+ min'];
+var state = { range: 7 * 86400, filter: 'all', from: null, to: null, data: null, sort: { key: 'views', dir: -1 } };
+try { var saved = JSON.parse(localStorage.getItem('ct-dash') || 'null'); if (saved) { state.range = saved.range != null ? saved.range : state.range; state.filter = saved.filter || 'all'; } } catch (e) {}
+function remember() { try { localStorage.setItem('ct-dash', JSON.stringify({ range: state.range, filter: state.filter })); } catch (e) {} }
+
+var $ = function (id) { return document.getElementById(id); };
+var fmt = d3.format(',');
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+var tip = $('tip');
+function showTip(html, ev) { tip.innerHTML = html; tip.style.display = 'block'; moveTip(ev); }
+function moveTip(ev) { var x = ev.clientX + 14, y = ev.clientY + 14, w = tip.offsetWidth, h = tip.offsetHeight; if (x + w > innerWidth - 8) x = ev.clientX - w - 14; if (y + h > innerHeight - 8) y = ev.clientY - h - 14; tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+
+/* ---------- controls ---------- */
+RANGES.forEach(function (r) {
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = r[0];
+  b.addEventListener('click', function () {
+    state.range = r[1];
+    if (!r[1]) { $('custom').classList.add('on'); setPressed(); return; }
+    $('custom').classList.remove('on'); remember(); load();
+  });
+  $('ranges').appendChild(b);
+});
+function setPressed() { [].forEach.call($('ranges').children, function (b, i) { b.setAttribute('aria-pressed', RANGES[i][1] === state.range ? 'true' : 'false'); }); }
+$('cGo').addEventListener('click', function () {
+  var f = $('cFrom').value, t = $('cTo').value; if (!f || !t) return;
+  state.from = Math.floor(new Date(f + 'T00:00').getTime() / 1000);
+  state.to = Math.floor(new Date(t + 'T00:00').getTime() / 1000) + 86400;
+  state.range = 0; remember(); load();
+});
+$('refresh').addEventListener('click', function () { load(); });
+$('filter').addEventListener('change', function () { state.filter = this.value; remember(); render(); });
+setInterval(function () { if (state.range) load(); }, 15 * 60 * 1000);
+
+/* ---------- data ---------- */
+var loading = false;
+function load() {
+  if (loading) return; loading = true; setPressed();
+  var now = Math.floor(Date.now() / 1000), from, to;
+  if (state.range) { to = now; from = now - state.range; } else { from = state.from; to = state.to; if (!from) { loading = false; return; } }
+  $('status').textContent = 'Loading…';
+  fetch(API + '?from=' + from + '&to=' + to, { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('The stats server answered ' + r.status + '.'); return r.json();
+  }).then(function (d) {
+    state.data = d; loading = false;
+    var e = $('err');
+    if (d.collect && d.collect.error) { e.style.display = 'block'; e.textContent = 'Could not get the newest page views from Cloudflare this time (' + d.collect.error + '). The numbers below may be a little old.'; } else e.style.display = 'none';
+    $('status').textContent = 'Refreshed ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' · refreshes every 15 min';
+    $('fresh').textContent = d.dataUntil ? 'Page views up to ' + new Date(d.dataUntil * 1000).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' (about 15 min behind).' : 'Waiting for the first page views to be collected.';
+    buildFilter(); render();
+  }).catch(function (err) { loading = false; $('status').textContent = 'Could not load: ' + err.message; });
+}
+
+var UNIT = {}, NAME = {}, ORDER = {};
+function buildFilter() {
+  var idx = state.data.index; UNIT = { home: 'Home page' }; NAME = { home: 'Home page', other: 'Other files' };
+  idx.activities.forEach(function (a, i) { UNIT[a.slug] = a.unit; NAME[a.slug] = a.name; ORDER[a.slug] = i; });
+  var sel = $('filter'), html = '<option value="all">All activities</option><optgroup label="Units">';
+  idx.units.forEach(function (u) { if (idx.activities.some(function (a) { return a.unit === u; })) html += '<option value="u:' + esc(u) + '">' + esc(u) + '</option>'; });
+  html += '</optgroup>';
+  idx.units.forEach(function (u) {
+    var acts = idx.activities.filter(function (a) { return a.unit === u; }); if (!acts.length) return;
+    html += '<optgroup label="' + esc(u) + '">' + acts.map(function (a) { return '<option value="s:' + a.slug + '">' + esc(a.name) + '</option>'; }).join('') + '</optgroup>';
+  });
+  sel.innerHTML = html;
+  if (![].some.call(sel.options, function (o) { return o.value === state.filter; })) state.filter = 'all';
+  sel.value = state.filter;
+}
+function keep(slug) {
+  var f = state.filter;
+  if (f === 'all') return true;
+  if (f.indexOf('u:') === 0) return UNIT[slug] === f.slice(2);
+  return slug === f.slice(2);
+}
+function rows(list) { return (list || []).filter(function (r) { return keep(r.slug); }); }
+function sum(list) { return list.reduce(function (s, r) { return s + (r.n || 0); }, 0); }
+
+/* ---------- render ---------- */
+function render() {
+  if (!state.data) return;
+  var d = state.data;
+  var views = rows(d.series), visits = rows(d.visits).filter(function (r) { return r.d !== 'more'; });
+  var totalViews = sum(views), prevViews = sum(rows(d.prev));
+  var nVisits = sum(visits), secs = rows(d.visits).reduce(function (s, r) { return s + (r.secs || 0); }, 0);
+  var msN = sum(rows(d.ms)), dlN = sum(rows(d.downloads));
+  var span = d.to - d.from;
+  tiles([
+    ['Page views', fmt(totalViews), change(totalViews, prevViews, span)],
+    ['Visits with time', fmt(nVisits), nVisits ? 'average ' + mins(secs / nVisits) + ' in view' : 'sent when a student leaves'],
+    ['Typical time on page', median(visits) || '—', 'the middle visit (median)'],
+    ['Sections finished', fmt(msN), nVisits ? (msN / nVisits).toFixed(1) + ' per visit' : ''],
+    ['Worksheet downloads', fmt(dlN), '']
+  ]);
+  area(d); maps(d); table(d); funnel(d); heat(d); devices(d); modes(d); downloads(d);
+}
+function change(now, prev, span) {
+  if (!prev && !now) return 'no views';
+  if (!prev) return 'none in the previous ' + spanName(span);
+  var p = Math.round((now - prev) / prev * 100);
+  return '<span class="' + (p >= 0 ? 'up' : 'down') + '">' + (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p) + '%</span> vs previous ' + spanName(span);
+}
+function spanName(s) { return s >= 86400 * 1.5 ? Math.round(s / 86400) + ' days' : Math.round(s / 3600) + ' h'; }
+function mins(s) { return s < 60 ? Math.round(s) + ' s' : (s / 60).toFixed(s < 600 ? 1 : 0) + ' min'; }
+function median(visits) {
+  var by = {}; visits.forEach(function (r) { by[r.d] = (by[r.d] || 0) + r.n; });
+  var tot = 0; BIN_ORDER.forEach(function (b) { tot += by[b] || 0; }); if (!tot) return '';
+  var c = 0; for (var i = 0; i < BIN_ORDER.length; i++) { c += by[BIN_ORDER[i]] || 0; if (c >= tot / 2) return BIN_ORDER[i]; }
+  return '';
+}
+function tiles(list) {
+  $('tiles').innerHTML = list.map(function (t) { return '<div class="tile"><div class="k">' + t[0] + '</div><div class="v">' + t[1] + '</div><div class="d">' + (t[2] || '') + '</div></div>'; }).join('');
+}
+
+/* groups for the stacked area: units (or activities when one unit is picked); 8 fixed colors, the rest "Other" */
+function groups() {
+  var idx = state.data.index, f = state.filter;
+  if (f.indexOf('u:') === 0) {
+    var acts = idx.activities.filter(function (a) { return a.unit === f.slice(2); });
+    return { key: function (slug) { var i = acts.findIndex(function (a) { return a.slug === slug; }); return i < 0 ? null : (i < 8 ? NAME[slug] : 'Other activities'); },
+      list: acts.slice(0, 8).map(function (a, i) { return [NAME[a.slug], SLOTS[i]]; }).concat(acts.length > 8 ? [['Other activities', OTHER]] : []), what: 'activity' };
+  }
+  if (f.indexOf('s:') === 0) return { key: function () { return NAME[f.slice(2)]; }, list: [[NAME[f.slice(2)], SLOTS[0]]], what: 'activity' };
+  var units = idx.units.filter(function (u) { return idx.activities.some(function (a) { return a.unit === u; }); });
+  var named = units.slice(0, 8);
+  return { key: function (slug) { var u = UNIT[slug]; return named.indexOf(u) >= 0 ? u : 'Home page & other units'; },
+    list: named.map(function (u, i) { return [u, SLOTS[i]]; }).concat([['Home page & other units', OTHER]]), what: 'unit', all: units };
+}
+
+function area(d) {
+  var el = $('area'); el.innerHTML = '';
+  var G = groups(), g = d.g;
+  var t0 = Math.floor(d.from / g) * g, t1 = Math.ceil(d.to / g) * g;
+  var times = []; for (var t = t0; t < t1; t += g) times.push(t);
+  var byT = {}; times.forEach(function (t) { var o = { t: t }; G.list.forEach(function (x) { o[x[0]] = 0; }); o._detail = {}; byT[t] = o; });
+  var total = 0;
+  rows(d.series).forEach(function (r) {
+    var o = byT[Math.floor(r.t / g) * g]; if (!o) return; var k = G.key(r.slug); if (!k) return;
+    o[k] += r.n; total += r.n;
+    var dk = G.what === 'unit' ? (UNIT[r.slug] || 'Other') : NAME[r.slug]; o._detail[dk] = (o._detail[dk] || 0) + r.n;
+  });
+  $('areaHelp').textContent = 'How many times ' + (G.what === 'unit' ? 'activity pages were opened, stacked by unit' : 'these activity pages were opened' + (G.list.length > 1 ? ', stacked by activity' : '')) + '. Hover to see the numbers.';
+  var data = times.map(function (t) { return byT[t]; });
+  var keys = G.list.map(function (x) { return x[0]; });
+  var used = keys.filter(function (k) { return data.some(function (o) { return o[k] > 0; }); });
+  $('areaLegend').innerHTML = G.list.length > 1 ? G.list.filter(function (x) { return used.indexOf(x[0]) >= 0; }).map(function (x) { return '<span><i style="background:' + x[1] + '"></i>' + esc(x[0]) + '</span>'; }).join('') : '';
+  if (!total) { el.innerHTML = '<div class="empty">No page views in this time range yet.</div>'; return; }
+  var color = {}; G.list.forEach(function (x) { color[x[0]] = x[1]; });
+  var W = el.clientWidth || 800, H = 280, m = { t: 8, r: 12, b: 26, l: 44 };
+  var x = d3.scaleTime().domain([new Date(t0 * 1000), new Date((t1 - g) * 1000)]).range([m.l, W - m.r]);
+  var stack = d3.stack().keys(used)(data);
+  var ymax = d3.max(stack, function (s) { return d3.max(s, function (p) { return p[1]; }); }) || 1;
+  var y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+  var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Page views over time, stacked');
+  svg.append('g').attr('class', 'gridline').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  svg.append('g').attr('class', 'axis').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).ticks(Math.min(8, times.length)).tickSizeOuter(0));
+  svg.append('g').attr('class', 'axis').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s'))).call(function (a) { a.select('.domain').remove(); });
+  var one = times.length === 1;
+  var ar = d3.area().x(function (p) { return x(new Date(p.data.t * 1000)); }).y0(function (p) { return y(p[0]); }).y1(function (p) { return y(p[1]); }).curve(d3.curveMonotoneX);
+  if (one) {
+    stack.forEach(function (s) { svg.append('rect').attr('x', W / 2 - 30).attr('width', 60).attr('y', y(s[0][1])).attr('height', Math.max(0, y(s[0][0]) - y(s[0][1]) - 2)).attr('fill', color[s.key]).attr('rx', 3); });
+  } else {
+    svg.append('g').selectAll('path').data(stack).join('path').attr('d', ar).attr('fill', function (s) { return color[s.key]; }).attr('stroke', 'var(--surface-1)').attr('stroke-width', 1.5);
+  }
+  var cross = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--text-secondary)').attr('stroke-dasharray', '3 3').style('display', 'none');
+  svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+    .on('mousemove', function (ev) {
+      var px = d3.pointer(ev)[0], tt = x.invert(px).getTime() / 1000, i = Math.max(0, Math.min(times.length - 1, Math.round((tt - t0) / g))), o = data[i];
+      var cx = one ? W / 2 : x(new Date(o.t * 1000)); cross.attr('x1', cx).attr('x2', cx).style('display', null);
+      var tot = 0, parts = Object.keys(o._detail).sort(function (a, b) { return o._detail[b] - o._detail[a]; }).map(function (k) { tot += o._detail[k]; return esc(k) + ': <b>' + fmt(o._detail[k]) + '</b>'; });
+      showTip('<b>' + when(o.t, g) + '</b><br>' + fmt(tot) + ' views' + (parts.length ? '<br>' + parts.slice(0, 12).join('<br>') : ''), ev);
+    }).on('mouseleave', function () { cross.style('display', 'none'); hideTip(); });
+}
+function when(t, g) {
+  var a = new Date(t * 1000);
+  if (g >= 86400) return a.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+  var b = new Date((t + g) * 1000), o = { hour: 'numeric', minute: '2-digit' };
+  return a.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' + a.toLocaleTimeString([], o) + '–' + b.toLocaleTimeString([], o);
+}
+
+/* ---------- maps ---------- */
+var TOPO = {};
+function getTopo(name) { if (!TOPO[name]) TOPO[name] = fetch('/assets/vendor/' + name).then(function (r) { return r.json(); }); return TOPO[name]; }
+function seqScale(max) {
+  var th = [1, 2, 3, 4].map(function (i) { return Math.max(1, Math.round(Math.pow(max, i / 5))); });
+  var f = function (v) { if (!v) return 'var(--seq-0)'; for (var i = 0; i < th.length; i++) if (v <= th[i]) return SEQ[i]; return SEQ[4]; };
+  f.legend = function () {
+    var lo = 1, out = ['<span>0</span><i style="background:var(--seq-0)"></i>'];
+    SEQ.forEach(function (c, i) { var hi = i < th.length ? th[i] : max; if (hi >= lo) out.push('<i style="background:' + c + '" title="' + lo + '–' + hi + '"></i>'); lo = hi + 1; });
+    out.push('<span>' + fmt(max) + '</span>'); return out.join('');
+  };
+  return f;
+}
+function maps(d) {
+  var stV = rows(d.geoViews).filter(function (r) { return r.cc === 'US' && r.rg; });
+  var useVisits = !stV.length;
+  var st = {}; (useVisits ? rows(d.geoVisits).filter(function (r) { return r.cc === 'US' && r.rg; }) : stV).forEach(function (r) { st[r.rg] = (st[r.rg] || 0) + r.n; });
+  var usUnknown = useVisits ? 0 : sum(rows(d.geoViews).filter(function (r) { return r.cc === 'US' && !r.rg; }));
+  $('usHelp').textContent = useVisits ? 'Visits with time, by state (page views are only counted by country).' : 'Page views by state.';
+  $('usNote').textContent = usUnknown ? fmt(usUnknown) + ' US views had no state.' : '';
+  var cc = {}; rows(d.geoViews).forEach(function (r) { cc[r.cc] = (cc[r.cc] || 0) + r.n; });
+  getTopo('us-states-albers-10m.json').then(function (us) {
+    var el = $('us'); el.innerHTML = '';
+    var byF = {}; Object.keys(st).forEach(function (s) { if (ST_FIPS[s]) byF[ST_FIPS[s]] = { n: st[s], s: s }; });
+    var sc = seqScale(d3.max(Object.values(st)) || 1);
+    var svg = d3.select(el).append('svg').attr('viewBox', '0 0 975 610').attr('role', 'img').attr('aria-label', 'Map of US states shaded by views');
+    svg.append('g').selectAll('path').data(topojson.feature(us, us.objects.states).features).join('path')
+      .attr('class', 'state').attr('d', d3.geoPath()).attr('fill', function (f) { return sc(byF[f.id] ? byF[f.id].n : 0); })
+      .on('mousemove', function (ev, f) { showTip('<b>' + esc(f.properties.name) + '</b><br>' + fmt(byF[f.id] ? byF[f.id].n : 0) + (useVisits ? ' visits' : ' views'), ev); }).on('mouseleave', hideTip);
+    $('usLeg').innerHTML = sc.legend();
+  });
+  getTopo('world-countries-110m.json').then(function (w) {
+    var el = $('world'); el.innerHTML = '';
+    var byN = {}; Object.keys(cc).forEach(function (c) { if (ISO_NUM[c]) byN[ISO_NUM[c]] = { n: cc[c], c: c }; });
+    var sc = seqScale(d3.max(Object.values(cc)) || 1);
+    var feats = topojson.feature(w, w.objects.countries).features.filter(function (f) { return f.properties.name !== 'Antarctica'; });
+    var proj = d3.geoNaturalEarth1().fitSize([960, 470], { type: 'FeatureCollection', features: feats });
+    var svg = d3.select(el).append('svg').attr('viewBox', '0 0 960 470').attr('role', 'img').attr('aria-label', 'World map shaded by views');
+    svg.append('g').selectAll('path').data(feats).join('path').attr('class', 'country').attr('d', d3.geoPath(proj))
+      .attr('fill', function (f) { return sc(byN[f.id] ? byN[f.id].n : 0); })
+      .on('mousemove', function (ev, f) { showTip('<b>' + esc(f.properties.name) + '</b><br>' + fmt(byN[f.id] ? byN[f.id].n : 0) + ' views', ev); }).on('mouseleave', hideTip);
+    var top = Object.keys(cc).sort(function (a, b) { return cc[b] - cc[a]; }).slice(0, 5).map(function (c) { return esc(ISO_NAME[c] || c) + ' ' + fmt(cc[c]); });
+    $('worldLeg').innerHTML = sc.legend() + (top.length ? '<span style="margin-left:10px">Top: ' + top.join(' · ') + '</span>' : '');
+  });
+}
+
+/* ---------- activity table ---------- */
+var RANK = function (name) {
+  var s = name.toLowerCase();
+  if (/quiz/.test(s)) return 6; if (/free/.test(s)) return 5; if (/lab|part|solved|unk|done ?at|mystery|got/.test(s)) return 4;
+  if (/prac|you|deck|sort|rank/.test(s)) return 3; if (/guided|ido|wedo|\bg\b/.test(s)) return 2; if (/learn|notes|stop|view/.test(s)) return 1; return 3.5;
+};
+function perSlug(d) {
+  var m = {};
+  function get(s) { return m[s] || (m[s] = { slug: s, views: 0, prev: 0, visits: 0, secs: 0, bins: {}, ms: {}, dl: 0 }); }
+  rows(d.series).forEach(function (r) { get(r.slug).views += r.n; });
+  rows(d.prev).forEach(function (r) { get(r.slug).prev += r.n; });
+  rows(d.visits).forEach(function (r) { var o = get(r.slug); o.secs += r.secs; if (r.d !== 'more') { o.visits += r.n; o.bins[r.d] = (o.bins[r.d] || 0) + r.n; } });
+  rows(d.ms).forEach(function (r) { get(r.slug).ms[r.d] = (get(r.slug).ms[r.d] || 0) + r.n; });
+  rows(d.downloads).forEach(function (r) { if (r.slug !== 'other') get(r.slug).dl += r.n; });
+  return Object.keys(m).map(function (k) {
+    var o = m[k], names = Object.keys(o.ms);
+    var top = names.sort(function (a, b) { return RANK(b) - RANK(a) || o.ms[b] - o.ms[a]; })[0];
+    o.lastStep = top || ''; o.reached = top && o.visits ? Math.min(1, o.ms[top] / o.visits) : null;
+    o.median = median(Object.keys(o.bins).map(function (b) { return { d: b, n: o.bins[b] }; }));
+    o.medianIdx = BIN_ORDER.indexOf(o.median);
+    o.change = o.prev ? (o.views - o.prev) / o.prev : (o.views ? Infinity : 0);
+    o.name = NAME[k] || k; o.unit = UNIT[k] || '';
+    return o;
+  });
+}
+var COLS = [
+  ['name', 'Activity', 'wrap'], ['unit', 'Unit', 'wrap'], ['views', 'Views', 'num'], ['change', 'vs previous', 'num'],
+  ['visits', 'Visits with time', 'num'], ['medianIdx', 'Typical time', 'num'], ['reached', 'Reached last step', 'num'], ['dl', 'Worksheet downloads', 'num']
+];
+function table(d) {
+  var list = perSlug(d), s = state.sort;
+  list.sort(function (a, b) { var x = a[s.key], y = b[s.key]; if (x == null) x = -1; if (y == null) y = -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * s.dir || b.views - a.views; });
+  var thead = $('tbl').tHead; thead.innerHTML = '<tr>' + COLS.map(function (c) { return '<th class="' + c[2] + '" data-k="' + c[0] + '"' + (s.key === c[0] ? ' aria-sort="' + (s.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + c[1] + '</th>'; }).join('') + '</tr>';
+  [].forEach.call(thead.querySelectorAll('th'), function (th) { th.addEventListener('click', function () { var k = th.getAttribute('data-k'); state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : (k === 'name' || k === 'unit' ? 1 : -1) }; table(state.data); }); });
+  var tb = $('tbl').tBodies[0];
+  if (!list.length) { tb.innerHTML = '<tr><td colspan="8" class="empty">No activity in this time range yet.</td></tr>'; return; }
+  tb.innerHTML = list.map(function (o) {
+    var ch = o.change === Infinity ? '<span class="up">new</span>' : !o.views && !o.prev ? '' : '<span class="' + (o.change >= 0 ? 'up' : 'down') + '">' + (o.change >= 0 ? '▲' : '▼') + ' ' + Math.abs(Math.round(o.change * 100)) + '%</span>';
+    return '<tr data-s="' + o.slug + '"><td class="wrap">' + esc(o.name) + '</td><td class="wrap">' + esc(o.unit) + '</td><td class="num">' + fmt(o.views) + '</td><td class="num">' + ch + '</td><td class="num">' + fmt(o.visits) + '</td><td class="num">' + (o.median || '—') + '</td><td class="num" title="' + esc(o.lastStep ? 'Furthest step: ' + o.lastStep : '') + '">' + (o.reached == null ? '—' : Math.round(o.reached * 100) + '%') + '</td><td class="num">' + (o.dl ? fmt(o.dl) : '') + '</td></tr>';
+  }).join('');
+  [].forEach.call(tb.rows, function (tr) { tr.addEventListener('click', function () { var s = tr.getAttribute('data-s'); if (!s || s === 'home') return; state.filter = 's:' + s; $('filter').value = state.filter; remember(); render(); scrollTo({ top: 0, behavior: 'smooth' }); }); });
+}
+
+/* ---------- drop-off ---------- */
+function pretty(n) {
+  return n.replace(/^(mol|dil|pct|emp|saf|eq|ab|ti)\.?/, function (m) { return m; })
+    .replace(/\bprac\b/g, 'Practice').replace(/\blearn\b/g, 'Learn').replace(/\bnotes\b/g, 'Notes').replace(/\bguided\b/g, 'Guided').replace(/\blabs?\b/g, 'Lab').replace(/\bquiz\b/g, 'Quiz').replace(/^unlocked /, 'Unlocked: ').replace(/\./g, ' › ');
+}
+function bars(el, list, total, empty) {
+  if (!list.length) { el.innerHTML = '<div class="empty">' + empty + '</div>'; return; }
+  var max = d3.max(list, function (x) { return x[1]; }) || 1;
+  el.innerHTML = list.map(function (x) {
+    var pct = total ? ' (' + Math.round(x[1] / total * 100) + '%)' : '';
+    return '<div class="row" title="' + esc(x[0]) + ': ' + fmt(x[1]) + pct + '"><span class="lab">' + esc(x[0]) + '</span><span class="track"><span class="fill" style="width:' + (x[1] / max * 100) + '%"></span></span><span class="n">' + fmt(x[1]) + '</span></div>';
+  }).join('');
+}
+function funnel(d) {
+  var f = state.filter, el = $('funnel');
+  if (f.indexOf('s:') !== 0) {
+    var list = perSlug(d).filter(function (o) { return o.slug !== 'home' && o.views; }).sort(function (a, b) { return b.views - a.views; });
+    $('funnelHelp').textContent = 'Pick one activity in the "Show" menu (or click it in the table) to see how far students get.';
+    bars(el, list.slice(0, 10).map(function (o) { return [o.name, o.views]; }), 0, 'No views yet.');
+    if (list.length) el.insertAdjacentHTML('afterbegin', '<div class="note" style="margin:0 0 6px">Most viewed activities:</div>');
+    return;
+  }
+  var slug = f.slice(2), o = perSlug(d).find(function (x) { return x.slug === slug; });
+  $('funnelHelp').textContent = 'Page opened, then each section finished (from the activity\'s own progress saves). Percent = out of page views.';
+  if (!o || !o.views) { bars(el, [], 0, 'No views of this activity in this time range.'); return; }
+  var steps = Object.keys(o.ms).sort(function (a, b) { return RANK(a) - RANK(b) || o.ms[b] - o.ms[a]; }).map(function (k) { return [pretty(k), o.ms[k]]; });
+  bars(el, [['Opened (page views)', o.views], ['Sent time (left the page)', o.visits]].concat(steps), o.views, '');
+  if (!steps.length) el.insertAdjacentHTML('beforeend', '<div class="note">No sections finished yet in this time range' + (o.visits ? '' : '') + '. Some activities (like free-play labs) have no sections to finish.</div>');
+}
+
+/* ---------- heatmap (viewer's time zone) ---------- */
+function heat(d) {
+  var el = $('heat'); el.innerHTML = '';
+  var grid = []; for (var i = 0; i < 7; i++) grid.push(new Array(24).fill(0));
+  var tot = 0;
+  rows(d.hours).forEach(function (r) { var a = new Date(r.t * 1000); grid[a.getDay()][a.getHours()] += r.n; tot += r.n; });
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' '); } catch (e) {}
+  $('heatHelp').textContent = 'Page views by day of week and hour, in your time zone' + (tz ? ' (' + tz + ')' : '') + '. Darker = more.' + (d.to - d.from > 60 * 86400 ? ' Only the last 60 days have hourly detail.' : '');
+  if (!tot) { el.innerHTML = '<div class="empty">No page views in this time range yet.</div>'; $('heatLeg').innerHTML = ''; return; }
+  var max = d3.max(grid, function (r) { return d3.max(r); }), sc = seqScale(max);
+  var W = 760, cw = (W - 40) / 24, ch = 22, H = 7 * ch + 22;
+  var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img').attr('aria-label', 'Heatmap of views by weekday and hour');
+  DAYS.forEach(function (dn, r) {
+    svg.append('text').attr('x', 0).attr('y', r * ch + ch / 2 + 4).text(dn);
+    for (var h = 0; h < 24; h++) {
+      svg.append('rect').attr('class', 'cell').attr('x', 40 + h * cw + 1).attr('y', r * ch + 1).attr('width', cw - 2).attr('height', ch - 2).attr('rx', 3)
+        .attr('fill', sc(grid[r][h])).datum([r, h])
+        .on('mousemove', function (ev, p) { var a = new Date(2024, 0, 7 + p[0], p[1]), b = new Date(2024, 0, 7 + p[0], p[1] + 1), o = { hour: 'numeric' }; showTip('<b>' + DAYS[p[0]] + ' ' + a.toLocaleTimeString([], o) + '–' + b.toLocaleTimeString([], o) + '</b><br>' + fmt(grid[p[0]][p[1]]) + ' views', ev); })
+        .on('mouseleave', hideTip);
+    }
+  });
+  [0, 3, 6, 9, 12, 15, 18, 21].forEach(function (h) { svg.append('text').attr('x', 40 + h * cw).attr('y', H - 4).text(new Date(2024, 0, 7, h).toLocaleTimeString([], { hour: 'numeric' })); });
+  $('heatLeg').innerHTML = sc.legend();
+}
+
+/* ---------- small lists ---------- */
+function devices(d) {
+  var src = rows(d.devVisits).filter(function (r) { return r.dev; }), fromVisits = true;
+  if (!sum(src)) { src = rows(d.devViews); fromVisits = false; }
+  var m = {}; src.forEach(function (r) { m[r.dev] = (m[r.dev] || 0) + r.n; });
+  var names = { chromebook: 'Chromebook', computer: 'Computer', phone: 'Phone', tablet: 'Tablet', other: 'Other' };
+  var tot = sum(src);
+  $('devHelp').textContent = fromVisits ? 'From visits with time (can tell Chromebooks apart).' : 'From page views (Chromebooks count as computers here).';
+  bars($('dev'), Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).map(function (k) { return [names[k] || k, m[k]]; }), tot, 'No visits yet.');
+}
+function modes(d) {
+  var m = {}, one = state.filter.indexOf('s:') === 0;
+  rows(d.modes).forEach(function (r) { var k = (one ? '' : (NAME[r.slug] || r.slug) + ': ') + r.d; m[k] = (m[k] || 0) + r.n; });
+  rows(d.linkModes).forEach(function (r) { var k = (one ? '' : (NAME[r.slug] || r.slug) + ': ') + 'link: ' + r.d.replace(/&/g, ', '); m[k] = (m[k] || 0) + r.n; });
+  var list = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 15).map(function (k) { return [k, m[k]]; });
+  bars($('modes'), list, 0, 'No mode or topic switches yet.');
+}
+function downloads(d) {
+  var m = {}; rows(d.downloads).forEach(function (r) { m[r.d] = (m[r.d] || 0) + r.n; });
+  if (state.filter === 'all') (d.downloads || []).filter(function (r) { return r.slug === 'other'; }).forEach(function (r) { m[r.d] = (m[r.d] || 0) + r.n; });
+  bars($('dls'), Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 15).map(function (k) { return [k.replace(/-worksheet/, '').replace(/\.(pdf|docx)$/, function (x) { return x === '.pdf' ? ' (PDF)' : ' (Word)'; }), m[k]]; }), 0, 'No worksheet downloads yet.');
+}
+
+var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (state.data) area(state.data); }, 200); });
+setPressed(); if (!state.range) state.range = 7 * 86400; load();
+})();
+</script>
+</body>
+</html>
