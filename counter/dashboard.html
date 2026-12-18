@@ -107,7 +107,7 @@ details.howto li{margin:4px 0}
     <label class="sub" for="filter">Show</label>
     <select id="filter" aria-label="Activity filter"></select>
     <button class="btn" id="refresh" type="button" title="Get the newest numbers">↻ Refresh</button>
-    <button class="btn" id="csv" type="button" title="Download the counts for this time range and activity filter as a spreadsheet file">⬇ CSV</button>
+    <button class="btn" id="csv" type="button" title="Download every count since counting began, all activities, as one CSV spreadsheet file">⬇ Download all data</button>
   </div>
 
   <div class="tiles" id="tiles"></div>
@@ -151,7 +151,7 @@ details.howto li{margin:4px 0}
       <li><b>Reached last step</b>: visits that finished the furthest step reached in that activity (usually the Quiz or Lab), out of visits with time.</li>
       <li><b>States and countries</b> come from the network the visitor is on. Phones on cellular data are sometimes placed in the wrong state, and a whole school district can show up as one place.</li>
       <li>Every count includes your own visits. Bots and search-engine crawlers are left out as well as possible.</li>
-      <li><b>⬇ CSV</b>: downloads every count behind this page for the chosen time range and activity filter, one row per activity per hour (page views per 15 minutes), for Excel or Google Sheets. Use the Measure column to pick what to add up: "Page views", "Page views by place" and "Page views by device" are the same views split three ways, so don't add those together.</li>
+      <li><b>⬇ Download all data</b>: one CSV file with every count since counting began, for all activities (the time range and Show menu don't matter), one row per activity per hour (page views per 15 minutes). Opens in Excel or Google Sheets, or give it to an AI to analyze. "Page views (total)", "Page views split by place" and "Page views split by device" are the same views counted three ways, so add up only one of them. The first download on a computer takes longer; after that it reuses the saved copy.</li>
       <li><b>Saved copy</b>: this browser keeps the counts for finished days, so each refresh only asks the server for today. Clearing this browser's site data (or using another computer) just means the first load downloads everything once. <button type="button" id="forget" class="linkbtn">Download everything again</button></li>
     </ul>
   </details>
@@ -164,7 +164,7 @@ details.howto li{margin:4px 0}
 (function () {
 'use strict';
 var API = location.pathname.replace(/\/dashboard\/?$/, '/rows');
-var RANGES = [['1h', 3600], ['3h', 3 * 3600], ['6h', 6 * 3600], ['12h', 12 * 3600], ['24h', 86400], ['48h', 2 * 86400], ['7 days', 7 * 86400], ['14 days', 14 * 86400], ['30 days', 30 * 86400], ['1 year', 365 * 86400], ['Custom', 0]];
+var RANGES = [['1h', 3600], ['3h', 3 * 3600], ['6h', 6 * 3600], ['12h', 12 * 3600], ['24h', 86400], ['48h', 2 * 86400], ['7 days', 7 * 86400], ['14 days', 14 * 86400], ['30 days', 30 * 86400], ['Custom', 0]];
 var SLOTS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)', 'var(--series-7)', 'var(--series-8)'];
 var OTHER = 'var(--series-other)';
 var SEQ = ['var(--seq-1)', 'var(--seq-2)', 'var(--seq-3)', 'var(--seq-4)', 'var(--seq-5)'];
@@ -201,7 +201,6 @@ $('cGo').addEventListener('click', function () {
 });
 $('refresh').addEventListener('click', function () { load(); });
 $('filter').addEventListener('change', function () { state.filter = this.value; remember(); render(); });
-setInterval(function () { if (state.range) load(); }, 15 * 60 * 1000);
 
 
 /* ---------- saved copy of finished days (this browser only; counts, nothing about visitors) ---------- */
@@ -262,13 +261,10 @@ function fetchMissing(days, have) {
   }
   return next();
 }
-function getData(from, to, again) {
-  var now = Math.floor(Date.now() / 1000), R = 900;
-  to = Math.floor(Math.min(to, now + 900) / R) * R + R;
-  from = Math.floor(from / R) * R; if (from >= to) from = to - 3600;
-  var span = to - from, pFrom = from - span;
+// All saved + new rows for whole days from day0 up to `to`, using this browser's saved copy.
+function getRows(day0, to, again) {
   var days = [];
-  for (var d = Math.floor(pFrom / DAYSEC) * DAYSEC; d < to; d += DAYSEC) days.push(d);
+  for (var d = Math.floor(day0 / DAYSEC) * DAYSEC; d < to; d += DAYSEC) days.push(d);
   var db, ver;
   return idb().then(function (x) { db = x; return idbAll(db, 'meta', ['ver']); }).then(function (m) {
     ver = m.ver;
@@ -278,7 +274,7 @@ function getData(from, to, again) {
       var last = resp[resp.length - 1];
       if (ver !== undefined && last.ver !== ver && !again) {     // the server rebuilt its counts: start over
         return idbPut(db, 'days', [], true).then(function () { return idbPut(db, 'meta', [['ver', last.ver]]); })
-          .then(function () { return getData(from, to, true); });
+          .then(function () { return getRows(day0, to, true); });
       }
       // Keep a day once it is final: over 2 hours old and already collected from Cloudflare.
       var doneBefore = Math.min(last.dataUntil || 0, last.now) - 2 * 3600;
@@ -289,15 +285,21 @@ function getData(from, to, again) {
       });
       var all = [];
       days.forEach(function (dd) {
-        if (have[dd]) { all.push.apply(all, have[dd]); return; }
-        var rs = byDay[dd] || []; all.push.apply(all, rs);
-        if (fetched[dd] && dd + DAYSEC <= doneBefore) save.push([dd, rs]);
+        var rs = have[dd] || byDay[dd] || [];
+        for (var i = 0; i < rs.length; i++) all.push(rs[i]);
+        if (!have[dd] && fetched[dd] && dd + DAYSEC <= doneBefore) save.push([dd, rs]);
       });
       var p = idbPut(db, 'days', save);
       if (ver !== last.ver) p = p.then(function () { return idbPut(db, 'meta', [['ver', last.ver]]); });
-      return p.then(function () { return summarize(all, from, to, last); });
+      return p.then(function () { return { rows: all, last: last }; });
     });
   });
+}
+function getData(from, to) {
+  var now = Math.floor(Date.now() / 1000), R = 900;
+  to = Math.floor(Math.min(to, now + 900) / R) * R + R;
+  from = Math.floor(from / R) * R; if (from >= to) from = to - 3600;
+  return getRows(from - (to - from), to).then(function (r) { return summarize(r.rows, from, to, r.last); });
 }
 // Same totals the server used to work out, now done here from the rows.
 function summarize(rows, from, to, last) {
@@ -309,10 +311,8 @@ function summarize(rows, from, to, last) {
     if (!e) { e = t[k] = {}; keyCols.forEach(function (c, i) { e[c] = keyVals[i]; }); e.n = 0; if (secs) e.secs = 0; }
     e.n += row[7]; if (secs) e.secs += row[8];
   }
-  var raw = [];
   rows.forEach(function (w) {
     var kind = w[0], b = w[1], slug = w[2];
-    if (kind === 'v' ? (b >= from && b < to) : (b >= fromH && b < to)) raw.push(w);
     if (kind === 'v') {
       if (b >= from && b < to) {
         add('series', ['t', 'slug'], w, [Math.floor(b / g) * g, slug]);
@@ -340,7 +340,7 @@ function summarize(rows, from, to, last) {
     devVisits: list('devVisits'), devViews: list('devViews'), visits: list('visits'), ms: list('ms'),
     modes: list('modes'), linkModes: list('linkModes'), downloads: list('downloads'), prev: list('prev'),
     dataUntil: last.dataUntil, collectedAt: last.collectedAt, firstData: last.firstData, firstVisit: last.firstVisit,
-    collect: last.collect, raw: raw,
+    collect: last.collect,
   };
 }
 $('forget').addEventListener('click', function () {
@@ -348,7 +348,7 @@ $('forget').addEventListener('click', function () {
 });
 
 /* ---------- CSV download: built from what is already loaded (no extra server work) ---------- */
-var MEASURE = { v: 'Page views', vg: 'Page views by place', vd: 'Page views by device', vq: 'Opened with a link setting',
+var MEASURE = { v: 'Page views (total)', vg: 'Page views split by place', vd: 'Page views split by device', vq: 'Opened with a link setting',
   dl: 'Worksheet downloads', bv: 'Visits with time', bm: 'Sections finished', bo: 'Modes used' };
 var MORDER = { v: 0, vg: 1, vd: 2, vq: 3, dl: 4, bv: 5, bm: 6, bo: 7 };
 function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -367,23 +367,35 @@ function cell(v) {
   if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;            // keep spreadsheets from treating text as a formula
   return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
 }
+var busy = false;
 $('csv').addEventListener('click', function () {
-  var d = state.data; if (!d || !d.raw) return;
-  var rows = d.raw.filter(function (w) { return keep(w[2]); }).slice().sort(function (a, b) {
-    return a[1] - b[1] || MORDER[a[0]] - MORDER[b[0]] || (a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0);
-  });
-  var out = [['Start time (your time zone)', 'Activity', 'Unit', 'Measure', 'Detail', 'Place', 'Device', 'Count', 'Seconds in view'].join(',')];
-  rows.forEach(function (w) {
-    var slug = w[2];
-    out.push([stamp(w[1]), NAME[slug] || slug, UNIT[slug] || '', MEASURE[w[0]] || w[0], w[3], placeText(w[4], w[5]), w[6], w[7], w[0] === 'bv' ? w[8] : '']
-      .map(cell).join(','));
-  });
-  var label = state.filter === 'all' ? '' : '_' + (state.filter.indexOf('u:') === 0 ? state.filter.slice(2) : (NAME[state.filter.slice(2)] || state.filter.slice(2)));
-  var name = ('chemistryteacher stats ' + dayStamp(d.from) + ' to ' + dayStamp(d.to - 1) + label).replace(/[^A-Za-z0-9 ._-]+/g, ' ').replace(/\s+/g, ' ').trim() + '.csv';
-  var blob = new Blob(['\uFEFF' + out.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
-  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  var d = state.data; if (busy || !d) return;
+  busy = true; var btn = $('csv'), label = btn.textContent; btn.textContent = 'Preparing…'; btn.disabled = true;
+  var now = Math.floor(Date.now() / 1000);
+  var first = Math.min(d.firstData || now, d.firstVisit || now);
+  getRows(first, now + 3600).then(function (r) {
+    var zone = ''; try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var rows = r.rows.sort(function (a, b) {
+      return a[1] - b[1] || MORDER[a[0]] - MORDER[b[0]] || (a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0);
+    });
+    var parts = ['\uFEFF' + ['Start time (' + (zone || 'local time') + ')', 'Activity', 'Unit', 'Measure', 'Detail', 'Place', 'Device', 'Count', 'Seconds in view'].map(cell).join(',') + '\r\n'];
+    for (var i = 0; i < rows.length; i += 5000) {      // build in pieces so a big file doesn't need one giant string
+      var chunk = [];
+      for (var j = i; j < Math.min(i + 5000, rows.length); j++) {
+        var w = rows[j], slug = w[2];
+        chunk.push([stamp(w[1]), NAME[slug] || slug, UNIT[slug] || '', MEASURE[w[0]] || w[0], w[3], placeText(w[4], w[5]), w[6], w[7], w[0] === 'bv' ? w[8] : '']
+          .map(cell).join(','));
+      }
+      parts.push(chunk.join('\r\n') + '\r\n');
+    }
+    var name = 'chemistryteacher stats all data ' + (rows.length ? dayStamp(rows[0][1]) : dayStamp(now)) + ' to ' + dayStamp(now) + '.csv';
+    var blob = new Blob(parts, { type: 'text/csv;charset=utf-8' }); parts = rows = null; r = null;
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+  }).catch(function (err) {
+    var e = $('err'); e.style.display = 'block'; e.textContent = 'Could not make the download: ' + err.message;
+  }).then(function () { busy = false; btn.textContent = label; btn.disabled = false; });
 });
 /* ---------- data ---------- */
 var loading = false;
@@ -396,7 +408,7 @@ function load() {
     state.data = d; loading = false;
     var e = $('err');
     if (d.collect && d.collect.error) { e.style.display = 'block'; e.textContent = 'Could not get the newest page views from Cloudflare this time (' + d.collect.error + '). The numbers below may be a little old.'; } else e.style.display = 'none';
-    $('status').textContent = 'Refreshed ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' · refreshes every 15 min';
+    $('status').textContent = 'Refreshed ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' · press Refresh for newer numbers';
     $('fresh').textContent = d.dataUntil ? 'Page views up to ' + new Date(d.dataUntil * 1000).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' (about 15 min behind).' : 'Waiting for the first page views to be collected.';
     buildFilter(); render();
   }).catch(function (err) { loading = false; $('status').textContent = 'Could not load'; var e = $('err'); e.style.display = 'block'; e.textContent = err.message; });
