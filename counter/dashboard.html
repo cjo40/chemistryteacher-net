@@ -43,6 +43,8 @@ select,input[type=date],.btn{font:inherit;font-size:14px;color:var(--text-primar
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
 @media (max-width:1000px){.grid2,.grid3{grid-template-columns:1fr}}
+#filter{max-width:100%;min-width:0}
+@media (max-width:600px){#filter{flex:1 1 100%;width:100%}}
 .card{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px;min-width:0}
 .grid2 .card,.grid3 .card{margin-bottom:0}
 .card .help{color:var(--text-secondary);font-size:13px;margin:0 0 8px}
@@ -105,6 +107,7 @@ details.howto li{margin:4px 0}
     <label class="sub" for="filter">Show</label>
     <select id="filter" aria-label="Activity filter"></select>
     <button class="btn" id="refresh" type="button" title="Get the newest numbers">↻ Refresh</button>
+    <button class="btn" id="csv" type="button" title="Download the counts for this time range and activity filter as a spreadsheet file">⬇ CSV</button>
   </div>
 
   <div class="tiles" id="tiles"></div>
@@ -148,6 +151,7 @@ details.howto li{margin:4px 0}
       <li><b>Reached last step</b>: visits that finished the furthest step reached in that activity (usually the Quiz or Lab), out of visits with time.</li>
       <li><b>States and countries</b> come from the network the visitor is on. Phones on cellular data are sometimes placed in the wrong state, and a whole school district can show up as one place.</li>
       <li>Every count includes your own visits. Bots and search-engine crawlers are left out as well as possible.</li>
+      <li><b>⬇ CSV</b>: downloads every count behind this page for the chosen time range and activity filter, one row per activity per hour (page views per 15 minutes), for Excel or Google Sheets. Use the Measure column to pick what to add up: "Page views", "Page views by place" and "Page views by device" are the same views split three ways, so don't add those together.</li>
       <li><b>Saved copy</b>: this browser keeps the counts for finished days, so each refresh only asks the server for today. Clearing this browser's site data (or using another computer) just means the first load downloads everything once. <button type="button" id="forget" class="linkbtn">Download everything again</button></li>
     </ul>
   </details>
@@ -160,7 +164,7 @@ details.howto li{margin:4px 0}
 (function () {
 'use strict';
 var API = location.pathname.replace(/\/dashboard\/?$/, '/rows');
-var RANGES = [['1h', 3600], ['3h', 3 * 3600], ['6h', 6 * 3600], ['12h', 12 * 3600], ['24h', 86400], ['48h', 2 * 86400], ['7 days', 7 * 86400], ['14 days', 14 * 86400], ['30 days', 30 * 86400], ['Custom', 0]];
+var RANGES = [['1h', 3600], ['3h', 3 * 3600], ['6h', 6 * 3600], ['12h', 12 * 3600], ['24h', 86400], ['48h', 2 * 86400], ['7 days', 7 * 86400], ['14 days', 14 * 86400], ['30 days', 30 * 86400], ['1 year', 365 * 86400], ['Custom', 0]];
 var SLOTS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)', 'var(--series-7)', 'var(--series-8)'];
 var OTHER = 'var(--series-other)';
 var SEQ = ['var(--seq-1)', 'var(--seq-2)', 'var(--seq-3)', 'var(--seq-4)', 'var(--seq-5)'];
@@ -305,8 +309,10 @@ function summarize(rows, from, to, last) {
     if (!e) { e = t[k] = {}; keyCols.forEach(function (c, i) { e[c] = keyVals[i]; }); e.n = 0; if (secs) e.secs = 0; }
     e.n += row[7]; if (secs) e.secs += row[8];
   }
+  var raw = [];
   rows.forEach(function (w) {
     var kind = w[0], b = w[1], slug = w[2];
+    if (kind === 'v' ? (b >= from && b < to) : (b >= fromH && b < to)) raw.push(w);
     if (kind === 'v') {
       if (b >= from && b < to) {
         add('series', ['t', 'slug'], w, [Math.floor(b / g) * g, slug]);
@@ -334,11 +340,50 @@ function summarize(rows, from, to, last) {
     devVisits: list('devVisits'), devViews: list('devViews'), visits: list('visits'), ms: list('ms'),
     modes: list('modes'), linkModes: list('linkModes'), downloads: list('downloads'), prev: list('prev'),
     dataUntil: last.dataUntil, collectedAt: last.collectedAt, firstData: last.firstData, firstVisit: last.firstVisit,
-    collect: last.collect,
+    collect: last.collect, raw: raw,
   };
 }
 $('forget').addEventListener('click', function () {
   idb().then(function (db) { return idbPut(db, 'days', [], true); }).then(function () { load(); });
+});
+
+/* ---------- CSV download: built from what is already loaded (no extra server work) ---------- */
+var MEASURE = { v: 'Page views', vg: 'Page views by place', vd: 'Page views by device', vq: 'Opened with a link setting',
+  dl: 'Worksheet downloads', bv: 'Visits with time', bm: 'Sections finished', bo: 'Modes used' };
+var MORDER = { v: 0, vg: 1, vd: 2, vq: 3, dl: 4, bv: 5, bm: 6, bo: 7 };
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function stamp(t) { var d = new Date(t * 1000); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function dayStamp(t) { return stamp(t).slice(0, 10); }
+function placeText(cc, rg) {
+  if (!cc && !rg) return '';
+  var country = cc === 'XX' || !cc ? 'Unknown' : (ISO_NAME[cc] || cc);
+  if (rg && rg.charAt(0) === '@') { var c = US_COLO[rg.slice(1)]; return (c ? c[0] + ' data center (rough region)' : rg.slice(1) + ' data center') + ', ' + country; }
+  return rg ? rg + ', ' + country : country;
+}
+function cell(v) {
+  if (v === null || v === undefined) return '';
+  if (typeof v === 'number') return String(v);
+  v = String(v);
+  if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;            // keep spreadsheets from treating text as a formula
+  return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+$('csv').addEventListener('click', function () {
+  var d = state.data; if (!d || !d.raw) return;
+  var rows = d.raw.filter(function (w) { return keep(w[2]); }).slice().sort(function (a, b) {
+    return a[1] - b[1] || MORDER[a[0]] - MORDER[b[0]] || (a[2] < b[2] ? -1 : a[2] > b[2] ? 1 : 0);
+  });
+  var out = [['Start time (your time zone)', 'Activity', 'Unit', 'Measure', 'Detail', 'Place', 'Device', 'Count', 'Seconds in view'].join(',')];
+  rows.forEach(function (w) {
+    var slug = w[2];
+    out.push([stamp(w[1]), NAME[slug] || slug, UNIT[slug] || '', MEASURE[w[0]] || w[0], w[3], placeText(w[4], w[5]), w[6], w[7], w[0] === 'bv' ? w[8] : '']
+      .map(cell).join(','));
+  });
+  var label = state.filter === 'all' ? '' : '_' + (state.filter.indexOf('u:') === 0 ? state.filter.slice(2) : (NAME[state.filter.slice(2)] || state.filter.slice(2)));
+  var name = ('chemistryteacher stats ' + dayStamp(d.from) + ' to ' + dayStamp(d.to - 1) + label).replace(/[^A-Za-z0-9 ._-]+/g, ' ').replace(/\s+/g, ' ').trim() + '.csv';
+  var blob = new Blob(['\uFEFF' + out.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
 });
 /* ---------- data ---------- */
 var loading = false;
