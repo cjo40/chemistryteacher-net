@@ -3,7 +3,7 @@
 // and (2) the key in the link matches DASHBOARD_KEY (set in Cloudflare, never in GitHub).
 // Anything else gets the site's normal "Page not found".
 import { notFound, ensureSchema, siteIndex, allowedHere } from '../../lib/common.js';
-import { maybeCollect } from '../../lib/collect.js';
+import { maybeCollect, gql } from '../../lib/collect.js';
 import { DASHBOARD_HTML } from '../../lib/dashboard_html.js';
 
 function same(a, b) {
@@ -30,6 +30,27 @@ export async function onRequestGet(ctx) {
     const data = await api(env, new URL(request.url), request.url);
     data.collect = collect;
     return Response.json(data, { headers: priv });
+  }
+  if (parts.length === 2 && parts[1] === 'probe') {
+    // Which location fields does Cloudflare's request data offer on this plan? (names only, no visitor data)
+    const out = {};
+    try {
+      const t = await gql(env, '{ __schema { types { name fields { name } } } }', {});
+      const ty = t.__schema.types.find(x => /^ZoneHttpRequestsAdaptiveGroupsDimensions$/i.test(x.name)) ||
+                 t.__schema.types.find(x => /HttpRequestsAdaptiveGroupsDimensions$/i.test(x.name));
+      out.type = ty && ty.name;
+      out.fields = ty ? ty.fields.map(f => f.name).filter(n => /region|city|subdiv|state|asn|colo|country|metro|postal/i.test(n)) : [];
+    } catch (e) { out.schemaError = String(e.message || e).slice(0, 300); }
+    out.tests = {};
+    const now = new Date(), from = new Date(Date.now() - 3600e3);
+    for (const f of (out.fields || []).filter(n => /region|subdiv|state/i.test(n))) {
+      try {
+        const d = await gql(env, `query($z: string!, $s: Time!, $e: Time!){ viewer { zones(filter:{zoneTag:$z}) { httpRequestsAdaptiveGroups(limit: 3, filter:{datetime_geq:$s, datetime_lt:$e}) { count dimensions { ${f} } } } } }`,
+          { z: env.ZONE_ID, s: from.toISOString(), e: now.toISOString() });
+        out.tests[f] = 'works';
+      } catch (e) { out.tests[f] = String(e.message || e).slice(0, 160); }
+    }
+    return Response.json(out, { headers: priv });
   }
   return notFound(env, request);
 }
