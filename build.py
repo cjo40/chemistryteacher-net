@@ -171,30 +171,10 @@ def head_tags(cfg, a, related):
 #ct-bar{{position:fixed;z-index:2147483000;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f172a}}
 #ct-bar.pos-bl{{left:8px;bottom:8px}} #ct-bar.pos-br{{right:8px;bottom:8px}} #ct-bar.pos-tl{{left:8px;top:8px}} #ct-bar.pos-tr{{right:8px;top:8px}} #ct-bar.pos-tc{{left:50%;top:8px;transform:translateX(-50%)}} #ct-bar.pos-th{{left:34%;top:8px}} #ct-bar.pos-bc{{left:50%;bottom:8px;transform:translateX(-50%)}}
 #ct-fab{{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.95);border:1px solid #b6c2cc;box-shadow:0 1px 6px rgba(0,0,0,.22);opacity:.9}}
-#ct-fab:hover,#ct-fab[aria-expanded="true"]{{opacity:1;border-color:#0f766e}}
+#ct-fab:hover{{opacity:1;border-color:#0f766e}}
 #ct-fab:focus-visible{{outline:2px solid #0f766e;outline-offset:2px}}
-#ct-menu{{position:absolute;min-width:220px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);padding:6px;display:none}}
-#ct-bar.pos-bl #ct-menu,#ct-bar.pos-br #ct-menu,#ct-bar.pos-bc #ct-menu{{bottom:42px}} #ct-bar.pos-tl #ct-menu,#ct-bar.pos-tr #ct-menu,#ct-bar.pos-tc #ct-menu,#ct-bar.pos-th #ct-menu{{top:42px}}
-#ct-bar.pos-bl #ct-menu,#ct-bar.pos-tl #ct-menu,#ct-bar.pos-th #ct-menu{{left:0}} #ct-bar.pos-br #ct-menu,#ct-bar.pos-tr #ct-menu{{right:0}} #ct-bar.pos-tc #ct-menu,#ct-bar.pos-bc #ct-menu{{left:50%;transform:translateX(-50%)}}
-#ct-bar.ct-open #ct-menu{{display:block}}
-#ct-menu a,#ct-menu button{{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;color:#0f172a;white-space:nowrap}}
-#ct-menu a:hover,#ct-menu button:hover{{background:#e6f4f1}}
-#ct-menu a:focus-visible,#ct-menu button:focus-visible{{outline:2px solid #0f766e}}
-#ct-panel{{position:fixed;inset:0;z-index:2147483001;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .15s}}
-#ct-panel.ct-open{{visibility:visible;opacity:1}}
-#ct-panel .ct-card{{background:#fff;color:#0f172a;max-width:680px;width:100%;max-height:88vh;overflow:auto;border-radius:14px;padding:22px 26px;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.35);user-select:text;-webkit-user-select:text}}
-#ct-panel h1{{font-size:22px;margin:0 0 6px;line-height:1.25}}
-#ct-panel h2{{font-size:17px;margin:18px 0 6px}}
-#ct-panel p{{margin:0 0 10px}}
-#ct-panel ol,#ct-panel ul{{margin:0 0 10px;padding-left:22px}}
-#ct-panel li{{margin:3px 0}}
-#ct-panel a{{color:#0f766e;font-weight:600}}
-#ct-panel .ct-top{{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}}
-#ct-panel .ct-close{{all:unset;cursor:pointer;font-size:22px;line-height:1;padding:4px 8px;border-radius:8px;color:#475569}}
-#ct-panel .ct-close:hover{{background:#f1f5f9}}
-#ct-panel .ct-foot{{font-size:13px;color:#64748b;border-top:1px solid #e2e8f0;margin-top:16px;padding-top:10px}}
 {FEEDBACK_CSS}
-@media print{{#ct-bar,#ct-panel{{display:none!important}}}}
+@media print{{#ct-bar{{display:none!important}}}}
 </style>
 <!-- /chemistryteacher.net -->
 """
@@ -237,56 +217,18 @@ FEEDBACK_SCRIPT = """<script>
 
 
 def body_widget(cfg, a, related):
-    how = "".join(f"<li>{esc(h)}</li>" for h in a["how"])
-    rel = "".join(f'<li><a href="/{r["slug"]}">{esc(r["name"])}</a>: {esc(r["card"])}</li>' for r in related)
-    topics = ", ".join(a["topics"])
     return f"""
-<!-- chemistryteacher.net: home link and About panel (added by build.py) -->
+<!-- chemistryteacher.net: flask button = link to the home page (added by build.py) -->
 <nav id="ct-bar" class="pos-{a.get('bar','bl')}" aria-label="ChemistryTeacher.net">
-  <button type="button" id="ct-fab" aria-expanded="false" aria-controls="ct-menu" title="ChemistryTeacher.net: more activities and About">{FLASK_SVG.format(s=20)}<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ChemistryTeacher.net menu</span></button>
-  <div id="ct-menu">
-    <a href="/">{FLASK_SVG.format(s=16)} All chemistry activities</a>
-    <button type="button" id="ct-about-btn" aria-haspopup="dialog" aria-controls="ct-panel">&#9432; About this activity</button>
-  </div>
+  <a id="ct-fab" href="/" title="All chemistry activities at ChemistryTeacher.net" aria-label="ChemistryTeacher.net: all chemistry activities">{FLASK_SVG.format(s=20)}</a>
 </nav>
-<!--email_off--><!-- keeps Cloudflare from turning example addresses like you@school.org into /cdn-cgi/l/email-protection links (Search Console 404) -->
-<section id="ct-panel" role="dialog" aria-modal="true" aria-labelledby="ct-h1" aria-hidden="true">
-  <div class="ct-card">
-    <div class="ct-top"><h1 id="ct-h1">{esc(a['name'])}</h1><button type="button" class="ct-close" id="ct-close" aria-label="Close">&#10005;</button></div>
-    <p><strong>{esc(a['description'])}</strong></p>
-    <h2>About this activity</h2>
-    <p>{esc(a['about'])}</p>
-    {f'<h2>How to use it</h2><ol>{how}</ol>' if how else ''}
-    {f'<h2>In the classroom</h2><p>{esc(a["classroom"])}</p>' if a['classroom'] else ''}
-    {'<h2>Printable worksheet</h2><p>' + ' &nbsp; '.join(worksheet_links(a, 'ct-ws')) + '</p>' if a['worksheets'] else ''}
-    {f'<h2>Topics</h2><p>{esc(topics)}</p>' if topics else ''}
-    {f'<h2>Related activities</h2><ul>{rel}</ul>' if rel else ''}
-    <h2>Comments &amp; suggestions</h2>
-    <p>Found a problem or have an idea for this activity? {feedback_html("Suggestion: " + a['name'], a['name'])}</p>
-    <p><a href="/">See all free chemistry activities at {esc(cfg['site_name'])}</a></p>
-    <p class="ct-foot">Made by {esc(cfg['author'])}. Licensed {license_link(cfg)} (<a href="/#license">details</a>). Works on Chromebooks, laptops, tablets and projectors. No login, no ads, no student data collected.</p>
-  </div>
-</section>
-<!--/email_off-->
 <script>
 (function(){{
-  var bar=document.getElementById('ct-bar'),p=document.getElementById('ct-panel');
-  function open(){{p.classList.add('ct-open');p.setAttribute('aria-hidden','false');document.getElementById('ct-close').focus();}}
-  function close(){{p.classList.remove('ct-open');p.setAttribute('aria-hidden','true');}}
-  document.getElementById('ct-about-btn').addEventListener('click',open);
-  document.getElementById('ct-close').addEventListener('click',close);
-  p.addEventListener('click',function(e){{if(e.target===p)close();}});
-  document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&p.classList.contains('ct-open')){{e.stopPropagation();close();}}}},true);
-  ['keydown','keyup','keypress','pointerdown','mousedown','touchstart'].forEach(function(t){{p.addEventListener(t,function(e){{e.stopPropagation();}});}});
-  var fab=document.getElementById('ct-fab');
-  function menu(o){{bar.classList.toggle('ct-open',o);fab.setAttribute('aria-expanded',o?'true':'false');}}
-  fab.addEventListener('click',function(e){{e.stopPropagation();menu(!bar.classList.contains('ct-open'));}});
-  document.addEventListener('click',function(e){{if(!bar.contains(e.target))menu(false);}});
-  document.getElementById('ct-about-btn').addEventListener('click',function(){{menu(false);}});
+  var bar=document.getElementById('ct-bar');
+  /* keep the activity's own touch/keyboard handlers from swallowing taps on the button */
   ['keydown','keyup','keypress','pointerdown','mousedown','touchstart'].forEach(function(t){{bar.addEventListener(t,function(e){{e.stopPropagation();}});}});
 }})();
 </script>
-{FEEDBACK_SCRIPT}
 <!-- /chemistryteacher.net -->
 """
 
