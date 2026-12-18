@@ -24,6 +24,7 @@ ACT_DIR = ROOT / "activities"
 ASSETS = ROOT / "assets"
 OUT = ROOT / "public"
 TODAY = datetime.date.today().isoformat()
+TRACKER = ROOT / "counter" / "tracker.js"   # visit counter (counts only, no IDs); see counter/README.md
 
 FLASK_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true" width="{s}" height="{s}"><path d="M12 3h8v2h-1v7.2l7.6 12.4A3.5 3.5 0 0 1 23.6 30H8.4a3.5 3.5 0 0 1-3-5.4L13 12.2V5h-1z" fill="#0f766e"/>'
              '<path d="M9.2 22h13.6l2 3.3a1.6 1.6 0 0 1-1.4 2.4H8.6a1.6 1.6 0 0 1-1.4-2.4z" fill="#5eead4"/><circle cx="14" cy="24.5" r="1.1" fill="#0f766e"/><circle cx="18.5" cy="23.6" r=".8" fill="#0f766e"/></svg>')
@@ -313,6 +314,10 @@ def build_activity(cfg, a, acts):
     if not re.search(r"</head>", text, re.I) or not re.search(r"</body>", text, re.I):
         fail(f"{a['src'].name} is missing </head> or </body>")
     text = re.sub(r"</head>", lambda m: head_tags(cfg, a, related) + m.group(0), text, count=1, flags=re.I)
+    if TRACKER.exists():
+        # First thing in <head>, so it sees the activity's own progress saves from the start.
+        tag = f'\n<script data-slug="{a["slug"]}">{TRACKER.read_text(encoding="utf-8")}</script>\n'
+        text = re.sub(r"<head[^>]*>", lambda m: m.group(0) + tag, text, count=1, flags=re.I)
     idx = [m.start() for m in re.finditer(r"</body>", text, re.I)][-1]
     text = text[:idx] + body_widget(cfg, a, related) + text[idx:]
     (OUT / f"{a['slug']}.html").write_text(text, encoding="utf-8")
@@ -517,6 +522,11 @@ def build_meta_files(cfg, acts):
         "/assets/fonts/*\n  Cache-Control: public, max-age=604800\n\n"
         "/assets/previews/*\n  Cache-Control: public, max-age=86400\n\n"
         "/assets/worksheets/*\n  Cache-Control: public, max-age=600\n", encoding="utf-8")
+    # Visit counter: only these paths run server code (everything else stays a free static file).
+    (OUT / "_routes.json").write_text(json.dumps({"version": 1, "include": ["/api/*", "/data/*"], "exclude": []}) + "\n", encoding="utf-8")
+    index = {"units": cfg["units"], "activities": [{"slug": a["slug"], "name": a["name"], "unit": a["unit"], "order": a["order"],
+             "worksheets": [w["file"] for w in a["worksheets"]]} for a in acts]}
+    (OUT / "assets" / "site-index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
 
 
 def main():
