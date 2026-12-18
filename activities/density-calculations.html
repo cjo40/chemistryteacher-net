@@ -646,72 +646,163 @@ var LIQS = [
 function matById(id){ for (var i = 0; i < MATS.length; i++) if (MATS[i].id === id) return MATS[i]; return MATS[0]; }
 var SINKERS = MATS.filter(function(m){ return m.d > 1.1; });
 
+/* shared shading gradients for every picture (overlays work on any color) */
+(function(){
+  if (document.getElementById('dgdefs')) return;
+  function lg(id, x2, y2, stops){ return '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + x2 + '" y2="' + y2 + '">' + stops.map(function(s){ return '<stop offset="' + s[0] + '" stop-color="' + s[1] + '" stop-opacity="' + (s[2] === undefined ? 1 : s[2]) + '"/>'; }).join('') + '</linearGradient>'; }
+  var d = lg('dgFront', 0, 1, [[0, '#fff', .3], [.5, '#fff', 0], [1, '#000', .16]]) +
+    lg('dgTop', 1, 0, [[0, '#fff', .62], [1, '#fff', .3]]) +
+    lg('dgSide', 1, 0, [[0, '#000', .16], [1, '#000', .36]]) +
+    lg('dgSheen', 1, 1, [[0, '#fff', 0], [.26, '#fff', 0], [.33, '#fff', .6], [.4, '#fff', 0], [.56, '#fff', 0], [.6, '#fff', .32], [.64, '#fff', 0], [1, '#fff', 0]]) +
+    lg('dgRod', 0, 1, [[0, '#000', .22], [.22, '#fff', .55], [.45, '#fff', .05], [.8, '#000', .12], [1, '#000', .36]]) +
+    lg('dgRodV', 1, 0, [[0, '#6f7b86'], [.35, '#e6ebef'], [.6, '#aeb8c1'], [1, '#6f7b86']]) +
+    lg('dgGlass', 1, 0, [[0, '#fff', .1], [.07, '#fff', .7], [.16, '#fff', .12], [.5, '#fff', 0], [.8, '#fff', .06], [.88, '#fff', .45], [.94, '#fff', .08], [1, '#000', .06]]) +
+    lg('dgLiq', 1, 0, [[0, '#000', .14], [.12, '#fff', .22], [.3, '#fff', .04], [.7, '#fff', 0], [1, '#000', .18]]) +
+    lg('dgLcd', 0, 1, [[0, '#dcffe6'], [1, '#a6eebb']]) +
+    lg('dgBal', 0, 1, [[0, '#f6f8fa'], [.55, '#dde3e8'], [1, '#b8c2cb']]) +
+    lg('dgPan', 1, 0, [[0, '#9aa5af'], [.3, '#eef2f5'], [.55, '#c3ccd4'], [.8, '#f7f9fb'], [1, '#8d98a2']]) +
+    lg('dgRuler', 0, 1, [[0, '#fff4c4'], [.6, '#f3dd8a'], [1, '#e2c463']]) +
+    '<radialGradient id="dgShadow"><stop offset="0" stop-color="#0b1622" stop-opacity=".34"/><stop offset=".6" stop-color="#0b1622" stop-opacity=".14"/><stop offset="1" stop-color="#0b1622" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="dgBlob" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".32" stop-color="#fff" stop-opacity=".1"/><stop offset=".68" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></radialGradient>';
+  document.body.insertAdjacentHTML('afterbegin', '<svg id="dgdefs" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden"><defs>' + d + '</defs></svg>');
+})();
+
 /* ===================================================================
    PICTURES: blocks, nuggets, bolts, graduated cylinders, beaker
    =================================================================== */
 var UID = 0;
 var BPTS = (function(){ var a = [], s = 11; function rnd(){ s = (s * 9301 + 49297) % 233280; return s / 233280; } for (var i = 0; i < 40; i++) a.push([rnd(), rnd()]); return a; })();
 function P(a){ return a.map(function(q){ return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); }
-/* oblique box. o: L W H (any units), col, lab {L,W,H}, hi ('L'|'W'|'H'), grid, dots, q */
+function F(n){ return (+n).toFixed(1); }
+/* surface look from the sample's color: wood, metal, clear (ice/glass/water), cork, rock, plastic */
+var TEX = (function(){ var t = {}; MATS.forEach(function(m){ t[m.col.toLowerCase()] = m.k === 'metal' ? 'metal' : m.id === 'granite' ? 'rock' : m.id === 'cork' ? 'cork' : (m.id === 'pine' || m.id === 'oak') ? 'wood' : (m.id === 'ice' || m.id === 'glass') ? 'clear' : 'plastic'; });
+  t['#e7c493'] = 'wood'; t['#9aa6b2'] = 'metal'; t['#9cd3f5'] = 'clear'; return t; })();
+function texOf(col, o){ return (o && o.tex) || TEX[String(col || '').toLowerCase()] || 'plain'; }
+function speck(n, x, y, w, hgt, cols, rmin, rmax, clip){
+  var h = '';
+  for (var i = 0; i < n; i++){ var q = BPTS[i % BPTS.length], q2 = BPTS[(i * 7 + 3) % BPTS.length], cc = cols[i % cols.length];
+    h += '<circle cx="' + F(x + q[0] * w) + '" cy="' + F(y + q2[1] * hgt) + '" r="' + F(rmin + q[1] * (rmax - rmin)) + '" fill="' + cc[0] + '" fill-opacity="' + cc[1] + '"/>'; }
+  return '<g clip-path="url(#' + clip + ')">' + h + '</g>';
+}
+/* oblique box. o: L W H (any units), col, lab {L,W,H}, hi ('L'|'W'|'H'), grid, dots, q, tex, noShadow */
 function boxShape(o, VW, VH, pad){
   var L = o.L, W = o.W, H = o.H, col = o.col || '#c3ccd5', k = .55, c = .82, sn = .57;
   pad = pad === undefined ? 34 : pad;
-  var s = Math.min((VW - 2 * pad) / (L + W * k * c), (VH - 2 * pad) / (H + W * k * sn));
+  var padY = has(o.padY) ? o.padY : pad;
+  var s = Math.min((VW - 2 * pad) / (L + W * k * c), (VH - 2 * padY) / (H + W * k * sn));
   if (o.maxs) s = Math.min(s, o.maxs);
   var lw = L * s, hh = H * s, dx = W * s * k * c, dy = W * s * k * sn;
-  var x0 = (VW - (lw + dx)) / 2, y0 = (VH - (hh + dy)) / 2 + dy, sw = o.thin ? 1.6 : 2.5;
+  var x0 = (VW - (lw + dx)) / 2, y0 = (VH - (hh + dy)) / 2 + dy, sw = o.thin ? 1.5 : 2.3, OL = '#1f3a5f';
+  var tex = (o.dots || o.grid) ? 'plain' : texOf(col, o), id = 'bx' + (++UID), clear = tex === 'clear';
   var top = [[x0, y0], [x0 + dx, y0 - dy], [x0 + lw + dx, y0 - dy], [x0 + lw, y0]];
   var side = [[x0 + lw, y0], [x0 + lw + dx, y0 - dy], [x0 + lw + dx, y0 - dy + hh], [x0 + lw, y0 + hh]];
-  var h = '<polygon points="' + P(top) + '" fill="' + col + '"/><polygon points="' + P(top) + '" fill="#fff" fill-opacity=".38" stroke="#1f3a5f" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
-    '<polygon points="' + P(side) + '" fill="' + col + '"/><polygon points="' + P(side) + '" fill="#000" fill-opacity=".16" stroke="#1f3a5f" stroke-width="' + sw + '" stroke-linejoin="round"/>' +
-    '<rect x="' + x0.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + lw.toFixed(1) + '" height="' + hh.toFixed(1) + '" fill="' + col + '" stroke="#1f3a5f" stroke-width="' + sw + '"/>';
+  var fr = 'x="' + F(x0) + '" y="' + F(y0) + '" width="' + F(lw) + '" height="' + F(hh) + '"', fo = clear ? ' fill-opacity=".7"' : '', h = '';
+  if (!o.noShadow) h += '<ellipse cx="' + F(x0 + (lw + dx) / 2 + 3) + '" cy="' + F(y0 + hh - dy / 2 + 3) + '" rx="' + F((lw + dx) * .62 + 6) + '" ry="' + F(dy / 2 + 8) + '" fill="url(#dgShadow)"/>';
+  h += '<defs><clipPath id="' + id + 'f"><rect ' + fr + '/></clipPath><clipPath id="' + id + 's"><polygon points="' + P(side) + '"/></clipPath><clipPath id="' + id + 't"><polygon points="' + P(top) + '"/></clipPath></defs>';
+  if (clear){ var bx = x0 + dx, by = y0 - dy + hh;
+    h += '<path d="M' + F(bx) + ' ' + F(by) + 'V' + F(y0 - dy) + 'M' + F(bx) + ' ' + F(by) + 'L' + F(x0) + ' ' + F(y0 + hh) + 'M' + F(bx) + ' ' + F(by) + 'H' + F(x0 + lw + dx) + '" fill="none" stroke="' + OL + '" stroke-opacity=".3" stroke-width="' + F(sw * .7) + '" stroke-dasharray="4 3"/>'; }
+  h += '<polygon points="' + P(top) + '" fill="' + col + '"' + fo + '/><polygon points="' + P(top) + '" fill="url(#dgTop)"/>' +
+    '<polygon points="' + P(side) + '" fill="' + col + '"' + fo + '/><polygon points="' + P(side) + '" fill="url(#dgSide)"/>' +
+    '<rect ' + fr + ' fill="' + col + '"' + fo + '/><rect ' + fr + ' fill="url(#dgFront)"/>';
+  if (tex === 'wood'){
+    var gst = ' fill="none" stroke="#6b3f17" stroke-opacity=".33" stroke-width="' + (o.thin ? 1 : 1.3) + '"', gr = '', n = Math.max(3, Math.round(hh / 10)), i;
+    for (i = 1; i <= n; i++){ var gy = y0 + hh * i / (n + 1), a = (i % 2 ? 1 : -1) * Math.max(2, hh * .07);
+      gr += 'M' + F(x0 - 2) + ' ' + F(gy) + 'C' + F(x0 + lw * .3) + ' ' + F(gy + a) + ' ' + F(x0 + lw * .62) + ' ' + F(gy - a) + ' ' + F(x0 + lw + 2) + ' ' + F(gy + a * .5); }
+    h += '<path clip-path="url(#' + id + 'f)" d="' + gr + '"' + gst + '/>';
+    h += '<ellipse clip-path="url(#' + id + 'f)" cx="' + F(x0 + lw * .7) + '" cy="' + F(y0 + hh * .48) + '" rx="' + F(Math.max(3, lw * .05)) + '" ry="' + F(Math.max(2, hh * .09)) + '"' + gst + '/>';
+    var rr = '', rcx = x0 + lw + dx * .4, rcy = y0 + hh * .85 - dy * .4;
+    for (var r = hh * .14; r < hh * 1.5; r += Math.max(3, hh * .17)) rr += '<circle cx="' + F(rcx) + '" cy="' + F(rcy) + '" r="' + F(r) + '"/>';
+    h += '<g clip-path="url(#' + id + 's)"' + gst + '>' + rr + '</g>';
+    var tg = '';
+    [.28, .55, .8].forEach(function(t){ tg += 'M' + F(x0 + t * dx) + ' ' + F(y0 - t * dy) + 'Q' + F(x0 + lw * .5 + t * dx) + ' ' + F(y0 - t * dy + 1.5) + ' ' + F(x0 + lw + t * dx) + ' ' + F(y0 - t * dy); });
+    h += '<path clip-path="url(#' + id + 't)" d="' + tg + '"' + gst + '/>';
+  } else if (tex === 'metal'){
+    h += '<rect ' + fr + ' fill="url(#dgSheen)"/><polygon points="' + P(top) + '" fill="url(#dgSheen)" opacity=".75"/>';
+    var br = '';
+    for (var j = 1; j < 6; j++){ var yy = y0 + hh * (j / 6) + (BPTS[j][0] - .5) * hh * .08; br += 'M' + F(x0) + ' ' + F(yy) + 'H' + F(x0 + lw); }
+    h += '<path clip-path="url(#' + id + 'f)" d="' + br + '" stroke="#fff" stroke-opacity=".16" stroke-width="1"/>';
+  } else if (tex === 'clear'){
+    h += '<path d="M' + F(x0 + lw * .14) + ' ' + F(y0 + hh * .82) + 'L' + F(x0 + lw * .4) + ' ' + F(y0 + hh * .18) + 'M' + F(x0 + lw * .3) + ' ' + F(y0 + hh * .86) + 'L' + F(x0 + lw * .46) + ' ' + F(y0 + hh * .48) + '" clip-path="url(#' + id + 'f)" stroke="#fff" stroke-opacity=".75" stroke-width="' + F(Math.max(2, lw * .035)) + '" stroke-linecap="round"/>';
+  } else if (tex === 'cork' || tex === 'rock'){
+    var cols = tex === 'cork' ? [['#6e4a26', .5], ['#fff', .35], ['#8a5f33', .45]] : [['#2f2a26', .55], ['#fff', .6], ['#c7a493', .7]];
+    h += speck(26, x0, y0, lw, hh, cols, .9, Math.max(1.6, lw * .025), id + 'f') + speck(12, x0, y0 - dy, lw + dx, dy, cols, .8, Math.max(1.3, lw * .02), id + 't');
+  } else if (tex === 'plastic'){
+    h += '<rect x="' + F(x0 + 3) + '" y="' + F(y0 + 3) + '" width="' + F(lw - 6) + '" height="' + F(Math.max(2, hh * .14)) + '" rx="2" fill="#fff" fill-opacity=".45"/>';
+  }
+  h += '<g fill="none" stroke="' + OL + '" stroke-width="' + sw + '" stroke-linejoin="round"><polygon points="' + P(top) + '"/><polygon points="' + P(side) + '"/><rect ' + fr + '/></g>';
+  h += '<path d="M' + F(x0 + 2.5) + ' ' + F(y0 + 1.8) + 'H' + F(x0 + lw - 1.5) + 'L' + F(x0 + lw + dx - 3) + ' ' + F(y0 - dy + 1.6) + '" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="' + (o.thin ? 1 : 1.5) + '"/>';
   if (o.grid){
-    var gl = '', i;
-    for (i = 1; i < L; i++){ var gx = x0 + i * s; gl += 'M' + gx.toFixed(1) + ' ' + y0.toFixed(1) + 'V' + (y0 + hh).toFixed(1) + 'M' + gx.toFixed(1) + ' ' + y0.toFixed(1) + 'l' + dx.toFixed(1) + ' ' + (-dy).toFixed(1); }
-    for (i = 1; i < H; i++){ var gy = y0 + i * s; gl += 'M' + x0.toFixed(1) + ' ' + gy.toFixed(1) + 'H' + (x0 + lw).toFixed(1) + 'l' + dx.toFixed(1) + ' ' + (-dy).toFixed(1); }
-    for (i = 1; i < W; i++){ var fx = x0 + i * dx / W, fy = y0 - i * dy / W; gl += 'M' + fx.toFixed(1) + ' ' + fy.toFixed(1) + 'h' + lw.toFixed(1) + 'v' + hh.toFixed(1); }
+    var gl = '', ii;
+    for (ii = 1; ii < L; ii++){ var gx = x0 + ii * s; gl += 'M' + gx.toFixed(1) + ' ' + y0.toFixed(1) + 'V' + (y0 + hh).toFixed(1) + 'M' + gx.toFixed(1) + ' ' + y0.toFixed(1) + 'l' + dx.toFixed(1) + ' ' + (-dy).toFixed(1); }
+    for (ii = 1; ii < H; ii++){ var gy2 = y0 + ii * s; gl += 'M' + x0.toFixed(1) + ' ' + gy2.toFixed(1) + 'H' + (x0 + lw).toFixed(1) + 'l' + dx.toFixed(1) + ' ' + (-dy).toFixed(1); }
+    for (ii = 1; ii < W; ii++){ var fx = x0 + ii * dx / W, fy = y0 - ii * dy / W; gl += 'M' + fx.toFixed(1) + ' ' + fy.toFixed(1) + 'h' + lw.toFixed(1) + 'v' + hh.toFixed(1); }
     h += '<path d="' + gl + '" fill="none" stroke="#1f3a5f" stroke-width="1" stroke-opacity=".45"/>';
   }
   var nd = Math.min(o.dots || 0, BPTS.length);
-  for (var d = 0; d < nd; d++){ var q = BPTS[d]; h += '<circle cx="' + (x0 + 7 + q[0] * (lw - 14)).toFixed(1) + '" cy="' + (y0 + 7 + q[1] * (hh - 14)).toFixed(1) + '" r="3.6" fill="#1f3a5f" fill-opacity=".8"/>'; }
+  for (var d = 0; d < nd; d++){ var q = BPTS[d], qx = x0 + 7 + q[0] * (lw - 14), qy = y0 + 7 + q[1] * (hh - 14);
+    h += '<circle cx="' + qx.toFixed(1) + '" cy="' + qy.toFixed(1) + '" r="3.8" fill="#1f3a5f" fill-opacity=".85"/><circle cx="' + (qx - 1.1).toFixed(1) + '" cy="' + (qy - 1.2).toFixed(1) + '" r="1.2" fill="#fff" fill-opacity=".7"/>'; }
   var E = {L:[[x0, y0 + hh], [x0 + lw, y0 + hh]], H:[[x0, y0], [x0, y0 + hh]], W:[[x0 + lw, y0 + hh], [x0 + lw + dx, y0 + hh - dy]]};
   if (o.hi && E[o.hi]) h += '<line x1="' + E[o.hi][0][0].toFixed(1) + '" y1="' + E[o.hi][0][1].toFixed(1) + '" x2="' + E[o.hi][1][0].toFixed(1) + '" y2="' + E[o.hi][1][1].toFixed(1) + '" stroke="#f29d12" stroke-width="7" stroke-linecap="round"/>';
   var lab = o.lab || {}, fs = o.fs || 14;
-  function T2(x, y, t, anc, on){ return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anc + '" font-size="' + (on ? fs + 2 : fs) + '" font-weight="900" fill="' + (on ? '#c56a00' : '#1f3a5f') + '">' + esc(t) + '</text>'; }
+  function T2(x, y, t, anc, on){ return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anc + '" font-size="' + (on ? fs + 2 : fs) + '" font-weight="900" fill="' + (on ? '#c56a00' : '#1f3a5f') + '" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">' + esc(t) + '</text>'; }
   if (lab.L) h += T2(x0 + lw / 2, y0 + hh + fs + 5, lab.L, 'middle', o.hi === 'L');
   if (lab.H) h += T2(x0 - 7, y0 + hh / 2 + 5, lab.H, 'end', o.hi === 'H');
   if (lab.W) h += T2(x0 + lw + dx / 2 + 9, y0 + hh - dy / 2 + fs, lab.W, 'start', o.hi === 'W');
-  if (o.q) h += '<text x="' + (x0 + lw / 2).toFixed(1) + '" y="' + (y0 + hh / 2 + 12).toFixed(1) + '" text-anchor="middle" font-size="34" font-weight="900" fill="#6a2fb0">?</text>';
+  if (o.q) h += '<text x="' + (x0 + lw / 2).toFixed(1) + '" y="' + (y0 + hh / 2 + 12).toFixed(1) + '" text-anchor="middle" font-size="34" font-weight="900" fill="#6a2fb0" paint-order="stroke" stroke="#fff" stroke-width="4">?</text>';
   return h;
 }
 function boxSVG(o, w){ var VW = o.VW || 240, VH = o.VH || 170, pad = has(o.pad) ? o.pad : (o.lab && (o.lab.H || o.lab.W) && String(o.lab.H || o.lab.W).length > 5 ? 70 : 34); return '<svg viewBox="0 0 ' + VW + ' ' + VH + '" width="' + w + '" class="gsvg" role="img" aria-label="rectangular block">' + boxShape(o, VW, VH, pad) + '</svg>'; }
 /* lumpy nugget / rock */
 var BLOBF = [1, .8, .96, .74, 1.04, .84, .98, .78, .92, .88];
-function blob(cx, cy, rx, ry, col, rock){
+function blob(cx, cy, rx, ry, col, rock, o){
+  o = o || {}; rock = rock || texOf(col) === 'rock';
   var pts = BLOBF.map(function(f, i){ var a = i / BLOBF.length * Math.PI * 2; return [cx + Math.cos(a) * rx * f, cy + Math.sin(a) * ry * f]; });
   function mid(a, b){ return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
   var n = pts.length, m0 = mid(pts[n - 1], pts[0]), d = 'M' + m0[0].toFixed(1) + ' ' + m0[1].toFixed(1);
   for (var i = 0; i < n; i++){ var p = pts[i], m = mid(p, pts[(i + 1) % n]); d += ' Q' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' ' + m[0].toFixed(1) + ' ' + m[1].toFixed(1); }
-  var h = '<path d="' + d + 'Z" fill="' + col + '" stroke="#1f3a5f" stroke-width="2.5"/>';
-  h += '<ellipse cx="' + (cx - rx * .3).toFixed(1) + '" cy="' + (cy - ry * .35).toFixed(1) + '" rx="' + (rx * .28).toFixed(1) + '" ry="' + (ry * .16).toFixed(1) + '" fill="#fff" fill-opacity=".45"/>';
-  if (rock) h += '<circle cx="' + (cx + rx * .25) + '" cy="' + (cy + ry * .15) + '" r="' + (rx * .08) + '" fill="#1f3a5f" fill-opacity=".35"/><circle cx="' + (cx - rx * .15) + '" cy="' + (cy + ry * .35) + '" r="' + (rx * .06) + '" fill="#fff" fill-opacity=".5"/>';
-  return h;
+  d += 'Z';
+  var id = 'bl' + (++UID), h = '';
+  if (!o.noShadow) h += '<ellipse cx="' + F(cx + rx * .06) + '" cy="' + F(cy + ry * .86) + '" rx="' + F(rx * 1.05) + '" ry="' + F(ry * .27) + '" fill="url(#dgShadow)"/>';
+  h += '<defs><clipPath id="' + id + '"><path d="' + d + '"/></clipPath></defs><path d="' + d + '" fill="' + col + '"/>';
+  if (rock){
+    h += speck(40, cx - rx, cy - ry, rx * 2, ry * 2, [['#2f2a26', .55], ['#fff', .6], ['#c7a493', .75], ['#5b524b', .5]], rx * .02, rx * .055, id);
+    h += '<path clip-path="url(#' + id + ')" d="M' + F(cx - rx * .55) + ' ' + F(cy - ry * .55) + 'L' + F(cx - rx * .1) + ' ' + F(cy - ry * .05) + 'L' + F(cx + rx * .45) + ' ' + F(cy - ry * .3) + 'M' + F(cx - rx * .1) + ' ' + F(cy - ry * .05) + 'L' + F(cx - rx * .05) + ' ' + F(cy + ry * .6) + '" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="' + F(Math.max(1, rx * .02)) + '" stroke-linejoin="round"/>';
+  } else {
+    h += '<path clip-path="url(#' + id + ')" d="M' + F(cx - rx * .65) + ' ' + F(cy + ry * .25) + 'Q' + F(cx - rx * .1) + ' ' + F(cy + ry * .5) + ' ' + F(cx + rx * .55) + ' ' + F(cy + ry * .12) + 'M' + F(cx + rx * .1) + ' ' + F(cy - ry * .55) + 'Q' + F(cx + rx * .35) + ' ' + F(cy - ry * .2) + ' ' + F(cx + rx * .7) + ' ' + F(cy - ry * .25) + '" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="' + F(Math.max(1.2, rx * .03)) + '" stroke-linecap="round"/>';
+    h += '<circle cx="' + F(cx + rx * .3) + '" cy="' + F(cy + ry * .3) + '" r="' + F(rx * .05) + '" fill="#000" fill-opacity=".22"/><circle cx="' + F(cx - rx * .35) + '" cy="' + F(cy + ry * .1) + '" r="' + F(rx * .035) + '" fill="#000" fill-opacity=".2"/>';
+  }
+  h += '<path d="' + d + '" fill="url(#dgBlob)"/>';
+  h += '<ellipse cx="' + F(cx - rx * .33) + '" cy="' + F(cy - ry * .38) + '" rx="' + F(rx * .24) + '" ry="' + F(ry * .11) + '" fill="#fff" fill-opacity="' + (rock ? '.3' : '.75') + '" transform="rotate(-16 ' + F(cx - rx * .33) + ' ' + F(cy - ry * .38) + ')"/>';
+  if (!rock) h += '<circle cx="' + F(cx + rx * .38) + '" cy="' + F(cy - ry * .15) + '" r="' + F(rx * .05) + '" fill="#fff" fill-opacity=".6"/>';
+  return h + '<path d="' + d + '" fill="none" stroke="#1f3a5f" stroke-width="' + (o.thin ? 1.8 : 2.4) + '" stroke-linejoin="round"/>';
 }
-function boltShape(cx, cy, sc, col){
-  var hw = 16 * sc, hh = 34 * sc, sl = 62 * sc, sh = 15 * sc, x0 = cx - (hw + sl) / 2, h = '';
-  h += '<rect x="' + (x0 + hw - 1) + '" y="' + (cy - sh / 2) + '" width="' + sl + '" height="' + sh + '" rx="' + (3 * sc) + '" fill="' + col + '" stroke="#1f3a5f" stroke-width="2.5"/>';
-  for (var t = x0 + hw + 6 * sc; t < x0 + hw + sl - 3 * sc; t += 6 * sc) h += '<line x1="' + t.toFixed(1) + '" y1="' + (cy - sh / 2).toFixed(1) + '" x2="' + (t + 4 * sc).toFixed(1) + '" y2="' + (cy + sh / 2).toFixed(1) + '" stroke="#1f3a5f" stroke-width="1.5" stroke-opacity=".6"/>';
-  h += '<rect x="' + x0 + '" y="' + (cy - hh / 2) + '" width="' + hw + '" height="' + hh + '" rx="' + (2 * sc) + '" fill="' + col + '" stroke="#1f3a5f" stroke-width="2.5"/>' +
-    '<line x1="' + x0 + '" x2="' + (x0 + hw) + '" y1="' + (cy - hh / 6) + '" y2="' + (cy - hh / 6) + '" stroke="#1f3a5f" stroke-width="1.5"/><line x1="' + x0 + '" x2="' + (x0 + hw) + '" y1="' + (cy + hh / 6) + '" y2="' + (cy + hh / 6) + '" stroke="#1f3a5f" stroke-width="1.5"/>';
+function boltShape(cx, cy, sc, col, o){
+  o = o || {};
+  var hw = 16 * sc, hh = 34 * sc, sl = 62 * sc, sh = 15 * sc, x0 = cx - (hw + sl) / 2, xs = x0 + hw - 1, xe = xs + sl, tip = 4 * sc, OL = '#1f3a5f', h = '';
+  if (!o.noShadow) h += '<ellipse cx="' + F(cx + 4 * sc) + '" cy="' + F(cy + hh / 2 + 2 * sc) + '" rx="' + F((hw + sl) * .56) + '" ry="' + F(5 * sc) + '" fill="url(#dgShadow)"/>';
+  var shaft = 'M' + F(xs) + ' ' + F(cy - sh / 2) + 'H' + F(xe - tip) + 'L' + F(xe) + ' ' + F(cy - sh / 2 + tip) + 'V' + F(cy + sh / 2 - tip) + 'L' + F(xe - tip) + ' ' + F(cy + sh / 2) + 'H' + F(xs) + 'Z';
+  h += '<path d="' + shaft + '" fill="' + col + '"/><path d="' + shaft + '" fill="url(#dgRod)"/>';
+  var th = '', tl = '';
+  for (var t = xs + 6 * sc; t < xe - tip - 2 * sc; t += 5 * sc){ th += 'M' + F(t) + ' ' + F(cy - sh / 2) + 'L' + F(t + 4 * sc) + ' ' + F(cy + sh / 2); tl += 'M' + F(t + 1.7 * sc) + ' ' + F(cy - sh / 2 + 1) + 'L' + F(t + 5.2 * sc) + ' ' + F(cy + sh / 2 - 1); }
+  h += '<path d="' + th + '" stroke="' + OL + '" stroke-opacity=".55" stroke-width="' + F(Math.max(1, .55 * sc)) + '"/><path d="' + tl + '" stroke="#fff" stroke-opacity=".5" stroke-width="' + F(Math.max(.8, .4 * sc)) + '"/>';
+  h += '<path d="' + shaft + '" fill="none" stroke="' + OL + '" stroke-width="' + (o.thin ? 1.6 : 2.4) + '" stroke-linejoin="round"/>';
+  var hy = cy - hh / 2, f1 = hy + hh * .27, f2 = hy + hh * .73;
+  h += '<rect x="' + F(x0) + '" y="' + F(hy) + '" width="' + F(hw) + '" height="' + F(hh) + '" rx="' + F(2 * sc) + '" fill="' + col + '"/>' +
+    '<rect x="' + F(x0) + '" y="' + F(hy) + '" width="' + F(hw) + '" height="' + F(f1 - hy) + '" rx="' + F(2 * sc) + '" fill="#fff" fill-opacity=".42"/>' +
+    '<rect x="' + F(x0) + '" y="' + F(f1) + '" width="' + F(hw) + '" height="' + F(f2 - f1) + '" fill="#fff" fill-opacity=".1"/>' +
+    '<rect x="' + F(x0) + '" y="' + F(f2) + '" width="' + F(hw) + '" height="' + F(hy + hh - f2) + '" rx="' + F(2 * sc) + '" fill="#000" fill-opacity=".24"/>' +
+    '<rect x="' + F(x0 + hw * .18) + '" y="' + F(hy + 2 * sc) + '" width="' + F(hw * .16) + '" height="' + F(hh - 4 * sc) + '" rx="' + F(hw * .08) + '" fill="#fff" fill-opacity=".35"/>' +
+    '<rect x="' + F(x0) + '" y="' + F(hy) + '" width="' + F(hw) + '" height="' + F(hh) + '" rx="' + F(2 * sc) + '" fill="none" stroke="' + OL + '" stroke-width="' + (o.thin ? 1.6 : 2.4) + '"/>' +
+    '<path d="M' + F(x0) + ' ' + F(f1) + 'H' + F(x0 + hw) + 'M' + F(x0) + ' ' + F(f2) + 'H' + F(x0 + hw) + '" stroke="' + OL + '" stroke-width="1.4" stroke-opacity=".8"/>';
   return h;
 }
 /* inner drawing of a sample in a 240×170 box */
 function shapeInner(kind, col, dims, o){
   o = o || {};
-  if (kind === 'irr') return blob(120, 88, 82, 56, col, o.rock);
-  if (kind === 'bolt') return boltShape(120, 85, 2.4, col);
+  if (kind === 'irr') return blob(120, 88, 82, 56, col, o.rock, o);
+  if (kind === 'bolt') return boltShape(120, 85, 2.4, col, o);
   var dm = dims || {L:3, W:2, H:1.6};
-  return boxShape({L:dm.L, W:dm.W, H:dm.H, col:col, lab:o.lab, hi:o.hi, q:o.q, thin:o.thin}, 240, 170, o.pad === undefined ? 30 : o.pad);
+  return boxShape({L:dm.L, W:dm.W, H:dm.H, col:col, lab:o.lab, hi:o.hi, q:o.q, thin:o.thin, noShadow:o.noShadow, tex:o.tex}, 240, 170, o.pad === undefined ? 30 : o.pad);
 }
 function shapeSVG(kind, col, dims, w, o){ return '<svg viewBox="0 0 240 170" width="' + w + '" class="gsvg" role="img" aria-label="sample">' + shapeInner(kind, col, dims, o) + '</svg>'; }
 
@@ -720,36 +811,47 @@ function shapeSVG(kind, col, dims, w, o){ return '<svg viewBox="0 0 240 170" wid
 var CX1 = 84, CX2 = 144, CB = 302, CTOP = 42;
 function cylY(v, cap){ return CB - v * (CB - CTOP) / cap; }
 function cylInner(o){
-  var cap = o.cap || 100, id = 'cp' + (++UID), lv = o.lv || 0, ly = cylY(lv, cap), col = o.liq || '#9cd3f5';
+  var cap = o.cap || 100, id = 'cp' + (++UID), lv = o.lv || 0, ly = cylY(lv, cap), col = o.liq || '#9cd3f5', OL = '#1f3a5f', mx = (CX1 + CX2) / 2;
   var s = '<defs><clipPath id="' + id + '"><rect x="' + (CX1 + 1) + '" y="12" width="' + (CX2 - CX1 - 2) + '" height="' + (CB - 12) + '"/></clipPath></defs>';
+  s += '<ellipse cx="' + mx + '" cy="' + (CB + 13) + '" rx="70" ry="4.5" fill="url(#dgShadow)"/>';
+  s += '<rect x="' + CX1 + '" y="28" width="' + (CX2 - CX1) + '" height="' + (CB - 28) + '" fill="#e3f1fa" fill-opacity=".5"/>';
   if (o.band){ var b0 = cylY(o.band[0], cap), b1 = cylY(o.band[1], cap); s += '<rect x="' + (CX1 + 1) + '" y="' + b1 + '" width="' + (CX2 - CX1 - 2) + '" height="' + (b0 - b1) + '" fill="#f29d12" fill-opacity=".35"/>'; }
   var rz = has(o.rise) ? (cylY(o.rise, cap) - ly) : 0;
-  if (lv > 0) s += '<g clip-path="url(#' + id + ')"><g' + (has(o.rise) ? ' class="rise" style="--rz:' + rz.toFixed(1) + 'px"' : '') + '>' +
-    '<rect x="' + CX1 + '" y="' + (ly - 5).toFixed(1) + '" width="' + (CX2 - CX1) + '" height="' + (CB - ly + 300).toFixed(1) + '" fill="' + col + '" fill-opacity="' + (o.band ? '.55' : '.85') + '"/>' +
-    '<path d="M' + CX1 + ' ' + (ly - 5).toFixed(1) + ' Q' + ((CX1 + CX2) / 2) + ' ' + (ly + 5).toFixed(1) + ' ' + CX2 + ' ' + (ly - 5).toFixed(1) + 'Z" fill="#fff" stroke="#2b6cb0" stroke-width="1.6"/></g></g>';
+  if (lv > 0){
+    var tp = ly - 5, men = 'M' + CX1 + ' ' + F(tp) + ' Q' + mx + ' ' + F(ly + 5) + ' ' + CX2 + ' ' + F(tp), body = men + ' V' + F(CB + 300) + ' H' + CX1 + 'Z';
+    s += '<g clip-path="url(#' + id + ')"><g' + (has(o.rise) ? ' class="rise" style="--rz:' + rz.toFixed(1) + 'px"' : '') + '>' +
+      '<path d="' + body + '" fill="' + col + '" fill-opacity="' + (o.band ? '.55' : '.85') + '"/><path d="' + body + '" fill="url(#dgLiq)"/>' +
+      '<path d="M' + (CX1 + 3) + ' ' + F(tp + 4) + ' Q' + mx + ' ' + F(ly + 9) + ' ' + (CX2 - 3) + ' ' + F(tp + 4) + '" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.3"/>' +
+      '<path d="' + men + '" fill="none" stroke="#2b6cb0" stroke-width="1.9"/></g></g>';
+  }
   if (o.obj){
     var ob = o.obj, ow = ob.kind === 'block' ? 50 : 54, oh = ow * 170 / 240, oy;
     if (ob.at === 'top') oy = -10;
     else if (ob.at === 'float') oy = ly - oh * .55;
     else oy = CB - oh + 4;
     var gy = ob.at === 'float' && ob.drop ? -10 - oy : -12 - oy;
-    s += '<g' + (ob.drop ? ' class="drop" style="--dy0:' + gy.toFixed(1) + 'px"' : '') + '><g' + (ob.at === 'float' ? ' class="bob"' : '') + '><svg x="' + ((CX1 + CX2) / 2 - ow / 2) + '" y="' + oy.toFixed(1) + '" width="' + ow + '" height="' + oh.toFixed(1) + '" viewBox="0 0 240 170" overflow="visible">' + shapeInner(ob.kind, ob.col, ob.dims, {pad:20, thin:true}) + '</svg></g></g>';
+    s += '<g' + (ob.drop ? ' class="drop" style="--dy0:' + gy.toFixed(1) + 'px"' : '') + '><g' + (ob.at === 'float' ? ' class="bob"' : '') + '><svg x="' + ((CX1 + CX2) / 2 - ow / 2) + '" y="' + oy.toFixed(1) + '" width="' + ow + '" height="' + oh.toFixed(1) + '" viewBox="0 0 240 170" overflow="visible">' + shapeInner(ob.kind, ob.col, ob.dims, {pad:20, thin:true, noShadow:true}) + '</svg></g></g>';
   }
+  s += '<rect x="' + CX1 + '" y="28" width="' + (CX2 - CX1) + '" height="' + (CB - 28) + '" fill="url(#dgGlass)"/>';
   for (var v = 0; v <= cap + 1e-9; v += cap / 50){
     var yy = cylY(v, cap), major = Math.abs((v / (cap / 10)) - Math.round(v / (cap / 10))) < 1e-6;
     s += '<line x1="' + CX1 + '" x2="' + (CX1 + (major ? 13 : 7)) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="#3b4652" stroke-width="' + (major ? 1.8 : 1) + '"/>';
     if (major && v > 0) s += '<text x="' + (CX1 - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="700" fill="#3b4652">' + nice(v) + '</text>';
   }
   s += '<text x="' + (CX1 - 8) + '" y="' + (CTOP - 12) + '" text-anchor="end" font-size="13" font-weight="900" fill="#1f3a5f">mL</text>';
-  s += '<path d="M' + (CX1 - 7) + ' 22 Q' + CX1 + ' 24 ' + CX1 + ' 31 V' + CB + ' H' + CX2 + ' V31 Q' + CX2 + ' 24 ' + (CX2 + 7) + ' 22" fill="none" stroke="#1f3a5f" stroke-width="4" stroke-linejoin="round"/>' +
-    '<rect x="' + (CX1 - 24) + '" y="' + CB + '" width="' + (CX2 - CX1 + 48) + '" height="12" rx="4" fill="#1f3a5f"/>';
+  s += '<path d="M' + (CX1 + 3) + ' 32 V' + (CB - 3) + ' M' + (CX2 - 3) + ' 32 V' + (CB - 3) + '" stroke="#fff" stroke-opacity=".75" stroke-width="1.3"/>';
+  s += '<path d="M' + (CX1 - 7) + ' 22 Q' + CX1 + ' 24 ' + CX1 + ' 31 V' + CB + ' H' + CX2 + ' V31 Q' + CX2 + ' 24 ' + (CX2 + 7) + ' 22" fill="none" stroke="' + OL + '" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>';
+  s += '<rect x="' + (CX1 - 5) + '" y="' + (CB - 2) + '" width="' + (CX2 - CX1 + 10) + '" height="6" rx="2" fill="#c7dbe8" stroke="' + OL + '" stroke-width="2"/>' +
+    '<polygon points="' + P([[CX1 - 28, CB + 13], [CX1 - 20, CB + 3], [CX2 + 20, CB + 3], [CX2 + 28, CB + 13]]) + '" fill="#bcd3e2" stroke="' + OL + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+    '<path d="M' + (CX1 - 6) + ' ' + (CB + 3) + ' L' + (CX1 - 9) + ' ' + (CB + 13) + ' M' + (CX2 + 6) + ' ' + (CB + 3) + ' L' + (CX2 + 9) + ' ' + (CB + 13) + '" stroke="' + OL + '" stroke-opacity=".45" stroke-width="1.4"/>' +
+    '<path d="M' + (CX1 - 18) + ' ' + (CB + 5.5) + ' H' + (CX2 + 18) + '" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/>';
   var reads = o.read || [];
   var ys = reads.map(function(r){ return cylY(r, cap); });
   reads.forEach(function(r, i){
     var yy = ys[i], ty = yy + 6;
     if (i > 0 && Math.abs(ty - (ys[0] + 6)) < 20) ty = ys[0] + 6 + (yy < ys[0] ? -20 : 20);
     s += '<g' + (has(o.rise) && i === 0 ? ' class="late"' : '') + '><line x1="' + (CX2 - 10) + '" x2="' + (CX2 + 10) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="#f29d12" stroke-width="3.5"/>' +
-      '<text x="' + (CX2 + 13) + '" y="' + ty.toFixed(1) + '" font-size="17" font-weight="900" fill="#c56a00">' + esc(t1(r)) + '<tspan font-size="12"> mL</tspan></text></g>';
+      '<text x="' + (CX2 + 13) + '" y="' + ty.toFixed(1) + '" font-size="17" font-weight="900" fill="#c56a00" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">' + esc(t1(r)) + '<tspan font-size="12"> mL</tspan></text></g>';
   });
   return s;
 }
@@ -757,17 +859,29 @@ function cylSVG(o, w){ return '<svg viewBox="0 0 230 320" width="' + (w || 150) 
 function capFor(v){ var C2 = [10, 25, 50, 100, 250, 500, 1000, 2000]; for (var i = 0; i < C2.length; i++) if (v <= C2[i] * .9) return C2[i]; return Math.ceil(v / 900) * 1000; }
 /* sink-or-float beaker */
 function floatSVG(w){
-  var s = '<svg viewBox="0 0 420 250" width="' + (w || 380) + '" class="gsvg" role="img" aria-label="objects sinking and floating in water">';
-  s += '<rect x="44" y="70" width="332" height="162" fill="#9cd3f5" fill-opacity=".8"/>';
-  s += '<path d="M30 18 L38 28 V230 Q38 238 46 238 H374 Q382 238 382 230 V28 L390 18" fill="none" stroke="#1f3a5f" stroke-width="4"/>';
-  s += '<text x="372" y="64" text-anchor="end" font-size="13" font-weight="900" fill="#2b6cb0">water 1.00 g/mL</text>';
-  function item(x, y, inner, lbl, sub){ return '<svg x="' + (x - 34) + '" y="' + y + '" width="68" height="48" viewBox="0 0 240 170" overflow="visible">' + inner + '</svg><text x="' + x + '" y="' + (lbl[1]) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#1f3a5f">' + esc(lbl[0]) + '</text><text x="' + x + '" y="' + (lbl[1] + 15) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#c56a00">' + esc(sub) + '</text>'; }
-  s += item(80, 40, boxShape({L:3, W:2, H:1.4, col:'#c69c6d', thin:true}, 240, 170, 20), ['cork', 34], '0.24');
-  s += item(150, 52, boxShape({L:3, W:2, H:1.6, col:'#d9a86c', thin:true}, 240, 170, 20), ['wood', 120], '0.50');
-  s += item(220, 66, boxShape({L:2.4, W:2, H:2, col:'#d6f1ff', thin:true}, 240, 170, 20), ['ice', 134], '0.92');
-  s += item(290, 186, boxShape({L:3, W:2, H:1.4, col:'#c3ccd5', thin:true}, 240, 170, 20), ['aluminum', 176], '2.70');
-  s += item(350, 190, boxShape({L:2.6, W:2, H:1.2, col:'#5f6670', thin:true}, 240, 170, 20), ['lead', 176], '11.3');
-  s += '<text x="210" y="248" text-anchor="middle" font-size="12" font-weight="800" fill="#5a6672">densities in g/cm³</text>';
+  var WY = 118, BOT = 238, XL = 40, XR = 380, OL = '#1f3a5f';
+  var s = '<svg viewBox="0 0 420 272" width="' + (w || 380) + '" class="gsvg" role="img" aria-label="objects sinking and floating in water">';
+  s += '<ellipse cx="210" cy="' + (BOT + 9) + '" rx="196" ry="7" fill="url(#dgShadow)"/>';
+  s += '<rect x="' + XL + '" y="30" width="' + (XR - XL) + '" height="' + (BOT - 24) + '" fill="#e3f1fa" fill-opacity=".45"/>';
+  function itm(name, d, col, L, W, H, cx){
+    var sc = 17, lw = L * sc, hh = H * sc, dx = W * sc * .55 * .82, dy = W * sc * .55 * .57, VW = lw + dx, VH = hh + dy;
+    var by = d < 1 ? WY + d * hh : BOT - 2, y = by - VH;
+    return {svg:'<svg x="' + F(cx - VW / 2) + '" y="' + F(y) + '" width="' + F(VW) + '" height="' + F(VH) + '" viewBox="0 0 ' + F(VW) + ' ' + F(VH) + '" overflow="visible">' + boxShape({L:L, W:W, H:H, col:col, thin:true, noShadow:true}, VW, VH, 0) + '</svg>', top:y, name:name, d:d, cx:cx};
+  }
+  var its = [itm('cork', .24, '#c69c6d', 3, 2, 1.4, 80), itm('wood', .50, '#d9a86c', 3, 2, 1.6, 152), itm('ice', .917, '#d6f1ff', 2.4, 2, 2, 224), itm('aluminum', 2.70, '#c3ccd5', 3, 2, 1.4, 287), itm('lead', 11.3, '#5f6670', 2.6, 2, 1.2, 348)];
+  its.forEach(function(it){ s += it.svg; });
+  s += '<rect x="' + (XL + 1) + '" y="' + WY + '" width="' + (XR - XL - 2) + '" height="' + (BOT - WY + 4) + '" fill="#6fbbe8" fill-opacity=".42"/><rect x="' + (XL + 1) + '" y="' + WY + '" width="' + (XR - XL - 2) + '" height="' + (BOT - WY + 4) + '" fill="url(#dgLiq)"/>';
+  s += '<path d="M' + XL + ' ' + WY + 'H' + XR + '" stroke="#2b6cb0" stroke-width="2.2"/><path d="M' + (XL + 6) + ' ' + (WY + 4) + 'H' + (XR - 6) + '" stroke="#fff" stroke-opacity=".6" stroke-width="1.3"/>';
+  for (var t = 0; t < 4; t++){ var ty = 78 + t * 40; s += '<path d="M' + (XL + 2) + ' ' + ty + 'h14" stroke="' + OL + '" stroke-opacity=".45" stroke-width="1.6"/>'; }
+  s += '<rect x="' + (XL + 8) + '" y="40" width="7" height="' + (BOT - 64) + '" rx="3.5" fill="#fff" fill-opacity=".45"/><rect x="' + (XR - 13) + '" y="46" width="4" height="' + (BOT - 80) + '" rx="2" fill="#fff" fill-opacity=".35"/>';
+  s += '<path d="M' + (XL - 14) + ' 22 L' + (XL - 3) + ' 32 V' + (BOT - 4) + ' Q' + (XL - 3) + ' ' + (BOT + 6) + ' ' + (XL + 7) + ' ' + (BOT + 6) + ' H' + (XR - 7) + ' Q' + (XR + 3) + ' ' + (BOT + 6) + ' ' + (XR + 3) + ' ' + (BOT - 4) + ' V32 L' + (XR + 12) + ' 24" fill="none" stroke="' + OL + '" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  s += '<text x="' + (XR - 6) + '" y="' + (WY - 8) + '" text-anchor="end" font-size="13" font-weight="900" fill="#2b6cb0">water 1.00 g/mL</text>';
+  its.forEach(function(it){
+    var ly = it.top - 20;
+    s += '<text x="' + it.cx + '" y="' + F(ly) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#1f3a5f" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">' + esc(it.name) + '</text>' +
+      '<text x="' + it.cx + '" y="' + F(ly + 14) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#c56a00" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">' + (it.d < 1 ? it.d.toFixed(2) : it.d >= 10 ? it.d.toFixed(1) : it.d.toFixed(2)) + '</text>';
+  });
+  s += '<text x="210" y="268" text-anchor="middle" font-size="12" font-weight="800" fill="#5a6672">densities in g/cm³</text>';
   return s + '</svg>';
 }
 
@@ -812,7 +926,7 @@ var STOPS = [
    take:'D = m ÷ V. More mass in the same space = denser.', nframes:WHAT_FR.length,
    custom:function(k){
      var f = WHAT_FR[k];
-     function card(n, dots, m, show, col){ return '<div class="lcard"><div class="h">Block ' + n + '</div>' + boxSVG({L:2.2, W:2.2, H:2.2, col:col, dots:dots, lab:{L:'10.0 cm³'}, fs:22}, 160) + '<div><b>m = ' + m + ' g</b></div><div class="rel">' + (show ? (n === 'A' ? '1.00' : '3.00') + ' g/cm³' : '&nbsp;') + '<small>density</small></div></div>'; }
+     function card(n, dots, m, show, col){ return '<div class="lcard"><div class="h">Block ' + n + '</div>' + boxSVG({L:2.2, W:2.2, H:2.2, col:col, dots:dots, lab:{L:'10.0 cm³'}, fs:20, VW:240, VH:200, pad:30}, 190) + '<div><b>m = ' + m + ' g</b></div><div class="rel">' + (show ? (n === 'A' ? '1.00' : '3.00') + ' g/cm³' : '&nbsp;') + '<small>density</small></div></div>'; }
      return '<div class="vis"><div class="frame">' + esc(f.cap) + '</div><div class="lcards">' + card('A', 6, '10.0', f.a, '#e7c493') + card('B', 18, '30.0', f.b, '#9aa6b2') + '</div>' +
        '<div class="vcard"><div class="h">Density</div>' + formulaHTML('density', MU) + '</div>' + dotsHTML(WHAT_FR.length) + '</div>';
    }},
@@ -865,7 +979,7 @@ var STOPS = [
    take:'Box: V = L × W × H (cm³).', nframes:LWH_FR.length,
    custom:function(k){
      var f = LWH_FR[k];
-     return '<div class="vis"><div class="frame">' + esc(f.cap) + '</div>' + boxSVG({L:4, W:3, H:2, col:'#e7c493', hi:f.hi, lab:f.lab, grid:f.grid, fs:15, VW:300, VH:200}, 330) +
+     return '<div class="vis"><div class="frame">' + esc(f.cap) + '</div>' + boxSVG({L:4, W:3, H:2, col:'#e7c493', hi:f.hi, lab:f.lab, grid:f.grid, fs:15, VW:400, VH:220, pad:100, padY:28}, 460) +
        (f.grid ? '<div class="vcard ok"><div class="eq" style="font-size:1.25rem">' + nu('4.00', 'cm') + TM + nu('3.00', 'cm') + TM + nu('2.00', 'cm') + '<span class="eqs">=</span>' + nu('24.0', 'cm³') + '</div></div>' : '') + dotsHTML(LWH_FR.length) + '</div>';
    }},
   {id:'which', title:'Which way to find volume?',
@@ -882,8 +996,8 @@ var STOPS = [
      return '<div class="vis"><div class="lcards">' +
        cd('Regular box', shapeSVG('block', '#c3ccd5', {L:3, W:2, H:1.4}, 140), '📏 L × W × H') +
        cd('Irregular rock', shapeSVG('irr', '#9a8f86', null, 140, {rock:true}), '💧 displacement') +
-       cd('Floats (wood)', cylSVG({lv:60, obj:{kind:'block', col:'#d9a86c', at:'float', dims:{L:3, W:2, H:1.4}}}, 90), '📏 L × W × H') +
-       cd('A liquid', cylSVG({lv:35, liq:'#d1bd45'}, 90), 'read the cylinder') + '</div></div>'; }},
+       cd('Floats (wood)', cylSVG({lv:60, obj:{kind:'block', col:'#d9a86c', at:'float', dims:{L:3, W:2, H:1.4}}}, 100), '📏 L × W × H') +
+       cd('A liquid', cylSVG({lv:35, liq:'#d1bd45'}, 100), 'read the cylinder') + '</div></div>'; }},
   {id:'solveD', title:'Find D: plug in, then calculate',
    teach:'<b>Step 1:</b> plug each number into its slot: grams in <b>m</b>, mL or cm³ in <b>V</b>. <b>Step 2:</b> D is already alone, so just calculate <b>mass ÷ volume</b>.',
    q:'27.0 g of a metal has a volume of 10.0 cm³. What is its density?',
@@ -1125,18 +1239,23 @@ function graphSVG(subs, o){
 }
 /* beaker with layers. subs sorted least → most dense (top → bottom). pos: 0 top, 1 between top/mid, 2 between mid/bottom, 3 bottom */
 function layerSVG(subs, obj, pos){
-  var top = 64, lh = 62, x0 = 30, x1 = 196;
+  var top = 64, lh = 62, x0 = 30, x1 = 196, yb = top + 3 * lh, OL = '#1f3a5f';
   var h = '<svg class="gbeaker" viewBox="0 0 226 272" role="img" aria-label="Beaker with layers">';
+  h += '<ellipse cx="113" cy="' + (yb + 12) + '" rx="96" ry="5" fill="url(#dgShadow)"/>';
+  h += '<rect x="' + x0 + '" y="40" width="' + (x1 - x0) + '" height="' + (yb - 40) + '" fill="#e3f1fa" fill-opacity=".45"/>';
   subs.forEach(function(s, i){
     var y = top + i * lh;
-    h += '<rect x="' + x0 + '" y="' + y + '" width="' + (x1 - x0) + '" height="' + lh + '" fill="' + s.col + '" fill-opacity="' + (.22 + i * .12) + '"/>' +
-      '<text x="' + (x0 + 8) + '" y="' + (y + 27) + '" font-size="13.5" font-weight="800" fill="#15191e">' + s.f + '</text>' +
-      '<text x="' + (x0 + 8) + '" y="' + (y + 45) + '" font-size="12.5" fill="#26303a">' + d2(s.d) + ' g/mL</text>';
+    h += '<rect x="' + x0 + '" y="' + y + '" width="' + (x1 - x0) + '" height="' + lh + '" fill="' + s.col + '" fill-opacity="' + (.3 + i * .14) + '"/>' +
+      '<rect x="' + x0 + '" y="' + y + '" width="' + (x1 - x0) + '" height="' + lh + '" fill="url(#dgLiq)"/>' +
+      '<path d="M' + x0 + ' ' + y + 'H' + x1 + '" stroke="' + (i ? '#fff' : '#2b6cb0') + '" stroke-opacity="' + (i ? '.75' : '1') + '" stroke-width="' + (i ? 1.6 : 2) + '"/>' +
+      '<text x="' + (x0 + 10) + '" y="' + (y + 27) + '" font-size="13.5" font-weight="800" fill="#15191e" paint-order="stroke" stroke="#fff" stroke-opacity=".7" stroke-width="3">' + s.f + '</text>' +
+      '<text x="' + (x0 + 10) + '" y="' + (y + 45) + '" font-size="12.5" fill="#26303a" paint-order="stroke" stroke="#fff" stroke-opacity=".7" stroke-width="3">' + d2(s.d) + ' g/mL</text>';
   });
-  h += '<path d="M' + (x0 - 6) + ' 34 L' + x0 + ' 40 L' + x0 + ' ' + (top + 3 * lh) + ' Q' + x0 + ' ' + (top + 3 * lh + 8) + ' ' + (x0 + 8) + ' ' + (top + 3 * lh + 8) + ' L' + (x1 - 8) + ' ' + (top + 3 * lh + 8) + ' Q' + x1 + ' ' + (top + 3 * lh + 8) + ' ' + x1 + ' ' + (top + 3 * lh) + ' L' + x1 + ' 40 L' + (x1 + 6) + ' 34" fill="none" stroke="#5a6672" stroke-width="3"/>';
+  h += '<rect x="' + (x0 + 4) + '" y="46" width="6" height="' + (yb - 60) + '" rx="3" fill="#fff" fill-opacity=".45"/><rect x="' + (x1 - 9) + '" y="50" width="3" height="' + (yb - 80) + '" rx="1.5" fill="#fff" fill-opacity=".4"/>';
+  h += '<path d="M' + (x0 - 7) + ' 33 L' + x0 + ' 40 L' + x0 + ' ' + yb + ' Q' + x0 + ' ' + (yb + 8) + ' ' + (x0 + 8) + ' ' + (yb + 8) + ' L' + (x1 - 8) + ' ' + (yb + 8) + ' Q' + x1 + ' ' + (yb + 8) + ' ' + x1 + ' ' + yb + ' L' + x1 + ' 40 L' + (x1 + 7) + ' 33" fill="none" stroke="' + OL + '" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>';
   if (obj){
     var cy = [top, top + lh, top + 2 * lh, top + 3 * lh - 13][pos], cx = x1 - 30;
-    h += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="' + obj.col + '" stroke="#15191e" stroke-width="2"/>';
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="' + obj.col + '"/><circle cx="' + cx + '" cy="' + cy + '" r="13" fill="url(#dgBlob)"/><ellipse cx="' + (cx - 4) + '" cy="' + (cy - 5) + '" rx="4" ry="2.4" fill="#fff" fill-opacity=".8"/><circle cx="' + cx + '" cy="' + cy + '" r="13" fill="none" stroke="#15191e" stroke-width="2"/>';
   }
   return h + '</svg>';
 }
@@ -1825,9 +1944,9 @@ function dispStrip(vi, vf, kind, col, w){
 }
 function boardRight(b){
   var p = b.p, g = p.givens, pre = !!PRE[b.phase];
-  var h = '<div class="panel"><div class="boardt"><h2>The sample</h2></div>' + objCard(b, pre ? 150 : 128) + senseHTML(b);
+  var h = '<div class="panel"><div class="boardt"><h2>The sample</h2></div>' + objCard(b, pre ? 190 : 170) + senseHTML(b);
   if (b.phase === 'disp') return h + '<div class="vis">' + dispStrip(g.Vi.val, g.Vf.val, p.kind, p.col, 120) + '<div class="gray" style="font-weight:800">Object’s volume = how much the water rose = final − initial</div></div></div>';
-  if (b.phase === 'lwh') return h + '<div class="vis">' + boxSVG({L:g.L.val, W:g.W.val, H:g.H.val, col:p.col, lab:{L:'L = ' + T(g.L), W:'W = ' + T(g.W), H:'H = ' + T(g.H)}, fs:15, VW:320, VH:200}, 330) + '<div class="gray" style="font-weight:800">Volume of a box = L × W × H · cm × cm × cm = cm³</div></div></div>';
+  if (b.phase === 'lwh') return h + '<div class="vis">' + boxSVG({L:g.L.val, W:g.W.val, H:g.H.val, col:p.col, lab:{L:'L = ' + T(g.L), W:'W = ' + T(g.W), H:'H = ' + T(g.H)}, fs:15, VW:400, VH:220, pad:100, padY:28}, 440) + '<div class="gray" style="font-weight:800">Volume of a box = L × W × H · cm × cm × cm = cm³</div></div></div>';
   var fEq = null, okMoves = (b.moves || []).filter(function(m){ return m.ok; }).length;
   if (b.phase !== 'plug' && okMoves) fEq = b.locked ? b.hist[b.hist.length - 1] : (b.anim || b.eq);
   var fInner = fEq ? eqHTML(fEq, {sym:true, units:boardUnits(b)}) : formulaHTML(p.fid, boardUnits(b));
@@ -1960,19 +2079,30 @@ function trayHTML(dragOK){
   return h;
 }
 function balanceHTML(sm, drag, hot){
-  var read = sm ? sm.m.toFixed(2) : '0.00';
+  var read = sm ? sm.m.toFixed(2) : '0.00', OL = '#3b4652';
   var h = '<text x="545" y="190" text-anchor="middle" font-size="12" font-weight="900" fill="#5a6672" letter-spacing="1">BALANCE</text>';
   if (hot) h += '<rect class="hot" x="446" y="200" width="198" height="118" rx="12" fill="#fff7e6" stroke="#f29d12" stroke-width="3" stroke-dasharray="8 5"/><text x="545" y="262" text-anchor="middle" font-size="14" font-weight="900" fill="#c56a00">drop a sample here</text>';
-  h += '<rect x="440" y="330" width="210" height="76" rx="12" fill="#2d3b4c"/><rect x="470" y="346" width="150" height="40" rx="6" fill="#b9f6c9" stroke="#0f4720" stroke-width="2"/>' +
-    '<text x="608" y="376" text-anchor="end" font-size="26" font-weight="900" font-family="ui-monospace,Menlo,Consolas,monospace" fill="#0f4720">' + read + ' g</text>' +
-    '<rect x="536" y="318" width="18" height="14" fill="#6a7682"/><rect x="452" y="310" width="186" height="11" rx="5" fill="#9aa6b2" stroke="#5a6672" stroke-width="1.5"/>';
+  h += '<ellipse cx="545" cy="408" rx="114" ry="6" fill="url(#dgShadow)"/>' +
+    '<path d="M443 332 Q443 322 453 322 H637 Q647 322 647 332 V396 Q647 406 637 406 H453 Q443 406 443 396 Z" fill="url(#dgBal)" stroke="' + OL + '" stroke-width="2"/>' +
+    '<path d="M452 325 H638" stroke="#fff" stroke-opacity=".9" stroke-width="1.5"/>' +
+    '<rect x="461" y="335" width="168" height="50" rx="8" fill="#1f2a36"/><rect x="467" y="340" width="156" height="40" rx="5" fill="url(#dgLcd)"/>' +
+    '<rect x="470" y="342" width="150" height="9" rx="3" fill="#fff" fill-opacity=".3"/>' +
+    '<text x="610" y="371" text-anchor="end" font-size="26" font-weight="900" font-family="ui-monospace,Menlo,Consolas,monospace" fill="#0f4720">' + read + ' g</text>' +
+    '<rect x="468" y="389" width="44" height="12" rx="6" fill="#2b6cb0"/><text x="490" y="398" text-anchor="middle" font-size="8" font-weight="900" fill="#fff">TARE</text>' +
+    '<rect x="578" y="389" width="44" height="12" rx="6" fill="#5a6672"/><text x="600" y="398" text-anchor="middle" font-size="8" font-weight="900" fill="#fff">ON/OFF</text>' +
+    '<circle cx="545" cy="395" r="3" fill="#3ccf6e"/>' +
+    '<rect x="537" y="308" width="16" height="15" fill="url(#dgRodV)" stroke="' + OL + '" stroke-width="1.2"/>' +
+    '<path d="M454 306 H636 L630 314 H460 Z" fill="#8f9aa5" stroke="' + OL + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+    '<ellipse cx="545" cy="306" rx="91" ry="5" fill="url(#dgPan)" stroke="' + OL + '" stroke-width="1.5"/>';
   if (sm) h += '<g' + (drag ? ' class="ldrag" data-k="bal"' : '') + '>' + (drag ? '<rect x="470" y="225" width="150" height="85" fill="transparent"/>' : '') + nestShape(sm, 545, 276, 128) + '</g>';
   return h;
 }
 function cylHTML(o){ return '<svg x="180" y="40" width="230" height="320" viewBox="0 0 230 320" overflow="visible">' + cylInner(o) + '</svg>'; }
 function rulerHTML(rx, drag){
   var len = 8 * PXCM, h = '<g' + (drag ? ' class="ldrag" data-k="ruler"' : '') + ' transform="translate(' + rx + ',0)">';
-  h += '<rect x="0" y="' + RY + '" width="' + (len + 20) + '" height="52" rx="4" fill="#f6e7a8" stroke="#8a6d00" stroke-width="2"/>';
+  h += '<rect x="3" y="' + (RY + 4) + '" width="' + (len + 20) + '" height="52" rx="4" fill="#0b1622" fill-opacity=".14"/>' +
+    '<rect x="0" y="' + RY + '" width="' + (len + 20) + '" height="52" rx="4" fill="url(#dgRuler)" stroke="#8a6d00" stroke-width="2"/>' +
+    '<path d="M3 ' + (RY + 2) + 'H' + (len + 17) + '" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/><path d="M3 ' + (RY + 49) + 'H' + (len + 17) + '" stroke="#8a6d00" stroke-opacity=".35" stroke-width="2"/>';
   for (var mm = 0; mm <= 80; mm++){
     var x = 10 + mm * PXCM / 10, tl2 = mm % 10 === 0 ? 20 : mm % 5 === 0 ? 14 : 8;
     h += '<line x1="' + x + '" x2="' + x + '" y1="' + RY + '" y2="' + (RY + tl2) + '" stroke="#3b3000" stroke-width="' + (mm % 10 === 0 ? 1.8 : 1) + '"/>';
@@ -2008,6 +2138,7 @@ function benchSVG(){
       var d = L.dim, len = sm.dims[d] * PXCM, other = d === 'H' ? sm.dims.W : sm.dims.H, bh = Math.min(110, other * PXCM * .9);
       h += '<text x="' + BX + '" y="' + (RY - bh - 12) + '" font-size="15" font-weight="900" fill="#c56a00">Measuring the ' + DN[d] + '</text>';
       h += '<rect x="' + BX + '" y="' + (RY - bh) + '" width="' + len + '" height="' + bh + '" fill="' + sm.col + '" stroke="#1f3a5f" stroke-width="2.5"/>' +
+        '<rect x="' + BX + '" y="' + (RY - bh) + '" width="' + len + '" height="' + bh + '" fill="url(#dgFront)"/>' + (texOf(sm.col) === 'metal' ? '<rect x="' + BX + '" y="' + (RY - bh) + '" width="' + len + '" height="' + bh + '" fill="url(#dgSheen)"/>' : '') + '<rect x="' + BX + '" y="' + (RY - bh) + '" width="' + len + '" height="' + bh + '" fill="none" stroke="#1f3a5f" stroke-width="2.5"/>' +
         '<line x1="' + BX + '" x2="' + (BX + len) + '" y1="' + (RY - 2) + '" y2="' + (RY - 2) + '" stroke="#f29d12" stroke-width="5"/>';
       if (sm.id === 'B') for (var gi = 1; gi < 5; gi++) h += '<path d="M' + (BX + 4) + ' ' + (RY - bh + gi * bh / 5) + ' q' + (len / 2) + ' ' + (gi % 2 ? 6 : -6) + ' ' + (len - 8) + ' 0" fill="none" stroke="#8a5a2b" stroke-opacity=".5" stroke-width="1.5"/>';
       h += '<line x1="' + BX + '" x2="' + BX + '" y1="' + (RY - bh - 6) + '" y2="' + (RY + 26) + '" stroke="#1f3a5f" stroke-width="1.5" stroke-dasharray="4 3"/>';
