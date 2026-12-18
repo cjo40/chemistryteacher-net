@@ -10,7 +10,7 @@ Nothing is shown to visitors about it, and no page of the site changes.
 | Page views & worksheet downloads | `lib/collect.js` | At most every 15 minutes (whenever a visit comes in or the stats page is opened) it asks Cloudflare for the totals it already keeps for the site: views per page per 15 minutes, by country, device type and `?topic=`-style link. Cloudflare keeps ~30 days, so missed time is filled in later. |
 | Sections, modes, time | `counter/tracker.js` (put into every activity by `build.py`) | Watches the activity's own progress save. When a student leaves the page it sends ONE short message: which activity, sections finished, mode switches, minutes the tab was in view. |
 | Receiver | `functions/api/visit.js` | Checks the message (known activity, short, no bots), adds country / US state / device type from the network, stores counts. |
-| Storage | Cloudflare D1 database (binding `DB`) | One table `c` of counts. 15-minute rows are kept 60 days, then merged into daily totals kept forever. |
+| Storage | Cloudflare D1 database (binding `DB`) | Table `c2` of small summary rows by kind (views per 15 min; place, device, links, downloads, visits per hour), kept forever. Table `cache` remembers stats-page answers for 10 minutes so the free daily read allowance (5 million rows) is never used up. |
 | Stats page | `functions/data/[[path]].js`, `counter/dashboard.html` | `https://chemistryteacher.net/data/<DASHBOARD_KEY>/dashboard`. Opens only from an allowed state AND with the right key; anything else gets the normal "Page not found". |
 
 ## Cloudflare settings (Pages project chemistryteacher-net → Settings)

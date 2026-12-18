@@ -205,7 +205,8 @@ function load() {
   if (state.range) { to = now; from = now - state.range; } else { from = state.from; to = state.to; if (!from) { loading = false; return; } }
   $('status').textContent = 'Loading…';
   fetch(API + '?from=' + from + '&to=' + to, { cache: 'no-store' }).then(function (r) {
-    if (!r.ok) throw new Error('The stats server answered ' + r.status + '.'); return r.json();
+    if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || ('The stats server answered ' + r.status + '.')); });
+    return r.json();
   }).then(function (d) {
     state.data = d; loading = false;
     var e = $('err');
@@ -213,7 +214,7 @@ function load() {
     $('status').textContent = 'Refreshed ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' · refreshes every 15 min';
     $('fresh').textContent = d.dataUntil ? 'Page views up to ' + new Date(d.dataUntil * 1000).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' (about 15 min behind).' : 'Waiting for the first page views to be collected.';
     buildFilter(); render();
-  }).catch(function (err) { loading = false; $('status').textContent = 'Could not load: ' + err.message; });
+  }).catch(function (err) { loading = false; $('status').textContent = 'Could not load'; var e = $('err'); e.style.display = 'block'; e.textContent = err.message; });
 }
 
 var UNIT = {}, NAME = {}, ORDER = {};
