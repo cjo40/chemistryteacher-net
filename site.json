@@ -546,7 +546,9 @@
           "label": "Worksheet",
           "file": "dimensional-analysis-worksheet.docx"
         }
-      ]
+      ],
+      "bar": "tl",
+      "flask_css": "#top h1{padding-left:42px;min-height:40px;display:flex;align-items:center}"
     },
     "atomic-theory": {
       "name": "History of Atomic Theory",
@@ -572,7 +574,7 @@
         "Finish the quiz to get a score card. No names or personal information are collected."
       ],
       "classroom": "Works well as a self-paced introduction to atomic structure, a station activity, or review before a unit test. The score card gives a quick completion check.",
-      "bar": "br",
+      "bar": "tl",
       "worksheets": [
         {
           "label": "Worksheet",
@@ -582,7 +584,8 @@
           "label": "Worksheet",
           "file": "atomic-theory-worksheet.docx"
         }
-      ]
+      ],
+      "flask_css": "header.top .brand{padding-left:36px}"
     },
     "atom-builder": {
       "name": "Atom Builder: Isotopes & Ions",
@@ -609,7 +612,7 @@
         "Tap an answer box and use the keypad to enter numbers and charges."
       ],
       "classroom": "Great for the first day of isotopes and ions, as a projector demo, or as practice before a quiz on subatomic particles.",
-      "bar": "tc",
+      "bar": "tl",
       "worksheets": [
         {
           "label": "Worksheet",
@@ -619,7 +622,8 @@
           "label": "Worksheet",
           "file": "atom-builder-worksheet.docx"
         }
-      ]
+      ],
+      "flask_css": "#ct-bar{position:fixed!important;left:8px!important;top:8px!important;right:auto!important;bottom:auto!important;transform:none!important}\n#ctSlot,#ctSlot.has{width:0!important;min-width:0!important;margin:0!important;overflow:visible!important}\n#top h1{padding-left:36px}\n@media (max-width:900px){#top h1{min-height:40px;line-height:40px}}"
     },
     "types-of-radiation": {
       "name": "Types of Radiation: Alpha, Beta & Gamma",
@@ -649,7 +653,7 @@
         "When the Lab Checklist is done, take the 10-question quiz and download or email your score card."
       ],
       "classroom": "Use it as notes and a virtual lab when you can't use real sources, as a pre-lab before a Geiger counter demo, or as review before a nuclear chemistry quiz. The score card can be turned in through Google Classroom or Gmail.",
-      "bar": "bl",
+      "bar": "tl",
       "worksheets": [
         {
           "label": "Worksheet",
@@ -659,7 +663,8 @@
           "label": "Worksheet",
           "file": "types-of-radiation-worksheet.docx"
         }
-      ]
+      ],
+      "flask_css": "header.topbar .title{padding-left:36px}\n@media (max-width:900px){header.topbar .title{min-height:42px}}"
     },
     "cloud-chamber": {
       "name": "Cloud Chamber Simulator",
@@ -690,7 +695,7 @@
         "Then take the 10-question quiz and download or email your score card."
       ],
       "classroom": "Use it before or alongside a real cloud chamber demo, when you don't have dry ice or sources, or as review for nuclear chemistry. The score card can be turned in through Google Classroom or Gmail.",
-      "bar": "th",
+      "bar": "tl",
       "worksheets": [
         {
           "label": "Worksheet",
@@ -700,7 +705,8 @@
           "label": "Worksheet",
           "file": "cloud-chamber-worksheet.docx"
         }
-      ]
+      ],
+      "flask_css": "header.top .brand{padding-left:38px}"
     },
     "nuclear-equations": {
       "name": "Nuclear Equation Builder",
@@ -735,7 +741,9 @@
           "label": "Worksheet",
           "file": "nuclear-equations-worksheet.docx"
         }
-      ]
+      ],
+      "bar": "tl",
+      "flask_css": "#app > header h1{padding-left:46px}\n@media (max-width:900px){#app > header h1{min-height:40px;line-height:40px;margin-top:0}}"
     },
     "lewis-dot-structures": {
       "name": "Lewis Dot Builder",
@@ -769,7 +777,9 @@
           "label": "Worksheet",
           "file": "lewis-dot-structures-worksheet.docx"
         }
-      ]
+      ],
+      "bar": "tl",
+      "flask_css": "header.bar .brand > svg:first-child{margin-left:36px}"
     },
     "naming-compounds": {
       "name": "Name ⇄ Formula Trainer",
@@ -804,7 +814,9 @@
           "label": "Worksheet",
           "file": "naming-compounds-worksheet.docx"
         }
-      ]
+      ],
+      "bar": "tl",
+      "flask_css": "header.top .brand{padding-left:38px}\n@media (max-width:900px){header.top .brand{padding-top:10px;padding-bottom:6px}}"
     },
     "gas-laws": {
       "name": "Gas Law Lab",
@@ -839,7 +851,9 @@
           "label": "Worksheet",
           "file": "gas-laws-worksheet.docx"
         }
-      ]
+      ],
+      "bar": "tl",
+      "flask_css": "body > header h1{padding-left:38px}"
     },
     "heating-curve": {
       "name": "Heating Curve Simulator",
@@ -866,7 +880,7 @@
         "Open Teacher settings to show or hide the graph line, labels and KE/PE bars."
       ],
       "classroom": "Project it while teaching phase changes, pause at each segment for students to predict what happens next, or pair it with a real ice-melting lab.",
-      "bar": "th",
+      "bar": "tl",
       "worksheets": [
         {
           "label": "Worksheet",
@@ -876,7 +890,8 @@
           "label": "Worksheet",
           "file": "heating-curve-worksheet.docx"
         }
-      ]
+      ],
+      "flask_css": "#title{padding-left:44px}"
     },
     "calorimetry": {
       "name": "Calorimetry & Specific Heat Lab",
@@ -911,7 +926,9 @@
           "label": "Worksheet",
           "file": "calorimetry-worksheet.docx"
         }
-      ]
+      ],
+      "bar": "tl",
+      "flask_css": "body > header h1{padding-left:40px}\n@media (max-width:900px){body > header h1{min-height:40px;line-height:40px}}"
     },
     "compounds-vs-molecules": {
       "name": "Compounds vs Molecules: Classifying Matter",
@@ -941,7 +958,7 @@
         "When the Lab Checklist is done, take the 10-question quiz and download or email your score card."
       ],
       "classroom": "Use it as interactive notes on classifying matter, as station work, or as review before a quiz on elements, compounds and mixtures. The score card can be turned in through Google Classroom or Gmail.",
-      "bar": "bl",
+      "bar": "tl",
       "worksheets": [
         {
           "label": "Worksheet",
@@ -951,7 +968,8 @@
           "label": "Worksheet",
           "file": "compounds-vs-molecules-worksheet.docx"
         }
-      ]
+      ],
+      "flask_css": "header.topbar h1{padding-left:36px}"
     },
     "endothermic-exothermic": {
       "name": "Endothermic vs Exothermic",
@@ -2420,7 +2438,9 @@
           "label": "Worksheet",
           "file": "mole-conversions-worksheet.docx"
         }
-      ]
+      ],
+      "bar": "tl",
+      "flask_css": "#top h1{padding-left:42px;min-height:40px;display:flex;align-items:center}"
     }
   },
   "author": "Charles Osterberg",

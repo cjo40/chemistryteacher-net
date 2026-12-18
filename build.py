@@ -255,7 +255,9 @@ def build_activity(cfg, a, acts):
     text = re.sub(r'<link\s+rel="canonical"[^>]*>\s*', "", text, flags=re.I)
     if not re.search(r"</head>", text, re.I) or not re.search(r"</body>", text, re.I):
         fail(f"{a['src'].name} is missing </head> or </body>")
-    text = re.sub(r"</head>", lambda m: head_tags(cfg, a, related) + m.group(0), text, count=1, flags=re.I)
+    # site.json "flask_css": per-activity CSS that makes room for the flask (kept here so it survives replacing the sim file)
+    extra = f'<style>/* room for the flask button */\n{a["flask_css"]}\n</style>\n' if a.get("flask_css") else ""
+    text = re.sub(r"</head>", lambda m: head_tags(cfg, a, related) + extra + m.group(0), text, count=1, flags=re.I)
     if TRACKER.exists():
         # First thing in <head>, so it sees the activity's own progress saves from the start.
         tag = f'\n<script data-slug="{a["slug"]}">{TRACKER.read_text(encoding="utf-8")}</script>\n'
