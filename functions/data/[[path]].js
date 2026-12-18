@@ -23,12 +23,14 @@ export async function onRequestGet(ctx) {
   if (parts.length === 2 && parts[1] === 'dashboard') {
     return new Response(DASHBOARD_HTML, { headers: { ...priv, 'content-type': 'text/html; charset=utf-8' } });
   }
-  if (parts.length === 2 && parts[1] === 'api') {
+  if (parts.length === 2 && (parts[1] === 'api' || parts[1] === 'rows')) {
     if (!env.DB) return Response.json({ error: 'Database not connected yet' }, { status: 503, headers: priv });
     try {
       let collect = null;
       try { collect = await maybeCollect(env, request.url); } catch (e) { collect = { error: String(e.message || e).slice(0, 300) }; }
-      const body = await api(env, new URL(request.url), request.url, collect);
+      const body = parts[1] === 'rows'
+        ? await rows(env, new URL(request.url), request.url, collect)
+        : await api(env, new URL(request.url), request.url, collect);
       return new Response(body, { headers: { ...priv, 'content-type': 'application/json; charset=utf-8' } });
     } catch (e) {
       const msg = String(e.message || e);
@@ -116,4 +118,34 @@ async function api(env, u, url, collect) {
     await db.prepare('INSERT INTO cache(k,t,v) VALUES(?1,?2,?3) ON CONFLICT(k) DO UPDATE SET t=?2, v=?3').bind(key, now, body).run();
   }
   return body;
+}
+
+// Raw hourly / 15-minute summary rows for one time span. The dashboard keeps finished days in the
+// viewer's own browser, so it normally asks only for today (a few hundred rows instead of the whole range).
+// Row: [kind, b, slug, d, cc, rg, dev, n, secs]. At most 32 days per request.
+async function rows(env, u, url, collect) {
+  const db = env.DB;
+  await ensureSchema(db);
+  const now = Math.floor(Date.now() / 1000);
+  let to = Math.min(+u.searchParams.get('to') || now + 3600, now + 3600);
+  let from = Math.max(+u.searchParams.get('from') || to, to - 32 * 86400, 0);
+  from = Math.floor(from / 3600) * 3600; to = Math.ceil(to / 3600) * 3600;
+  const res = await db.batch([
+    db.prepare(`SELECT kind, b, slug, d, cc, rg, dev, n, secs FROM c2
+                WHERE kind IN ('v','vg','vd','vq','dl','bv','bm','bo') AND b>=?1 AND b<?2`).bind(from, to),
+    db.prepare(`SELECT k, v FROM meta WHERE k IN ('cf_until','collected_at','cf_format')`),
+    db.prepare(`SELECT MIN(b) first FROM c2 WHERE kind='v'`),
+    db.prepare(`SELECT MIN(b) first FROM c2 WHERE kind='bv'`),
+  ]);
+  const r = i => res[i].results || [];
+  const m = Object.fromEntries(r(1).map(x => [x.k, x.v]));
+  return JSON.stringify({
+    from, to, now, ver: m.cf_format || '0',
+    index: await siteIndex(env, url),
+    dataUntil: +m.cf_until || null, collectedAt: +m.collected_at || null,
+    firstData: (r(2)[0] || {}).first || null, firstVisit: (r(3)[0] || {}).first || null,
+    collect,
+    rows: r(0).map(x => [x.kind, x.b, x.slug, x.d, x.cc, x.rg, x.dev, x.n, x.secs]),
+    reads: res.reduce((s, x) => s + ((x.meta && x.meta.rows_read) || 0), 0),
+  });
 }
