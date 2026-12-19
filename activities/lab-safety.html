@@ -299,6 +299,7 @@ main.one #right{display:none}
   .rtitle{font-size:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fitwhole{object-fit:contain!important;background:#1f252c}.rbtn img.tallthumb{width:42px;height:56px;margin:0 7px}
 </style>
 </head>
 <body class="tp-saf">
@@ -1630,6 +1631,24 @@ if (hadSave && (seenCount(C) || Object.keys(C.prac.st).length)) setTimeout(funct
 window.__S = function(){ return S; };
 window.__T = {jobAns:function(){ return JOBS[pst('job').item.k].a; }, need:function(){ var s = pst('station'); return STATIONS[s.item.k].need; }, SCENES:SCENES, ghsSVG:ghsSVG, render:render, setTopic:setTopic, goTab:goTab, TOPIC:TOPIC, C:function(){ return C; }, PT:PT, pst:pst};
 
+})();
+
+/* show the whole picture when a 4:3 cover crop would cut off more than 12% of it */
+(function(){
+  function fit(el){
+    var nw = el.naturalWidth || el.videoWidth, nh = el.naturalHeight || el.videoHeight;
+    if (!nw || !nh || el.classList.contains('fitwhole')) return;
+    if (getComputedStyle(el).objectFit !== 'cover') return;
+    var a = nw / nh;
+    if (a < 1 && el.closest('.rbtn')) el.classList.add('tallthumb');
+    var bw = el.clientWidth, bh = el.clientHeight, b = (bw && bh) ? bw / bh : (el.classList.contains('tallthumb') ? 0.75 : 4 / 3);
+    if (1 - Math.min(a, b) / Math.max(a, b) > 0.12) el.classList.add('fitwhole');
+  }
+  document.addEventListener('load', function(e){ if (e.target && e.target.tagName === 'IMG') fit(e.target); }, true);
+  document.addEventListener('loadedmetadata', function(e){ if (e.target && e.target.tagName === 'VIDEO') fit(e.target); }, true);
+  function sweep(root){ (root.querySelectorAll ? root.querySelectorAll('img,video') : []).forEach(function(el){ if ((el.complete && el.naturalWidth) || el.readyState >= 1) fit(el); }); }
+  new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if (n.nodeType === 1) { if (n.matches('img,video')) n = n.parentNode || n; requestAnimationFrame(function(){ sweep(n); }); } }); }); }).observe(document.documentElement, {childList:true, subtree:true});
+  window.addEventListener('load', function(){ sweep(document); });
 })();
 </script>
 </body>
