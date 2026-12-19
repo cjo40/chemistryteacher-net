@@ -145,7 +145,6 @@ main.one #right{display:none}
 .zoombtn{border:none;padding:0;background:#1f252c;display:block;flex:1}
 .zoombtn{position:relative}
 .zoombtn img,.zoombtn video{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.vtag{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;font-weight:800;border-radius:6px;padding:1px 6px;pointer-events:none}
 .igrid.one .zoombtn img,.igrid.one .zoombtn video{aspect-ratio:auto;height:44vh;object-fit:contain}
 .fig figcaption{padding:5px 8px;font-weight:800;font-size:.95rem;line-height:1.2;background:#eceff3;color:#26303a}
 .fig.x figcaption{background:#b3261e;color:#fff}.fig.ok figcaption{background:#1d7a35;color:#fff}
@@ -1190,7 +1189,7 @@ function ruleName(r){
 function figHTML(f){
   var k = f[0], kind = f[1], cap = f[2];
   if (!PHOTO[k]) return '';
-  var media = VID[k] ? '<video class="vid" src="' + VID[k] + '" poster="' + PHOTO[k] + '" autoplay muted loop playsinline preload="auto" aria-label="' + esc(cap || 'video') + '"></video><span class="vtag">▶ video</span>' : img(k, cap || '');
+  var media = VID[k] ? '<video class="vid" src="' + VID[k] + '" poster="' + PHOTO[k] + '" autoplay muted loop playsinline preload="auto" aria-label="' + esc(cap || 'video') + '"></video>' : img(k, cap || '');
   return '<figure class="fig ' + (kind || 'plain') + '"><div class="zoombtn">' + media + '</div>' +
     (cap ? '<figcaption>' + (kind === 'x' ? '✗ ' : kind === 'ok' ? '✓ ' : '') + esc(cap) + '</figcaption>' : '') + '</figure>';
 }
